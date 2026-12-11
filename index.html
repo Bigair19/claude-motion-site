@@ -112,14 +112,19 @@ dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
 .seg2 button.on{background:var(--ink);color:#fff}
 .live-open{font-size:14px;font-weight:600}
 .bframe{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 20px 50px -20px rgba(0,0,0,.3);margin:0 auto;transition:width .5s cubic-bezier(.16,1,.3,1)}
-.bframe .chrome{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#f6f6f7;border-bottom:1px solid rgba(0,0,0,.06)}
-.bframe .chrome i{width:11px;height:11px;border-radius:50%;display:block}
-.bframe .chrome span{flex:1;text-align:center;font-size:12px;color:var(--mute);margin-right:40px}
+.d-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--soft);color:var(--ink);border-radius:999px;padding:0 16px 0 12px;height:44px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.back:hover,.x:hover{background:var(--ink);color:#fff}
+.mlive{position:relative;border-radius:16px;overflow:hidden;background:var(--soft)}
+.mlive video{width:100%;height:auto;display:block}
+.mlive .btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .bframe iframe{display:block;width:100%;height:min(72vh,760px);border:0;background:#fff}
+@media(max-width:860px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}}
 .live-hint{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
 .d-body{padding:28px;display:flex;flex-direction:column;gap:16px}
 .d-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .d-top h2{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.d-top .x{display:none}
 .x{border:1px solid var(--line);background:var(--card);border-radius:999px;width:44px;height:44px;flex:none;display:grid;place-items:center}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px}
@@ -365,12 +370,18 @@ footer nav a{padding:6px 10px}
   var media=el('div',{'class':'d-media'},[vid]);
   if(e.live){
    var url=M(e.live);
+   var small=matchMedia('(max-width:860px),(pointer:coarse)').matches;
+   if(small){
+    // phones: the live template runs full screen in its own tab (smooth), the dialog shows its preview film
+    media=el('div',{'class':'live'},[el('div',{'class':'mlive'},[vid,el('a',{'class':'btn orange',href:url,target:'_blank',rel:'noopener',text:'Open the live site ↗'})])]);
+   }else{
    var ifr=el('iframe',{src:url,title:e.title+' live preview',loading:'lazy'});
-   var frame=el('div',{'class':'bframe',style:'width:100%'},[el('div',{'class':'chrome'},[el('i',{style:'background:#FF5F57'}),el('i',{style:'background:#FEBC2E'}),el('i',{style:'background:#28C840'}),el('span',{text:'Live preview · scroll, click and try everything'})]),ifr]);
+   var frame=el('div',{'class':'bframe',style:'width:100%'},[ifr]);
    var bD=el('button',{type:'button','class':'on',text:'Desktop'}),bM=el('button',{type:'button',text:'Mobile'});
    bD.onclick=function(){bD.className='on';bM.className='';frame.style.width='100%';};
    bM.onclick=function(){bM.className='on';bD.className='';frame.style.width='400px';};
-   media=el('div',{'class':'live'},[el('div',{'class':'live-bar'},[el('div',{'class':'seg2'},[bD,bM]),el('a',{'class':'live-open',href:url,target:'_blank',rel:'noopener',text:'Open full screen ↗'})]),frame,el('div',{'class':'live-hint',text:'This is the real template running live. Scroll, hover the coach cards, switch program tabs, drag the tracker bars.'})]);
+   media=el('div',{'class':'live'},[el('div',{'class':'live-bar'},[el('div',{'class':'seg2'},[bD,bM]),el('a',{'class':'live-open',href:url,target:'_blank',rel:'noopener',text:'Open full screen ↗'})]),frame,el('div',{'class':'live-hint',text:'This is the real template running live. Scroll, click and try everything.'})]);
+   }
   }
   if(e.audio){
    var sb=el('button',{'class':'snd',type:'button','aria-label':'Mute sound'});
@@ -383,12 +394,18 @@ footer nav a{padding:6px 10px}
    var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){vid.muted=true;var q=vid.play();if(q&&q.catch)q.catch(function(){});setIcon();});
    setIcon();
   }
+  var back=el('button',{'class':'back',type:'button','aria-label':'Back to the library'});back.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span>';
+  back.onclick=function(){dlg.close();};
+  var x2=el('button',{'class':'x',type:'button','aria-label':'Close'});x2.innerHTML=close.innerHTML;x2.onclick=function(){dlg.close();};
+  dlg.appendChild(el('div',{'class':'d-bar'},[back,el('span',{style:'font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center',text:e.title}),x2]));
   dlg.appendChild(el('div',{'class':'d'+(e.live?' stack':'')},[media,body]));
+  // nothing else should play behind the preview
+  document.querySelectorAll('.thumb video').forEach(function(v){v.pause()});
   if(!dlg.open){try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}
  }
- dlg.addEventListener('close',function(){dlg.innerHTML='';if(location.hash.indexOf('#p/')===0)history.replaceState(null,'',location.pathname+location.search+'#library');});
+ dlg.addEventListener('close',function(){dlg.innerHTML='';if(!st.paused)document.querySelectorAll('.thumb video').forEach(function(v){if(v.getAttribute('src')&&v.getBoundingClientRect().top<innerHeight){var p=v.play();if(p&&p.catch)p.catch(function(){});}});if(location.hash.indexOf('#p/')===0)history.replaceState(null,'',location.pathname+location.search+'#library');});
  dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close();});
- function route(){var h=location.hash;if(h.indexOf('#p/')===0)open(decodeURIComponent(h.slice(3)));}
+ function route(){var h=location.hash;if(h.indexOf('#p/')===0)open(decodeURIComponent(h.slice(3)));else if(dlg.open)dlg.close();}   // the phone's back button closes the preview
  window.addEventListener('hashchange',route);
 
  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){st.type=a.getAttribute('data-go');st.cat='All';render();});});
