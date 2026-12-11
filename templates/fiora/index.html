@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fiora® — New collection 26/27</title>
+<meta name="claude:search" content="A fashion waitlist landing page: a woven tapestry curtain hung from rings draws aside into soft pleats as you scroll, uncovering a group of friends dancing and a Be one of the first email signup. Soft, editorial launch page for a new clothing collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>
+/* VOICE soft, light, quietly excited · IDEA a launch you unwrap: the season's fabric is drawn aside like a curtain to show the people
+   PICTURE a woven tapestry over the whole screen that rolls up diagonally as you scroll
+   COLOUR warm paper #EFEAE3, ink #1C1A17, tapestry greens and reds carry the colour
+   TYPE Noto Sans 200 for the big line, Geist Mono for labels · LAYOUT one sticky stage, scroll drives the roll */
+:root{--paper:#EFEAE3;--ink:#1C1A17;--mute:#7C756C;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.5 "Noto Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.02em}
+button,input{font:inherit;color:inherit}
+.scroll{height:280vh}
+.rail{position:absolute;left:0;right:0;top:0;height:14px;z-index:4;pointer-events:none}
+.rail::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:linear-gradient(#b9b2a7,#8d867c);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.rail i{position:absolute;top:0;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;border:2px solid #9d958a;background:transparent;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.gl .label{display:none}
+.stage{position:fixed;inset:0;overflow:hidden}
+.photo{position:absolute;inset:0;background:var(--paper)}
+.photo img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(calc(1.08 - var(--p,0) * .08));transform-origin:50% 100%}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(239,234,227,.92) 0%,rgba(239,234,227,.4) 30%,rgba(239,234,227,0) 55%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;background:url(img/tapestry.jpg) center/cover;transform-origin:100% 0;transition:transform .1s linear}
+.brand{position:absolute;left:28px;top:22px;z-index:5;font-weight:400;font-size:20px;letter-spacing:-.02em;display:flex;align-items:flex-start;gap:1px}
+.brand sup{font-size:10px;margin-top:3px}
+.brand b{font-weight:600}
+.social{position:absolute;right:24px;top:20px;z-index:5;display:flex;gap:14px;opacity:var(--ui,0);transition:opacity .4s}
+.social a{width:28px;height:28px;display:grid;place-items:center;color:var(--ink);opacity:.75}.social a:hover{opacity:1}
+.label{position:absolute;left:28px;bottom:9vh;z-index:5;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.35);opacity:calc(1 - var(--p,0) * 7);pointer-events:none}
+.label .mono{display:block;margin-bottom:6px;opacity:.9}
+.label h1{margin:0;font-weight:200;font-size:clamp(40px,6vw,92px);line-height:1;letter-spacing:-.03em}
+.hint{position:absolute;right:28px;bottom:28px;z-index:5;color:#fff;opacity:calc(1 - var(--p,0) * 8);display:flex;align-items:center;gap:10px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hint i{width:1px;height:34px;background:currentColor;animation:drip 1.8s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.join{position:absolute;left:28px;right:28px;bottom:6vh;z-index:5;max-width:720px;opacity:var(--ui,0);transform:translateY(calc((1 - var(--ui,0)) * 30px));pointer-events:none}
+.join.live{pointer-events:auto}
+.join h2{margin:0 0 22px;font-weight:200;font-size:clamp(46px,7vw,112px);line-height:.95;letter-spacing:-.035em}
+form{display:flex;flex-direction:column;gap:10px;max-width:520px}
+input{height:46px;border:0;border-bottom:1px solid rgba(28,26,23,.35);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);padding:0 14px;font-size:16px;border-radius:2px}
+input:focus{outline:none;border-bottom-color:var(--ink);background:rgba(255,255,255,.8)}
+.go{align-self:flex-start;height:40px;padding:0 16px;border:1px solid rgba(28,26,23,.35);background:rgba(255,255,255,.6);font-size:14px;cursor:pointer;transition:background .3s,color .3s}
+.go:hover{background:var(--ink);color:var(--paper)}
+.msg{min-height:20px;margin:6px 0 0}
+.count{position:absolute;right:28px;bottom:6vh;z-index:5;text-align:right;opacity:var(--ui,0)}
+.count b{display:block;font-weight:200;font-size:44px;line-height:1;letter-spacing:-.03em}
+canvas{z-index:6;pointer-events:none}.stage{user-select:none;-webkit-user-select:none}body.overcloth{cursor:grab}body.grabbing,body.grabbing *{cursor:grabbing!important}.brand,.social,.hint{z-index:8!important}.rail{z-index:7!important}canvas.grab{cursor:grabbing}
+.hint{pointer-events:none}
+@media(max-width:700px){.count{display:none}.brand{left:20px}.label,.join{left:20px;right:20px}.photo img{object-position:30% 70%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scroll" id="scroll"></div>
+<div class="stage" id="stage">
+  <div class="photo"><img src="img/group.jpg" alt="Six friends dancing in soft spring clothes"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+  <div class="brand">fiora<sup>®</sup></div>
+  <nav class="social" aria-label="Social"><a href="#" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a href="#" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M20 4L4 20"/></svg></a><a href="#" aria-label="Pinterest"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M11 8c3-1 6 1 5 4s-4 3-5 1M11 8l-2 12"/></svg></a></nav>
+  <div class="label"><span class="mono">fiora®</span><h1>New collection 26/27</h1></div>
+  <div class="hint mono"><i></i>Drag the fabric · Scroll to open</div>
+  <div class="join" id="join"><h2>Be one of the first</h2>
+    <form id="form" novalidate><input type="email" id="email" placeholder="your@email.com" aria-label="Email address" autocomplete="email"><button class="go">Join the waitlist</button><p class="msg mono" id="msg" role="status"></p><p class="mono" style="margin:0;opacity:.6"><span id="cnt">1,284</span> already waiting</p></form></div>
+</div>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let p=0,pt=0;
+function readScroll(){const max=document.documentElement.scrollHeight-innerHeight;pt=Math.max(0,Math.min(1,scrollY/Math.max(1,max)))}
+addEventListener('scroll',readScroll,{passive:true});readScroll();
+
+/* waitlist (stored in this browser; connect your email tool in submit()) */
+let base=1284,joined=null;try{joined=localStorage.getItem('fiora-joined')}catch(e){}
+const fmt=n=>n.toLocaleString('en-US');$('cnt').textContent=fmt(base+(joined?1:0));
+if(joined)$('msg').textContent='You are on the list. We will write before the drop.';
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('msg').textContent='Please enter a valid email address.';return}
+  try{localStorage.setItem('fiora-joined','1')}catch(_){}
+  $('cnt').textContent=fmt(base+1);$('msg').textContent='Thank you. You are number '+fmt(base+1)+' on the list.';$('email').value=''});
+
+/* ===== the fabric (one tapestry; swap the file to change it) ===== */
+const FABRIC='img/tapestry.jpg';
+function ui(){const u=Math.max(0,Math.min(1,(p-.32)/.4));root.style.setProperty('--p',p.toFixed(3));root.style.setProperty('--ui',u.toFixed(3));$('join').classList.toggle('live',u>.5)}
+
+/* ===== the curtain: hung from rings, scrolling draws it aside into pleats ===== */
+let ok=true,THREE;
+try{THREE=await import('three')}catch(e){ok=false}
+const canvas=$('gl');
+if(!ok||!canvas.getContext('webgl2')&&!canvas.getContext('webgl')){fallback()}else{try{await start()}catch(e){console.error(e);fallback()}}
+
+function fallback(){canvas.remove();$('rail').remove();const f=document.createElement('div');f.className='fallback';$('stage').insertBefore(f,$('stage').children[1]);
+  (function tick(){p+=(pt-p)*.1;f.style.transformOrigin='100% 50%';f.style.transform=`scaleX(${1-p*.8})`;ui();requestAnimationFrame(tick)})()}
+
+async function start(){
+  const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);
+  root.classList.add('gl');
+  /* the tapestry + the headline, printed together so the words fold with the cloth */
+  const img=new Image();img.src=FABRIC;await img.decode();
+  try{await Promise.all([document.fonts.load('200 80px "Noto Sans"'),document.fonts.load('400 12px "Geist Mono"')])}catch(_){}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d');const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+  function paint(){const W=innerWidth,H=innerHeight,ch=Math.min(1600,Math.round(H*Math.min(2,devicePixelRatio||1))),k=ch/H;cv.height=ch;cv.width=Math.round(W*k);
+    const ia=img.width/img.height,ca=cv.width/cv.height;let dw,dh;if(ca>ia){dw=cv.width;dh=dw/ia}else{dh=cv.height;dw=dh*ia}
+    cx.drawImage(img,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);
+    const pad=(W>700?28:20)*k,base=cv.height-H*.09*k,fs=Math.max(40,Math.min(92,W*.06))*k;
+    cx.fillStyle='#fff';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=20*k;cx.shadowOffsetY=2*k;cx.textBaseline='alphabetic';
+    cx.font=`200 ${fs}px "Noto Sans",sans-serif`;cx.letterSpacing=`${-.03*fs}px`;
+    const words='New collection 26/27';const maxW=W>700?cv.width:cv.width-pad*2;const two=cx.measureText(words).width>maxW;
+    if(two){cx.fillText('New collection',pad,base-fs);cx.fillText('26/27',pad,base)}else cx.fillText(words,pad,base);
+    cx.letterSpacing='0px';cx.font=`400 ${12*k}px "Geist Mono",monospace`;cx.fillText('fiora®',pad,(two?base-fs*2:base-fs)-6*k);
+    tex.needsUpdate=true}
+
+  /* ===== the curtain is a real cloth: a grid of points joined by springs, hanging under gravity
+     from rings on a rail. Scrolling slides the rings to the right; the fabric bunches into folds,
+     the hem lags and swings. Grab it, brush past it, it reacts. ===== */
+  const C={};let geo,mesh,shMesh,rings=[];
+  const LIGHT=new THREE.Vector3(-.42,.5,.76).normalize();
+  const mat=new THREE.ShaderMaterial({uniforms:{uTex:{value:tex},uL:{value:LIGHT}},side:THREE.DoubleSide,
+    vertexShader:`attribute vec3 nrm;varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=nrm;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform sampler2D uTex;uniform vec3 uL;varying vec2 vUv;varying vec3 vN;
+      void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
+        float d=max(dot(n,uL),0.);float lit=.5+.62*d;                 // soft studio light from the upper left
+        float rim=pow(1.-abs(n.z),3.)*.18;                              // a little sheen on the ridges
+        vec3 c=texture2D(uTex,vUv).rgb;if(!gl_FrontFacing)c=c*.5+vec3(.05,.04,.03);
+        gl_FragColor=vec4(c*lit+rim*vec3(1.,.97,.9)*d,1.);
+        #include <colorspace_fragment>
+      }`});
+  const shMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+    vertexShader:`void main(){vec4 p=modelMatrix*vec4(position,1.);p.xy+=vec2(.018,-.022)+p.z*vec2(.5,-.6);p.z=-.08;gl_Position=projectionMatrix*viewMatrix*p;}`,
+    fragmentShader:`void main(){gl_FragColor=vec4(.10,.07,.04,.16);}`});
+  function build(){
+    const asp=innerWidth/innerHeight;const N=C.N=innerWidth>700?12:6,Rk=C.R=innerWidth>700?5:6;
+    const NX=C.NX=N*Rk+1,cell=asp/(NX-1),NY=C.NY=Math.round(1/cell)+1;C.asp=asp;C.cell=cell;C.it=innerWidth>700?10:8;
+    const n=NX*NY;C.P=new Float32Array(n*3);C.O=new Float32Array(n*3);C.inv=new Float32Array(n).fill(1);
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const q=(j*NX+i)*3;C.P[q]=-asp/2+i*cell;C.P[q+1]=.5-j*cell;C.P[q+2]=0}
+    C.O.set(C.P);C.col=new Float32Array(n);C.row=new Float32Array(n);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){C.col[j*NX+i]=i/(NX-1);C.row[j*NX+i]=Math.pow(j/(NY-1),1.5)}C.xl=-asp/2;C.xr=asp/2;
+    for(let k=0;k<=N;k++)C.inv[k*Rk]=0;                               // ring points (top row) are driven, not simulated
+    const L=[];const add=(a,b,s)=>L.push(a,b,Math.hypot(C.P[a*3]-C.P[b*3],C.P[a*3+1]-C.P[b*3+1]),s);
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*NX+i;
+      if(i<NX-1)add(a,a+1,1);if(j<NY-1)add(a,a+NX,1);
+      if(i<NX-1&&j<NY-1){add(a,a+NX+1,.7);add(a+1,a+NX,.7)}
+      if(i<NX-2)add(a,a+2,.3);if(j<NY-2)add(a,a+2*NX,.25)}             // light bending: folds stay soft and round
+    C.L=new Float32Array(L);
+    // render grid = particle grid
+    if(mesh){scene.remove(mesh);scene.remove(shMesh);geo.dispose()}
+    geo=new THREE.BufferGeometry();const uv=new Float32Array(n*2),idx=[];
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const q=j*NX+i;uv[q*2]=i/(NX-1);uv[q*2+1]=1-j/(NY-1);
+      if(i<NX-1&&j<NY-1)idx.push(q,q+NX,q+1,q+1,q+NX,q+NX+1)}
+    geo.setAttribute('position',new THREE.BufferAttribute(C.P,3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(idx);
+    C.Nm=new Float32Array(n*3);geo.setAttribute('nrm',new THREE.BufferAttribute(C.Nm,3).setUsage(THREE.DynamicDrawUsage));
+    mesh=new THREE.Mesh(geo,mat);mesh.frustumCulled=false;shMesh=new THREE.Mesh(geo,shMat);shMesh.frustumCulled=false;shMesh.renderOrder=-1;scene.add(shMesh);scene.add(mesh);
+    $('rail').querySelectorAll('i').forEach(r=>r.remove());rings=[];for(let k=0;k<=N;k++){const r=document.createElement('i');$('rail').appendChild(r);rings.push(r)}
+    C.awake=60;C.grab=null;placeRings(curG,true);for(let s=0;s<240;s++)step(1/120);normals()}
+  /* where the rings sit for a given amount of opening */
+  function placeRings(g,snap){const {N,R:Rk,NX,asp,P,O}=C;const xr=asp/2,open=.83;const xl=-asp/2+asp*open*g;const s=(xr-xl)/N,Ls=asp/N;C.xl=xl;C.xr=xr;
+    const d=Math.sqrt(Math.max(0,Ls*Ls-s*s))*.5;
+    for(let k=0;k<=N;k++){const q=k*Rk*3;const x=xl+k*s,z=(k%2?1:-1)*d*.85;
+      P[q]=x;P[q+1]=.5;P[q+2]=z;if(snap){O[q]=x;O[q+1]=.5;O[q+2]=z}else{O[q]=P[q];O[q+1]=P[q+1];O[q+2]=P[q+2]}}}
+  function step(h){const {P,O,inv,L,NX,NY}=C,n=NX*NY,gy=-2.2*h*h,damp=.982;
+    for(let q=0;q<n;q++){if(!inv[q])continue;const a=q*3;
+      const vx=(P[a]-O[a])*damp,vy=(P[a+1]-O[a+1])*damp,vz=(P[a+2]-O[a+2])*damp;O[a]=P[a];O[a+1]=P[a+1];O[a+2]=P[a+2];
+      P[a]+=vx+(C.xl+C.col[q]*(C.xr-C.xl)-P[a])*C.row[q]*h*2.4;P[a+1]+=vy+gy;P[a+2]+=vz-P[a+2]*.6*h}   // the weighted hem follows the rings                     // a faint pull back to the wall
+    for(let it=0;it<C.it;it++){
+      for(let k=0;k<L.length;k+=4){const a=L[k],b=L[k+1],A=a*3,B=b*3,r=L[k+2],st=L[k+3];const wa=inv[a],wb=inv[b],w=wa+wb;if(!w)continue;
+        const dx=P[B]-P[A],dy=P[B+1]-P[A+1],dz=P[B+2]-P[A+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-7;
+        const diff=(d-r)/(d*w)*st;P[A]+=dx*diff*wa;P[A+1]+=dy*diff*wa;P[A+2]+=dz*diff*wa;P[B]-=dx*diff*wb;P[B+1]-=dy*diff*wb;P[B+2]-=dz*diff*wb}
+      if(C.grab){const G=C.grab;for(let k=0;k<G.q.length;k++){const a=G.q[k]*3,w=G.w[k];P[a]+=(G.x0[k]+G.dx-P[a])*w;P[a+1]+=(G.y0[k]+G.dy-P[a+1])*w;P[a+2]+=(G.z0[k]+.05*w-P[a+2])*w}}
+      for(let q=0;q<n;q++){if(P[q*3+2]<-.06)P[q*3+2]=-.06}               // the wall behind
+    }}
+  function normals(){const {P,Nm,NX,NY}=C;
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const q=j*NX+i,l=(j*NX+Math.max(0,i-1))*3,r=(j*NX+Math.min(NX-1,i+1))*3,u=(Math.max(0,j-1)*NX+i)*3,d=(Math.min(NY-1,j+1)*NX+i)*3;
+      const ax=P[r]-P[l],ay=P[r+1]-P[l+1],az=P[r+2]-P[l+2],bx=P[u]-P[d],by=P[u+1]-P[d+1],bz=P[u+2]-P[d+2];
+      Nm[q*3]=ay*bz-az*by;Nm[q*3+1]=az*bx-ax*bz;Nm[q*3+2]=ax*by-ay*bx}
+    geo.attributes.position.needsUpdate=true;geo.attributes.nrm.needsUpdate=true}
+  let curG=0;
+  function fit(){const W=innerWidth,H=innerHeight,asp=W/H;R.setSize(W,H,false);cam.aspect=asp;
+    const dist=.5/Math.tan(THREE.MathUtils.degToRad(cam.fov/2));cam.position.set(0,0,dist);cam.lookAt(0,0,0);cam.updateProjectionMatrix();paint();build()}
+  addEventListener('resize',fit);fit();
+  /* pointer */
+  const toW=(x,y)=>[(x/innerWidth-.5)*innerWidth/innerHeight,.5-y/innerHeight];
+  function over(x,y){const {P,NX,NY,cell}=C;const j=Math.max(0,Math.min(NY-1,Math.round((.5-y)/cell)));let mn=1e9,mx=-1e9;for(let i=0;i<NX;i++){const v=P[(j*NX+i)*3];if(v<mn)mn=v;if(v>mx)mx=v}return x>=mn-.01&&x<=mx+.01&&y<=.5&&y>=P[((NY-1)*NX)*3+1]-.02}
+  function grab(x,y){const {P,inv,NX,NY}=C,R2=.12*.12,G={q:[],w:[],x0:[],y0:[],z0:[],dx:0,dy:0,gx:x,gy:y};
+    for(let q=0;q<NX*NY;q++){if(!inv[q])continue;const dx=P[q*3]-x,dy=P[q*3+1]-y,d=dx*dx+dy*dy;if(d<R2){G.q.push(q);G.w.push(Math.exp(-d/(R2*.3)));G.x0.push(P[q*3]);G.y0.push(P[q*3+1]);G.z0.push(P[q*3+2])}}
+    if(G.q.length){C.grab=G;C.awake=90;return true}return false}
+  function brush(x,y,vx,vy){const {P,O,inv,NX,NY}=C,R2=.08*.08;let hit=false;
+    for(let q=0;q<NX*NY;q++){if(!inv[q])continue;const a=q*3,dx=P[a]-x,dy=P[a+1]-y,d=dx*dx+dy*dy;if(d<R2){const w=(1-d/R2)*.06;O[a]-=vx*w;O[a+1]-=vy*w;O[a+2]-=(Math.abs(vx)+Math.abs(vy))*w*.6;hit=true}}
+    if(hit)C.awake=90}
+  let lx=0,ly=0,overCloth=true;const hover=matchMedia('(hover:hover)').matches;
+  addEventListener('pointermove',e=>{const [x,y]=toW(e.clientX,e.clientY);overCloth=over(x,y);
+    if(C.grab){C.grab.dx=x-C.grab.gx;C.grab.dy=y-C.grab.gy;const L=Math.hypot(C.grab.dx,C.grab.dy);if(L>.3){const k=(.3+(L-.3)*.2)/L;C.grab.dx*=k;C.grab.dy*=k}C.awake=90}
+    else if(e.pointerType==='mouse'&&overCloth){const vx=(e.clientX-lx)/innerHeight,vy=-(e.clientY-ly)/innerHeight;if(Math.abs(vx)+Math.abs(vy)>.002)brush(x,y,vx,vy)}
+    lx=e.clientX;ly=e.clientY},{passive:true});
+  // grabbing works anywhere the cloth is, at any point of the scroll, with a mouse or a finger
+  addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('input,button,a,form'))return;const [x,y]=toW(e.clientX,e.clientY);
+    if(over(x,y)&&grab(x,y)){document.body.classList.add('grabbing');if(e.pointerType==='mouse')e.preventDefault()}},{passive:false});
+  const drop=()=>{C.grab=null;document.body.classList.remove('grabbing')};
+  addEventListener('pointerup',drop);addEventListener('pointercancel',drop);addEventListener('blur',drop);
+  /* loop */
+  let lt=performance.now(),acc=0;
+  let manual=false;
+  (function tick(){requestAnimationFrame(tick);const now=performance.now(),dt=Math.min(.05,(now-lt)/1000)||.016;lt=now;if(!manual)frame(dt)})();
+  function frame(dt){
+    p+=(pt-p)*(RM?1:1-Math.pow(.0008,dt));           // the rings follow the scroll closely, softly
+    if(Math.abs(p-curG)>1e-5){curG=p;C.awake=90}
+    if(C.awake>0){acc+=dt;let s=0;while(acc>=1/120&&s<4){placeRings(curG,false);step(1/120);acc-=1/120;s++}if(s===4)acc=0;normals();
+      // sleep once everything is still
+      if(!C.grab){let m=0;const {P,O}=C;for(let q=0;q<P.length;q+=9){const v=Math.abs(P[q]-O[q])+Math.abs(P[q+1]-O[q+1])+Math.abs(P[q+2]-O[q+2]);if(v>m)m=v}if(m<2e-6)C.awake--;else C.awake=90}}
+    const {P,N,R:Rk,asp}=C;rings.forEach((r,k)=>{r.style.left=((P[k*Rk*3]/asp+.5)*100).toFixed(3)+'%'});
+    document.body.classList.toggle('overcloth',overCloth&&hover);
+    R.render(scene,cam);ui()}
+  window.__veil={set:v=>{pt=v;p=v},target:v=>{pt=v},advance:dt=>{manual=true;frame(dt)},C,bench:()=>{const t=performance.now();for(let i=0;i<120;i++)step(1/120);return (performance.now()-t)/120}};
+}
+</script>
+</body>
+</html>

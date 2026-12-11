@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Motion: motion graphics prompts, skills and templates</title>
+<link rel="icon" type="image/png" href="media/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
+<meta name="description" content="Free motion graphics prompts with the videos they make, plus editing skills and website templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAF8;--card:#FFFFFF;--ink:#121316;--mute:#62646B;--line:#E7E7E3;--soft:#F1F1EE;--accent:#2F55FF;--r:18px}
+*{box-sizing:border-box}
+#library,#how,#faq,#sounds{scroll-margin-top:64px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,250,248,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em;font-size:17px}
+.mark{width:34px;height:34px;display:block;border-radius:50%;filter:drop-shadow(0 3px 5px rgba(120,80,0,.28))}
+.fmark{width:28px;height:28px;vertical-align:-8px;margin-right:8px}
+nav{display:flex;align-items:center;gap:4px}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 12px;border-radius:10px}
+nav a:hover{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;border:1px solid var(--ink);min-height:44px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:transparent}
+.btn:hover{opacity:.88}
+
+
+/* hero */
+.hero{padding:72px 0 36px;text-align:center}
+.hero h1{margin:0 auto;max-width:880px;font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
+.hero h1 .serif{letter-spacing:-.01em}
+.hero p{margin:20px auto 0;max-width:620px;color:var(--mute);font-size:18px}
+.hero .cta{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+
+/* hero floating icons */
+.hero{position:relative;isolation:isolate}
+.floaters{position:absolute;inset:-40px -24px -24px;z-index:-1;pointer-events:none;overflow:hidden}
+.fl{position:absolute;width:var(--s);height:auto;filter:blur(var(--bl)) drop-shadow(0 18px 22px rgba(20,22,40,.18));opacity:var(--o,1);transform:rotate(var(--r));animation:float var(--d,9s) ease-in-out infinite alternate}
+@keyframes float{from{translate:0 0;rotate:0deg}to{translate:var(--mx,10px) var(--my,-22px);rotate:var(--mr,6deg)}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+@media(max-width:760px){.fl.m-hide{display:none}
+ .hero{padding-top:110px!important;padding-bottom:96px!important}
+ .floaters{inset:-30px 0 -20px}
+ #fl-play{width:76px;left:4%!important;top:40px!important}
+ #fl-plane{width:48px;right:13%!important;left:auto!important;top:72px!important;--bl:4px!important}
+ #fl-rocket{width:70px;right:-14px!important;left:auto!important;top:158px!important}
+ #fl-cursor{width:54px;left:8%!important;right:auto!important;top:396px!important;--bl:0px!important}
+ #fl-chat{width:58px;right:10%!important;left:auto!important;top:388px!important;--bl:3px!important}}
+.accent{color:#E8590C}
+.btn.orange{background:#CC4408;border-color:#CC4408;color:#fff}
+
+/* filters */
+.filters{position:sticky;top:64px;z-index:15;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.tab{white-space:nowrap;flex:none;border:0;background:transparent;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);min-height:40px}
+.tab[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tab b{font-weight:500;color:var(--mute);margin-left:4px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;height:42px;min-width:240px}
+.search input{border:0;outline:0;background:transparent;font:inherit;font-size:14px;width:100%}
+.ghost{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;height:42px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;white-space:nowrap;min-height:38px}
+.chip span{color:var(--mute);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed=true] span{color:#C9CBD1}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:26px 0 70px}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:0;background:none;padding:0;text-align:left}
+.thumb{position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.thumb video,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.badge.paid{background:var(--ink);color:#fff}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:0 2px}
+.meta h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.meta small{color:var(--mute);font-size:13px;white-space:nowrap}
+.card:hover .thumb{border-color:#CFCFCA}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
+.empty{grid-column:1/-1;border:1px dashed #D5D5D0;border-radius:var(--r);padding:56px 24px;text-align:center;color:var(--mute)}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+
+/* detail */
+dialog{border:0;padding:0;overflow:auto;border-radius:24px;width:min(1120px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(18,19,22,.55);backdrop-filter:blur(3px)}
+.d{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.d{grid-template-columns:1fr}}
+.d-media{padding:20px 0 20px 20px;position:sticky;top:0}
+.snd{position:absolute;right:14px;bottom:34px;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 12px;min-height:36px;background:rgba(18,19,22,.72);color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(8px)}
+.snd:focus:not(:focus-visible){outline:none}
+@media(max-width:860px){.snd{right:26px;bottom:12px}}
+.d-media video{width:100%;height:auto;display:block;border-radius:14px;background:var(--soft)}
+@media(max-width:860px){.d-media{padding:16px 16px 0;position:static}}
+.d.stack{grid-template-columns:1fr}
+.live{padding:20px 20px 0}
+.live-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.seg2{display:inline-flex;padding:4px;border-radius:999px;background:var(--soft)}
+.seg2 button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.seg2 button.on{background:var(--ink);color:#fff}
+.live-open{font-size:14px;font-weight:600}
+.bframe{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 20px 50px -20px rgba(0,0,0,.3);margin:0 auto;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bframe .chrome{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#f6f6f7;border-bottom:1px solid rgba(0,0,0,.06)}
+.bframe .chrome i{width:11px;height:11px;border-radius:50%;display:block}
+.bframe .chrome span{flex:1;text-align:center;font-size:12px;color:var(--mute);margin-right:40px}
+.bframe iframe{display:block;width:100%;height:min(72vh,760px);border:0;background:#fff}
+.live-hint{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+.d-body{padding:28px;display:flex;flex-direction:column;gap:16px}
+.d-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.d-top h2{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.x{border:1px solid var(--line);background:var(--card);border-radius:999px;width:44px;height:44px;flex:none;display:grid;place-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.note{background:#FFF6E5;border:1px solid #F4DFB5;border-radius:12px;padding:10px 12px;font-size:14px}
+.prompt{position:relative;border:1px solid var(--line);border-radius:14px;background:#FBFBFA}
+.prompt pre{margin:0;padding:16px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.copy{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;min-height:36px}
+.d-body ul{margin:0;padding-left:18px;font-size:14px}
+
+ul.ticks{list-style:none;padding:0!important;display:flex;flex-direction:column;gap:8px}
+ul.ticks li{position:relative;padding-left:26px}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:5px;width:14px;height:14px;border-radius:50%;background:#CC4408}
+ul.ticks li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+ol.steps{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.buybox{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}
+/* sections */
+section.block{padding:80px 0;border-top:1px solid var(--line)}
+section.block h2{margin:0 0 10px;font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1}
+section.block > .wrap > p{margin:0 0 30px;color:var(--mute);max-width:640px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px}
+.panel h3{margin:0;font-size:18px}
+.panel p{margin:0;color:var(--mute);font-size:15px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--mute);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--mute);max-width:760px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mute);font-size:14px}
+footer .row{align-items:flex-start}
+footer nav a{padding:6px 10px}
+@media(max-width:760px){nav a.hide-s{display:none}
+ .filters{position:static}
+ .tabs{flex:1 1 100%;min-width:0}
+ .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tools{width:100%;flex-wrap:nowrap}
+ .search{min-width:0;flex:1}
+ .hero{padding:48px 24px 28px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top" aria-label="Claude Motion home">
+   <img class="mark" src="media/brand/logo-96.webp" width="34" height="34" alt="">
+   Claude Motion
+  </a>
+  <nav aria-label="Main">
+   <a href="#library" data-go="prompt">Free prompts</a>
+   <a href="#library" data-go="skill" class="hide-s">Skills</a>
+   <a href="#library" data-go="template" class="hide-s">Templates</a>
+   <a href="#sounds" class="hide-s">Sound pack</a>
+   <a href="#how" class="hide-s">How it works</a>
+   <a href="#faq" class="hide-s">FAQ</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+ <div class="wrap hero">
+  <div class="floaters" aria-hidden="true">
+   <img class="fl" id="fl-play" src="media/icons/play.webp" alt="" style="--s:128px;--sm:70px;--bl:0px;--r:-10deg;left:5%;top:56px;--d:9s">
+   <img class="fl" id="fl-chat" src="media/icons/chat.webp" alt="" style="--s:92px;--sm:52px;--bl:5px;--r:8deg;left:19%;top:300px;--d:11s;--mx:-12px;--o:.85">
+   <img class="fl" id="fl-rocket" src="media/icons/rocket.webp" alt="" style="--s:120px;--sm:66px;--bl:2px;--r:6deg;right:6%;top:34px;--d:10s;--my:18px">
+   <img class="fl" id="fl-cursor" src="media/icons/cursor.webp" alt="" style="--s:86px;--sm:48px;--bl:0px;--r:-6deg;right:18%;top:270px;--d:8s;--mx:-10px;--mr:-8deg">
+   <img class="fl" id="fl-plane" src="media/icons/plane.webp" alt="" style="--s:70px;--sm:40px;--bl:9px;--r:-8deg;left:27%;top:96px;--d:12s;--o:.7">
+   <img class="fl m-hide" src="media/icons/folder.webp" alt="" style="--s:64px;--sm:38px;--bl:11px;--r:12deg;right:31%;top:330px;--d:10s;--o:.6">
+  </div>
+  <h1><span style="display:block">Copy the prompt.</span><span class="serif" style="display:block">Get the <span class="accent">motion.</span></span></h1>
+  <p>Free motion prompts, video editing skills and website templates.</p>
+  <div class="cta">
+   <a class="btn orange" href="#library" data-go="prompt">Browse free prompts</a>
+   <a class="btn light" href="#library" data-go="skill">See skills</a>
+  </div>
+ </div>
+
+ <div id="library">
+  <div class="filters">
+   <div class="wrap">
+    <div class="row">
+     <div class="tabs" role="group" aria-label="Type" id="tabs"></div>
+     <div class="tools">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#62646B" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search prompts" aria-label="Search the library"></label>
+      <button class="ghost" id="pause" type="button" aria-pressed="false">Pause previews</button>
+     </div>
+    </div>
+    <div class="chips" role="group" aria-label="Category" id="chips"></div>
+   </div>
+  </div>
+  <div class="wrap"><div class="grid" id="grid" aria-live="polite"></div></div>
+ </div>
+
+ <section class="block" id="sounds">
+  <div class="wrap">
+   <h2>Free UI sound pack</h2>
+   <p>The exact clicks, ticks, pops, thuds and chimes our prompts call for, by name and to the frame. 17 original sounds, 48 kHz WAV, free for your own and client videos. Each one comes with a recipe so Claude can rebuild it if needed.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <a class="btn orange" href="sfx/claude-motion-ui-sfx.zip" download>Download the sound pack</a>
+    <span style="color:var(--mute);font-size:14px">570 KB · cm_click_soft, cm_tick, cm_key, cm_pop_soft, cm_thud_low, cm_chime_logo and more</span>
+   </div>
+  </div>
+ </section>
+
+ <section class="block" id="how">
+  <div class="wrap">
+   <h2>How it works</h2>
+   <p>Three ways to use Claude Motion, from free to fully done for you.</p>
+   <div class="three">
+    <div class="panel"><h3>Free prompts</h3><p>Open any video, copy its prompt, paste it into Claude and fill in your own details. Each prompt lists what it will ask you for and what it needs to run.</p></div>
+    <div class="panel"><h3>Skills</h3><p>Paid editing kits you add to your own Claude. Upload your footage, pick one of the editing styles, and get back a finished video with captions, motion and sound. One-time purchase.</p></div>
+    <div class="panel"><h3>Website templates</h3><p>Clean, ready-made site designs that Claude fills with your words, images and brand colours. One-time purchase.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="block faq" id="faq">
+  <div class="wrap">
+   <h2>Questions</h2>
+   <details><summary>What is Claude Motion?</summary><p>A library of motion graphics videos made with Claude, each shown with the exact prompt that made it, plus paid skills and website templates.</p></details>
+   <details><summary>How do I use a prompt?</summary><p>Open the video, press Copy prompt, and paste it into a new Claude chat. Claude will ask for the details listed under "It will ask you for", then build your version.</p></details>
+   <details><summary>What do I need to run them?</summary><p>A Claude account. Some prompts render the final MP4 with Claude Code on your own computer; those are marked on their page.</p></details>
+   <details><summary>What is a skill?</summary><p>A package of instructions, engines and sounds you add to your Claude. Our skills edit your own footage in a choice of editing styles.</p></details>
+   <details><summary>Are skills and templates a subscription?</summary><p>No. Each one is a single payment, and updates to what you bought are included.</p></details>
+   <details><summary>Where do the sound effects come from?</summary><p>Every prompt names its sounds from our free UI sound pack, with the exact time and level of each one, and carries a recipe for every sound it uses, so Claude can rebuild them even without the download. Voice-overs are made with a free open-source voice (male or female), no account needed.</p></details>
+   <details><summary>Can I suggest a prompt?</summary><p>Yes. Send us the video and the prompt, and we review every submission by hand.</p></details>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap row">
+  <div><img class="fmark" src="media/brand/logo-96.webp" width="28" height="28" alt=""><strong style="color:var(--ink)">Claude Motion</strong><br>Motion graphics prompts, skills and templates.</div>
+  <nav aria-label="Footer"><a href="#library" data-go="prompt">Free prompts</a><a href="#library" data-go="skill">Skills</a><a href="#library" data-go="template">Templates</a><a href="#faq">FAQ</a></nav>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+
+<script src="entries.js"></script>
+<script>
+(function(){
+ var E = (window.ENTRIES || []);
+ var TYPES = [['all','All'],['prompt','Free prompts'],['skill','Skills'],['template','Website templates']];
+ var EMPTY = {skill:['Skills are on the way','Paid editing kits with 10+ styles each are being built now.'],
+              template:['Templates are on the way','The first website templates land soon.'],
+              all:['Nothing matches yet','Try another category or clear the search.'],
+              prompt:['Nothing matches yet','Try another category or clear the search.']};
+ var st = {type:'all', cat:'All', q:'', paused:false};
+ var $ = function(s){return document.querySelector(s)};
+ function el(tag, attrs, kids){var n=document.createElement(tag);for(var k in (attrs||{})){if(k==='text')n.textContent=attrs[k];else n.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){if(c)n.appendChild(c)});return n;}
+ function ofType(t){return E.filter(function(e){return t==='all'||e.kind===t});}
+ function matches(e){
+  if(st.type!=='all'&&e.kind!==st.type)return false;
+  if(st.cat!=='All'&&e.categories.indexOf(st.cat)<0)return false;
+  if(st.q){var h=(e.title+' '+e.categories.join(' ')+' '+(e.summary||'')).toLowerCase();if(h.indexOf(st.q)<0)return false;}
+  return true;
+ }
+ function renderTabs(){
+  var t=$('#tabs');t.innerHTML='';
+  TYPES.forEach(function(x){
+   var b=el('button',{type:'button','class':'tab','aria-pressed':String(st.type===x[0])});
+   b.appendChild(document.createTextNode(x[1]));b.appendChild(el('b',{text:String(ofType(x[0]).length)}));
+   b.onclick=function(){st.type=x[0];st.cat='All';render();};t.appendChild(b);
+  });
+ }
+ function renderChips(){
+  var c=$('#chips');c.innerHTML='';var pool=ofType(st.type),counts={};
+  pool.forEach(function(e){e.categories.forEach(function(k){counts[k]=(counts[k]||0)+1})});
+  var keys=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b)});
+  [['All',pool.length]].concat(keys.map(function(k){return [k,counts[k]]})).forEach(function(x){
+   var b=el('button',{type:'button','class':'chip','aria-pressed':String(st.cat===x[0])});
+   b.appendChild(document.createTextNode(x[0]));b.appendChild(el('span',{text:String(x[1])}));
+   b.onclick=function(){st.cat=x[0];render();};c.appendChild(b);
+  });
+ }
+ var M=function(u){return u&&!/^https?:/.test(u)?(window.MEDIA_BASE||'')+u:u;};
+ // a card's clip downloads only when it scrolls near the screen, and pauses when it leaves
+ var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;
+   if(x.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src){v.src=v.dataset.src;}if(!st.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}}else v.pause();});},{rootMargin:'200px'}) : null;
+ function renderGrid(){
+  var g=$('#grid');g.innerHTML='';var list=E.filter(matches);
+  if(!list.length){var m=EMPTY[st.type]||EMPTY.all;g.appendChild(el('div',{'class':'empty'},[el('strong',{text:m[0]}),document.createTextNode(m[1])]));return;}
+  list.forEach(function(e){
+   var v=el('video',{muted:'',loop:'',playsinline:'',preload:'none',poster:M(e.card_poster||e.poster),'aria-hidden':'true'});v.muted=true;v.dataset.src=M(e.card||e.video);
+   var badge=el('span',{'class':'badge'+(e.kind==='prompt'?'':' paid'),text:e.kind==='prompt'?'Free prompt':(e.kind==='skill'?'Skill':'Website template')});
+   var a=el('a',{'class':'card',href:'#p/'+e.id,'aria-label':e.title},[
+    el('div',{'class':'thumb'},[v,badge]),
+    el('div',{'class':'meta'},[el('h3',{text:e.title}),el('small',{text:e.creator||''})])
+   ]);
+   g.appendChild(a);if(io)io.observe(v);else v.src=v.dataset.src;
+  });
+ }
+ function render(){renderTabs();renderChips();renderGrid();}
+
+ /* detail */
+ var dlg=$('#dlg');
+ function open(id){
+  var e=E.filter(function(x){return x.id===id})[0];if(!e)return;
+  dlg.innerHTML='';
+  var vid=el('video',{autoplay:'',muted:'',loop:'',playsinline:'',preload:'auto',disablepictureinpicture:'',controlslist:'nodownload noplaybackrate nofullscreen',poster:M(e.poster),src:M(e.video),'aria-label':e.title+' preview'});vid.muted=true;vid.addEventListener('pause',function(){if(dlg.open){var p=vid.play();if(p&&p.catch)p.catch(function(){});}});
+  var close=el('button',{'class':'x',type:'button','aria-label':'Close'});close.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  close.onclick=function(){dlg.close();};
+  var body=el('div',{'class':'d-body'},[
+   el('div',{'class':'d-top'},[el('h2',{id:'d-title',text:e.title}),close]),
+   el('div',{'class':'tags'},[el('span',{'class':'tag',text:e.kind==='prompt'?'Free prompt':(e.kind==='skill'?'Skill':'Website template')})].concat(e.categories.map(function(k){return el('span',{'class':'tag',text:k})})))
+  ]);
+  if(e.summary)body.appendChild(el('p',{style:'margin:0;color:var(--mute)',text:e.summary}));
+  var facts=el('dl',{'class':'facts'});
+  [['Format',e.format],['By',e.creator],['Model',e.model],['Added',e.added]].forEach(function(f){if(f[1]){facts.appendChild(el('dt',{text:f[0]}));facts.appendChild(el('dd',{text:f[1]}));}});
+  body.appendChild(facts);
+  if(e.preview_label)body.appendChild(el('div',{style:'font-size:13px;color:var(--mute)',text:e.preview_label}));
+  if(e.needs)body.appendChild(el('div',{'class':'note',text:'Needs: '+e.needs}));
+  if(e.skill){
+   var k=e.skill;
+   body.appendChild(el('div',{style:'font-weight:600;font-size:15px;margin-top:4px',text:'What you get'}));
+   body.appendChild(el('ul',{'class':'ticks'},k.features.map(function(f){return el('li',{text:f})})));
+   body.appendChild(el('div',{style:'font-weight:600;font-size:15px',text:'How it works'}));
+   body.appendChild(el('ol',{'class':'steps'},k.steps.map(function(f){return el('li',{text:f})})));
+   var buy=el('div',{'class':'buybox'},[el('div',{},[el('div',{style:'font-size:13px;color:var(--mute)',text:'One-time purchase'}),el('div',{style:'font-size:26px;font-weight:600;letter-spacing:-.02em',text:e.price||''})])]);
+   if(e.buy){buy.appendChild(el('a',{'class':'btn orange',href:e.buy,target:'_blank',rel:'noopener',text:e.kind==='template'?'Get the template':'Get the skill'}));}
+   else{buy.appendChild(el('button',{'class':'btn orange',type:'button',disabled:'',style:'opacity:.55;cursor:default',text:k.status||'Coming soon'}));}
+   body.appendChild(buy);
+  }
+  if(e.inputs&&e.inputs.length){body.appendChild(el('div',{style:'font-weight:600;font-size:14px',text:'It will ask you for'}));body.appendChild(el('ul',{},e.inputs.map(function(i){return el('li',{text:i})})));}
+  if(e.sfx){body.appendChild(el('a',{href:M('sfx/claude-motion-ui-sfx.zip'),download:'',style:'font-size:14px',text:'Sounds: download the free UI sound pack ↓'}));}
+  if(e.example){var ex=el('a',{href:e.example,target:'_blank',rel:'noopener',style:'font-size:14px',text:'See the page this video was made from ↗'});body.appendChild(ex);}
+  if(e.source){body.appendChild(el('a',{href:e.source,target:'_blank',rel:'noopener',style:'font-size:14px',text:'Original post ↗'}));}
+  if(e.prompt){
+   var btn=el('button',{'class':'copy',type:'button',text:'Copy prompt'});
+   btn.onclick=function(){var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy prompt'},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e.prompt).then(done,function(){fallback();done();});}else{fallback();done();}
+    function fallback(){var t=document.createElement('textarea');t.value=e.prompt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();}
+   };
+   body.appendChild(el('div',{'class':'prompt'},[el('div',{'class':'prompt-head'},[el('span',{text:'Prompt'}),btn]),el('pre',{text:e.prompt})]));
+  }
+  if(e.buy&&!e.skill){body.appendChild(el('a',{'class':'btn dark',href:e.buy,target:'_blank',rel:'noopener',text:'Buy '+(e.price?('· '+e.price):'')}));}
+  var media=el('div',{'class':'d-media'},[vid]);
+  if(e.live){
+   var url=M(e.live);
+   var ifr=el('iframe',{src:url,title:e.title+' live preview',loading:'lazy'});
+   var frame=el('div',{'class':'bframe',style:'width:100%'},[el('div',{'class':'chrome'},[el('i',{style:'background:#FF5F57'}),el('i',{style:'background:#FEBC2E'}),el('i',{style:'background:#28C840'}),el('span',{text:'Live preview · scroll, click and try everything'})]),ifr]);
+   var bD=el('button',{type:'button','class':'on',text:'Desktop'}),bM=el('button',{type:'button',text:'Mobile'});
+   bD.onclick=function(){bD.className='on';bM.className='';frame.style.width='100%';};
+   bM.onclick=function(){bM.className='on';bD.className='';frame.style.width='400px';};
+   media=el('div',{'class':'live'},[el('div',{'class':'live-bar'},[el('div',{'class':'seg2'},[bD,bM]),el('a',{'class':'live-open',href:url,target:'_blank',rel:'noopener',text:'Open full screen ↗'})]),frame,el('div',{'class':'live-hint',text:'This is the real template running live. Scroll, hover the coach cards, switch program tabs, drag the tracker bars.'})]);
+  }
+  if(e.audio){
+   var sb=el('button',{'class':'snd',type:'button','aria-label':'Mute sound'});
+   var setIcon=function(){var m=vid.muted;sb.setAttribute('aria-label',m?'Turn sound on':'Mute sound');
+    sb.innerHTML=m?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6M22 9l-5 6"/></svg><span>Sound off</span>'
+     :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span>';};
+   sb.onclick=function(){vid.muted=!vid.muted;if(!vid.muted){vid.currentTime=vid.currentTime;var p=vid.play();if(p&&p.catch)p.catch(function(){});}setIcon();};
+   media.appendChild(sb);
+   vid.muted=false; vid.removeAttribute('muted');
+   var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){vid.muted=true;var q=vid.play();if(q&&q.catch)q.catch(function(){});setIcon();});
+   setIcon();
+  }
+  dlg.appendChild(el('div',{'class':'d'+(e.live?' stack':'')},[media,body]));
+  if(!dlg.open){try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}
+ }
+ dlg.addEventListener('close',function(){dlg.innerHTML='';if(location.hash.indexOf('#p/')===0)history.replaceState(null,'',location.pathname+location.search+'#library');});
+ dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close();});
+ function route(){var h=location.hash;if(h.indexOf('#p/')===0)open(decodeURIComponent(h.slice(3)));}
+ window.addEventListener('hashchange',route);
+
+ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){st.type=a.getAttribute('data-go');st.cat='All';render();});});
+ $('#q').addEventListener('input',function(){st.q=this.value.trim().toLowerCase();renderGrid();});
+ $('#pause').onclick=function(){st.paused=!st.paused;this.setAttribute('aria-pressed',String(st.paused));this.textContent=st.paused?'Play previews':'Pause previews';
+  document.querySelectorAll('.thumb video').forEach(function(v){if(st.paused)v.pause();else if(v.getAttribute('src')){var p=v.play();if(p&&p.catch)p.catch(function(){});}});};
+ render();route();
+})();
+</script>
+</body>
+</html>

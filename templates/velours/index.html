@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velours — a salon of looks</title>
+<meta name="claude:search" content="A dark, warmly lit fashion salon website: dozens of full-length models stand across a deep floor. Drag to wander, scroll to move through the room, and click a look to step closer and see its pieces, prices and add it to a bag. Luxury fashion lookbook in the style of an evening gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v.css">
+<style>
+/* VOICE hushed, evening, unhurried · IDEA a private salon after hours: you walk among the looks
+   TYPE Cormorant Garamond (wordmark, menu, look names) + Manrope (interface), as on the reference */
+html,body{height:100%;overflow:hidden}
+.room{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.room.drag{cursor:grabbing}
+.room::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 58%,var(--spot),transparent 70%),linear-gradient(to bottom,var(--floorA) 0%,var(--floorB) 46%,var(--floorC) 100%);pointer-events:none;transition:background .6s}
+.room::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,var(--vig) 100%);pointer-events:none;z-index:9000}
+.fig{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity,filter;opacity:0}
+.fig img{display:block;height:100%;width:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
+.fig .sh{position:absolute;left:50%;bottom:-2%;width:90%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,var(--shadow),transparent);z-index:-1}
+.fig .hit{position:absolute;inset:0;border-radius:40px}
+.fig .tag{position:absolute;left:50%;bottom:104%;transform:translateX(-50%);white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .3s;pointer-events:none}
+.fig:hover .tag{opacity:.85}
+.mark{opacity:0;transition:opacity 1.6s var(--ease) .4s}.ready .mark{opacity:1}
+.sfoot{position:fixed;left:0;right:0;bottom:0;z-index:9500;display:flex;justify-content:space-between;align-items:flex-end;padding:22px 28px;pointer-events:none;font-size:12px;color:var(--mute)}
+.sfoot .serif{font-size:20px;font-style:italic;color:var(--ink)}
+.hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;font-size:12px;color:var(--mute);letter-spacing:.06em;white-space:nowrap;transition:opacity .6s}
+.zoom .hint,.zoom .sfoot{opacity:0;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:9800;display:grid;place-items:center;background:var(--bg);transition:opacity 1.4s var(--ease),visibility 0s 1.4s}
+.intro p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(30px,4vw,54px);margin:0;opacity:0;animation:in 1.4s var(--ease) .2s forwards}
+.ready .intro{opacity:0;visibility:hidden}
+@keyframes in{to{opacity:1}}
+.panel{max-height:calc(100% - 40px);overflow:auto;position:fixed;right:28px;top:50%;width:min(380px,calc(100% - 40px));z-index:9600;transform:translate(30px,-50%);opacity:0;pointer-events:none;transition:opacity .7s var(--ease),transform .9s var(--ease);background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 60px var(--shadow)}
+.zoom .panel{opacity:1;transform:translate(0,-50%);pointer-events:auto;transition-delay:.35s}
+.panel .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--glow)}
+.panel h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:42px;line-height:1;margin:8px 0 6px}
+.panel p{color:var(--mute);margin:0 0 18px}
+.pc{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.pc span{color:var(--mute)}
+.panel .row{display:flex;gap:10px;margin-top:18px}.panel .btn{flex:1}
+.panel .ghost{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+.snav{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:9600;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s}
+.zoom .snav{opacity:1;pointer-events:auto}
+.snav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:16px;background:var(--panel)}.snav button:hover{border-color:var(--ink)}
+@media(max-width:700px){.panel{right:16px;left:16px;top:auto;bottom:16px;width:auto;max-height:42vh;padding:20px;transform:translateY(30px)}.panel h2{font-size:32px}.panel p{margin-bottom:10px}.pc{padding:9px 0}.zoom .panel{transform:none}.snav{display:none}.hint{bottom:18px;font-size:11px}.sfoot{display:none}}
+</style>
+</head>
+<body data-page="salon">
+<div class="intro" id="intro"><p>Step into the salon</p></div>
+<div class="room" id="room" aria-label="A room of looks. Drag to wander, scroll to move through, click a look to step closer." tabindex="0"></div>
+<div class="sfoot"><span class="serif">Autumn–Winter, after dark</span><span>Scroll to move through</span></div>
+<div class="hint" id="hint">Drag to wander &nbsp;·&nbsp; Click a look to step closer</div>
+<div class="snav"><button id="pv" aria-label="Previous look">←</button><button id="nx" aria-label="Next look">→</button><button id="bk" aria-label="Step back">✕</button></div>
+<aside class="panel" id="panel" aria-live="polite"><span class="k" id="pk"></span><h2 id="pn"></h2><p id="pd"></p><div id="pp"></div><div class="row"><button class="btn" id="addLook">Add the look</button><button class="ghost" id="back" aria-label="Step back">✕</button></div></aside>
+<script src="v.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const {LOOKS,IMG,MONEY,esc}=V;
+const dark=()=>!document.documentElement.classList.contains('light');
+/* ===== world ===== */
+const room=$('room');const COLS=7,ROWS=6,SX=2.3,SZ=2.9,WX=COLS*SX,WZ=ROWS*SZ;
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+const figs=[];let li=0;
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const L=(r*3+c*5)%LOOKS.length;
+  const el=document.createElement('div');el.className='fig';
+  el.innerHTML=`<span class="sh"></span><img src="${IMG(LOOKS[L].img)}" alt="${esc(LOOKS[L].name)}" draggable="false" loading="${r<2?'eager':'lazy'}"><span class="tag">${esc(LOOKS[L].name)}</span><span class="hit"></span>`;
+  room.appendChild(el);figs.push({el,L,x:c*SX+(r%2)*SX/2+(rnd()-.5)*.6,z:r*SZ+(rnd()-.5)*.8,b:-1,id:figs.length})}
+let W=0,H=0,F=0,ZD=2.6,hz=.40;const camH=1.55,FIG=1.78;
+let cx=0,cz=-1,tx=WX/2,tz=-1.4,vx=0,vz=0,zoom=null;
+function resize(){W=innerWidth;H=innerHeight;F=Math.min(W,H*1.25)*.95;ZD=W>700?Math.max(2.4,camH*F/(H*.52)):camH*F/(H*.43)}
+const wrap=(v,m)=>((v%m)+m)%m;
+function render(){
+  hz+=((zoom&&W<=700?.12:.40)-hz)*.08;const hor=H*hz;
+  for(const f of figs){
+    let dz=wrap(f.z-cz-.6,WZ)+.6, dx=wrap(f.x-cx+WX/2,WX)-WX/2;
+    const s=F/dz, x=W/2+dx*s, foot=hor+camH*s, h=FIG*s, w=h*.5625;
+    let op=Math.min(1,(dz-.7)/.6)*Math.min(1,(WZ-dz)/(WZ*.45));
+    if(zoom&&f!==zoom)op*=.35;
+    if(x+w/2<-20||x-w/2>W+20)op=0;
+    const e=f.el.style;
+    e.width=w.toFixed(1)+'px';e.height=h.toFixed(1)+'px';
+    e.transform=`translate(${(x-w/2).toFixed(1)}px,${(foot-h).toFixed(1)}px)`;
+    e.opacity=Math.max(0,op).toFixed(3);e.zIndex=Math.round(5000-dz*100);
+    e.visibility=op<.01?'hidden':'visible';e.pointerEvents=op<.3?'none':'auto';
+    const focus=zoom?Math.abs(dz-ZD)*1.6:Math.max(0,dz-4.2)*.55+Math.max(0,1.4-dz)*3;
+    const b=Math.round(Math.min(9,focus)*4)/4;if(b!==f.b){f.b=b;e.filter=b>0?(dark()?`blur(${b}px) brightness(${(1-Math.min(.45,b*.05)).toFixed(2)})`:`blur(${b}px) opacity(${(1-Math.min(.35,b*.04)).toFixed(2)})`):''}
+  }}
+let raf=0,last=0;
+function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  if(!drag){tx+=vx*dt;tz+=vz*dt;vx*=Math.pow(.04,dt);vz*=Math.pow(.04,dt)}
+  const k=1-Math.pow(.0009,dt);cx+=(tx-cx)*k;cz+=(tz-cz)*k;render()}
+
+/* ===== input ===== */
+let drag=false,px=0,py=0,moved=0,lastT=0;
+room.addEventListener('pointerdown',e=>{drag=true;moved=0;px=e.clientX;py=e.clientY;lastT=performance.now();vx=vz=0;room.setPointerCapture(e.pointerId);room.classList.add('drag')});
+room.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+  if(zoom&&moved>12)stepBack();const now=performance.now(),dt=Math.max(1,now-lastT)/1000;lastT=now;
+  const sx=-dx*.012,sz=dy*.02;tx+=sx;tz+=sz;vx=sx/dt*.6;vz=sz/dt*.6});
+room.addEventListener('pointerup',e=>{drag=false;room.classList.remove('drag');
+  if(moved<6){const el=document.elementFromPoint(e.clientX,e.clientY);const fe=el&&el.closest('.fig');if(fe){const f=figs.find(q=>q.el===fe);if(f)stepTo(f)}else if(zoom)stepBack()}});
+addEventListener('wheel',e=>{if(V.isOpen())return;e.preventDefault();if(zoom)stepBack();tz+=e.deltaY*.004;tx+=e.deltaX*.004},{passive:false});
+addEventListener('keydown',e=>{if(V.isOpen())return;if(e.key==='Escape'){if(zoom)stepBack();return}
+  if(zoom&&e.key==='ArrowRight')return cycle(1);if(zoom&&e.key==='ArrowLeft')return cycle(-1);
+  const m={ArrowUp:[0,1.2],ArrowDown:[0,-1.2],ArrowLeft:[-1.2,0],ArrowRight:[1.2,0]}[e.key];if(m){e.preventDefault();tx+=m[0];tz+=m[1]}});
+
+/* ===== step closer ===== */
+function nearestAbs(f){const dz=wrap(f.z-cz-.6,WZ)+.6,dx=wrap(f.x-cx+WX/2,WX)-WX/2;return {x:cx+dx,z:cz+dz}}
+function stepTo(f){zoom=f;const p=nearestAbs(f);tx=p.x+(innerWidth>700?.55:0);tz=p.z-ZD;vx=vz=0;document.body.classList.add('zoom');
+  const L=LOOKS[f.L];$('pk').textContent='Look '+String(f.L+1).padStart(2,'0');$('pn').textContent=L.name;$('pd').textContent=L.d;
+  $('pp').innerHTML=L.p.map(([n,v])=>`<div class="pc">${esc(n)}<span>${MONEY(v)}</span></div>`).join('')+`<div class="pc"><b>The look</b><b>${MONEY(L.p.reduce((a,b)=>a+b[1],0))}</b></div>`}
+function stepBack(){if(!zoom)return;zoom=null;document.body.classList.remove('zoom');tz-=1.6}
+function cycle(d){if(!zoom)return;const vis=figs.map(f=>({f,...nearestAbs(f)})).filter(o=>o.z-cz<7&&o.z-cz>1).sort((a,b)=>a.x-b.x);
+  const i=vis.findIndex(o=>o.f===zoom);const n=vis[(i+d+vis.length)%vis.length];if(n)stepTo(n.f)}
+$('back').onclick=stepBack;$('bk').onclick=stepBack;$('nx').onclick=()=>cycle(1);$('pv').onclick=()=>cycle(-1);
+
+$('addLook').onclick=()=>{if(zoom)V.add(zoom.L)};
+document.addEventListener('theme',()=>figs.forEach(f=>f.b=-1));
+addEventListener('resize',resize);resize();cx=tx;cz=-2.6;
+requestAnimationFrame(t=>{last=t;loop(t)});
+setTimeout(()=>document.body.classList.add('ready'),700);
+setTimeout(()=>$('hint').style.opacity=.5,9000);
+/* deep link: index.html#look-3 opens that look */
+function fromHash(){const m=location.hash.match(/look-(\d+)/);if(!m)return;const L=+m[1]-1;
+  const c=figs.filter(f=>f.L===L).map(f=>({f,...nearestAbs(f)})).sort((a,b)=>(a.z-cz)-(b.z-cz))[0];if(c)setTimeout(()=>stepTo(c.f),900)}
+fromHash();addEventListener('hashchange',fromHash);
+window.__salon={stepTo,figs,stepBack};
+}
+</script>
+</body>
+</html>

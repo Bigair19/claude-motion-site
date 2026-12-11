@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client care — Velours</title>
+<meta name="description" content="Help with orders, sizing, returns and stores.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v.css">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-size:26px}
+summary::after{content:"+";font-family:Manrope;font-weight:400;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin:10px 0 0}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:12px;color:var(--mute);letter-spacing:.06em}
+input,textarea,select{border:1px solid var(--line);border-radius:14px;padding:14px;background:transparent;color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:130px;resize:vertical}input:focus,textarea:focus{outline:1px solid var(--glow)}
+.err{color:#d77a6a;font-size:12px;min-height:16px}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;scroll-margin-top:110px}
+.store{border:1px solid var(--line);border-radius:20px;padding:26px}
+.store h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-style:italic;font-size:34px;margin:0 0 8px}.store p{color:var(--mute);margin:0 0 4px}
+h2.sec{font-family:"Cormorant Garamond",serif;font-weight:400;font-style:italic;font-size:clamp(40px,5vw,64px);margin:120px 0 0}
+@media(max-width:800px){.two,.stores{grid-template-columns:1fr}}</style>
+</head>
+<body data-page="care">
+<main class="page">
+<span class="kicker rv">We are here to help</span><h1 class="h1 rv">Client care</h1><p class="lead rv">Questions about an order, a size or a piece you love. Write to us and the atelier will reply.</p>
+<div class="two"><div class="rv">
+<details open><summary>Delivery</summary><p>Orders leave the atelier within three working days. You will get a tracking link by email.</p></details>
+<details><summary>Sizing</summary><p>Each piece page lists its measurements. Between sizes? Write to us with your height and usual size and we will advise.</p></details>
+<details><summary>Returns</summary><p>Return unworn pieces within thirty days of delivery. Use the label in your parcel.</p></details>
+<details><summary>Care</summary><p>Brush wool after wearing and rest it on a wide hanger. Dry clean silk and tailoring.</p></details>
+</div><form class="rv" id="cf" novalidate>
+<label>Name<input id="n" autocomplete="name"></label><label>Email<input id="e" type="email" autocomplete="email"></label>
+<label>Topic<select id="t"><option>An order</option><option>Sizing</option><option>Returns</option><option>Something else</option></select></label>
+<label>Message<textarea id="m"></textarea></label><div class="err" id="er"></div><button class="btn" type="submit">Send message</button></form></div>
+<h2 class="sec rv" id="stores">Stores</h2>
+<div class="stores"><div class="store rv"><h3>Paris</h3><p>Rue de l’Exemple 12</p><p>Tue–Sat, 11:00–19:00</p></div><div class="store rv"><h3>Milan</h3><p>Via Esempio 8</p><p>Tue–Sat, 10:30–19:00</p></div><div class="store rv"><h3>London</h3><p>Sample Street 4</p><p>Mon–Sat, 10:00–18:30</p></div></div>
+<footer class="foot"><span class="serif">Velours</span><span>A salon of looks · <a href="index.html">Return to the salon</a></span><span>© Velours</span></footer>
+</main>
+<script src="v.js"></script>
+<script>
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const n=document.getElementById('n').value.trim(),em=document.getElementById('e').value.trim(),m=document.getElementById('m').value.trim(),er=document.getElementById('er');
+ if(!n)return er.textContent='Please add your name.';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent='Please add a valid email.';if(m.length<5)return er.textContent='Please write a short message.';
+ er.textContent='';e.target.reset();V.toast('Thank you. Connect a form service to receive messages.')};
+if(location.hash==='#stores')setTimeout(()=>document.getElementById('stores').scrollIntoView({behavior:'smooth'}),200);
+V.reveal();</script>
+</body>
+</html>

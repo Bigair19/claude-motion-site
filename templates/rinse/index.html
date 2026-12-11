@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rinse — Fresh clothing, every spin</title>
+<meta name="claude:search" content="A playful pastel clothing store website built around a washing machine: press Spin and the drum tumbles a new outfit while the page changes colour. Visitors browse categories, pick clothes off a clothesline, shop complete looks, learn care labels and fill a bag with sizes. Fashion e-commerce template with soft powder, mint, butter and lilac colours.">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap">
+<style>
+/* VOICE cheerful, tidy, a little cheeky · IDEA a laundrette: every outfit comes out of the wash
+   PICTURE a washing machine whose drum tumbles the current outfit; press Spin for the next load
+   COLOUR one pastel per load (powder, mint, butter, lilac, blush) on warm white, ink-black accents
+   TYPE Clash Display headings + Satoshi body · LAYOUT machine hero, sort-your-load, clothesline, looks, care labels */
+@font-face{font-family:"Clash Display";src:url(fonts/clash-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(fonts/clash-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#F7F4EE;--ink:#151515;--mute:#6B6760;--line:rgba(21,21,21,.1);--card:#fff;--load:#CFE3F5;--load2:#A9CBEA;
+ --powder:#CFE3F5;--mint:#CDEBDB;--butter:#FBEDAA;--lilac:#E2D6F5;--blush:#F8D3DA;
+ --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);--d:"Clash Display","Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Satoshi,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:var(--d);font-weight:600;letter-spacing:-.02em;line-height:.98;margin:0}
+h2{font-size:clamp(40px,6vw,84px)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;transition:transform .4s var(--spring)}
+.pill i{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease)}
+.pill:hover{transform:translateY(-2px)}.pill:hover i{transform:rotate(-45deg)}
+.pill.light{background:#fff;color:var(--ink)}.pill.light i{background:var(--ink);color:#fff}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<style>
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1240px,100% - 28px);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.logo{font-family:var(--d);font-weight:700;font-size:26px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo b{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;position:relative}
+.logo b::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--load2);transition:background .8s}
+.nav .links{display:flex;gap:4px}.nav .links a{padding:9px 14px;border-radius:999px;font-size:15px;color:var(--mute);transition:all .3s}.nav .links a:hover{color:var(--ink);background:var(--bg)}
+.nav .r{display:flex;gap:8px;align-items:center}
+.sbtn{width:46px;height:46px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.bagb{height:46px;padding:0 6px 0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.bagb span{min-width:32px;height:32px;border-radius:999px;background:var(--load);color:var(--ink);display:grid;place-items:center;transition:background .8s,transform .4s var(--spring)}
+.bagb span.pop{transform:scale(1.3)}
+@media(max-width:760px){.nav .links{display:none}}
+</style>
+<nav class="nav"><a href="#top" class="logo"><b></b>rinse</a>
+  <div class="links"><a href="#sort">Shop</a><a href="#line">New in</a><a href="#looks">Looks</a><a href="#care">Care</a></div>
+  <div class="r"><button class="sbtn" id="sOpen" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="bagb" id="bagOpen">Bag <span id="bagN">0</span></button></div>
+</nav>
+
+<!-- ========== HERO: the machine ========== -->
+<style>
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--load);transition:background 1s var(--ease);padding:120px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr minmax(0,520px) 1fr;gap:34px;align-items:center;min-height:calc(100svh - 160px)}
+.hl h1{font-size:clamp(46px,6.2vw,96px)}
+.hl p{font-size:18px;color:rgba(21,21,21,.7);max-width:340px;margin:20px 0 28px}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubbles i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,rgba(255,255,255,.08) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx,20px),-115vh)}}
+/* machine */
+.machine{position:relative;width:100%;aspect-ratio:.86;border-radius:42px;background:linear-gradient(160deg,#fff 0%,#F4F2EE 60%,#E9E6E0 100%);box-shadow:0 50px 90px -40px rgba(30,40,60,.45),inset 0 -8px 0 rgba(0,0,0,.05),inset 0 2px 0 #fff;padding:22px}
+.panel{display:flex;align-items:center;gap:14px;height:64px;padding:0 16px;border-radius:22px;background:#EFECE6;box-shadow:inset 0 2px 6px rgba(0,0,0,.06)}
+.lcd{flex:1;height:38px;border-radius:10px;background:#1B2420;color:#9BF0C3;font:700 13px/38px ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:0 12px;overflow:hidden;white-space:nowrap;text-shadow:0 0 8px rgba(155,240,195,.6)}
+.knob{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 0deg,#fff,#d9d5ce,#fff,#cfcac2,#fff);box-shadow:0 4px 10px -4px rgba(0,0,0,.3);position:relative;transition:transform 1.2s var(--ease)}
+.knob::after{content:"";position:absolute;left:50%;top:5px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.dots{display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:50%;background:#d6d1c9;transition:background .4s}.dots span.on{background:#2BD47E;box-shadow:0 0 8px #2BD47E}
+.port{position:absolute;left:50%;top:calc(50% + 30px);width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:conic-gradient(from 30deg,#f9f9fb,#c9ccd3,#fdfdfe,#b9bdc6,#f4f5f7,#c4c8cf,#f9f9fb);box-shadow:0 18px 30px -12px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.9)}
+.glass{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 55%,var(--load) 0%,var(--load2) 70%,#5f7184 120%);transition:background 1s;box-shadow:inset 0 10px 30px rgba(0,0,0,.28),inset 0 0 0 6px rgba(20,25,35,.35)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(140deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 32%,transparent 50%,rgba(255,255,255,.12) 78%);pointer-events:none}
+.water{position:absolute;left:-10%;right:-10%;bottom:-6%;height:34%;background:rgba(255,255,255,.28);border-radius:45% 55% 0 0/30% 30% 0 0;animation:slosh 3.2s ease-in-out infinite}
+@keyframes slosh{50%{transform:translateX(6%) rotate(-3deg)}}
+.drum{position:absolute;inset:0}
+.drum img{position:absolute;width:42%;left:29%;top:22%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22));will-change:transform}
+.handle{position:absolute;right:3%;top:50%;width:7%;height:22%;transform:translateY(-50%);border-radius:10px;background:linear-gradient(90deg,#d0d3d9,#fff,#c3c6cd)}
+.feet{position:absolute;bottom:-10px;left:12%;right:12%;display:flex;justify-content:space-between}.feet i{width:44px;height:14px;border-radius:0 0 10px 10px;background:#cfcac2}
+/* outfit list */
+.outfit h3{font-size:30px}
+.outfit .ld{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(21,21,21,.55)}
+.ol{display:grid;gap:10px;margin:18px 0 20px}
+.oi{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:8px 14px 8px 8px;border-radius:18px;background:rgba(255,255,255,.7);transition:transform .5s var(--spring),opacity .4s}
+.oi img{width:62px;height:62px;object-fit:contain;border-radius:12px;background:#fff}
+.oi b{display:block;font-size:15px}.oi small{color:var(--mute);font-size:13px}
+.oi .p{font-weight:700}
+.oi.out{opacity:0;transform:translateX(20px) scale(.96)}
+.tot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tot .sum{font-family:var(--d);font-size:34px;font-weight:600}
+.tot .sum small{display:block;font:700 12px Satoshi;color:rgba(21,21,21,.55);letter-spacing:.04em;text-transform:uppercase}
+.spin{height:58px;padding:0 26px 0 10px;border-radius:999px;background:#fff;font-weight:700;display:inline-flex;align-items:center;gap:12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4);transition:transform .4s var(--spring)}
+.spin i{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;transition:transform .9s var(--ease)}
+.spin:hover{transform:translateY(-2px)}.spin.go i{transform:rotate(720deg)}
+.cycles{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.cycles button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:transform .3s var(--spring)}
+.cycles button.on{transform:scale(1.2);box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:1fr;max-width:560px}.hl{text-align:center}.hl p{margin-inline:auto}.hl .row,.cycles{justify-content:center}.machine{max-width:420px;margin:0 auto}}
+</style>
+<header class="hero" id="top">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hl">
+      <span class="tag">New spring drop</span>
+      <h1 style="margin-top:16px">Fresh fits,<br>every spin.</h1>
+      <p>Soft colours, easy shapes, made to be worn and washed on repeat. Press spin and see what comes out.</p>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button class="spin" id="spin"><i>↻</i>Spin a new load</button></div>
+      <div class="cycles" id="cycles" aria-label="Choose a colour"></div>
+    </div>
+    <div class="machine" aria-label="Washing machine showing the current outfit">
+      <div class="panel"><div class="knob" id="knob"></div><div class="lcd" id="lcd">LOAD 01 · POWDER · 30°</div><div class="dots" id="dots"><span class="on"></span><span></span><span></span></div></div>
+      <div class="port"><div class="glass"><div class="water"></div><div class="drum" id="drum"></div></div></div>
+      <div class="handle"></div>
+      <div class="feet"><i></i><i></i></div>
+    </div>
+    <div class="outfit">
+      <span class="ld" id="ldName">This load</span>
+      <h3 id="ldTitle" style="margin-top:6px">Powder</h3>
+      <div class="ol" id="ol"></div>
+      <div class="tot"><div class="sum"><small>The whole load</small><span id="ldSum">$0</span></div><button class="pill" id="addLoad">Add the load <i>→</i></button></div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== SORT YOUR LOAD ========== -->
+<style>
+.sec{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+.sort{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bin{position:relative;border-radius:30px;padding:22px;aspect-ratio:.82;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .5s var(--spring)}
+.bin:hover{transform:translateY(-6px) rotate(-1deg)}
+.bin img{position:absolute;left:50%;top:50%;width:78%;transform:translate(-50%,-46%) rotate(-6deg);transition:transform .8s var(--spring);filter:drop-shadow(0 18px 18px rgba(0,0,0,.15))}
+.bin:hover img{transform:translate(-50%,-52%) rotate(4deg) scale(1.05)}
+.bin h3{font-size:30px;position:relative;z-index:1}
+.bin .n{position:relative;z-index:1;align-self:flex-start;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.75)}
+@media(max-width:900px){.sort{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.bin h3{font-size:22px}.bin{padding:16px;border-radius:24px}}
+</style>
+<section class="sec" id="sort"><div class="wrap">
+  <div class="head"><h2 class="rv">Sort your load</h2><a href="#line" class="pill">Shop everything <i>↗</i></a></div>
+  <div class="sort" id="bins"></div>
+</div></section>
+
+<!-- ========== CLOTHESLINE ========== -->
+<style>
+.line{position:relative;padding-top:40px}
+.rope{position:absolute;left:0;top:0;width:100%;height:80px;pointer-events:none}
+.hang{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(20px,calc((100vw - 1240px)/2)) 30px;scrollbar-width:none;position:relative}
+.hang::-webkit-scrollbar{display:none}
+.pc{flex:none;width:250px;scroll-snap-align:start;transform-origin:50% -26px;animation:sway 5s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s);position:relative}
+.pc:hover{animation-play-state:paused}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.peg{position:absolute;top:-30px;left:50%;width:14px;height:40px;margin-left:-7px;border-radius:4px;background:linear-gradient(90deg,#d8b98c,#f1dcb8,#cfae7f);box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:2}
+.peg::after{content:"";position:absolute;left:3px;right:3px;top:14px;height:6px;border-radius:2px;background:#b89568}
+.pc .ph{position:relative;aspect-ratio:.86;border-radius:26px;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.pc .ph img{width:84%;transition:transform .8s var(--spring);filter:drop-shadow(0 14px 14px rgba(0,0,0,.14))}
+.pc:hover .ph img{transform:scale(1.06) rotate(-3deg)}
+.pc .qa{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(0,0,0,.4);transition:transform .4s var(--spring)}
+.pc .qa:hover{transform:scale(1.12) rotate(90deg)}
+.pc .meta{display:flex;justify-content:space-between;margin-top:12px;font-weight:700}
+.pc .meta small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.lnav{display:flex;gap:8px}.lnav button{width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:18px}
+</style>
+<section class="sec" id="line" style="padding-bottom:70px">
+  <div class="wrap head"><h2 class="rv">Fresh off the line</h2><div class="lnav"><button id="lp" aria-label="Previous">←</button><button id="ln" aria-label="Next">→</button></div></div>
+  <div class="line"><svg class="rope" id="rope" preserveAspectRatio="none" viewBox="0 0 1000 80"><path d="M0 18 Q500 64 1000 18" fill="none" stroke="#C9B79C" stroke-width="2.5"/></svg>
+    <div class="hang" id="hang"></div></div>
+</section>
+
+<!-- ========== EDITORIAL ========== -->
+<style>
+.edit{text-align:center}
+.edit h2{margin-bottom:34px}
+.frame{position:relative;max-width:900px;margin:0 auto;border-radius:300px 300px 40px 40px;overflow:hidden;aspect-ratio:4/4.3;background:var(--butter)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.frame.in img{transform:scale(1)}
+.ticket{position:absolute;right:6%;bottom:8%;width:220px;text-align:left;background:#fff;border-radius:6px;padding:16px 16px 14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);transform:rotate(4deg);font-size:13px}
+.ticket::before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px #ddd}
+.ticket b{font-family:var(--d);font-size:22px;display:block;margin-bottom:6px}
+.ticket .r{display:flex;justify-content:space-between;border-top:1px dashed #ccc;padding-top:6px;margin-top:6px}
+</style>
+<section class="sec edit"><div class="wrap">
+  <h2 class="rv">Today at the laundrette</h2>
+  <div class="frame rv" id="frame"><img src="img/look-3.webp" alt="Model in a light-wash denim jacket, white tee and sage cargo trousers on a butter-yellow backdrop">
+    <div class="ticket"><b>Load 03 · Butter</b><div>Denim jacket, heavyweight tee, sage cargos.</div><div class="r"><span>Wash at 30°</span><span>$244</span></div></div></div>
+</div></section>
+
+<!-- ========== SHOP THE LOOK ========== -->
+<style>
+.looks{display:grid;gap:22px}
+.look{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:32px;padding:22px;border-radius:40px;align-items:center}
+.look .ph{border-radius:28px;overflow:hidden;aspect-ratio:3/4}.look .ph img{width:100%;height:100%;object-fit:cover}
+.look .no{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:rgba(21,21,21,.55)}
+.look h3{font-size:clamp(44px,5vw,72px);margin:6px 0 10px}
+.look p{color:rgba(21,21,21,.7);max-width:420px;margin:0 0 22px}
+.li{display:grid;grid-template-columns:64px 1fr auto auto;gap:14px;align-items:center;padding:8px 10px 8px 8px;border-radius:20px;background:rgba(255,255,255,.65);margin-bottom:10px}
+.li img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px}
+.li b{display:block}.li small{color:var(--mute);font-size:13px}
+.li .add{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;transition:transform .4s var(--spring)}
+.li .add:hover{transform:rotate(90deg)}
+@media(max-width:860px){.look{grid-template-columns:1fr;border-radius:30px}.li{grid-template-columns:56px 1fr auto auto}}
+</style>
+<section class="sec" id="looks" style="padding-top:40px"><div class="wrap">
+  <div class="head"><h2 class="rv">Shop the load</h2></div>
+  <div class="looks" id="looksEl"></div>
+</div></section>
+
+<!-- ========== CARE LABELS ========== -->
+<style>
+.care{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.labels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.labels button{aspect-ratio:1;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line);transition:all .4s var(--spring)}
+.labels button svg{width:52%;height:52%}
+.labels button.on{background:var(--ink);color:#fff;transform:translateY(-4px)}
+.tip{margin-top:20px;padding:24px;border-radius:24px;background:var(--load);transition:background .8s}
+.tip b{font-family:var(--d);font-size:26px;display:block;margin-bottom:6px}
+@media(max-width:860px){.care{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="care" style="background:#fff"><div class="wrap care">
+  <div><span class="tag" style="background:var(--bg)">Care guide</span><h2 class="rv" style="margin-top:16px">Read the tag,<br>keep it fresh</h2><p style="color:var(--mute);max-width:440px;margin-top:20px">Everything we make is meant to be washed and worn again. Tap a symbol to see what it asks of you.</p></div>
+  <div><div class="labels" id="labels"></div><div class="tip" id="tip"></div></div>
+</div></section>
+
+<!-- ========== NEWSLETTER + FOOTER ========== -->
+<style>
+.news{background:var(--load);transition:background 1s;border-radius:48px;margin:90px auto 0;padding:80px 30px;text-align:center;position:relative;overflow:hidden}
+.news h2{max-width:780px;margin:0 auto}
+.news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.news input{height:56px;width:min(360px,100%);border-radius:999px;border:0;padding:0 24px;font:inherit;font-size:16px;background:#fff}
+.news input:focus{outline:2px solid var(--ink)}
+footer{padding:70px 0 30px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:26px;color:var(--mute);font-size:15px}
+footer h4{margin:0 0 10px;color:var(--ink);font-size:15px}
+footer a{display:block;padding:3px 0}footer a:hover{color:var(--ink)}
+.giant{font-family:var(--d);font-weight:700;font-size:clamp(90px,25vw,360px);letter-spacing:-.06em;line-height:.8;margin-top:50px;text-align:center}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap"><section class="news"><span class="tag">The drop list</span><h2 class="rv" style="margin-top:16px">New loads every Friday. Be first in line.</h2>
+  <form id="news"><input type="email" required placeholder="Your email" aria-label="Email"><button class="pill">Sign me up <i>→</i></button></form></section></div>
+<footer><div class="wrap">
+  <div class="cols"><div><div class="logo" style="margin-bottom:10px"><b></b>rinse</div><p style="max-width:300px;margin:0">Easy clothes in soft colours, made to be washed and worn on repeat.</p></div>
+  <div><h4>Shop</h4><a href="#sort">Tops</a><a href="#sort">Bottoms</a><a href="#sort">Outerwear</a><a href="#sort">Extras</a></div>
+  <div><h4>Help</h4><a href="#care">Care guide</a><a href="#top">Delivery</a><a href="#top">Returns</a></div>
+  <div><h4>Say hi</h4><span>hello@rinse.example</span><a href="#top">Instagram</a><a href="#top">TikTok</a></div></div>
+  <div class="giant">rinse</div>
+</div></footer>
+
+<!-- ========== DRAWERS / MODAL / TOAST ========== -->
+<style>
+.scrim{position:fixed;inset:0;background:rgba(20,20,20,.35);z-index:60;opacity:0;pointer-events:none;transition:opacity .4s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(420px,calc(100% - 24px));background:#fff;border-radius:30px;z-index:61;transform:translateX(110%);transition:transform .6s var(--ease);display:flex;flex-direction:column;overflow:hidden}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 24px}
+.drawer header h3{font-size:30px}
+.x{width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:18px}
+.drawer .body{flex:1;overflow:auto;padding:0 24px}
+.ship{margin:0 24px 14px;padding:14px;border-radius:18px;background:var(--load);font-size:14px;transition:background .8s}
+.ship .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.7);margin-top:8px;overflow:hidden}.ship .bar i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .6s var(--ease)}
+.bl{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bl img{width:72px;height:72px;object-fit:contain;border-radius:16px;background:var(--bg)}
+.bl small{color:var(--mute);display:block;font-size:13px}
+.q{display:flex;align-items:center;gap:10px;margin-top:6px}.q button{width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.drawer footer{padding:18px 24px 22px;border-top:1px solid var(--line)}
+.dsum{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}.dsum b{font-family:var(--d);font-size:28px}
+.empty{text-align:center;color:var(--mute);padding:50px 0}
+.modal{position:fixed;left:50%;top:50%;z-index:62;width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:#fff;border-radius:34px;display:grid;grid-template-columns:1fr 1fr;transition:all .5s var(--ease)}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .ph{display:grid;place-items:center;padding:30px;border-radius:34px;min-height:340px}.modal .ph img{width:86%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.15))}
+.modal .in{padding:30px;display:flex;flex-direction:column;gap:14px}
+.modal h3{font-size:36px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}.sizes button{min-width:52px;height:46px;border-radius:14px;background:var(--bg);font-weight:700}.sizes button.on{background:var(--ink);color:#fff}
+.care-row{display:flex;gap:8px;color:var(--mute);font-size:13px;align-items:center}
+@media(max-width:720px){.modal{grid-template-columns:1fr}.modal .ph{min-height:240px}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;font-size:14px;transition:all .5s var(--spring);pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.srch{position:fixed;left:50%;top:90px;z-index:62;width:min(620px,calc(100% - 24px));transform:translate(-50%,-10px);opacity:0;pointer-events:none;background:#fff;border-radius:26px;padding:14px;transition:all .4s var(--ease);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.srch.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.srch input{width:100%;height:54px;border-radius:16px;border:0;background:var(--bg);padding:0 18px;font:inherit;font-size:17px}
+.srch input:focus{outline:2px solid var(--ink)}
+.sres{display:grid;gap:6px;margin-top:10px;max-height:50vh;overflow:auto}
+.sres button{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:6px;border-radius:14px;text-align:left}.sres button:hover{background:var(--bg)}
+.sres img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:var(--bg)}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bag" aria-label="Your bag"><header><h3>Your bag</h3><button class="x" data-close aria-label="Close">✕</button></header>
+  <div class="ship" id="ship"></div><div class="body" id="bagBody"></div>
+  <footer><div class="dsum"><span>Subtotal</span><b id="sub">$0</b></div><button class="pill" style="width:100%;justify-content:space-between" id="checkout">Checkout <i>→</i></button></footer></aside>
+<div class="modal" id="modal" role="dialog" aria-label="Product"><div class="ph" id="mPh"><img id="mImg" alt=""></div><div class="in"><div style="display:flex;justify-content:space-between;align-items:start"><span class="tag" id="mCat" style="background:var(--bg)"></span><button class="x" data-close aria-label="Close">✕</button></div><h3 id="mName"></h3><div id="mPrice" style="font-family:var(--d);font-size:28px"></div><p id="mTxt" style="color:var(--mute);margin:0"></p><div><small style="color:var(--mute);font-weight:700">Size</small><div class="sizes" id="mSizes" style="margin-top:8px"></div></div><div class="care-row" id="mCare"></div><button class="pill" id="mAdd" style="justify-content:space-between">Add to bag <i>→</i></button></div></div>
+<div class="srch" id="srch"><input id="sIn" placeholder="Search tees, denim, skirts…" aria-label="Search products"><div class="sres" id="sRes"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONEY=n=>'$'+n;
+
+/* ===== DATA: edit products, loads and looks here ===== */
+const COL={powder:['#CFE3F5','#A9CBEA'],mint:['#CDEBDB','#A5D8BE'],butter:['#FBEDAA','#F2D96A'],lilac:['#E2D6F5','#C6B2EC'],blush:['#F8D3DA','#EFACB9']};
+const P={
+ denim:{name:'Wash-day denim jacket',cat:'Outerwear',price:128,img:'p-denim',col:'powder',txt:'Light-wash, boxy and broken in from day one.',care:['w30','nb','td','i2']},
+ stripe:{name:'Easy stripe shirt',cat:'Tops',price:74,img:'p-stripe',col:'powder',txt:'Crisp cotton poplin in powder stripes, cut roomy.',care:['w30','nb','dl','i2']},
+ cardigan:{name:'Cloud cable cardigan',cat:'Tops',price:96,img:'p-cardigan',col:'butter',txt:'A chunky cable knit with wooden buttons. Lay flat to dry.',care:['hw','nb','dl','i1']},
+ trousers:{name:'Lilac pleat trousers',cat:'Bottoms',price:88,img:'p-trousers',col:'lilac',txt:'High-waisted, wide-leg and softly pleated.',care:['w30','nb','dl','i2']},
+ skirt:{name:'Mint pleat midi',cat:'Bottoms',price:82,img:'p-skirt',col:'mint',txt:'Satin-finish pleats that swish when you walk.',care:['hw','nb','dl','i1']},
+ polo:{name:'Butter knit polo',cat:'Tops',price:58,img:'p-polo',col:'butter',txt:'A fine-knit polo in the softest yellow.',care:['w30','nb','dl','i1']},
+ sneakers:{name:'Canvas low-tops',cat:'Extras',price:90,img:'p-sneakers',col:'powder',txt:'Clean white canvas on a natural rubber sole.',care:['hw','nb','dl','i0']},
+ coat:{name:'Fog wool coat',cat:'Outerwear',price:210,img:'p-coat',col:'blush',txt:'A long, soft-shouldered coat in pale grey wool.',care:['dc','nb','dl','i1']},
+ hat:{name:'Cord bucket hat',cat:'Extras',price:36,img:'p-hat',col:'blush',txt:'Baby-cord bucket hat. Packs flat, pops back.',care:['hw','nb','dl','i0']},
+ tee:{name:'Heavy white tee',cat:'Tops',price:32,img:'p-tee',col:'mint',txt:'A thick, boxy tee that keeps its shape wash after wash.',care:['w40','nb','td','i2']},
+ cargo:{name:'Sage cargo trousers',cat:'Bottoms',price:84,img:'p-cargo',col:'mint',txt:'Relaxed cargos in washed sage twill.',care:['w30','nb','td','i2']},
+ sweat:{name:'Sky crewneck',cat:'Tops',price:64,img:'p-sweat',col:'powder',txt:'Loopback cotton sweat in a clear sky blue.',care:['w30','nb','td','i1']},
+};
+const SIZES={Tops:['XS','S','M','L','XL'],Bottoms:['24','26','28','30','32','34'],Outerwear:['XS','S','M','L','XL'],Extras:['One size']};
+const SHOES=['37','38','39','40','41','42','43','44'];
+const LOADS=[
+ {name:'Powder',col:'powder',temp:'30°',items:['stripe','trousers','sneakers']},
+ {name:'Mint',col:'mint',temp:'30°',items:['polo','skirt','hat']},
+ {name:'Butter',col:'butter',temp:'40°',items:['denim','tee','cargo']},
+ {name:'Lilac',col:'lilac',temp:'30°',items:['cardigan','skirt','sneakers']},
+ {name:'Blush',col:'blush',temp:'Cool',items:['coat','tee','hat']},
+];
+const LOOKS=[
+ {no:'Load 01',name:'Powder room',col:'powder',img:'look-1',txt:'Powder stripes, lilac pleats and white canvas. Fresh enough for Monday.',items:['stripe','trousers','sneakers']},
+ {no:'Load 02',name:'Mint condition',col:'mint',img:'look-2',txt:'A butter polo, a swishy mint midi and a pink bucket hat on top.',items:['polo','skirt','hat']},
+ {no:'Load 03',name:'Butter wash',col:'butter',img:'look-3',txt:'Light-wash denim over a heavy tee, with sage cargos to finish.',items:['denim','tee','cargo']},
+];
+const BINS=[{c:'Tops',img:'p-sweat',col:'powder'},{c:'Bottoms',img:'p-cargo',col:'mint'},{c:'Outerwear',img:'p-denim',col:'butter'},{c:'Extras',img:'p-hat',col:'blush'}];
+const CARE={w30:['Wash at 30°','Cool washes keep colours bright and save energy. Turn prints and knits inside out.'],w40:['Wash at 40°','Fine for sturdy cotton like tees. Wash similar colours together.'],
+ hw:['Hand wash','Lukewarm water, a little gentle soap, no wringing. Press water out with a towel.'],nb:['No bleach','Bleach weakens fibres and lifts colour. Use an oxygen-based stain remover instead.'],
+ td:['Tumble dry low','A low heat setting keeps cotton soft. Take it out while slightly damp.'],dl:['Dry flat','Lay knits and pleats flat in the shade so they keep their shape.'],
+ i0:['Do not iron','Steam or hang in a warm bathroom to drop creases.'],i1:['Iron cool','Low heat only, ideally with a cloth between iron and fabric.'],i2:['Iron warm','Medium heat for cotton and twill. Iron while slightly damp.'],dc:['Dry clean','Wool coats prefer a professional clean. Air between wears.']};
+const ICON={
+ w30:'<path d="M8 22h48l-6 30H14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 22c6-6 10-6 13 0s7 6 13 0 10-6 13 0 7 6 13 0" fill="none" stroke="currentColor" stroke-width="3.5"/><text x="32" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="Satoshi,sans-serif">30</text>',
+ w40:'<path d="M8 22h48l-6 30H14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 22c6-6 10-6 13 0s7 6 13 0 10-6 13 0 7 6 13 0" fill="none" stroke="currentColor" stroke-width="3.5"/><text x="32" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="Satoshi,sans-serif">40</text>',
+ hw:'<path d="M8 26h48l-6 26H14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 30c0-10 4-16 8-16s4 6 4 10M36 22c2-4 6-4 6 0v12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+ nb:'<path d="M32 10 56 52H8z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 14l36 40M50 14 14 54" stroke="currentColor" stroke-width="3.5"/>',
+ td:'<rect x="10" y="10" width="44" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="32" cy="32" r="3" fill="currentColor"/>',
+ dl:'<rect x="10" y="10" width="44" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M18 32h28" stroke="currentColor" stroke-width="3.5"/>',
+ i0:'<path d="M12 46h40l-4-14c-2-6-6-8-12-8H22l-2 6h-6z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 14l36 40M50 14 14 54" stroke="currentColor" stroke-width="3.5"/>',
+ i1:'<path d="M12 46h40l-4-14c-2-6-6-8-12-8H22l-2 6h-6z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="34" cy="38" r="3" fill="currentColor"/>',
+ i2:'<path d="M12 46h40l-4-14c-2-6-6-8-12-8H22l-2 6h-6z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="28" cy="38" r="3" fill="currentColor"/><circle cx="38" cy="38" r="3" fill="currentColor"/>',
+ dc:'<circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="3.5"/><text x="32" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor" font-family="Satoshi,sans-serif">P</text>'};
+const IMG=k=>`img/${k}.webp`;
+const sizesFor=p=>p.img==='p-sneakers'?SHOES:SIZES[p.cat];
+
+/* ===== colour of the current load ===== */
+const root=document.documentElement;
+function setCol(c){root.style.setProperty('--load',COL[c][0]);root.style.setProperty('--load2',COL[c][1])}
+
+/* ===== hero machine ===== */
+let li=0,ang=0,speed=.25,target=.25,spinning=false;
+const drum=$('drum');let imgs=[];
+function fillDrum(){drum.innerHTML=LOADS[li].items.map(k=>`<img src="${IMG(P[k].img)}" alt="${esc(P[k].name)}">`).join('');imgs=[...drum.children]}
+function renderOutfit(){const L=LOADS[li];$('ldTitle').textContent=L.name;$('ldName').textContent='Load '+String(li+1).padStart(2,'0');
+  $('ol').innerHTML=L.items.map((k,i)=>`<div class="oi out" style="transition-delay:${i*.08}s"><img src="${IMG(P[k].img)}" alt=""><div><b>${esc(P[k].name)}</b><small>${esc(P[k].cat)}</small></div><span class="p">${MONEY(P[k].price)}</span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>[...$('ol').children].forEach(x=>x.classList.remove('out'))));
+  $('ldSum').textContent=MONEY(L.items.reduce((a,k)=>a+P[k].price,0));
+  $('lcd').textContent=`LOAD ${String(li+1).padStart(2,'0')} · ${L.name.toUpperCase()} · ${L.temp}`;
+  [...$('cycles').children].forEach((b,i)=>b.classList.toggle('on',i===li))}
+$('cycles').innerHTML=LOADS.map((L,i)=>`<button data-i="${i}" aria-label="${L.name} load" style="background:${COL[L.col][0]}"></button>`).join('');
+function goLoad(n){if(spinning)return;spinning=true;target=9;$('spin').classList.add('go');$('knob').style.transform=`rotate(${(n+1)*72}deg)`;
+  const dots=[...$('dots').children];dots.forEach((d,i)=>setTimeout(()=>{dots.forEach(x=>x.classList.remove('on'));d.classList.add('on')},i*260));
+  $('lcd').textContent='SPINNING · · ·';[...$('ol').children].forEach(x=>x.classList.add('out'));
+  setTimeout(()=>{li=n;setCol(LOADS[li].col);fillDrum()},700);
+  setTimeout(()=>{target=.25;renderOutfit()},1100);
+  setTimeout(()=>{spinning=false;$('spin').classList.remove('go')},1700)}
+$('spin').onclick=()=>goLoad((li+1)%LOADS.length);
+$('cycles').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!==li)goLoad(+b.dataset.i)};
+// tumble: clothes ride up the drum wall then flop back down
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=0;function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-last)/1000;last=t;if(still)return;
+  speed+=(target-speed)*Math.min(1,dt*3);ang+=speed*dt*Math.PI*2*.5;
+  imgs.forEach((im,i)=>{const base=ang+i*2.1;let a,rad;
+    if(speed>2){a=base;rad=48}else{const ph=(base%(Math.PI*2)+Math.PI*2)%(Math.PI*2);a=Math.PI/2+Math.sin(ph)*1.15;rad=34+Math.abs(Math.cos(ph))*16}
+    const x=Math.cos(a)*rad,y=Math.sin(a)*rad;im.style.transform=`translate(${x}%,${y}%) rotate(${(base*57)%360}deg) scale(${speed>2?.8:.92})`})}
+requestAnimationFrame(tick);
+// bubbles
+$('bubbles').innerHTML=Array.from({length:14},(_,i)=>{const s=14+((i*37)%46);return `<i style="left:${(i*71)%100}%;width:${s}px;height:${s}px;animation-duration:${9+(i*5)%9}s;animation-delay:${-(i*1.3)}s;--dx:${((i*13)%60)-30}px"></i>`}).join('');
+
+/* ===== bins / clothesline / looks / care ===== */
+$('bins').innerHTML=BINS.map(b=>{const n=Object.values(P).filter(p=>p.cat===b.c).length;return `<a class="bin rv" href="#line" data-cat="${b.c}" style="background:${COL[b.col][0]}"><h3>${b.c}</h3><img src="${IMG(b.img)}" alt="" loading="lazy"><span class="n">${n} pieces</span></a>`}).join('');
+let filt='All';
+function renderLine(){const keys=Object.keys(P).filter(k=>filt==='All'||P[k].cat===filt);
+  $('hang').innerHTML=keys.map((k,i)=>{const p=P[k];return `<article class="pc" style="--i:${i}"><span class="peg"></span><div class="ph" data-open="${k}" style="background:${COL[p.col][0]}"><img src="${IMG(p.img)}" alt="${esc(p.name)}" loading="lazy"><button class="qa" data-add="${k}" aria-label="Quick add ${esc(p.name)}">+</button></div><div class="meta"><div>${esc(p.name)}<small>${esc(p.cat)}</small></div><span>${MONEY(p.price)}</span></div></article>`}).join('')}
+$('bins').onclick=e=>{const b=e.target.closest('.bin');if(!b)return;filt=b.dataset.cat;renderLine();toast('Showing '+filt.toLowerCase())};
+$('hang').onclick=e=>{const a=e.target.closest('[data-add]');if(a){e.stopPropagation();const p=P[a.dataset.add];add(a.dataset.add,sizesFor(p)[Math.floor(sizesFor(p).length/2)]);return}const o=e.target.closest('[data-open]');if(o)openP(o.dataset.open)};
+$('lp').onclick=()=>$('hang').scrollBy({left:-540,behavior:'smooth'});$('ln').onclick=()=>$('hang').scrollBy({left:540,behavior:'smooth'});
+$('looksEl').innerHTML=LOOKS.map((L,i)=>`<article class="look rv" style="background:${COL[L.col][0]}"><div class="ph"><img src="${IMG(L.img)}" alt="${esc(L.name)} look" loading="lazy"></div><div><span class="no">${L.no}</span><h3>${esc(L.name)}</h3><p>${esc(L.txt)}</p>${L.items.map(k=>`<div class="li"><img src="${IMG(P[k].img)}" alt=""><div><b>${esc(P[k].name)}</b><small>${esc(P[k].cat)}</small></div><span style="font-weight:700">${MONEY(P[k].price)}</span><button class="add" data-add="${k}" aria-label="Add ${esc(P[k].name)}">+</button></div>`).join('')}<button class="pill" data-look="${i}" style="margin-top:8px">Add the whole look <i>→</i></button></div></article>`).join('');
+$('looksEl').onclick=e=>{const a=e.target.closest('[data-add]');if(a){const p=P[a.dataset.add];add(a.dataset.add,sizesFor(p)[Math.floor(sizesFor(p).length/2)]);return}
+  const l=e.target.closest('[data-look]');if(l){LOOKS[+l.dataset.look].items.forEach(k=>add(k,sizesFor(P[k])[Math.floor(sizesFor(P[k]).length/2)],true));toast('Whole look added');}};
+const CK=Object.keys(CARE).filter(k=>k!=='w40'&&k!=='i0');
+$('labels').innerHTML=CK.map((k,i)=>`<button data-k="${k}" class="${i===0?'on':''}" aria-label="${CARE[k][0]}"><svg viewBox="0 0 64 64">${ICON[k]}</svg></button>`).join('');
+const showTip=k=>{$('tip').innerHTML=`<b>${CARE[k][0]}</b>${CARE[k][1]}`;[...$('labels').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k))};showTip(CK[0]);
+$('labels').onclick=e=>{const b=e.target.closest('button');if(b)showTip(b.dataset.k)};
+
+/* ===== product modal ===== */
+let cur=null,curSize=null;
+function openP(k){const p=P[k];cur=k;$('mPh').style.background=COL[p.col][0];$('mImg').src=IMG(p.img);$('mImg').alt=p.name;$('mCat').textContent=p.cat;$('mName').textContent=p.name;$('mPrice').textContent=MONEY(p.price);$('mTxt').textContent=p.txt;
+  const sz=sizesFor(p);curSize=sz[Math.floor(sz.length/2)];$('mSizes').innerHTML=sz.map(s=>`<button class="${s===curSize?'on':''}">${s}</button>`).join('');
+  $('mCare').innerHTML=p.care.map(c=>`<svg viewBox="0 0 64 64" width="26" height="26" aria-label="${CARE[c][0]}">${ICON[c]}</svg>`).join('')+'<span>Care: '+p.care.map(c=>CARE[c][0].toLowerCase()).join(', ')+'</span>';open('modal')}
+$('mSizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;curSize=b.textContent;[...$('mSizes').children].forEach(x=>x.classList.toggle('on',x===b))};
+$('mAdd').onclick=()=>{add(cur,curSize);close()};
+
+/* ===== bag ===== */
+const FREE=150;let BAG=[];try{BAG=JSON.parse(localStorage.getItem('rinse-bag')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('rinse-bag',JSON.stringify(BAG))}catch(e){}};
+function add(k,size,quiet){const f=BAG.find(x=>x.k===k&&x.s===size);if(f)f.q++;else BAG.push({k,s:size,q:1});save();renderBag();const n=$('bagN');n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),300);if(!quiet)toast(P[k].name+' added')}
+$('addLoad').onclick=()=>{LOADS[li].items.forEach(k=>add(k,sizesFor(P[k])[Math.floor(sizesFor(P[k]).length/2)],true));toast('The '+LOADS[li].name.toLowerCase()+' load is in your bag')};
+function renderBag(){const n=BAG.reduce((a,b)=>a+b.q,0),sum=BAG.reduce((a,b)=>a+P[b.k].price*b.q,0);$('bagN').textContent=n;$('sub').textContent=MONEY(sum);
+  const left=FREE-sum;$('ship').innerHTML=(left>0?`You're <b>${MONEY(left)}</b> away from free delivery`:'Free delivery unlocked')+`<div class="bar"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>`;
+  $('bagBody').innerHTML=BAG.length?BAG.map((b,i)=>`<div class="bl"><img src="${IMG(P[b.k].img)}" alt=""><div><b>${esc(P[b.k].name)}</b><small>Size ${esc(b.s)}</small><div class="q"><button data-i="${i}" data-d="-1" aria-label="Less">−</button>${b.q}<button data-i="${i}" data-d="1" aria-label="More">+</button></div></div><b>${MONEY(P[b.k].price*b.q)}</b></div>`).join(''):'<p class="empty">Your bag is empty.<br>Spin a load to get started.</p>'}
+$('bagBody').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const it=BAG[+b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)BAG.splice(+b.dataset.i,1);save();renderBag()};
+$('checkout').onclick=()=>toast(BAG.length?'Connect your checkout to take payment':'Your bag is empty');
+
+/* ===== search ===== */
+function renderSearch(){const q=$('sIn').value.trim().toLowerCase();const ks=Object.keys(P).filter(k=>!q||(P[k].name+' '+P[k].cat).toLowerCase().includes(q));
+  $('sRes').innerHTML=ks.length?ks.map(k=>`<button data-open="${k}"><img src="${IMG(P[k].img)}" alt=""><span>${esc(P[k].name)}<br><small style="color:var(--mute)">${esc(P[k].cat)}</small></span><b>${MONEY(P[k].price)}</b></button>`).join(''):'<p class="empty" style="padding:20px">Nothing in this load. Try "denim" or "knit".</p>'}
+$('sOpen').onclick=()=>{open('srch');renderSearch();setTimeout(()=>$('sIn').focus(),100)};$('sIn').oninput=renderSearch;
+$('sRes').onclick=e=>{const b=e.target.closest('[data-open]');if(b){close();setTimeout(()=>openP(b.dataset.open),200)}};
+
+/* ===== shared ===== */
+function open(id){$(id).classList.add('on');$('scrim').classList.add('on')}
+function close(){['bag','modal','srch'].forEach(i=>$(i).classList.remove('on'));$('scrim').classList.remove('on')}
+$('bagOpen').onclick=()=>open('bag');$('scrim').onclick=close;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2000)}
+$('news').onsubmit=e=>{e.preventDefault();e.target.reset();toast("You're on the drop list")};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.rv:not(.in),.frame').forEach(el=>io.observe(el));
+
+setCol(LOADS[0].col);fillDrum();renderOutfit();renderLine();renderBag();watch();
+}
+</script>
+</body>
+</html>

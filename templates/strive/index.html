@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strive — Online Coaching</title>
+<meta name="description" content="Personal online coaching: strength, mobility and conditioning programs built around you.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>@font-face{font-family:"Manrope";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+/* ============ Strive template · edit these tokens to rebrand ============ */
+:root{
+  --bg:#F4F3EF; --paper:#FFFFFF; --ink:#0E0F11; --mute:#6B6B70; --line:rgba(14,15,17,.09);
+  --volt:#FF5C9E; --volt-ink:#FFFFFF; --pink2:#FF8DBE; --sky:#7FA8FF;
+  --radius:28px; --radius-s:16px;
+  --sans:"Manrope",system-ui,sans-serif; --serif:"Manrope",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.serif{font-family:var(--sans);font-style:normal;font-weight:800;color:var(--volt)}
+h1,h2,h3{font-weight:800;letter-spacing:-.04em;line-height:1.02}
+h2{font-size:clamp(40px,5.4vw,76px)}
+h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 4px rgba(255,92,158,.22)}
+.lead{font-size:19px;color:var(--mute);max-width:560px;font-weight:500}
+section{padding:120px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 10px 0 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .5s var(--ease),background .3s}
+.btn .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:hover .dot{transform:rotate(-45deg)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink .dot{background:var(--volt);color:var(--volt-ink)}
+.btn-volt{background:var(--volt);color:var(--volt-ink)}.btn-volt .dot{background:var(--ink);color:#fff}
+.btn-ghost{padding:0 26px;border:1px solid var(--line);background:rgba(255,255,255,.5)}
+
+/* liquid glass */
+.glass{position:relative;background:rgba(255,255,255,.18);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.75),inset 0 2px 2px rgba(255,255,255,.8),inset 0 -2px 3px rgba(255,255,255,.35),inset 0 0 18px 4px rgba(0,0,0,.06),0 24px 50px -20px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.08);overflow:hidden}
+.glass::after{content:"";position:absolute;left:6%;right:48%;top:5%;height:22%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));filter:blur(2px);opacity:.7;pointer-events:none}
+.glass>*{position:relative;z-index:1}
+.glass.dark::after{opacity:.18}
+.glass.dark{background:rgba(14,15,17,.35);color:#fff}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1240px,100% - 32px);height:64px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px;transition:background .4s,box-shadow .4s}
+.nav.glass{background:rgba(255,255,255,.55)}
+.nav:not(.glass):not(.open){color:#fff}
+.logo{font-size:24px;font-weight:720;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--volt);display:inline-block;transform:rotate(12deg);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{opacity:.75;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .btn{height:48px;font-size:15px;padding-left:22px}.nav .btn .dot{width:34px;height:34px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff}
+
+/* hero */
+.hero{position:relative;min-height:100vh;padding:0;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:0;background:#c9c6bf url(img/hero.jpg) center/cover no-repeat;transform:scale(1.06);animation:heroIn 2.2s var(--ease) forwards}
+.hero .blurL{position:absolute;inset:0;background:#c9c6bf url(img/hero.jpg) center/cover no-repeat;filter:blur(22px) saturate(120%);transform:scale(1.08);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 32%,transparent 62%),linear-gradient(0deg,#000 0%,transparent 30%);mask-image:linear-gradient(90deg,#000 0%,#000 32%,transparent 62%);animation:heroIn 2.2s var(--ease) forwards}
+.hero .blurB{position:absolute;inset:0;background:#c9c6bf url(img/hero.jpg) center/cover no-repeat;filter:blur(18px);-webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 34%);mask-image:linear-gradient(0deg,#000 0%,transparent 34%)}
+.hero .tone{position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,92,158,.55) 0%,rgba(255,92,158,.2) 35%,rgba(127,168,255,0) 60%,rgba(127,168,255,.28) 100%);mix-blend-mode:soft-light}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,12,.72) 0%,rgba(10,11,12,.35) 45%,rgba(10,11,12,0) 70%),linear-gradient(0deg,rgba(10,11,12,.55),rgba(10,11,12,0) 45%)}
+@keyframes heroIn{to{transform:scale(1)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;align-items:end;gap:40px;padding:160px 0 72px}
+.hero h1{font-size:clamp(56px,8.4vw,128px);letter-spacing:-.05em;line-height:.92}
+.hero h1 .serif{color:var(--volt)}
+.hero .lead{color:rgba(255,255,255,.78);margin:26px 0 34px}
+.rating{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:999px;font-size:14px;margin-bottom:26px}
+.rating .faces{display:flex}.rating .faces img{width:34px;height:34px;border-radius:50%;margin-left:-10px;border:2px solid rgba(255,255,255,.9);object-fit:cover}
+.rating .faces img:first-child{margin-left:0}
+.rating b{font-weight:800}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.session{border-radius:26px;padding:22px;width:100%;max-width:340px;justify-self:end}
+.session small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.session h4{font-size:22px;font-weight:620;letter-spacing:-.02em;margin:6px 0 16px}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{width:74px;height:74px;transform:rotate(-90deg)}
+.ring .v{font-size:30px;font-weight:680;letter-spacing:-.03em}
+.ring p{font-size:13px;opacity:.75;line-height:1.35}
+.bars{display:flex;gap:6px;align-items:flex-end;height:46px;margin-top:18px}
+.bars i{flex:1;border-radius:6px;background:rgba(255,255,255,.28)}
+.bars i.on{background:var(--volt)}
+
+/* marquee */
+.marquee{padding:30px 0;border-block:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.marquee .track{display:flex;gap:56px;width:max-content;animation:mq 32s linear infinite}
+.marquee span{font-size:clamp(28px,3.4vw,46px);font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.marquee span::after{content:"";width:14px;height:14px;border-radius:5px;background:var(--volt);transform:rotate(12deg)}
+.marquee span:nth-child(even){color:var(--volt)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* method */
+.method .top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.statement{font-size:clamp(34px,4.2vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.14;margin-top:56px}
+.statement .w{opacity:.16;transition:opacity .6s}
+.statement .w.on{opacity:1}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:70px}
+.pillar{background:var(--paper);border-radius:var(--radius);padding:32px;border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s}
+.pillar:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.pillar .n{font-size:clamp(72px,7vw,104px);font-weight:800;letter-spacing:-.06em;line-height:.9;margin-bottom:22px;background:linear-gradient(135deg,var(--volt),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pillar h3{font-size:28px}
+.pillar p{color:var(--mute);margin-top:10px}
+
+/* stats */
+.stats{padding:0 0 120px}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;border-radius:var(--radius);overflow:hidden}
+.stat{padding:44px 36px;border-left:1px solid rgba(255,255,255,.08)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(56px,6.4vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.stat b em{font-style:normal;color:var(--volt)}
+.stat>span{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* coaches */
+.coaches .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.coach{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;background:#d9d6cf;isolation:isolate;cursor:pointer;transition:transform .6s var(--ease),box-shadow .6s}
+.coach:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(14,15,17,.45)}
+.coach img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.coach:hover img{transform:scale(1.05)}
+.coach::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,11,12,.62) 0%,rgba(10,11,12,0) 45%);z-index:1;pointer-events:none;transition:opacity .6s}
+.coach:hover::after,.coach:focus-within::after{opacity:1.0;background:linear-gradient(0deg,rgba(10,11,12,.75) 0%,rgba(10,11,12,0) 60%)}
+.coach .card{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;border-radius:22px;padding:18px 20px;color:#fff;background:rgba(14,15,17,.42)!important;transition:transform .6s var(--ease)}
+.coach:hover .card,.coach:focus-within .card{transform:translateY(-4px)}
+.coach .card h3{font-size:22px}
+.coach .card small{opacity:.8;font-size:14px}
+.coach .card p{max-height:0;opacity:0;overflow:hidden;font-size:14px;line-height:1.5;transition:max-height .7s var(--ease),opacity .5s,margin .6s}
+.coach:hover .card p,.coach:focus-within .card p{max-height:160px;opacity:.92;margin-top:10px}
+.coach .card small{display:block}
+.coach .tag{position:absolute;z-index:3;top:16px;left:16px;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;background:var(--volt);color:var(--volt-ink)}
+
+/* programs */
+.programs{background:var(--paper);border-radius:48px;margin:0 12px}
+.programs .head{text-align:center;max-width:760px;margin:0 auto 60px}
+.programs .head .lead{margin:18px auto 0}
+.tabs{display:inline-flex;padding:6px;border-radius:999px;background:var(--bg);border:1px solid var(--line);margin:34px auto 0;position:relative}
+.tabs button{position:relative;z-index:1;height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;transition:color .3s}
+.tabs button.on{color:#fff}
+.tabs .pill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--ink);transition:left .6s var(--ease),width .6s var(--ease)}
+.prog{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+.prog .media{position:relative;border-radius:var(--radius);overflow:hidden;min-height:520px;background:#d9d6cf}
+.prog .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.4s var(--ease)}
+.prog .media img.on{opacity:1;transform:scale(1)}
+.prog .media .chip{position:absolute;left:18px;bottom:18px;border-radius:20px;padding:14px 18px;color:#fff;display:flex;gap:14px;align-items:center}
+.prog .media .chip b{font-size:26px;letter-spacing:-.03em}
+.prog .media .chip span{font-size:13px;opacity:.8;line-height:1.3}
+.prog .body{background:var(--bg);border-radius:var(--radius);padding:44px;display:flex;flex-direction:column}
+.prog .body .panel{display:none;animation:fadeUp .7s var(--ease)}
+.prog .body .panel.on{display:block}
+.prog .body h3{font-size:38px;letter-spacing:-.035em}
+.prog .body p{color:var(--mute);margin:16px 0 26px}
+.ticks{list-style:none;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:center;font-weight:520}
+.ticks li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--volt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.prog .meta{display:flex;gap:10px;margin-top:auto;padding-top:34px;flex-wrap:wrap}
+.prog .meta span{padding:9px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:550}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* app / progress tracker (live) */
+.app{padding-top:40px}
+.app .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.tracker{position:relative;border-radius:44px;padding:clamp(18px,3vw,40px);overflow:hidden;
+  background:radial-gradient(45% 60% at 8% 10%,#FF8DBE 0%,transparent 70%),radial-gradient(40% 55% at 95% 15%,#7FA8FF 0%,transparent 70%),radial-gradient(50% 60% at 70% 100%,#FFB36B 0%,transparent 70%),linear-gradient(135deg,#F7D9E6,#DCE6FF)}
+.tracker .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75;animation:drift 14s ease-in-out infinite}
+.tracker .b1{width:340px;height:340px;background:#FF5C9E;left:-80px;top:40%}
+.tracker .b2{width:300px;height:300px;background:#7FA8FF;right:10%;top:-80px;animation-delay:-5s}
+@keyframes drift{50%{transform:translate(60px,-40px) scale(1.12)}}
+.tgrid{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+.lg{border-radius:30px;padding:26px}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{border-radius:26px;padding:22px 24px}
+.kpi small{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(14,15,17,.6)}
+.kpi b{display:block;font-size:clamp(36px,3.6vw,52px);font-weight:800;letter-spacing:-.05em;line-height:1.05;margin-top:8px}
+.kpi b em{font-style:normal;font-size:.45em;letter-spacing:0;color:rgba(14,15,17,.55);margin-left:4px}
+.kpi .delta{font-size:13px;font-weight:700;margin-top:6px}
+.up{color:#0E8A4F}.down{color:#D2345F}
+.goalk{display:flex;align-items:center;gap:16px}
+.goalk svg{width:70px;height:70px;transform:rotate(-90deg);flex:none}
+.chartcard h4,.logcard h4{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.chartcard h4 em,.logcard h4 em{font-style:normal;font-size:13px;font-weight:600;color:rgba(14,15,17,.55)}
+.bigchart{position:relative;display:flex;gap:14px;height:380px;margin-top:22px;padding-top:30px;touch-action:none;user-select:none}
+.bigchart .goal{position:absolute;left:0;right:0;border-top:2px dashed rgba(14,15,17,.25);pointer-events:none;transition:bottom .4s var(--ease)}
+.bigchart .goal span{position:absolute;right:0;top:-24px;font-size:12px;font-weight:700;color:rgba(14,15,17,.55)}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end;cursor:ns-resize}
+.day .col{position:relative;width:100%;flex:1;display:flex;align-items:flex-end}
+.day .bar{position:relative;width:100%;border-radius:16px;min-height:10px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.9),0 10px 24px -10px rgba(14,15,17,.35);transition:height .35s var(--ease)}
+.day.today .bar{background:linear-gradient(180deg,#FF5C9E,#FF8DBE);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.6),0 14px 30px -8px rgba(255,92,158,.8)}
+.day.drag .bar{transition:none}
+.day .val{position:absolute;left:50%;transform:translateX(-50%);top:-26px;font-size:13px;font-weight:800;white-space:nowrap}
+.day small{font-size:13px;font-weight:700;color:rgba(14,15,17,.6)}
+.hint{font-size:13px;color:rgba(14,15,17,.6);margin-top:14px;font-weight:600}
+.logcard{display:flex;flex-direction:column;gap:14px}
+.field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:rgba(14,15,17,.65);margin-bottom:8px}
+.field label output{color:var(--ink);font-weight:800}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:18px;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.seg button{height:42px;border-radius:13px;font-size:14px;font-weight:700;transition:background .3s,color .3s}
+.seg button.on{background:var(--ink);color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--volt) var(--p,50%),rgba(255,255,255,.55) var(--p,50%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.05);cursor:grab}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc div{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.calc small{font-size:12px;font-weight:700;color:rgba(14,15,17,.6);text-transform:uppercase;letter-spacing:.05em}
+.calc b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.logcard .btn{justify-content:space-between;width:100%}
+.sets{list-style:none;display:grid;gap:8px;max-height:150px;overflow:auto}
+.sets li{display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.4);animation:fadeUp .5s var(--ease)}
+.sets li em{font-style:normal;color:var(--volt);font-weight:800}
+.toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-140%);border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;z-index:5;transition:transform .6s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
+@media (max-width:980px){.tgrid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.app .head{flex-direction:column;align-items:flex-start}.bigchart{height:260px}}
+@media (max-width:640px){
+ .tracker{border-radius:30px;padding:14px}
+ .tgrid,.kpis{gap:10px}
+ .kpi{border-radius:20px;padding:14px 14px 16px;min-width:0}
+ .kpi small{font-size:10.5px;letter-spacing:.04em;line-height:1.3;display:block}
+ .kpi b{font-size:30px;margin-top:6px}
+ .kpi b em{font-size:.42em}
+ .kpi .delta{font-size:11.5px;line-height:1.35}
+ .goalk{flex-direction:column;align-items:flex-start;gap:8px}
+ .goalk svg{width:46px;height:46px}
+ .lg{border-radius:22px;padding:18px}
+ .bigchart{height:230px;gap:7px;padding-top:26px}
+ .day .bar{border-radius:10px}
+ .day .val{font-size:11px;top:-20px}
+ .day small{font-size:11px}
+ .seg button{height:38px;font-size:13px}
+ .calc b{font-size:24px}
+ .chartcard h4,.logcard h4{font-size:16px;flex-wrap:wrap;gap:4px}
+ .toast{font-size:13px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+}
+/* 3d icons */
+.i3d{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 30px 40px rgba(14,15,17,.22));will-change:transform}
+.i3d img{width:100%;height:auto}
+.method,.programs,.pricing,.stats,.coaches,.app{position:relative}
+@media (max-width:980px){.i3d{width:110px!important}
+ .method .i3d{right:2%!important;top:-50px!important}
+ .stats .i3d{right:4%!important;top:-70px!important}
+ .programs .i3d{right:-14px!important;top:40px!important;width:96px!important}
+ .app .i3d{left:auto!important;right:4%!important;top:10px!important;width:84px!important}
+ .pricing .i3d{left:auto!important;right:6%!important;top:40px!important;width:84px!important}}
+
+/* steps · bento cards */
+.steps .bento{position:relative;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:64px}
+.steps .bento .row2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr;gap:22px}
+.scard{position:relative;border-radius:42px;padding:clamp(28px,3.6vw,52px);min-height:440px;color:#fff;overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),inset 0 3px 2px rgba(255,255,255,.5),inset 0 -24px 40px -20px rgba(255,255,255,.35),0 30px 60px -30px rgba(120,60,140,.45);
+  transition:transform .8s var(--ease)}
+.scard:hover{transform:translateY(-6px)}
+.scard::before{content:"";position:absolute;width:90%;aspect-ratio:1;border-radius:50%;left:-30%;top:-60%;background:rgba(255,255,255,.14);z-index:-1}
+.scard::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-25%;bottom:-55%;background:rgba(255,255,255,.1);z-index:-1}
+.s1{background:linear-gradient(160deg,#FF5C9E 0%,#FF8DBE 100%)}
+.s2{background:linear-gradient(160deg,#E58BC8 0%,#E9A5D2 100%)}
+.s3{background:linear-gradient(160deg,#B79BE8 0%,#CDB9F0 100%)}
+.s4{background:linear-gradient(160deg,#8FA9FF 0%,#B4C6FF 100%)}
+.scard.s4 p,.scard.s4 h3{max-width:min(360px,44%)}
+.s2 h3{font-size:clamp(36px,3.6vw,54px)}
+.scard .num{font-size:14px;font-weight:800;letter-spacing:.1em;opacity:.8}
+.scard h3{font-size:clamp(38px,4.2vw,64px);letter-spacing:-.045em;line-height:1;margin:14px 0 22px;max-width:9ch}
+.scard p{font-size:18px;font-weight:500;line-height:1.55;max-width:420px;opacity:.95}
+.scard .arr{position:absolute;top:30px;right:32px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);transition:transform .5s var(--ease)}
+.scard:hover .arr{transform:rotate(45deg)}
+.sobj{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 30px 36px rgba(90,30,90,.3));will-change:transform}
+.sobj img{width:100%}
+.lady{position:absolute;z-index:4;pointer-events:none;right:5%;bottom:0;width:min(300px,24%);filter:drop-shadow(0 30px 40px rgba(60,40,120,.28));will-change:transform}
+.lady img{width:100%;display:block}
+@media (max-width:980px){.steps .bento,.steps .bento .row2{grid-template-columns:1fr}.scard{min-height:320px}.s4{min-height:520px}.scard.s4 p,.scard.s4 h3{max-width:48%}.lady{width:46%;right:0}.sobj{width:96px!important}.sobj.o-db{left:auto!important;right:6%!important;top:-50px!important}.sobj.o-bt{display:none}.sobj.o-fl{left:-8px!important;top:-36px!important;width:70px!important}}
+@media (max-width:560px){.lady{width:62%}.scard h3{max-width:none}}
+
+/* pricing */
+.pricing .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px}
+.switch{display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
+.switch button{width:64px;height:36px;border-radius:999px;background:var(--ink);position:relative}
+.switch button::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:var(--volt);transition:transform .5s var(--ease)}
+.switch.yearly button::after{transform:translateX(28px)}
+.switch .save{white-space:nowrap;padding:6px 12px;border-radius:999px;background:var(--volt);font-size:13px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column}
+.plan.best{background:var(--ink);color:#fff;transform:translateY(-14px)}
+.plan .name{display:flex;justify-content:space-between;align-items:center;font-weight:650;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.plan .name em{font-style:normal;letter-spacing:0;text-transform:none;padding:6px 12px;border-radius:999px;background:var(--volt);color:var(--volt-ink);font-size:12px}
+.plan .price{font-size:64px;font-weight:660;letter-spacing:-.05em;margin:22px 0 4px;line-height:1}
+.plan .price small{font-size:16px;font-weight:500;letter-spacing:0;opacity:.6}
+.plan>p{color:var(--mute);font-size:15px}
+.plan.best>p{color:rgba(255,255,255,.65)}
+.plan .ticks{margin:28px 0 34px}
+.plan .btn{margin-top:auto;justify-content:space-between}
+.plan.best .ticks li::before{filter:none}
+
+/* testimonials */
+.quotes .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;gap:22px}
+.quote .stars{color:var(--ink);letter-spacing:3px;font-size:15px}
+.quote blockquote{font-size:19px;line-height:1.45;letter-spacing:-.01em}
+.quote .who{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:14px}
+.quote .who .av{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.quote .who small{display:block;color:var(--mute)}
+.quote.feature{background:var(--volt);border-color:transparent;color:#fff}.quote.feature .who small{color:rgba(255,255,255,.8)}.quote.feature .stars{color:#fff}
+
+/* journal */
+.journal .card{display:grid;grid-template-columns:1.2fr .8fr;border-radius:40px;overflow:hidden;background:var(--ink);color:#fff}
+.journal .card .img{min-height:460px;background:#555 url(img/journal.jpg) center/cover}
+.journal .card .txt{padding:56px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.journal .card .txt p{color:rgba(255,255,255,.7)}
+.journal .eyebrow{color:rgba(255,255,255,.6)}
+
+/* faq */
+.faq .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.faq details{border-bottom:1px solid var(--line);padding:26px 0}
+.faq summary{list-style:none;cursor:pointer;font-size:21px;font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:40px;height:40px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-weight:400;font-size:22px;transition:transform .5s var(--ease),background .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--volt)}
+.faq details p{color:var(--mute);margin-top:14px;max-width:620px}
+
+/* cta + footer */
+.cta{padding:0 0 24px}
+.cta .box{position:relative;border-radius:48px;overflow:hidden;color:#fff;background:radial-gradient(70% 90% at 15% 0%,#FF8DBE,transparent 60%),radial-gradient(60% 80% at 100% 100%,#7FA8FF,transparent 60%),var(--volt);padding:110px 40px;text-align:center}
+.cta .box h2{font-size:clamp(48px,7vw,104px);letter-spacing:-.05em}
+.cta .box p{max-width:520px;margin:20px auto 34px;font-size:19px;opacity:.9}
+.cta .box .ring1,.cta .box .ring2{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}
+.cta .box .ring1{width:640px;height:640px;left:-220px;top:-300px}.cta .box .ring2{width:520px;height:520px;right:-180px;bottom:-280px}
+footer{padding:70px 0 40px}
+footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h5{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:16px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:10px}
+footer .base{display:flex;justify-content:space-between;margin-top:70px;padding-top:26px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.news{display:flex;margin-top:20px;max-width:360px;height:52px;border-radius:999px;background:var(--paper);border:1px solid var(--line);padding:5px}
+.news input{flex:1;min-width:0;border:0;background:none;padding:0 18px;font:inherit;font-size:15px;outline:none}
+.news button{padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* responsive */
+@media (max-width:980px){
+  section{padding:84px 0}
+  .nav ul,.nav .btn{display:none}.burger{display:grid;place-items:center}
+  .nav.open{height:auto;border-radius:28px;flex-wrap:wrap;padding:12px 12px 18px 24px}
+  .nav.open ul{display:grid;width:100%;gap:14px;padding:18px 0 6px;font-size:18px}
+  .hero .wrap{grid-template-columns:1fr;padding:130px 0 40px}
+  .session{justify-self:start}
+  .method .top,.app .grid,.faq .grid,.journal .card,.prog{grid-template-columns:1fr}
+  .pillars,.team,.plans,.quotes .grid{grid-template-columns:1fr}
+  .steps .grid,.stats .grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .coaches .head,.pricing .head{flex-direction:column;align-items:flex-start}
+  .plan.best{transform:none}
+  .prog .media{min-height:380px}
+  .coach{aspect-ratio:4/5}
+  .programs{border-radius:32px;margin:0 8px}
+  footer .grid{grid-template-columns:1fr 1fr}
+  .stage .w2{position:relative;right:auto;bottom:auto;margin-top:18px}
+  .stage .w3{position:relative;left:auto;bottom:auto;margin-top:18px;display:inline-flex}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .steps .grid,.stats .grid{grid-template-columns:1fr}
+  .stat{border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+  .journal .card .txt{padding:32px}
+  .tabs button{padding:0 14px;font-size:14px;height:42px}
+  .prog .body{padding:28px}
+  .cta .box{padding:80px 24px}
+  footer .grid{grid-template-columns:1fr}
+  footer .base{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#" class="logo"><i></i>Strive.</a>
+  <ul>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#pricing" class="btn btn-ink">Start free week <span class="dot">→</span></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="bg"></div><div class="blurL"></div><div class="blurB"></div><div class="tone"></div><div class="shade"></div>
+  <div class="wrap">
+    <div>
+      <div class="rating glass dark rv"><span class="faces"><img src="img/av1.jpg" alt=""><img src="img/av2.jpg" alt=""><img src="img/av3.jpg" alt=""></span><span><b>4.9</b> rating from our members</span></div>
+      <h1 class="rv d1">Train with <span class="serif">intent.</span><br>Live with energy.</h1>
+      <p class="lead rv d2">Personal online coaching that fits your week. A real coach, a plan built around your body, and support every step of the way.</p>
+      <div class="ctas rv d3">
+        <a href="#pricing" class="btn btn-volt">Start your free week <span class="dot">→</span></a>
+        <a href="#programs" class="btn btn-ghost">See programs</a>
+      </div>
+    </div>
+    <div class="session glass dark rv d3">
+      <small>Today's session</small>
+      <h4>Lower body strength</h4>
+      <div class="ring">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,.2)" stroke-width="8" fill="none"/><circle id="ringc" cx="40" cy="40" r="34" stroke="#FF5C9E" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1)"/></svg>
+        <div><div class="v">72%</div><p>4 of 6 exercises<br>done · 32 min</p></div>
+      </div>
+      <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i class="on" style="height:90%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:34%"></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track">
+  <span>Strength</span><span>Mobility</span><span>Conditioning</span><span>Nutrition</span><span>Recovery</span><span>Habits</span>
+  <span>Strength</span><span>Mobility</span><span>Conditioning</span><span>Nutrition</span><span>Recovery</span><span>Habits</span>
+</div></div>
+
+<!-- METHOD -->
+<section class="method" id="method"><div class="i3d " data-speed=".07" style="right:3%;top:-90px;width:min(240px,18vw)"><img src="img/3d-dumbbell.webp" alt="" loading="lazy"></div><div class="wrap">
+  <div class="top">
+    <div><span class="eyebrow rv">The Strive method</span><h2 class="rv d1" style="margin-top:18px">Fitness that <span class="serif">fits</span> your life.</h2></div>
+    <p class="lead rv d2">No cookie-cutter plans and no extreme diets. We build training around your goals, your schedule and the equipment you actually have.</p>
+  </div>
+  <p class="statement" id="statement">We believe progress comes from showing up, not burning out. Your coach adjusts the plan every week, so it keeps working as you get stronger, busier or simply more confident in your own body.</p>
+  <div class="pillars">
+    <div class="pillar rv"><div class="n">01</div><h3>Personal training</h3><p>A program written for your goals, level and schedule, updated weekly by your coach.</p></div>
+    <div class="pillar rv d1"><div class="n">02</div><h3>Flexible nutrition</h3><p>Simple habits and balanced meals you can keep, without counting every calorie.</p></div>
+    <div class="pillar rv d2"><div class="n">03</div><h3>Real accountability</h3><p>Check-ins, form reviews and a coach who answers. Support is what turns plans into results.</p></div>
+  </div>
+</div></section>
+
+<!-- STATS -->
+<div class="stats"><div class="i3d " data-speed=".05" style="right:4%;top:-120px;width:min(180px,14vw)"><img src="img/3d-flame.webp" alt="" loading="lazy"></div><div class="wrap"><div class="grid rv">
+  <div class="stat"><b><span data-count="350">0</span><em>+</em></b><span>Active members</span></div>
+  <div class="stat"><b><span data-count="12">0</span><em>k</em></b><span>Sessions coached</span></div>
+  <div class="stat"><b><span data-count="96">0</span><em>%</em></b><span>Stay past 3 months</span></div>
+  <div class="stat"><b><span data-count="8">0</span></b><span>Certified coaches</span></div>
+</div></div></div>
+
+<!-- COACHES -->
+<section class="coaches" id="coaches"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow rv">Meet the coaches</span><h2 class="rv d1" style="margin-top:18px">People who <span class="serif">get it.</span></h2></div>
+    <p class="lead rv d2">Certified coaches with different specialties, matched to you by goal. Hover a card to meet them.</p>
+  </div>
+  <div class="team">
+    <article class="coach rv" tabindex="0"><span class="tag">Strength</span><img src="img/coach1.jpg" alt="Coach Marcus Bell" loading="lazy">
+      <div class="card glass dark"><h3>Marcus Bell</h3><small>Strength &amp; Conditioning</small><p>Ten years building strength for beginners and athletes alike. Marcus programs progressive, technique-first lifting that feels good to repeat.</p></div></article>
+    <article class="coach rv d1" tabindex="0"><span class="tag">Mobility</span><img src="img/coach2.jpg" alt="Coach Priya Nair" loading="lazy">
+      <div class="card glass dark"><h3>Priya Nair</h3><small>Mobility &amp; Recovery</small><p>Priya helps you move better and train pain-free, with mobility work and recovery plans that slot into busy days.</p></div></article>
+    <article class="coach rv d2" tabindex="0"><span class="tag">Nutrition</span><img src="img/coach3.jpg" alt="Coach Daniel Reyes" loading="lazy">
+      <div class="card glass dark"><h3>Daniel Reyes</h3><small>Nutrition &amp; Fat Loss</small><p>Daniel pairs conditioning with flexible nutrition coaching, so fat loss is steady, sustainable and never miserable.</p></div></article>
+  </div>
+</div></section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs"><div class="i3d " data-speed=".08" style="right:-20px;top:300px;width:min(260px,20vw)"><img src="img/3d-kettlebell.webp" alt="" loading="lazy"></div><div class="wrap">
+  <div class="head">
+    <span class="eyebrow rv">Programs</span>
+    <h2 class="rv d1" style="margin-top:18px">Your goal. <span class="serif">Your plan.</span></h2>
+    <p class="lead rv d2">Pick a starting point. Your coach shapes it around you from week one.</p>
+    <div class="tabs rv d3" id="tabs"><span class="pill"></span>
+      <button class="on" data-i="0">Strength</button><button data-i="1">Mobility</button><button data-i="2">Conditioning</button></div>
+  </div>
+  <div class="prog rv">
+    <div class="media">
+      <img class="on" src="img/prog-strength.jpg" alt="Barbell squat">
+      <img src="img/prog-mobility.jpg" alt="Mobility stretch">
+      <img src="img/prog-conditioning.jpg" alt="Sled push conditioning">
+      <div class="chip glass dark"><b id="pweeks">12</b><span>week<br>program</span></div>
+    </div>
+    <div class="body">
+      <div class="panel on"><h3>Strength &amp; muscle</h3><p>Build strength and lean muscle with progressive workouts planned around your level, with technique coaching on every lift.</p>
+        <ul class="ticks"><li>Custom progressive programming</li><li>Video form reviews every week</li><li>Injury-smart exercise swaps</li></ul></div>
+      <div class="panel"><h3>Mobility &amp; recovery</h3><p>Move better, feel looser and train without nagging pain, with short daily sessions that fit around life.</p>
+        <ul class="ticks"><li>Personal mobility routines</li><li>Recovery plans for hard weeks</li><li>Desk-friendly 10-minute flows</li></ul></div>
+      <div class="panel"><h3>Conditioning &amp; fat loss</h3><p>Boost your engine and lose fat steadily with a mix of strength, conditioning and flexible nutrition.</p>
+        <ul class="ticks"><li>Fat-loss training blocks</li><li>Simple nutrition targets</li><li>Weekly progress check-ins</li></ul></div>
+      <div class="meta"><span>3–5 sessions / week</span><span>Gym or home</span><span>All levels</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- APP: live progress tracker -->
+<section class="app" id="tracker"><div class="i3d " data-speed=".06" style="left:44%;top:40px;width:min(170px,13vw)"><img src="img/3d-stopwatch.webp" alt="" loading="lazy"></div><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow rv">Track your progress</span><h2 class="rv d1" style="margin-top:18px">See it. <span class="serif">Feel it.</span></h2></div>
+    <p class="lead rv d2">Try it: drag a day's bar to change its training minutes, or log a set. Every number updates live, the same way your coach sees it.</p>
+  </div>
+  <div class="tracker rv">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <div class="toast glass" id="toast">New personal best!</div>
+    <div class="tgrid">
+      <div class="kpis">
+        <div class="kpi glass"><small>Minutes this week</small><b><span id="kMin">0</span><em>min</em></b><div class="delta" id="kMinD"></div></div>
+        <div class="kpi glass"><small>Sessions</small><b><span id="kSes">0</span><em>/ 7</em></b><div class="delta" id="kAvg"></div></div>
+        <div class="kpi glass"><small>Volume lifted</small><b><span id="kVol">0</span><em>kg</em></b><div class="delta" id="kSets"></div></div>
+        <div class="kpi glass goalk"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" stroke="rgba(255,255,255,.6)" stroke-width="10" fill="none"/><circle id="kRing" cx="40" cy="40" r="32" stroke="#FF5C9E" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" style="transition:stroke-dashoffset .6s cubic-bezier(.16,1,.3,1)"/></svg><div><small>Weekly goal</small><b><span id="kGoal">0</span><em>%</em></b></div></div>
+      </div>
+      <div class="lg glass chartcard">
+        <h4>Training minutes <em>Goal <span id="goalTxt">45</span> min / day</em></h4>
+        <div class="bigchart" id="bigchart"><div class="goal" id="goalLine"><span>daily goal</span></div></div>
+        <p class="hint">Drag any bar up or down. Today is highlighted in pink.</p>
+      </div>
+      <div class="lg glass logcard">
+        <h4>Log a set <em id="exName">Back squat</em></h4>
+        <div class="seg" id="exSeg"><button class="on" data-ex="Back squat">Squat</button><button data-ex="Bench press">Bench</button><button data-ex="Deadlift">Deadlift</button><button data-ex="Overhead press">Press</button></div>
+        <div class="field"><label>Weight <output id="wOut">80 kg</output></label><input type="range" id="w" min="5" max="250" step="2.5" value="80"></div>
+        <div class="field"><label>Reps <output id="rOut">5</output></label><input type="range" id="r" min="1" max="15" step="1" value="5"></div>
+        <div class="calc"><div><small>Set volume</small><b><span id="cVol">400</span> kg</b></div><div><small>Est. 1-rep max</small><b><span id="c1rm">93</span> kg</b></div></div>
+        <button class="btn btn-ink" id="addSet">Add set to today <span class="dot">+</span></button>
+        <ul class="sets" id="sets"></ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- STEPS -->
+<section class="steps" id="how"><div class="wrap">
+  <span class="eyebrow rv">How it works</span>
+  <h2 class="rv d1" style="margin-top:18px;max-width:760px">Four steps to a <span class="serif">stronger</span> you.</h2>
+  <div class="bento">
+    <a href="#programs" class="scard s1 rv"><span class="num">STEP 01</span><span class="arr">↗</span><h3>Pick your program</h3><p>Strength, mobility or conditioning. Start with the goal that matters most to you right now.</p></a>
+    <a href="#coaches" class="scard s2 rv d1"><span class="num">STEP 02</span><span class="arr">↗</span><h3>Meet your coach</h3><p>A short call about your goals, history and schedule. Then your coach writes a plan just for you.</p></a>
+    <div class="row2">
+      <a href="#tracker" class="scard s3 rv"><span class="num">STEP 03</span><span class="arr">↗</span><h3>Train anywhere</h3><p>Video-guided sessions in the app, at the gym, at home or on the road.</p></a>
+      <a href="#pricing" class="scard s4 rv d1"><span class="num">STEP 04</span><span class="arr">↗</span><h3>Level up every week</h3><p>Check in, get feedback, and watch your plan and your results grow together.</p></a>
+    </div>
+    <div class="sobj o-db" data-speed=".06" style="left:44%;top:-70px;width:min(260px,20vw)"><img src="img/3d-dumbbell.webp" alt=""></div>
+    <div class="sobj o-bt" data-speed=".015" style="left:30%;bottom:-60px;width:min(190px,14vw)"><img src="img/3d-bottle.webp" alt=""></div>
+    <div class="sobj o-fl" data-speed=".08" style="left:-30px;top:46%;width:min(140px,11vw)"><img src="img/3d-flame.webp" alt=""></div>
+    <div class="lady" data-speed="0"><img src="img/lady.webp" alt="Athlete with arms crossed"></div>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing"><div class="i3d " data-speed=".02" style="left:47%;top:150px;width:min(150px,12vw)"><img src="img/3d-heart.webp" alt="" loading="lazy"></div><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow rv">Pricing</span><h2 class="rv d1" style="margin-top:18px">Simple plans. <span class="serif">Real coaching.</span></h2></div>
+    <div class="switch rv d2" id="switch">Monthly <button aria-label="Toggle yearly billing"></button> Yearly <span class="save">Save 20%</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan rv"><div class="name">Starter</div><div class="price">$<span data-m="29" data-y="23">29</span><small> / month</small></div><p>A personal plan and the app, for self-starters.</p>
+      <ul class="ticks"><li>Custom training plan</li><li>Progress tracking app</li><li>Monthly plan update</li><li>Member community</li></ul>
+      <a href="#" class="btn btn-ghost">Get started <span>→</span></a></div>
+    <div class="plan best rv d1"><div class="name">Coached <em>Most popular</em></div><div class="price">$<span data-m="59" data-y="47">59</span><small> / month</small></div><p>Weekly coaching and feedback that keeps you moving.</p>
+      <ul class="ticks"><li>Everything in Starter</li><li>Weekly 1-on-1 check-ins</li><li>Video form reviews</li><li>Nutrition guidance</li></ul>
+      <a href="#" class="btn btn-volt">Start free week <span class="dot">→</span></a></div>
+    <div class="plan rv d2"><div class="name">Elite</div><div class="price">$<span data-m="99" data-y="79">99</span><small> / month</small></div><p>Fully personal coaching with priority support.</p>
+      <ul class="ticks"><li>Everything in Coached</li><li>Custom meal planning</li><li>Bi-weekly video calls</li><li>Same-day coach replies</li></ul>
+      <a href="#" class="btn btn-ghost">Get started <span>→</span></a></div>
+  </div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section class="quotes"><div class="wrap">
+  <span class="eyebrow rv">Member stories</span>
+  <h2 class="rv d1" style="margin-top:18px">In their <span class="serif">words.</span></h2>
+  <div class="grid">
+    <figure class="quote rv"><div class="stars">★★★★★</div><blockquote>“The first plan I’ve stuck with for more than a month. My coach makes every week feel doable.”</blockquote><figcaption class="who"><img class="av" src="img/av1.jpg" alt=""><div>Member name<small>Coached plan · 6 months</small></div></figcaption></figure>
+    <figure class="quote feature rv d1"><div class="stars">★★★★★</div><blockquote>“I train from home with two dumbbells and I’m stronger than I’ve ever been. The form reviews changed everything.”</blockquote><figcaption class="who"><img class="av" src="img/av2.jpg" alt=""><div>Member name<small>Elite plan · 1 year</small></div></figcaption></figure>
+    <figure class="quote rv d2"><div class="stars">★★★★★</div><blockquote>“Mobility work that actually fits a desk job. My back feels better and I sleep better too.”</blockquote><figcaption class="who"><img class="av" src="img/av3.jpg" alt=""><div>Member name<small>Starter plan · 4 months</small></div></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- JOURNAL -->
+<section class="journal" style="padding-top:0"><div class="wrap">
+  <a href="#" class="card rv">
+    <div class="img"></div>
+    <div class="txt"><span class="eyebrow">From the journal</span><h2 style="font-size:clamp(34px,3.6vw,52px)">Five habits that make <span class="serif">progress</span> stick.</h2><p>Coach Priya on the small daily routines that matter more than any single workout.</p><span class="btn btn-volt" style="align-self:flex-start">Read the article <span class="dot">→</span></span></div>
+  </a>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" style="padding-top:0"><div class="wrap grid">
+  <div><span class="eyebrow rv">FAQ</span><h2 class="rv d1" style="margin-top:18px">Questions? <span class="serif">Answers.</span></h2><p class="lead rv d2" style="margin-top:18px">Still unsure? Message us and a coach will reply within a day.</p></div>
+  <div class="rv d1">
+    <details open><summary>How does online coaching work?</summary><p>After a short intake call, your coach writes your plan in the app. You train on your schedule, log your sessions, and check in weekly for feedback and updates.</p></details>
+    <details><summary>Do I need a gym?</summary><p>No. Plans work at a full gym, a home setup or with bodyweight only. Your coach builds around the equipment you have.</p></details>
+    <details><summary>I'm a complete beginner. Is that okay?</summary><p>Absolutely. Most members start as beginners, and every plan begins at your current level.</p></details>
+    <details><summary>Can I switch plans later?</summary><p>Yes, you can upgrade, downgrade or pause at any time from your account.</p></details>
+    <details><summary>What happens after the free week?</summary><p>You choose a plan to continue, or simply walk away. No charge until you decide.</p></details>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<section class="cta"><div class="wrap"><div class="box rv">
+  <span class="ring1"></span><span class="ring2"></span>
+  <h2>Your strongest<br>year starts now.</h2>
+  <p>Try a full week of coaching free. No card needed, no pressure.</p>
+  <a href="#pricing" class="btn btn-ink">Start your free week <span class="dot">→</span></a>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><a href="#" class="logo"><i></i>Strive.</a><p style="color:var(--mute);margin-top:14px;max-width:320px">Personal online coaching for strength, mobility and conditioning.</p>
+      <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!'"><input type="email" placeholder="Your email" aria-label="Email" required><button>Subscribe</button></form></div>
+    <div><h5>Explore</h5><ul><li><a href="#method">Method</a></li><li><a href="#programs">Programs</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="#">About</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h5>Follow</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Strive. All rights reserved.</span><span>Privacy · Terms</span></div>
+</div></footer>
+
+<script>
+// buttery smooth scroll (Lenis, MIT) when available
+addEventListener('load',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const lenis=new Lenis({lerp:.09,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:-90})}}))}});
+// nav: glass on scroll, mobile menu
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('glass',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
+nav.querySelectorAll('ul a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// hero ring
+setTimeout(()=>document.getElementById('ringc').style.strokeDashoffset=213.6*(1-.72),500);
+
+// statement: words light up as you scroll
+const st=document.getElementById('statement');
+st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=[...st.querySelectorAll('.w')];
+const lightWords=()=>{const r=st.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));};
+addEventListener('scroll',lightWords,{passive:true});lightWords();
+
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now();
+  const tick=t=>{const k=Math.min(1,(t-t0)/1600),v=1-Math.pow(1-k,3);el.textContent=Math.round(to*v);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// program tabs
+const tabs=document.getElementById('tabs'),pill=tabs.querySelector('.pill'),btns=[...tabs.querySelectorAll('button')];
+const imgs=[...document.querySelectorAll('.prog .media img')],panels=[...document.querySelectorAll('.prog .panel')],weeks=[12,8,10];
+const setTab=i=>{btns.forEach((b,j)=>b.classList.toggle('on',i===j));imgs.forEach((m,j)=>m.classList.toggle('on',i===j));panels.forEach((p,j)=>p.classList.toggle('on',i===j));
+  pill.style.left=btns[i].offsetLeft+'px';pill.style.width=btns[i].offsetWidth+'px';document.getElementById('pweeks').textContent=weeks[i];};
+btns.forEach((b,i)=>b.onclick=()=>setTab(i));addEventListener('resize',()=>setTab(btns.findIndex(b=>b.classList.contains('on'))));
+document.fonts.ready.then(()=>setTab(0));setTab(0);
+
+// ===== live progress tracker =====
+(()=>{
+  const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],MAX=120,GOAL=45,LAST_WEEK=215;
+  const today=(new Date().getDay()+6)%7;
+  const mins=[50,35,60,0,40,25,0].map((m,i)=>i>today?0:m);
+  const best={'Back squat':100,'Bench press':70,'Deadlift':130,'Overhead press':47.5};
+  let ex='Back squat',vol=0,setsN=0;
+  const $=id=>document.getElementById(id),chart=$('bigchart');
+  DAYS.forEach((d,i)=>{const el=document.createElement('div');el.className='day'+(i===today?' today':'');el.innerHTML=`<div class="col"><div class="bar"><span class="val"></span></div></div><small>${d}</small>`;chart.appendChild(el)});
+  const days=[...chart.querySelectorAll('.day')];
+  const anim=(el,to,dec=0)=>{const from=parseFloat(el.dataset.v||0),t0=performance.now();el.dataset.v=to;cancelAnimationFrame(el._r);
+    const tick=t=>{const k=Math.min(1,(t-t0)/450),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=v.toLocaleString(undefined,{maximumFractionDigits:dec,minimumFractionDigits:dec});if(k<1)el._r=requestAnimationFrame(tick)};el._r=requestAnimationFrame(tick)};
+  function render(){
+    days.forEach((d,i)=>{d.querySelector('.bar').style.height=(mins[i]/MAX*100)+'%';d.querySelector('.val').textContent=mins[i]?mins[i]+'m':''});
+    $('goalLine').style.bottom=`calc(${GOAL/MAX*100}% * (380 - 30 - 28) / 380 + 28px)`;
+    const total=mins.reduce((a,b)=>a+b,0),ses=mins.filter(m=>m>0).length,goal=GOAL*5,pct=Math.min(100,Math.round(total/goal*100));
+    anim($('kMin'),total);anim($('kSes'),ses);anim($('kGoal'),pct);anim($('kVol'),vol);
+    const dlt=total-LAST_WEEK;$('kMinD').innerHTML=`<span class="${dlt>=0?'up':'down'}">${dlt>=0?'▲':'▼'} ${Math.abs(dlt)} min vs last week</span>`;
+    $('kAvg').textContent=ses?`Avg ${Math.round(total/ses)} min per session`:'No sessions yet';
+    $('kSets').textContent=setsN?`${setsN} set${setsN>1?'s':''} logged today`:'Log a set to start';
+    $('kRing').style.strokeDashoffset=201*(1-pct/100);
+  }
+  // drag bars
+  let dragI=-1;
+  const setFrom=(i,y)=>{const col=days[i].querySelector('.col').getBoundingClientRect();let v=Math.round((col.bottom-y)/col.height*MAX/5)*5;mins[i]=Math.max(0,Math.min(MAX,v));render()};
+  days.forEach((d,i)=>d.addEventListener('pointerdown',e=>{dragI=i;d.classList.add('drag');d.setPointerCapture(e.pointerId);setFrom(i,e.clientY)}));
+  addEventListener('pointermove',e=>{if(dragI>=0)setFrom(dragI,e.clientY)});
+  addEventListener('pointerup',()=>{if(dragI>=0)days[dragI].classList.remove('drag');dragI=-1});
+  // set calculator (Epley 1RM)
+  const w=$('w'),r=$('r');
+  const calc=()=>{const W=+w.value,Rp=+r.value;w.style.setProperty('--p',(W-5)/245*100+'%');r.style.setProperty('--p',(Rp-1)/14*100+'%');
+    $('wOut').textContent=W+' kg';$('rOut').textContent=Rp;anim($('cVol'),W*Rp);anim($('c1rm'),Rp===1?W:W*(1+Rp/30),0)};
+  w.oninput=r.oninput=calc;
+  $('exSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('exSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ex=b.dataset.ex;$('exName').textContent=ex});
+  $('addSet').onclick=()=>{const W=+w.value,Rp=+r.value,orm=Rp===1?W:W*(1+Rp/30);vol+=W*Rp;setsN++;mins[today]=Math.min(MAX,mins[today]+3);
+    const li=document.createElement('li');let pr='';if(orm>best[ex]){best[ex]=Math.round(orm*10)/10;pr=' <em>PR</em>';const t=$('toast');t.textContent=`New personal best: ${ex} ~${Math.round(orm)} kg`;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+    li.innerHTML=`<span>${ex} · ${W} kg × ${Rp}${pr}</span><span>${(W*Rp).toLocaleString()} kg</span>`;$('sets').prepend(li);render()};
+  calc();
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){render();o.disconnect()}},{threshold:.25}).observe(chart);
+  days.forEach(d=>d.querySelector('.bar').style.height='0%');
+})();
+
+// 3D icons: float + scroll parallax
+const icons=[...document.querySelectorAll('.i3d,.sobj,.lady')];
+const para=()=>icons.forEach((el,i)=>{const r=el.parentElement.getBoundingClientRect(),y=innerWidth<980?0:(r.top+r.height/2-innerHeight/2)*(+el.dataset.speed);el.style.transform=el.classList.contains('lady')?`translateY(${-y}px)`:`translateY(${-y}px) rotate(${Math.sin((performance.now()/1000)+i)*4}deg)`});
+const loop=()=>{para();requestAnimationFrame(loop)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(loop);
+// pricing toggle
+const sw=document.getElementById('switch');
+sw.querySelector('button').onclick=()=>{sw.classList.toggle('yearly');const y=sw.classList.contains('yearly');
+  document.querySelectorAll('[data-m]').forEach(s=>{const from=+s.textContent,to=+(y?s.dataset.y:s.dataset.m),t0=performance.now();
+    const tick=t=>{const k=Math.min(1,(t-t0)/500);s.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
+</script>
+</body>
+</html>

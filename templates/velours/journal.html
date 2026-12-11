@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal — Velours</title>
+<meta name="description" content="Notes from the salon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v.css">
+<style>
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+.post{cursor:pointer;text-align:left}
+.post .ph{aspect-ratio:4/5;border-radius:18px;background:radial-gradient(70% 60% at 50% 75%,var(--spot),transparent),var(--bg2);display:grid;place-items:end center;overflow:hidden;margin-bottom:14px}
+.post .ph img{height:90%;transition:transform 1.2s var(--ease);filter:drop-shadow(0 20px 20px var(--shadow))}
+.post:hover .ph img{transform:scale(1.04)}
+.post small{color:var(--glow);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.post h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:32px;line-height:1.05;margin:8px 0}
+.post p{color:var(--mute);margin:0}
+.reader{position:fixed;inset:0;z-index:9890;background:var(--bg);overflow:auto;opacity:0;pointer-events:none;transition:opacity .5s}
+.reader.on{opacity:1;pointer-events:auto}
+.reader article{max-width:720px;margin:0 auto;padding:110px 24px 80px}
+.reader h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-style:italic;font-size:clamp(46px,6vw,80px);line-height:1;margin:10px 0 24px}
+.reader p{font-size:17px;line-height:1.75;color:var(--ink);opacity:.86}
+.reader .x{position:fixed;right:28px;top:22px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);z-index:2;background:var(--bg)}
+@media(max-width:800px){.posts{grid-template-columns:1fr}}</style>
+</head>
+<body data-page="journal">
+<main class="page">
+<span class="kicker rv">Notes from the salon</span><h1 class="h1 rv">Journal</h1><p class="lead rv">Short reads on cloth, colour and how to wear the looks.</p><div class="posts" id="p"></div>
+<div class="reader" id="r"><button class="x" id="rx">Close</button><article id="ra"></article></div>
+<footer class="foot"><span class="serif">Velours</span><span>A salon of looks · <a href="index.html">Return to the salon</a></span><span>© Velours</span></footer>
+</main>
+<script src="v.js"></script>
+<script>
+const POSTS=[
+ {img:'s7',tag:'How to wear',t:'The trench, three ways',x:'One belted coat, worn over evening silk, over knitwear on a grey morning, and open over denim at the weekend.',b:['A good trench is the most useful coat you can own. Belted and buttoned, it reads as tailoring. Open, it becomes a loose layer that moves when you walk.','Start with a fine knit and riding boots for the day. Swap in a slip dress and heels after dark. For the weekend, wear it open over a white tee and ecru trousers.','Keep the belt tied behind you when the coat is open, so the back keeps its shape.']},
+ {img:'s1',tag:'Cloth',t:'Why we cut in camel wool',x:'Warm without weight, and it softens the more you wear it.',b:['Double-faced camel wool is woven as two layers joined together, so a coat needs no lining and falls in a clean line.','It is warm, light and kind to the skin. With a little care, brushing after wear and resting on a wide hanger, it keeps its shape for many winters.']},
+ {img:'s5',tag:'Colour',t:'A season in bordeaux',x:'The deep red that sits as easily with charcoal as with camel.',b:['Bordeaux works as a neutral. It warms charcoal and grey, and it brings out the gold in camel.','Try it close to the face in a rib turtleneck, then repeat it once lower down, in a bag or a pair of boots.']},
+];
+const {IMG,esc}=V;const p=document.getElementById('p'),r=document.getElementById('r');
+p.innerHTML=POSTS.map((q,i)=>`<button class="post rv" data-i="${i}"><div class="ph"><img src="${IMG(q.img)}" alt="" loading="lazy"></div><small>${esc(q.tag)}</small><h2>${esc(q.t)}</h2><p>${esc(q.x)}</p></button>`).join('');
+p.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const q=POSTS[+b.dataset.i];document.getElementById('ra').innerHTML=`<span class="kicker">${esc(q.tag)}</span><h2>${esc(q.t)}</h2>${q.b.map(s=>`<p>${esc(s)}</p>`).join('')}`;r.classList.add('on');r.scrollTop=0};
+document.getElementById('rx').onclick=()=>r.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')r.classList.remove('on')});
+V.reveal();</script>
+</body>
+</html>
