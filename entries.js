@@ -44,6 +44,48 @@ window.ENTRIES = [
   "card_poster": "media/cards/liquid-glass-saas-edit.jpg"
  },
  {
+  "id": "plush-template",
+  "title": "Plush · 3D designer portfolio",
+  "kind": "template",
+  "price": "[YOUR PRICE]",
+  "categories": [
+   "Website",
+   "Portfolio",
+   "3D",
+   "Interactive"
+  ],
+  "format": "One-page portfolio · desktop & mobile",
+  "video": "media/cards/plush-template.mp4",
+  "poster": "media/plush-template.jpg",
+  "card": "media/cards/plush-template.mp4",
+  "card_poster": "media/cards/plush-template.jpg",
+  "creator": "Claude Motion",
+  "added": "2026-12-12",
+  "summary": "A playful portfolio for a 3D designer: a headline with a switch you can flip and a blob whose eyes follow your cursor, a floating dock menu, soft felt-and-clay project renders, service cards that stack as you scroll, a tiled why-me grid, testimonials, pricing, FAQ and contact.",
+  "preview_label": "All 3D artwork is original and included. Swap in your own renders, name and prices.",
+  "skill": {
+   "features": [
+    "Hero with a flip switch and a blob whose eyes follow the cursor",
+    "Floating dock menu that highlights the section you are on",
+    "Project grid with a detail popup (back button and phone back work)",
+    "Words light up as you scroll the about section",
+    "Service cards that stack and settle as you scroll",
+    "Tiled why-me grid, rotating testimonials, pricing, FAQ, contact form",
+    "Urbanist throughout, light and bold pairs",
+    "Desktop and mobile, reduced-motion friendly"
+   ],
+   "steps": [
+    "Buy the template",
+    "Paste the prompt into Claude Code",
+    "Give it your name, work and prices",
+    "Claude builds it with every image",
+    "Host it on Netlify, Vercel or your store"
+   ],
+   "status": "Coming soon"
+  },
+  "live": "templates/plush/index.html"
+ },
+ {
   "id": "strive-template",
   "title": "Strive · gym & coaching website",
   "kind": "template",
