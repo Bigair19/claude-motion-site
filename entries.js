@@ -44,6 +44,48 @@ window.ENTRIES = [
   "card_poster": "media/cards/liquid-glass-saas-edit.jpg"
  },
  {
+  "id": "kestrel-template",
+  "title": "Kestrel · 3D drone product page",
+  "kind": "template",
+  "price": "[YOUR PRICE]",
+  "categories": [
+   "Website",
+   "Product",
+   "3D",
+   "Interactive"
+  ],
+  "format": "Product launch page · desktop & mobile",
+  "video": "media/cards/kestrel-template.mp4",
+  "poster": "media/kestrel-template.jpg",
+  "card": "media/cards/kestrel-template.mp4",
+  "card_poster": "media/cards/kestrel-template.jpg",
+  "creator": "Claude Motion",
+  "added": "2026-12-12",
+  "summary": "A product page for a racing chase drone: a live 3D drone that takes itself apart as you scroll, chapter by chapter, then rebuilds. A speed gauge that counts up on scroll, a focus-pull shot you steer with your cursor, a circuit map with pins and a reserve form.",
+  "preview_label": "The drone is built in code and the chase photo is original. Swap in your own product, numbers and shots.",
+  "skill": {
+   "features": [
+    "Live 3D drone that explodes into its parts and rebuilds on scroll",
+    "Each chapter highlights a part: battery, motors, flight stack, with labels",
+    "Mass budget bars, scroll-driven speed gauge",
+    "Focus pull on a chase shot that follows your cursor or finger",
+    "Circuit map that draws itself, a moving car dot and hover pins",
+    "Tomorrow, Saira and Martian Mono, engineered spec-sheet look",
+    "Full-screen menu, reserve form, dark footer",
+    "Desktop and mobile"
+   ],
+   "steps": [
+    "Buy the template",
+    "Paste the prompt into Claude Code",
+    "Give it your product, numbers and photos",
+    "Claude rebuilds the 3D model and sections",
+    "Host it on Netlify, Vercel or your store"
+   ],
+   "status": "Coming soon"
+  },
+  "live": "templates/kestrel/index.html"
+ },
+ {
   "id": "plush-template",
   "title": "Plush · 3D designer portfolio",
   "kind": "template",
