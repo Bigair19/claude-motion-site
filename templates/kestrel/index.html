@@ -57,9 +57,17 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .bar{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font:400 10.5px "Martian Mono";text-transform:uppercase;letter-spacing:.05em}
 .bar i{display:block;height:8px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform 1s var(--ease)}
 .card.on .bar i{transform:scaleX(var(--w))}.bar i.o{background:var(--or)}
-.prog{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:6px;z-index:4}
+.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.leaders polyline{fill:none;stroke:var(--ink);stroke-width:1}
+.leaders .dl,.leaders .dt1,.leaders .dt2{stroke:#55565a;stroke-width:1}.leaders g{transition:opacity .5s}
+.leaders .dtx{font:500 10px "Martian Mono";letter-spacing:.08em;fill:#3c3d3b;text-anchor:middle}
+.tag{position:absolute;width:200px;transform:translateY(-50%);font:500 10px "Martian Mono";letter-spacing:.08em;text-transform:uppercase;background:#f6f6f2;border:1px solid var(--line);padding:7px 10px;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity .4s}
+.tag::before{content:"";width:7px;height:7px;background:var(--or);flex:none}.tag.on{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;background:var(--dark-c,#111213);opacity:var(--dk,0);pointer-events:none;z-index:5}
+.card.r{left:auto;right:24px}
+.prog{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:6px;z-index:4}
 .prog i{width:3px;height:22px;background:var(--line);transition:background .3s,height .4s var(--ease)}.prog i.on{background:var(--or);height:36px}
-.labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:3}
 .lab{position:absolute;font:400 10px "Martian Mono";letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 7px;opacity:0;transition:opacity .4s;white-space:nowrap;transform:translate(10px,-50%)}
 .lab::before{content:"";position:absolute;right:100%;top:50%;width:10px;height:1px;background:var(--ink)}
 .lab.on{opacity:1}
@@ -126,7 +134,7 @@ footer h5{margin:0 0 14px;color:#777}footer a{display:block;font:400 18px/1.6 Sa
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 
 @media(max-width:860px){
-  .card{left:12px;right:12px;width:auto;top:auto;bottom:14px;transform:translateY(14px)}.card.on{transform:none}
+  .card,.card.r{left:12px;right:12px;width:auto;top:auto;bottom:14px;transform:translateY(14px)}.card.on{transform:none}
   .card p{display:none}.card h2{font-size:26px;margin:10px 0}
   .prog{display:none}.tagline{max-width:260px}.tagline p{font-size:15px}
   .hero-ui{flex-direction:column;align-items:stretch}.spec{min-width:0}
@@ -153,11 +161,11 @@ footer h5{margin:0 0 14px;color:#777}footer a{display:block;font:400 18px/1.6 Sa
     <div class="labels" id="labels"></div>
     <div class="tagline"><span class="mono"><span class="sq"></span>K1 / FPV CHASE DRONE</span><p>Leaves the pit lane with the car. Still on its gearbox at the end of the straight.</p></div>
     <div class="hero-ui"><a class="cta" href="#ch1">Explore the build<i>↓</i></a><div class="spec"><span class="mono">K1 / Spec sheet</span><b>330 km/h · 940 g</b><b>4K + 5 MP · 0–90°</b></div></div>
-    <div class="card" data-c="1"><span class="mono"><span class="sq"></span>01 / Airframe</span><h2>Shaped like a dart.</h2><p>The whole machine lines up on one axis, nose first, so the air only ever meets a 92 mm circle.</p><ul><li>92 mm frontal diameter</li><li>Thrust line through the centre of mass</li><li>Four fixed arms, no folding joints</li></ul></div>
+    <div class="card r" data-c="1"><span class="mono"><span class="sq"></span>01 / Airframe</span><h2>Shaped like a dart.</h2><p>The whole machine lines up on one axis, nose first, so the air only ever meets a 92 mm circle.</p><ul><li>92 mm frontal diameter</li><li>Thrust line through the centre of mass</li><li>Four fixed arms, no folding joints</li></ul></div>
     <div class="card" data-c="2"><span class="mono"><span class="sq"></span>02 / Anatomy</span><h2>Ten assemblies. Nothing spare.</h2><p>Two half fairings come off with four screws. Everything else slides out along the axis it flies on.</p><ul><li>Two-piece fairing, four screws</li><li>Space frame in carbon and titanium</li><li>Every part serviceable trackside</li></ul></div>
-    <div class="card" data-c="3"><span class="mono"><span class="sq"></span>03 / Power</span><h2>One lap, flat out.</h2><p>The pack rides on the centre line inside the frame, sized for a full-throttle lap and swapped in the time a tyre change takes.</p><ul><li>8S pack on the centre line</li><li>Tool-free swap</li><li>Hot-swap telemetry</li></ul></div>
+    <div class="card r" data-c="3"><span class="mono"><span class="sq"></span>03 / Power</span><h2>One lap, flat out.</h2><p>The pack rides on the centre line inside the frame, sized for a full-throttle lap and swapped in the time a tyre change takes.</p><ul><li>8S pack on the centre line</li><li>Tool-free swap</li><li>Hot-swap telemetry</li></ul></div>
     <div class="card" data-c="4"><span class="mono"><span class="sq"></span>04 / Propulsion</span><h2>Four motors. All the thrust.</h2><p>Each outrunner spins a five inch prop fast enough to stay with the car out of every corner.</p><ul><li>4 × 2207 outrunners</li><li>Five inch, three-blade props</li><li>Thrust to weight above twelve to one</li></ul></div>
-    <div class="card" data-c="5"><span class="mono"><span class="sq"></span>05 / Control</span><h2>It thinks in microseconds.</h2><p>Flight controller, speed controllers and video link stack in the tail, clear of the camera and next to the antenna.</p><ul><li>8 kHz control loop</li><li>4 × 80 A speed controllers</li><li>Low-latency digital link</li></ul></div>
+    <div class="card r" data-c="5"><span class="mono"><span class="sq"></span>05 / Control</span><h2>It thinks in microseconds.</h2><p>Flight controller, speed controllers and video link stack in the tail, clear of the camera and next to the antenna.</p><ul><li>8 kHz control loop</li><li>4 × 80 A speed controllers</li><li>Low-latency digital link</li></ul></div>
     <div class="card" data-c="6"><span class="mono"><span class="sq"></span>06 / Mass budget</span><h2>940 grams, all in.</h2><p>Every assembly was weighed before it was drawn.</p>
       <div class="bars"><div class="bar">Battery<i class="o" style="--w:.34"></i>320 g</div><div class="bar">Motors<i style="--w:.22"></i>212 g</div><div class="bar">Frame<i style="--w:.17"></i>158 g</div><div class="bar">Camera<i style="--w:.13"></i>124 g</div><div class="bar">Electronics<i style="--w:.09"></i>84 g</div><div class="bar">Fairing<i style="--w:.045"></i>42 g</div></div></div>
     <div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -167,7 +175,7 @@ footer h5{margin:0 0 14px;color:#777}footer a{display:block;font:400 18px/1.6 Sa
 
 <section id="speed"><div class="sp">
   <span class="lbl l">Top speed</span><span class="lbl r">001 / K1</span>
-  <svg viewBox="-300 -300 600 440" aria-label="Speed gauge"><g id="ticks"></g><path id="arc" fill="none" stroke="var(--or)" stroke-width="10" stroke-linecap="round"/><line id="needle" x1="0" y1="0" x2="0" y2="-238" stroke="var(--or)" stroke-width="3"/><circle r="7" fill="var(--or)"/>
+  <svg viewBox="-300 -300 600 440" aria-label="Speed gauge"><g id="rays"></g><g id="ticks"></g><g id="blocks"></g><path id="arc" fill="none" stroke="#2ecc71" stroke-width="3" stroke-linecap="round"/><circle id="glow" r="26" fill="url(#gg)"/><defs><radialGradient id="gg"><stop offset="0" stop-color="#ff7a40" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a14" stop-opacity="0"/></radialGradient></defs>
     <rect x="-112" y="-118" width="224" height="22" fill="#f2f2ee"/><text x="0" y="-102" text-anchor="middle" font-family="Martian Mono" font-size="10" fill="#111" letter-spacing=".5">MEASURED ON THE STRAIGHT</text>
     <text id="kmh" class="num" x="0" y="40" text-anchor="middle">0</text><text x="0" y="78" text-anchor="middle" font-family="Martian Mono" font-size="12" fill="#999">km/h</text></svg>
   <p class="note">Level flight with the full camera load, flat out down the main straight.</p>
@@ -237,13 +245,16 @@ const closeM=()=>{ov.classList.remove('on');ov.setAttribute('aria-hidden','true'
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // speed gauge
 const G={min:-135,max:135,top:360};const ticks=$('ticks');let tk='';
-for(let v=0;v<=G.top;v+=10){const a=(G.min+(G.max-G.min)*v/G.top)*Math.PI/180,big=v%40===0,r1=262,r2=big?236:248,red=v>=300;
-  tk+=`<line x1="${Math.sin(a)*r1}" y1="${-Math.cos(a)*r1}" x2="${Math.sin(a)*r2}" y2="${-Math.cos(a)*r2}" stroke="${red?'#c43a20':'#555'}" stroke-width="${big?3:1.5}"/>`;
-  if(big)tk+=`<text x="${Math.sin(a)*286}" y="${-Math.cos(a)*286+4}" fill="#888" font-family="Martian Mono" font-size="11" text-anchor="middle">${v}</text>`}
+for(let v=0;v<=G.top;v+=40){const a=(G.min+(G.max-G.min)*v/G.top)*Math.PI/180;
+  tk+=`<text x="${Math.sin(a)*292}" y="${-Math.cos(a)*292+4}" fill="#777" font-family="Martian Mono" font-size="11" text-anchor="middle">${v}</text>`}
 ticks.innerHTML=tk;
-const arcPath=v=>{const a0=G.min*Math.PI/180,a1=(G.min+(G.max-G.min)*v/G.top)*Math.PI/180,r=210,large=(a1-a0)>Math.PI?1:0;return `M${Math.sin(a0)*r} ${-Math.cos(a0)*r} A${r} ${r} 0 ${large} 1 ${Math.sin(a1)*r} ${-Math.cos(a1)*r}`};
+// a ring of blocks that light up, red zone at the top end, speed lines behind
+const NB=64,blocks=$('blocks');let bk='';for(let i=0;i<NB;i++){const deg=G.min+(G.max-G.min)*(i+.5)/NB;bk+=`<rect x="-6" y="-262" width="12" height="30" rx="1.5" transform="rotate(${deg})" fill="#2a2b2d"/>`}blocks.innerHTML=bk;const bEls=[...blocks.children];
+let ry='';for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r0=120+Math.random()*200,r1=r0+40+Math.random()*120;ry+=`<line x1="${Math.cos(a)*r0}" y1="${Math.sin(a)*r0}" x2="${Math.cos(a)*r1}" y2="${Math.sin(a)*r1}" stroke="rgba(255,255,255,.07)" stroke-width="1"/>`}$('rays').innerHTML=ry;
+const arcPath=v=>{const a0=G.min*Math.PI/180,a1=(G.min+(G.max-G.min)*v/G.top)*Math.PI/180,r=222,large=(a1-a0)>Math.PI?1:0;return `M${Math.sin(a0)*r} ${-Math.cos(a0)*r} A${r} ${r} 0 ${large} 1 ${Math.sin(a1)*r} ${-Math.cos(a1)*r}`};
 let spShown=-1;function speed(){const s=$('speed'),r=s.getBoundingClientRect(),H=innerHeight;const t=Math.max(0,Math.min(1,-r.top/(r.height-H)));const e=1-Math.pow(1-t,2.2);const v=Math.round(e*330);if(v===spShown)return;spShown=v;
-  $('kmh').textContent=v;$('needle').setAttribute('transform',`rotate(${G.min+(G.max-G.min)*v/G.top})`);$('arc').setAttribute('d',v>0?arcPath(v):'')}
+  $('kmh').textContent=v;const lit=v/G.top*NB;bEls.forEach((b,i)=>{const red=i/NB>=300/G.top;b.setAttribute('fill',i<lit?(red?'#ff4a2a':'#f2f2ee'):(red?'#4a1c14':'#2a2b2d'))});
+  $('arc').setAttribute('d',v>0?arcPath(v):'');const ga=(G.min+(G.max-G.min)*v/G.top)*Math.PI/180;$('glow').setAttribute('cx',Math.sin(ga)*247);$('glow').setAttribute('cy',-Math.cos(ga)*247);$('glow').style.opacity=v>2?1:0}
 // focus pull
 const fz=$('fz');let fx=.5,fy=.62,tfx=.5,tfy=.62,auto=true;
 function setF(x,y){tfx=x;tfy=y;auto=false}
@@ -278,129 +289,180 @@ function header(){const y=34;$('top').classList.toggle('dark',darks.some(s=>{con
 </script>
 
 <script type="module">
-/* ===== the K1 in 3D: built from parts so it can come apart on scroll ===== */
+/* ===== the K1 in 3D: built from real-looking parts so it can come apart on scroll ===== */
 const $=id=>document.getElementById(id);const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let THREE,RoomEnvironment;
 try{THREE=await import('three');({RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js'))}catch(e){console.warn('3D unavailable',e)}
 if(THREE){
 const canvas=$('gl'),stage=$('stage'),build=$('build');
-const small=innerWidth<860;
+const small=()=>innerWidth<860;
 const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(small?1.5:1.75,devicePixelRatio||1));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,60);
+R.setPixelRatio(Math.min(small()?1.5:1.75,devicePixelRatio||1));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+R.shadowMap.enabled=!small();R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,80);
 const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-3,5,4);scene.add(key);scene.add(new THREE.AmbientLight(0xffffff,.25));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-2.5,4,3.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.bias=-.0004;key.shadow.normalBias=.02;scene.add(key);
+const rim=new THREE.DirectionalLight(0xffe2cc,1.1);rim.position.set(3,1,-3);scene.add(rim);scene.add(new THREE.AmbientLight(0xffffff,.2));
 
-// materials (each part gets its own copy so it can dim on its own)
-const M={shell:{color:0x1d1e21,metalness:.35,roughness:.32},carbon:{color:0x26272a,metalness:.2,roughness:.55},orange:{color:0xff5a14,metalness:.1,roughness:.4},
-  steel:{color:0x9a9ca0,metalness:1,roughness:.28},dark:{color:0x0f1012,metalness:.5,roughness:.35},pcb:{color:0x1f3a2e,metalness:.2,roughness:.6},glass:{color:0x223344,metalness:1,roughness:.04}};
-const mat=k=>new THREE.MeshStandardMaterial({...M[k],side:THREE.DoubleSide,transparent:true});
-const mesh=(g,k)=>new THREE.Mesh(g,mat(k));
-const r=.26,LEN=1.5;
-function halfShell(top){const g=new THREE.Group();
-  const cyl=new THREE.CylinderGeometry(r,r,LEN,56,1,true,-Math.PI/2,Math.PI);cyl.rotateX(-Math.PI/2);const c=mesh(cyl,'shell');if(!top)c.rotation.z=Math.PI;g.add(c);
-  const nose=new THREE.SphereGeometry(r,56,24,0,Math.PI,0,Math.PI/2);const n=mesh(nose,'shell');n.position.z=LEN/2;n.scale.set(1,1,1.7);if(!top)n.rotation.z=Math.PI;g.add(n);
-  const tail=new THREE.SphereGeometry(r,56,24,Math.PI,Math.PI,0,Math.PI/2);const tl=mesh(tail,'shell');tl.position.z=-LEN/2;tl.scale.set(1,1,1.1);if(!top)tl.rotation.z=Math.PI;g.add(tl);
-  for(const z of [.42,-.1,-.45]){const b=new THREE.CylinderGeometry(r+.004,r+.004,.035,56,1,true,-Math.PI/2,Math.PI);b.rotateX(-Math.PI/2);const s=mesh(b,'orange');s.position.z=z;if(!top)s.rotation.z=Math.PI;g.add(s)}
-  // vent slot on top / camera slot on bottom
-  const slot=mesh(new THREE.BoxGeometry(.06,.01,.3),'dark');slot.position.set(0,top?r-.002:-(r-.002),.2);g.add(slot);
-  return g}
-const parts={};const add=(name,obj,dir,dist,glow)=>{obj.userData={name,rest:obj.position.clone(),dir:dir.clone().normalize(),dist,glow};parts[name]=parts[name]||[];parts[name].push(obj);drone.add(obj);return obj};
-const drone=new THREE.Group();scene.add(drone);
+/* materials: every mesh gets its own copy so it can fade into a line drawing on its own */
+const P={shell:{color:0x2b2c30,metalness:.55,roughness:.38,clearcoat:.6,clearcoatRoughness:.25},
+ trim:{color:0x17181a,metalness:.6,roughness:.42},orange:{color:0xff5a14,metalness:.15,roughness:.38,clearcoat:.4},
+ carbon:{color:0x232427,metalness:.35,roughness:.5},steel:{color:0xb4b6ba,metalness:1,roughness:.25},gold:{color:0xd8a93c,metalness:1,roughness:.3},
+ pcb:{color:0x1d4a30,metalness:.15,roughness:.55},chip:{color:0x0c0c0d,metalness:.3,roughness:.45},cell:{color:0x5e3622,metalness:.45,roughness:.42,clearcoat:.5},
+ copper:{color:0xb8642c,metalness:.9,roughness:.32},glass:{color:0x0a1420,metalness:1,roughness:.02,clearcoat:1},port:{color:0x050506,metalness:.2,roughness:.6}};
+const LINE=0x3a3b3d;
+const allMeshes=[];
+function mk(geo,k){const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({...P[k],transparent:true}));m.castShadow=true;m.receiveShadow=true;
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,28),new THREE.LineBasicMaterial({color:LINE,transparent:true,opacity:0}));e.raycast=()=>{};m.add(e);m.userData.edge=e;allMeshes.push(m);return m}
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-add('fairing',halfShell(true),V(0,1,0),.62);
-add('fairing',halfShell(false),V(0,-1,0),.62);
-// space frame
-const sframe=new THREE.Group();const fw=.17,fh=.15,fl=1.05;
-const edge=(x,y,z,sx,sy,sz,k='carbon')=>{const m=mesh(new THREE.BoxGeometry(sx,sy,sz),k);m.position.set(x,y,z);sframe.add(m)};
-for(const x of [-fw,fw])for(const y of [-fh,fh])edge(x,y,0,.022,.022,fl);
-for(const z of [-fl/2,0,fl/2]){edge(0,fh,z,fw*2,.02,.02);edge(0,-fh,z,fw*2,.02,.02);edge(fw,0,z,.02,fh*2,.02);edge(-fw,0,z,.02,fh*2,.02)}
-for(const z of [-.26,.26]){edge(fw,0,z,.012,.012,.44,'orange');}
-add('frame',sframe,V(0,0,0),0);
-// battery
-const bat=new THREE.Group();const bb=mesh(new THREE.BoxGeometry(.22,.17,.56),'dark');bat.add(bb);const bl=mesh(new THREE.BoxGeometry(.226,.06,.3),'orange');bat.add(bl);
-const lead=mesh(new THREE.CylinderGeometry(.012,.012,.2,8),'dark');lead.rotation.x=Math.PI/2;lead.position.set(.06,.05,-.36);bat.add(lead);
-add('battery',bat,V(0,-1,.15),.95,true);
-// flight stack
-const fc=new THREE.Group();for(let i=0;i<3;i++){const b=mesh(new THREE.BoxGeometry(.2,.012,.2),'pcb');b.position.y=-.06+i*.06;fc.add(b);const chip=mesh(new THREE.BoxGeometry(.06,.01,.06),i===1?'orange':'dark');chip.position.set(.03,-.05+i*.06,0);fc.add(chip)}
-for(const sx of [-.08,.08])for(const sz of [-.08,.08]){const s=mesh(new THREE.CylinderGeometry(.008,.008,.16,8),'steel');s.position.set(sx,0,sz);fc.add(s)}
-fc.position.z=-.52;add('control',fc,V(0,.35,-1),.85,true);
-// camera pod
-const camg=new THREE.Group();const pod=mesh(new THREE.SphereGeometry(.12,40,24),'dark');camg.add(pod);
-const lens=mesh(new THREE.CylinderGeometry(.065,.075,.1,40),'steel');lens.rotation.x=Math.PI/2;lens.position.z=.1;camg.add(lens);
-const glass=mesh(new THREE.CircleGeometry(.055,40),'glass');glass.position.z=.151;camg.add(glass);
-const ring=mesh(new THREE.TorusGeometry(.067,.006,8,40),'orange');ring.position.z=.15;camg.add(ring);
-const fpv=mesh(new THREE.BoxGeometry(.05,.04,.05),'dark');fpv.position.set(0,.11,.04);camg.add(fpv);
-camg.position.z=.92;add('camera',camg,V(0,.1,1),.7,true);
-// antenna
-const ant=new THREE.Group();const st=mesh(new THREE.CylinderGeometry(.008,.008,.34,8),'dark');st.position.y=.17;ant.add(st);const tip=mesh(new THREE.SphereGeometry(.022,12,8),'orange');tip.position.y=.34;ant.add(tip);
-ant.position.set(0,.2,-.82);ant.rotation.x=-.5;add('control',ant,V(0,1,-.6),.6,true);
-// arms, motors, props
-const props=[];
-for(const [sx,sz] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
-  const dir=V(sx,0,sz*.62).normalize();const aL=.78;
-  const arm=new THREE.Group();const a=mesh(new THREE.BoxGeometry(aL,.035,.07),'carbon');a.position.x=aL/2;arm.add(a);const s=mesh(new THREE.BoxGeometry(aL*.6,.037,.012),'orange');s.position.set(aL*.55,0,.02);arm.add(s);
-  arm.position.set(sx*.12,0,sz*.36);arm.rotation.y=-Math.atan2(dir.z,dir.x);add('arms',arm,dir,.18);
-  const end=arm.position.clone().add(dir.clone().multiplyScalar(aL));
-  const mot=new THREE.Group();const bell=mesh(new THREE.CylinderGeometry(.075,.075,.09,32),'dark');mot.add(bell);const mr=mesh(new THREE.CylinderGeometry(.077,.077,.02,32),'orange');mr.position.y=.03;mot.add(mr);const sh=mesh(new THREE.CylinderGeometry(.012,.012,.05,12),'steel');sh.position.y=.07;mot.add(sh);
-  mot.position.copy(end).add(V(0,.02,0));add('propulsion',mot,dir.clone().add(V(0,.15,0)),.42,true);
-  const pr=new THREE.Group();for(let b=0;b<3;b++){const bl=mesh(new THREE.BoxGeometry(.28,.006,.055),'carbon');bl.position.x=.15;bl.rotation.x=.18;const pv=new THREE.Group();pv.add(bl);pv.rotation.y=b*Math.PI*2/3;pr.add(pv)}
-  const hub=mesh(new THREE.CylinderGeometry(.025,.025,.03,16),'orange');pr.add(hub);
-  pr.position.copy(end).add(V(0,.1,0));add('propulsion',pr,dir.clone().add(V(0,1.1,0)),.55,true);props.push(pr)}
-// soft contact shadow
-const shc=document.createElement('canvas');shc.width=shc.height=128;{const g=shc.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.5,'rgba(0,0,0,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
-const sh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shc),transparent:true,opacity:.5,depthWrite:false}));
-sh.rotation.x=-Math.PI/2;sh.position.y=-.75;sh.scale.set(1.3,1,1);scene.add(sh);
-drone.rotation.order='YXZ';
+const RAD=.36,LEN=1.4;
+const drone=new THREE.Group();const root=new THREE.Group();root.add(drone);scene.add(root);
+const parts={};function part(name,obj,dir,dist,glow){obj.userData.p={name,rest:obj.position.clone(),dir:dir.clone().normalize(),dist,glow};(parts[name]=parts[name]||[]).push(obj);drone.add(obj);return obj}
+const zAxis=g=>{g.rotateX(Math.PI/2);return g}; // cylinders along the flight axis (z)
 
-/* chapters: explode amount, which part glows, camera angle */
-const CH=[ // t start, explode, focus part, yaw, pitch, dist
- {t:0,e:0,f:null,yaw:.55,pitch:.32,d:6.2},
- {t:.12,e:0,f:null,yaw:1.35,pitch:.18,d:5.4},
- {t:.27,e:1,f:null,yaw:.75,pitch:.42,d:6.6},
- {t:.42,e:1,f:'battery',yaw:.4,pitch:.5,d:6.2},
- {t:.57,e:1,f:'propulsion',yaw:1.05,pitch:.55,d:6.6},
- {t:.72,e:1,f:'control',yaw:2.2,pitch:.4,d:6},
- {t:.86,e:0,f:null,yaw:3.6,pitch:.28,d:5.8}];
+/* fairing: two half shells with pinstripes, seams and a vent grille */
+function half(top){const g=new THREE.Group();const s=top?1:-1;
+  const c=new THREE.CylinderGeometry(RAD,RAD,LEN,72,1,true,-Math.PI/2,Math.PI);c.rotateX(-Math.PI/2);const sh=mk(c,'shell');if(!top)sh.rotation.z=Math.PI;g.add(sh);
+  for(const z of [-.55,.05,.52]){const b=new THREE.CylinderGeometry(RAD+.003,RAD+.003,.018,72,1,true,-Math.PI/2,Math.PI);b.rotateX(-Math.PI/2);const m=mk(b,z===.52?'orange':'trim');if(!top)m.rotation.z=Math.PI;m.position.z=z;g.add(m)}
+  for(const a of [.62,-.62]){const st=mk(new THREE.BoxGeometry(.012,.006,LEN*.92),'orange');const ang=Math.PI/2+a;st.position.set(Math.cos(ang)*(RAD+.002),s*Math.sin(ang)*(RAD+.002),0);st.rotation.z=ang-Math.PI/2;if(!top)st.position.x*=-1;g.add(st)}
+  if(top){for(let i=0;i<9;i++){const v=mk(new THREE.BoxGeometry(.18,.012,.012),'trim');v.position.set(0,RAD+.004,-.32+i*.035);g.add(v)}
+    const slot=mk(new THREE.BoxGeometry(.08,.02,.16),'port');slot.position.set(0,RAD-.002,.6);g.add(slot)}
+  return g}
+part('fairing',half(true),V(0,1,0),.78);part('fairing',half(false),V(0,-1,0),.78);
+/* nose cone (ogive) with the round camera port */
+const prof=[];for(let i=0;i<=24;i++){const t=i/24;prof.push(new THREE.Vector2(Math.max(.17,RAD*Math.sqrt(1-t*t*.82)),t*.52))}
+const nose=new THREE.Group();const ng=new THREE.LatheGeometry(prof,72);zAxis(ng);const nm=mk(ng,'shell');nose.add(nm);
+const nface=mk(zAxis(new THREE.CylinderGeometry(.17,.17,.02,48)),'trim');nface.position.z=.52;nose.add(nface);
+const port=mk(zAxis(new THREE.CylinderGeometry(.115,.115,.03,48)),'port');port.position.z=.525;nose.add(port);
+const nring=mk(new THREE.TorusGeometry(.118,.008,10,48),'orange');nring.position.z=.54;nose.add(nring);
+const fpvs=mk(new THREE.BoxGeometry(.07,.024,.04),'port');fpvs.position.set(0,.2,.43);fpvs.rotation.x=-.5;nose.add(fpvs);
+nose.position.z=LEN/2;part('nose',nose,V(0,.05,1),.95);
+/* camera block inside the nose */
+const camB=new THREE.Group();const body=mk(new THREE.BoxGeometry(.2,.18,.18),'trim');camB.add(body);
+const barrel=mk(zAxis(new THREE.CylinderGeometry(.085,.095,.2,40)),'steel');barrel.position.z=.17;camB.add(barrel);
+const lensG=mk(new THREE.CircleGeometry(.07,40),'glass');lensG.position.z=.271;camB.add(lensG);
+const lring=mk(new THREE.TorusGeometry(.086,.007,10,40),'orange');lring.position.z=.27;camB.add(lring);
+const fpv=mk(new THREE.BoxGeometry(.06,.05,.07),'chip');fpv.position.set(0,.12,.06);camB.add(fpv);
+camB.position.z=.62;part('camera',camB,V(0,.25,1),.62,true);
+/* tail cap + antenna */
+const tail=new THREE.Group();const tp=[];for(let i=0;i<=16;i++){const t=i/16;tp.push(new THREE.Vector2(RAD*Math.cos(t*1.25),-t*.26))}
+const tgeo=new THREE.LatheGeometry(tp,72);zAxis(tgeo);const tm=mk(tgeo,'shell');tail.add(tm);
+const ant=mk(new THREE.CylinderGeometry(.01,.01,.34,10),'chip');ant.position.set(0,.3,-.18);ant.rotation.x=-.55;tail.add(ant);
+const antT=mk(new THREE.SphereGeometry(.024,14,10),'orange');antT.position.set(0,.45,-.27);tail.add(antT);
+tail.position.z=-LEN/2;part('tail',tail,V(0,0,-1),.85);
+/* space frame: hex rings and struts */
+const sframe=new THREE.Group();const fr=.27;
+for(const z of [-.6,-.2,.2,.58]){const ring=mk(new THREE.TorusGeometry(fr,.012,6,6),z===.58||z===-.6?'orange':'carbon');ring.position.z=z;ring.rotation.z=Math.PI/6;sframe.add(ring)}
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const rod=mk(zAxis(new THREE.CylinderGeometry(.01,.01,1.18,6)),'carbon');rod.position.set(Math.cos(a)*fr,Math.sin(a)*fr,0);sframe.add(rod)}
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2,b=(i+1)/6*Math.PI*2;for(const [z0,z1] of [[-.6,-.2],[-.2,.2],[.2,.58]]){const p0=V(Math.cos(a)*fr,Math.sin(a)*fr,z0),p1=V(Math.cos(b)*fr,Math.sin(b)*fr,z1);const d=p1.clone().sub(p0);
+  const s=mk(new THREE.CylinderGeometry(.006,.006,d.length(),5),'carbon');s.position.copy(p0).add(p1).multiplyScalar(.5);s.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());sframe.add(s)}}
+part('frame',sframe,V(0,0,0),0);
+/* battery: a stack of pouch cells with straps */
+const bat=new THREE.Group();for(let i=0;i<6;i++){const c=mk(new THREE.BoxGeometry(.3,.032,.62),'cell');c.position.y=-.1+i*.04;bat.add(c);const tab=mk(new THREE.BoxGeometry(.06,.012,.05),'steel');tab.position.set(-.08+(i%2)*.16,-.1+i*.04,.33);bat.add(tab)}
+for(const z of [-.18,.18]){const s=mk(new THREE.BoxGeometry(.318,.25,.035),'orange');s.position.z=z;bat.add(s)}
+const lead=mk(zAxis(new THREE.CylinderGeometry(.016,.016,.22,10)),'chip');lead.position.set(.08,.05,-.4);bat.add(lead);
+part('battery',bat,V(-.25,-1,.2),.5,true);
+/* flight stack: three boards on standoffs */
+const fc=new THREE.Group();for(let i=0;i<3;i++){const z=-.09+i*.09;const b=mk(new THREE.BoxGeometry(.26,.26,.014),'pcb');b.position.z=z;fc.add(b);
+  const ch=mk(new THREE.BoxGeometry(.08,.08,.012),'chip');ch.position.set(.03,-.02,z+.012);fc.add(ch);
+  for(let j=0;j<4;j++){const sm=mk(new THREE.BoxGeometry(.025,.016,.01),'chip');sm.position.set(-.08+j*.04,.08,z+.011);fc.add(sm)}
+  for(const sx of [-.105,.105])for(const sy of [-.105,.105]){const pad=mk(zAxis(new THREE.CylinderGeometry(.016,.016,.016,16)),'gold');pad.position.set(sx,sy,z);fc.add(pad)}}
+for(const sx of [-.105,.105])for(const sy of [-.105,.105]){const so=mk(zAxis(new THREE.CylinderGeometry(.008,.008,.24,8)),'steel');so.position.set(sx,sy,0);fc.add(so)}
+const cap=mk(zAxis(new THREE.CylinderGeometry(.03,.03,.07,16)),'chip');cap.position.set(-.06,-.06,.05);fc.add(cap);
+fc.position.z=-.5;part('control',fc,V(0,.2,-1),.55,true);
+/* arms, motor pods (bell + copper stator) and props */
+const props=[],bells=[],motors=[];const ANG=[Math.PI/4,3*Math.PI/4,5*Math.PI/4,7*Math.PI/4],AZ=-.18,AL=.62;
+ANG.forEach((a,i)=>{const dir=V(Math.cos(a),Math.sin(a),0);
+  const arm=new THREE.Group();const ab=mk(new THREE.BoxGeometry(AL,.055,.1),'carbon');ab.position.x=AL/2+RAD-.05;arm.add(ab);
+  const inl=mk(new THREE.BoxGeometry(AL*.75,.058,.018),'orange');inl.position.set(AL*.55+RAD-.05,0,.03);arm.add(inl);
+  arm.rotation.z=a;arm.position.z=AZ;part('arms',arm,dir,.32);
+  const mot=new THREE.Group();const at=RAD+AL-.02;
+  const st=new THREE.Group();const core=mk(zAxis(new THREE.CylinderGeometry(.055,.055,.12,24)),'steel');st.add(core);
+  for(let t=0;t<12;t++){const tooth=mk(new THREE.BoxGeometry(.03,.014,.11),'copper');const ta=t/12*Math.PI*2;tooth.position.set(Math.cos(ta)*.066,Math.sin(ta)*.066,0);tooth.rotation.z=ta;st.add(tooth)}
+  mot.add(st);
+  const bell=new THREE.Group();const bs=mk(zAxis(new THREE.CylinderGeometry(.092,.092,.2,40,1,false)),'trim');bell.add(bs);
+  const bring=mk(zAxis(new THREE.CylinderGeometry(.094,.094,.03,40)),'orange');bring.position.z=.04;bell.add(bring);
+  const bcap=mk(new THREE.SphereGeometry(.092,32,16,0,Math.PI*2,0,Math.PI/2),'shell');bcap.rotation.x=Math.PI/2;bcap.position.z=.1;bell.add(bcap);
+  mot.add(bell);bells.push(bell);
+  const shaft=mk(zAxis(new THREE.CylinderGeometry(.012,.012,.18,10)),'steel');shaft.position.z=-.16;mot.add(shaft);
+  mot.position.set(Math.cos(a)*at,Math.sin(a)*at,AZ+.02);part('propulsion',mot,dir.clone().multiplyScalar(1).add(V(0,0,.15)),.62,true);motors.push(mot);
+  const pr=new THREE.Group();for(let b=0;b<3;b++){const pv=new THREE.Group();const bl=mk(new THREE.BoxGeometry(.3,.055,.008),'carbon');bl.position.x=.16;bl.rotation.x=.32;pv.add(bl);
+    const tip=mk(new THREE.BoxGeometry(.05,.056,.009),'orange');tip.position.x=.29;tip.rotation.x=.32;pv.add(tip);pv.rotation.z=b*Math.PI*2/3;pr.add(pv)}
+  const hub=mk(zAxis(new THREE.ConeGeometry(.035,.07,20)),'orange');hub.rotation.x=-Math.PI/2;hub.position.z=-.03;pr.add(hub);
+  pr.position.set(Math.cos(a)*at,Math.sin(a)*at,AZ-.27);part('propulsion',pr,dir.clone().add(V(0,0,-.9)),.85,true);props.push(pr)});
+
+/* chapters, matched to the reference flow: hero (in pieces) → airframe (big, diagonal) → anatomy (line drawing)
+   → power / propulsion / control close-ups → mass budget stack → fade to dark */
+const CH=[ // f: where the nose points (screen right, up, toward you), r: roll around its own axis
+ {t:0,  e:.95,x:0,f:null,      tgt:null,      dir:[.62,.5,.6], r:.35,d:6.2,off:0,  blur:7, sub:0},
+ {t:.12,e:0,  x:0,f:null,      tgt:null,      dir:[.8,.5,.33], r:.78,d:5.6,off:.15,blur:0, sub:0},
+ {t:.28,e:1,  x:1,f:null,      tgt:null,      dir:[.86,.3,.42],r:.6, d:7.6,off:-.14,blur:0,sub:0},
+ {t:.43,e:1,  x:1,f:'battery', tgt:'battery', dir:[.55,.55,.62],r:.9,d:2.5,off:.16,blur:0,sub:0},
+ {t:.57,e:1,  x:1,f:'propulsion',tgt:'motor', dir:[.25,.88,.4],r:.2, d:2.1,off:-.14,blur:0,sub:1},
+ {t:.71,e:1,  x:1,f:'control', tgt:'control', dir:[.35,.45,.82],r:.15,d:1.9,off:.16,blur:0,sub:0},
+ {t:.85,e:1.15,x:1,f:null,     tgt:null,      dir:[.06,1,.18], r:.4, d:8.2,off:-.14,blur:0,sub:0}];
+CH.forEach(c=>{const f=V(...c.dir).normalize();c.q=new THREE.Quaternion().setFromUnitVectors(V(0,0,1),f).multiply(new THREE.Quaternion().setFromAxisAngle(V(0,0,1),c.r))});
+const LABELS={battery:[['Pouch cells',()=>bat.children[3]],['8S pack · 320 g',()=>bat.children[12]]],
+ propulsion:[['Bell',()=>bells[0]],['Copper stator',()=>motors[0].children[0]],['Prop',()=>props[0]]],
+ control:[['Flight controller',()=>fc.children[0]],['Speed controller',()=>fc.children[8]],['Video link',()=>fc.children[16]]]};
+root.quaternion.copy(CH[0].q);
 const cards=[...document.querySelectorAll('.card')],bars=[...$('prog').children];
-const labels={battery:'8S pack · 320 g',propulsion:'2207 outrunner',control:'Flight stack',camera:'4K + 5 MP camera',fairing:'Half fairing'};
-const labEls={};for(const k in labels){const d=document.createElement('div');d.className='lab';d.textContent=labels[k];$('labels').appendChild(d);labEls[k]=d}
+const lw=$('labels'),svgNS='http://www.w3.org/2000/svg';const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','leaders');lw.appendChild(svg);
+const tags=[];for(let i=0;i<3;i++){const d=document.createElement('div');d.className='tag';lw.appendChild(d);const l=document.createElementNS(svgNS,'polyline');svg.appendChild(l);tags.push({d,l})}
+const dim=document.createElementNS(svgNS,'g');dim.innerHTML='<line class="dl"/><line class="dt1"/><line class="dt2"/><text class="dtx">Ø 92 MM · 1:1</text>';svg.appendChild(dim);
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let progress=0,smooth=0,visible=true,needs=true;
-new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:'100px'}).observe(build);
+let progress=0,smooth=0,visible=true;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:'200px'}).observe(build);
 function readScroll(){const r=build.getBoundingClientRect();progress=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}
 addEventListener('scroll',readScroll,{passive:true});readScroll();
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();needs=true}
+let W=1,H=1;function resize(){W=stage.clientWidth;H=stage.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();svg.setAttribute('viewBox',`0 0 ${W} ${H}`)}
 addEventListener('resize',resize);resize();
-// explode amount eases separately so parts glide
-let E=0,yaw=.55,pitch=.32,dist=6.2,focus=null,spin=0;
-const clock=new THREE.Clock();clock.start();const tmp=new THREE.Vector3();
+const S={e:.95,x:0,d:6.2,off:0,blur:7,sub:0},tg=V(0,0,0),tgS=V(0,0,0),tmp=V(0,0,0),tmp2=V(0,0,0);
+const q=new THREE.Quaternion(),qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qc=new THREE.Quaternion();
+const clock=new THREE.Clock();clock.start();let spin=0;
+function targetOf(n){if(!n)return V(0,0,0);const o=n==='motor'?motors[0]:n==='battery'?bat:n==='control'?fc:null;o.getWorldPosition(tmp2);return tmp2.clone()}
+function project(o,out){o.getWorldPosition(tmp);tmp.project(cam);out.x=(tmp.x*.5+.5)*W;out.y=(-tmp.y*.5+.5)*H;return tmp.z<1}
 function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());
-  smooth+=(progress-smooth)*(RM?1:1-Math.pow(.002,dt));
-  const p=smooth;let ci=0;for(let k=0;k<CH.length;k++)if(p>=CH[k].t)ci=k;const c=CH[ci],n=CH[Math.min(CH.length-1,ci+1)];
-  const seg=n===c?1:Math.min(1,(p-c.t)/(n.t-c.t));const blend=ease(Math.max(0,(seg-.65)/.35)); // hold, then move to the next pose
-  const tE=c.e+(n.e-c.e)*blend,tY=c.yaw+(n.yaw-c.yaw)*blend,tP=c.pitch+(n.pitch-c.pitch)*blend,tD=c.d+(n.d-c.d)*blend;
-  const k=RM?1:1-Math.pow(.01,dt);E+=(tE-E)*k;yaw+=(tY-yaw)*k;pitch+=(tP-pitch)*k;dist+=(tD-dist)*k;
-  const fNow=blend>.5?n.f:c.f;focus=fNow;
-  // hero: wordmark fades and blurs as you leave it
-  const hero=Math.max(0,1-p/.07);stage.style.setProperty('--wo',hero.toFixed(3));stage.style.setProperty('--blur',((1-hero)*12+ (p<.01?0:2)).toFixed(1));
-  cards.forEach((el,j)=>el.classList.toggle('on',ci===j+1&&seg<.92||(ci===j+2&&seg<.08&&false)));
-  bars.forEach((b,j)=>b.classList.toggle('on',ci===j+1));
-  // place parts
-  const t=clock.elapsedTime;
-  for(const name in parts)for(const o of parts[name]){const u=o.userData;o.position.copy(u.rest).addScaledVector(u.dir,u.dist*E);
-    const dim=focus&&name!==focus;o.traverse(m=>{if(m.material){const want=dim?.16:1;m.material.opacity+=(want-m.material.opacity)*.12;m.material.depthWrite=m.material.opacity>.9;
-      if(m.material.emissive){const g=(!dim&&focus&&u.glow)?.18:0;m.material.emissive.setRGB(g,g*.35,0)}}})}
-  spin+=dt*(focus==='propulsion'?18:(E<.2?10:1.2));props.forEach((pr,j)=>pr.rotation.y=spin*(j%2?1:-1));
-  drone.position.y=Math.sin(t*1.1)*.05;drone.rotation.z=Math.sin(t*.8)*.03;
-  sh.material.opacity=.5*(1-E*.7);
-  // camera orbit
-  cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
-  if(small){cam.position.multiplyScalar(stage.clientWidth/stage.clientHeight<.7?1.95:1.35);cam.lookAt(0,-.55,0)}else cam.lookAt(0,-.05,0);
-  // labels follow their parts
-  for(const kk in labEls){const el=labEls[kk];const show=(focus===kk)||(ci===2&&seg>.3&&seg<.9&&E>.8&&['battery','camera','fairing','control'].includes(kk));
-    const o=parts[kk][0];o.getWorldPosition(tmp);tmp.project(cam);const x=(tmp.x*.5+.5)*stage.clientWidth,y=(-tmp.y*.5+.5)*stage.clientHeight;
-    el.style.left=x+'px';el.style.top=y+'px';el.classList.toggle('on',!!show&&!small)}
+  smooth+=(progress-smooth)*(RM?1:1-Math.pow(.0015,dt));const p=smooth;
+  let ci=0;for(let k=0;k<CH.length;k++)if(p>=CH[k].t)ci=k;const c=CH[ci],n=CH[Math.min(CH.length-1,ci+1)];
+  const seg=n===c?0:Math.min(1,(p-c.t)/(n.t-c.t));const bl=ease(Math.max(0,(seg-.62)/.38)); // hold each pose, then glide to the next
+  const k=RM?1:1-Math.pow(.004,dt);
+  for(const key of ['e','x','d','off','blur','sub'])S[key]+=((c[key]+(n[key]-c[key])*bl)-S[key])*k;
+  qa.copy(c.q).slerp(n.q,bl);root.quaternion.slerp(qa,k);
+  const focus=bl>.5?n.f:c.f,tName=bl>.5?n.tgt:c.tgt;
+  // pose the drone
+    const t=clock.elapsedTime;root.position.y=Math.sin(t*1.1)*.025;
+  for(const name in parts)for(const o of parts[name]){const u=o.userData.p;o.position.copy(u.rest).addScaledVector(u.dir,u.dist*S.e)}
+  bells.forEach(b=>b.position.z=.32*S.sub);props.forEach(pr=>pr.position.z+=0);
+  spin+=dt*(S.e<.15?24:(focus==='propulsion'?3:1));props.forEach((pr,j)=>pr.rotation.z=spin*(j%2?1:-1));
+  // line-drawing mode for everything but the part in focus
+  root.updateMatrixWorld(true);
+  for(const name in parts){const inFocus=focus&&(name===focus);const xr=inFocus?0:S.x;
+    for(const o of parts[name])o.traverse(m=>{if(!m.isMesh)return;const mm=m.material;mm.opacity=1-xr*.94;mm.depthWrite=mm.opacity>.5;m.castShadow=mm.opacity>.5;
+      m.userData.edge.material.opacity=xr*.55;if(mm.emissive){const g=inFocus&&o.userData.p.glow?.015:0;mm.emissive.setRGB(g,g*.4,0)}})}
+  // camera: frame the drone, or dive into the part in focus
+  const want=tName?targetOf(tName):V(0,0,0);tg.lerp(want,k);
+  const dir=V(.05,.22,1).normalize();const portrait=W/H<.75;cam.position.copy(tg).addScaledVector(dir,S.d*(portrait?(tName?1.5:2.15):small()?1.3:1));cam.lookAt(tg);
+  cam.setViewOffset(W,H,small()?0:S.off*W,small()?H*.16:0,W,H);
+  canvas.style.filter=S.blur>.3?`blur(${S.blur.toFixed(1)}px)`:'none';
+  // hero copy fades as the drone assembles
+  const hero=Math.max(0,1-p/.07);stage.style.setProperty('--wo',hero.toFixed(3));stage.style.setProperty('--blur',((1-hero)*10).toFixed(1));
+  stage.style.setProperty('--dk',Math.max(0,(p-.93)/.07).toFixed(3));
+  cards.forEach((el,j)=>el.classList.toggle('on',ci===j+1&&seg<.6||ci===j&&seg>=.62&&bl>.5));
+  bars.forEach((b,j)=>b.classList.toggle('on',(bl>.5?ci+1:ci)===j+1));
+  // leader labels for the close-ups
+  const L=(focus&&LABELS[focus]&&S.x>.6&&!small())?LABELS[focus]:[];const cardRight=(bl>.5?n:c).off>0;
+  tags.forEach((tg2,i)=>{const it=L[i];if(!it){tg2.d.classList.remove('on');tg2.l.setAttribute('points','');return}
+    const pt={x:0,y:0};project(it[1](),pt);const tx=cardRight?32:W-232,ty=H*.3+i*64;
+    tg2.d.textContent=it[0];tg2.d.style.left=tx+'px';tg2.d.style.top=ty+'px';tg2.d.classList.add('on');
+    const ax=cardRight?tx+200:tx,mx=cardRight?ax+40:ax-40;tg2.l.setAttribute('points',`${ax},${ty} ${mx},${ty} ${pt.x},${pt.y}`)});
+  // diameter callout on the airframe
+  const showDim=ci===1&&seg<.6&&S.e<.1&&!small();dim.style.opacity=showDim?1:0;
+  if(showDim){const a={x:0,y:0},b={x:0,y:0};project(nose.children[1],a);project(tail.children[0],b);const vx=b.x-a.x,vy=b.y-a.y,len=Math.hypot(vx,vy)||1,nx=-vy/len*120,ny=vx/len*120;
+    const A=[a.x+nx,a.y+ny],B=[b.x+nx,b.y+ny];const l=dim.children;l[0].setAttribute('x1',A[0]);l[0].setAttribute('y1',A[1]);l[0].setAttribute('x2',B[0]);l[0].setAttribute('y2',B[1]);
+    l[1].setAttribute('x1',A[0]-nx*.08);l[1].setAttribute('y1',A[1]-ny*.08);l[1].setAttribute('x2',A[0]+nx*.08);l[1].setAttribute('y2',A[1]+ny*.08);
+    l[2].setAttribute('x1',B[0]-nx*.08);l[2].setAttribute('y1',B[1]-ny*.08);l[2].setAttribute('x2',B[0]+nx*.08);l[2].setAttribute('y2',B[1]+ny*.08);
+    const ang=Math.atan2(vy,vx)*180/Math.PI;const fx=(A[0]+B[0])/2,fy=(A[1]+B[1])/2;l[3].setAttribute('transform',`translate(${fx},${fy}) rotate(${ang>90||ang<-90?ang+180:ang}) translate(0,-8)`)}
   if(visible)R.render(scene,cam)}
 frame();
 window.__k1={set:v=>{progress=v;smooth=v}};
