@@ -44,8 +44,8 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
-    "id": "vela-template",
-    "title": "Vela · Residences & architecture site",
+    "id": "oriel-template",
+    "title": "Oriel · Residences & architecture site",
     "kind": "template",
     "price": "[YOUR PRICE]",
     "categories": [
@@ -55,20 +55,20 @@ window.ENTRIES = [
       "3D"
     ],
     "format": "Real-estate landing page · desktop & mobile",
-    "video": "media/vela-template.mp4",
-    "poster": "media/vela-template.jpg",
-    "card": "media/cards/vela-template-hd.mp4",
-    "card_poster": "media/cards/vela-template-hd.jpg",
+    "video": "media/oriel-template.mp4",
+    "poster": "media/oriel-template.jpg",
+    "card": "media/cards/oriel-template-hd.mp4",
+    "card_poster": "media/cards/oriel-template-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-13",
-    "summary": "A quiet, gallery-like site for a residential developer or architecture studio. A real 3D fluted ribbon turns in the hero and tilts toward the pointer; on scroll the monogram gives way to a word-by-word statement, then the whole view settles into a framed window inside a travertine lobby. Then split headlines that slide in, an about block whose photos cross-fade, words that drift apart, a pinned residences sequence with a blurred backdrop and sharp centre card, count-up figures, a partner marquee and a closing image that grows to full screen.",
+    "summary": "A quiet, gallery-like site for a residential developer or architecture studio. A real 3D fluted ribbon ripples and turns in the hero, tilts toward the pointer and unwinds as you scroll; the OR monogram gives way to a word-by-word statement, then the view settles into a dark framed window inside a travertine lobby. A live Lisbon clock and glass chips sit over the hero. Then headlines whose lines rise into place, an about block whose photos wipe in and cross-fade, words that drift apart, a pinned residences sequence with a blurred backdrop, a centre card that tilts with the pointer and a glass progress ring, count-up figures, a partner marquee and a closing image that grows to full screen.",
     "preview_label": "Brand, monogram, copy and every photo are original. Swap the residences and they play in the pinned sequence.",
     "skill": {
       "features": [
-        "Real 3D fluted-ribbon hero that reacts to scroll and pointer",
+        "Real 3D fluted ribbon that ripples, tilts with the pointer and unwinds on scroll",
         "Pinned hero: monogram, word-by-word statement, window-into-lobby reveal",
         "Pinned residences sequence with blurred backdrop, sharp card and glass captions",
-        "Split and spreading headlines driven by scroll",
+        "Rising-line headlines, words that drift apart, a glass View cursor",
         "Count-up figures, partner marquee and full-screen closing image",
         "Inter throughout with a serif monogram, smooth scroll, responsive on desktop and mobile"
       ],
@@ -80,7 +80,7 @@ window.ENTRIES = [
       ],
       "status": "Coming soon"
     },
-    "live": "templates/vela/index.html"
+    "live": "templates/oriel/index.html"
   },
   {
     "id": "noir-template",

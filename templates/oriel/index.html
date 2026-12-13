@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vela · Contemporary residences &amp; architecture</title>
-<meta name="description" content="Vela creates considered residences shaped by architecture, light and material. Homes designed around the way you actually live.">
+<title>Oriel · Contemporary residences &amp; architecture</title>
+<meta name="description" content="Oriel creates considered residences shaped by architecture, light and material. Homes designed around the way you actually live.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .lobby{position:absolute;inset:0;background:url(img/lobby.webp) center/cover;opacity:0;transform:scale(1.25);will-change:transform,opacity}
 .lobby::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#fff 98%)}
 .win{position:absolute;inset:var(--wt,0) var(--wl,0);background:var(--bg);box-shadow:0 0 0 var(--wb,0px) #d7d7d4,0 40px 80px -40px rgba(0,0,0,.5);overflow:hidden}
-#rib{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%) scale(var(--ws,1));display:block}
+#rib{filter:drop-shadow(0 34px 36px rgba(70,45,20,.22));position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%) scale(var(--ws,1));display:block}
 .mono{position:absolute;left:50%;top:50%;width:200px;height:210px;margin:-118px 0 0 -100px;pointer-events:none;transition:opacity .2s}
 .mono svg{width:100%;height:100%}
 .say{position:absolute;left:50%;top:50%;width:min(860px,88vw);transform:translate(-50%,-50%);text-align:center;font:400 34px/40px var(--f);letter-spacing:-.04em;pointer-events:none}
@@ -111,7 +111,19 @@ footer{padding:160px 24px 24px}
 .fsoc{display:flex;justify-content:space-between;align-items:center;margin-top:100px;padding-bottom:18px;border-bottom:1px solid #e5e5e5;font:500 14px var(--f);color:rgba(10,10,10,.7)}.fsoc div{display:flex;gap:20px}.fsoc svg{width:18px;height:18px}
 .fbot{display:flex;justify-content:space-between;padding-top:18px;font:400 13px var(--f);text-transform:uppercase}
 
-@media(max-width:900px){.mnav{display:flex}.nav{padding:0 16px;height:64px}.nav .links{display:none}.nav .mk{opacity:1;transform:none;left:16px}
+/* innovations */
+.chip{position:absolute;top:96px;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:30px;font:400 12px var(--f);letter-spacing:.02em;text-transform:uppercase;color:var(--ink);background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 12px 30px -16px rgba(0,0,0,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.chip.l{left:24px}.chip.r{right:24px}.chip b{font-weight:500}.chip i{width:7px;height:7px;border-radius:50%;background:#d9893b;box-shadow:0 0 0 4px rgba(217,137,59,.18);animation:pl 2s infinite}@keyframes pl{50%{box-shadow:0 0 0 8px rgba(217,137,59,0)}}
+.tw{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:180px;height:2px;background:rgba(0,0,0,.08);border-radius:2px;overflow:hidden}.tw b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--hp,0))}
+.ln{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}.lin .ln>span{transform:none}
+.st{position:relative;border-top:0}.st::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#d8d6d0;transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease)}.st.lin::before{transform:none}
+.cur{--cx:-200px;--cy:-200px;position:fixed;left:0;top:0;z-index:80;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;font:400 12px var(--f);letter-spacing:.04em;text-transform:uppercase;color:#fff;pointer-events:none;transform:translate(var(--cx),var(--cy)) scale(0);transition:transform .45s var(--ease);background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 40px -18px rgba(0,0,0,.5);backdrop-filter:blur(10px) saturate(1.6);-webkit-backdrop-filter:blur(10px) saturate(1.6)}.cur.on{transform:translate(var(--cx),var(--cy)) scale(1)}
+.rcard{transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .5s var(--ease)}
+.rcount{display:flex;align-items:center;gap:10px}.rcount svg{width:18px;height:18px;transform:rotate(-90deg)}.rcount circle{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:50.3;stroke-dashoffset:calc(50.3 * (1 - var(--rp,0)))}.rcount circle:first-child{stroke:rgba(255,255,255,.3);stroke-dashoffset:0}
+.ab-img{clip-path:inset(var(--ac,100%) 0 0 0)}
+.gimg{border-radius:calc(28px * (1 - var(--gp,0)))}
+@media(pointer:coarse){.cur{display:none}}
+@media(max-width:900px){.chip{top:76px}.chip.r{display:none}.tw{bottom:58px;width:120px}.mnav{display:flex}.nav{padding:0 16px;height:64px}.nav .links{display:none}.nav .mk{opacity:1;transform:none;left:16px}
   .burger{display:grid;margin-left:auto;width:44px;height:44px;place-items:center;border-radius:14px}.burger i{width:18px;height:1.5px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
   .mnav{position:fixed;top:70px;left:12px;right:12px;z-index:59;border-radius:18px;padding:8px 18px;display:flex;flex-direction:column;opacity:0;transform:translateY(-8px);pointer-events:none;transition:.4s var(--ease);background:rgba(246,245,242,.8)}
   .mnav.on{opacity:1;transform:none;pointer-events:auto}.mnav a{font:400 22px/1 var(--f);text-transform:uppercase;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.08)}.mnav a:last-child{border:0}
@@ -126,8 +138,9 @@ footer{padding:160px 24px 24px}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <symbol id="mono" viewBox="0 0 200 210"><text x="100" y="172" text-anchor="middle" font-family="'Bodoni Moda',Didot,serif" font-style="italic" font-size="196" fill="currentColor">V</text>
-   <path d="M18 126c30-26 64-20 88 6s58 40 86 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="mono" viewBox="0 0 200 210"><text x="100" y="172" text-anchor="middle" font-family="'Bodoni Moda',Didot,serif" font-style="italic" font-size="200" fill="currentColor">O</text>
+   <text x="101" y="138" text-anchor="middle" font-family="'Bodoni Moda',Didot,serif" font-size="58" letter-spacing="-2" fill="currentColor">R</text>
+   <path d="M16 186c40-14 120-14 170 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
  <symbol id="ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g></symbol>
  <symbol id="x" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h4.5l4 5.6L17 3h3l-6 7.1L21 21h-4.5l-4.4-6.1L7 21H4l6.8-8z"/></symbol>
@@ -135,7 +148,7 @@ footer{padding:160px 24px 24px}
  <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-2-4.6-4.8-4.6-3.3 0-5.2 2.5-5.2 5 0 1 .4 2.1.9 2.7l.1.4-.3 1.3c0 .2-.2.3-.4.2-1.5-.7-2.4-2.8-2.4-4.6 0-3.7 2.7-7.2 7.9-7.2 4.1 0 7.4 3 7.4 6.9 0 4.1-2.6 7.4-6.2 7.4-1.2 0-2.3-.6-2.7-1.4l-.7 2.8c-.3 1-1 2.3-1.5 3.1A10 10 0 1 0 12 2z"/></symbol>
 </defs></svg>
 
-<header class="nav" id="nav"><a class="mk" href="#top" aria-label="Vela home"><svg><use href="#mono"/></svg></a>
+<header class="nav" id="nav"><a class="mk" href="#top" aria-label="Oriel home"><svg><use href="#mono"/></svg></a>
   <nav class="links" aria-label="Main"><a href="#top">Home</a><a href="#res">Residences</a><a href="#about">About</a><a href="#stats">Journal</a><a href="#contact">Contact</a></nav>
   <button class="burger glass" id="burger" aria-label="Open menu" aria-expanded="false"><i></i></button></header>
 <div class="mnav glass" id="mnav"><a href="#top">Home</a><a href="#res">Residences</a><a href="#about">About</a><a href="#stats">Journal</a><a href="#contact">Contact</a></div>
@@ -146,9 +159,9 @@ footer{padding:160px 24px 24px}
     <div class="lobby" id="lobby"></div>
     <div class="win" id="win"><canvas id="rib" aria-label="A slowly turning fluted ribbon"></canvas>
       <div class="mono" id="mono"><svg><use href="#mono"/></svg></div>
-      <p class="say" id="say">Vela creates considered residences shaped by architecture, light and material. Homes designed around the way you actually live.</p>
+      <p class="say" id="say">Oriel creates considered residences shaped by architecture, light and material. Homes designed around the way you actually live.</p>
       <p class="hb l" id="hb1">Residential spaces, thoughtfully considered.</p><p class="hb r" id="hb2">Discover homes designed to feel as beautiful as they live.</p>
-      <span class="cue glass" id="cue"><i></i>Scroll</span>
+      <span class="chip l" id="chip1"><i></i>Lisbon <b id="clk">--:--</b></span><span class="chip r" id="chip2">Private viewings open</span><span class="cue glass" id="cue"><i></i>Scroll to unwind</span><span class="tw" id="tw"><b></b></span>
     </div>
   </div>
 </section>
@@ -171,12 +184,13 @@ footer{padding:160px 24px 24px}
   <div class="rcard" id="rcard"></div>
   <div class="rtx" id="rtx"></div>
   <div class="rdots glass" id="rdots"></div>
-  <span class="rcount glass" id="rcount">01 / 04</span>
+  <span class="rcount glass"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="8"/></svg><span id="rcount">01 / 04</span></span>
 </div></section>
 
 <section class="stats" id="stats"><h2 class="rv">Nothing here happened overnight. Each number is a step forward, shaped by real places, real people and a steady search for better homes.</h2>
   <div class="rows"><div class="st"><span>Since</span><b data-c="2012" data-n="1">0</b></div><div class="st"><span>Residences</span><b data-c="240">0</b></div><div class="st"><span>Communities delivered</span><b data-c="35">0</b></div></div></section>
 
+<div class="cur" id="cur">View</div>
 <section class="partners"><p class="small rv">Residences delivered alongside architects, landscape studios and builders we trust.</p><div class="pq"><div id="pq"></div></div></section>
 
 <section class="yours" id="sp2"><div class="row big" style="display:flex;justify-content:space-between"><span>Your</span><span>New</span><span>Living</span></div>
@@ -185,7 +199,7 @@ footer{padding:160px 24px 24px}
 </main>
 
 <footer><div class="fnav"><svg><use href="#mono"/></svg><nav><a href="#top">Home</a><a href="#res">Residences</a><a href="#about">About</a><a href="#stats">Journal</a><a href="#contact">Contact</a></nav></div>
-  <div class="fsoc"><span>© 2026 VELA</span><div><a href="#top" aria-label="Instagram"><svg><use href="#ig"/></svg></a><a href="#top" aria-label="X"><svg><use href="#x"/></svg></a><a href="#top" aria-label="YouTube"><svg><use href="#yt"/></svg></a><a href="#top" aria-label="Pinterest"><svg><use href="#pin"/></svg></a></div></div>
+  <div class="fsoc"><span>© 2026 ORIEL</span><div><a href="#top" aria-label="Instagram"><svg><use href="#ig"/></svg></a><a href="#top" aria-label="X"><svg><use href="#x"/></svg></a><a href="#top" aria-label="YouTube"><svg><use href="#yt"/></svg></a><a href="#top" aria-label="Pinterest"><svg><use href="#pin"/></svg></a></div></div>
   <div class="fbot"><a href="#top">Terms of use</a><span>Made with Claude Motion</span></div></footer>
 
 <script>
@@ -214,25 +228,35 @@ const spreads=[...document.querySelectorAll('.spread .row,.yours .row')];
 window.__hp=0;
 function frame(){const y=scrollY,vh=innerHeight,vw=innerWidth;nav.classList.toggle('scrolled',y>40);
   /* hero */
-  const p=prog($('hero'));window.__hp=p;
+  const p=prog($('hero'));window.__hp=p;$('tw').style.setProperty('--hp',p);$('chip1').style.opacity=$('chip2').style.opacity=1-cl((p-.05)/.08);
   const mo=1-cl((p-.08)/.1);mono.style.opacity=mo;$('hb1').style.opacity=$('hb2').style.opacity=$('cue').style.opacity=1-cl((p-.03)/.08);
   const sk=cl((p-.18)/.3),sn=Math.round(sk*say.length);say.forEach((s,i)=>s.classList.toggle('on',i<sn));$('say').style.opacity=Math.min(cl((p-.12)/.05),1-cl((p-.55)/.07));
   const wk=ease(cl((p-.6)/.32));const mob=vw<900;
-  win.style.setProperty('--wt',(wk*(mob?28:22))+'vh');win.style.setProperty('--wl',(wk*(mob?8:22))+'vw');win.style.setProperty('--wb',(wk*8)+'px');rib.style.setProperty('--ws',1-wk*.35);
+  win.style.setProperty('--wt',(wk*(mob?28:22))+'vh');win.style.setProperty('--wl',(wk*(mob?8:22))+'vw');win.style.setProperty('--wb',(wk*8)+'px');win.style.background=`rgb(${Math.round(246-221*wk)},${Math.round(245-221*wk)},${Math.round(242-220*wk)})`;window.__wk=wk;rib.style.setProperty('--ws',1-wk*.35);
   lob.style.opacity=cl(wk*1.4);lob.style.transform=`scale(${1.25-.25*wk})`;
   /* split headline drifts in from the sides */
   const sr=$('split').getBoundingClientRect(),sp=cl((vh-sr.top)/(vh*.55));document.querySelectorAll('[data-sx]').forEach(el=>el.style.setProperty('--sx',((1-sp)*120*+el.dataset.sx).toFixed(1)+'px'));
   /* about images cross-fade and drift */
-  const ar=$('abimg').getBoundingClientRect(),ak=cl(1-(ar.top+ar.height)/(vh+ar.height));$('abimg').style.setProperty('--o2',cl((ak-.45)/.2));[...$('abimg').children].forEach(im=>im.style.transform=`translateY(${(ak-.5)*-60}px)`);
+  const ar=$('abimg').getBoundingClientRect(),ak=cl(1-(ar.top+ar.height)/(vh+ar.height));$('abimg').style.setProperty('--ac',(100-100*ease(cl((vh-ar.top)/(vh*.6))))+'%');$('abimg').style.setProperty('--o2',cl((ak-.45)/.2));[...$('abimg').children].forEach(im=>im.style.transform=`translateY(${(ak-.5)*-60}px)`);
   /* spread words travel from the centre to the edges */
   spreads.forEach(row=>{const r=row.getBoundingClientRect(),k=ease(cl((vh*.95-r.top)/(vh*.55)));const sp=[...row.children],mid=row.clientWidth/2;sp.forEach(s=>{const c=s.offsetLeft+s.offsetWidth/2;s.style.transform=`translateX(${((mid-c)*(1-k)).toFixed(1)}px)`})});
   /* residences */
-  const rp=prog($('res')),n=Math.min(RES.length-1,Math.floor(rp*RES.length*.999));if(n!==ri){ri=n;[rbg,rim,rtx,rdot].forEach(L=>L.forEach((e,i)=>e.classList.toggle('on',i===n)));$('rcount').textContent=`0${n+1} / 0${RES.length}`}
+  const rp=prog($('res')),n=Math.min(RES.length-1,Math.floor(rp*RES.length*.999));if(n!==ri){ri=n;[rbg,rim,rtx,rdot].forEach(L=>L.forEach((e,i)=>e.classList.toggle('on',i===n)));$('rcount').textContent=`0${n+1} / 0${RES.length}`}document.querySelector('.rcount').style.setProperty('--rp',(rp*RES.length-n).toFixed(3));
   /* closing image grows to full bleed */
-  const gp=ease(prog($('grow')));const gw=320+(vw-320)*gp,gh=200+(vh-200)*gp;$('gimg').style.setProperty('--gw',gw+'px');$('gimg').style.setProperty('--gh',gh+'px');$('gimg').style.setProperty('--go',cl((gp-.7)/.25));
+  const gp=ease(prog($('grow')));const gw=320+(vw-320)*gp,gh=200+(vh-200)*gp;$('gimg').style.setProperty('--gw',gw+'px');$('gimg').style.setProperty('--gh',gh+'px');$('gimg').style.setProperty('--gp',gp);$('gimg').style.setProperty('--go',cl((gp-.7)/.25));
 }
 addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);frame();
 
+/* rising lines on big headlines */
+document.querySelectorAll('.split .big,.spread .row span,.yours .row span').forEach(el=>{el.innerHTML=`<span class="ln"><span>${el.innerHTML}</span></span>`;el.querySelector('.ln>span').style.transitionDelay=(Math.random()*.25).toFixed(2)+'s'});
+document.querySelectorAll('.split,.spread,.yours,.st').forEach(el=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){el.classList.add('lin');o.disconnect()}},{threshold:.3});o.observe(el)});
+/* live Lisbon clock */
+const ck=()=>{try{$('clk').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}};ck();setInterval(ck,15000);
+/* glass "View" cursor + tilting residence card */
+const cur=$('cur');let cx=0,cy=0;addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;cur.style.setProperty('--cx',cx+'px');cur.style.setProperty('--cy',cy+'px');
+  const hit=e.target.closest&&e.target.closest('#rcard,.ab-img,.gimg');cur.classList.toggle('on',!!hit);cur.textContent=hit&&hit.id==='gimg'?'Visit':'View';
+  const r=$('rstage').getBoundingClientRect();if(r.top<=0&&r.bottom>=innerHeight){$('rcard').style.setProperty('--rx',((cx/innerWidth-.5)*16).toFixed(2)+'deg');$('rcard').style.setProperty('--ry',((.5-cy/innerHeight)*12).toFixed(2)+'deg')}},{passive:true});
+addEventListener('scroll',()=>{const el=document.elementFromPoint(cx,cy);cur.classList.toggle('on',!!(el&&el.closest&&el.closest('#rcard,.ab-img,.gimg')))},{passive:true});
 /* counters */
 document.querySelectorAll('[data-c]').forEach(el=>once(el,()=>{const to=+el.dataset.c,from=el.dataset.n?to-60:0,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1800),e=1-Math.pow(1-k,4);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}));
 
@@ -252,25 +276,29 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 import * as THREE from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const cv=document.getElementById('rib');let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){cv.style.background='radial-gradient(40% 60% at 50% 50%,#e9e8e4,#F6F5F2)';throw e}
 r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
-const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.add(new THREE.HemisphereLight(0xffffff,0xb9b4aa,.35));
-const cam=new THREE.PerspectiveCamera(28,1,.1,100);cam.position.set(0,0,13);
-const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-4,6,6);sc.add(key);const rimL=new THREE.DirectionalLight(0xfff4e8,.9);rimL.position.set(5,-2,-4);sc.add(rimL);
-const N=520,TURNS=3.1,H=10.5,BAND=1.7;
-const geo=new THREE.BoxGeometry(.055,BAND,.018);
-const mat=new THREE.MeshStandardMaterial({color:0xf3f2ee,roughness:.5,metalness:.02,envMapIntensity:.55});
+const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.add(new THREE.HemisphereLight(0xffffff,0x8f877a,.25));
+const cam=new THREE.PerspectiveCamera(28,1,.1,100);cam.position.set(0,0,11.2);
+const key=new THREE.DirectionalLight(0xfff3e4,3.2);key.position.set(-7,3,3.5);key.castShadow=false;sc.add(key);const rimL=new THREE.DirectionalLight(0xfff4e8,.9);rimL.position.set(5,-2,-4);sc.add(rimL);const warm=new THREE.PointLight(0xe08a3c,26,9,1.6);warm.position.set(2.2,-1.2,2.4);sc.add(warm);
+const N=560,TURNS=3.1,H=10.5,BAND=1.9;
+const geo=new THREE.BoxGeometry(.052,BAND,.03);
+const mat=new THREE.MeshStandardMaterial({color:0xe6d8c3,roughness:.38,metalness:.05,envMapIntensity:.28});
 const mesh=new THREE.InstancedMesh(geo,mat,N);const grp=new THREE.Group();grp.add(mesh);sc.add(grp);
 const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(1,1,1);
-for(let i=0;i<N;i++){const u=i/(N-1),th=u*TURNS*Math.PI*2,R=1.35+.38*Math.sin(u*Math.PI*2.2+.6);
+/* the ribbon is rebuilt every frame: a wave travels along it and scroll unwinds the twist */
+function build(t,hp){const turns=TURNS*(1-.42*hp),wave=t*1.3;
+ for(let i=0;i<N;i++){const u=i/(N-1),th=u*turns*Math.PI*2,R=1.35+.42*Math.sin(u*Math.PI*2.2+.6+wave*.35)+.12*Math.sin(u*14-wave);
   p.set(Math.cos(th)*R,(u-.5)*H,Math.sin(th)*R);
-  e.set(Math.sin(u*Math.PI*4)*.18, -th+Math.PI/2+.42, .32+.12*Math.cos(u*Math.PI*3),'YXZ');q.setFromEuler(e);
-  s.set(1,1-.25*Math.abs(Math.sin(u*Math.PI*3)),1);m.compose(p,q,s);mesh.setMatrixAt(i,m)}
-mesh.instanceMatrix.needsUpdate=true;
+  const fl=.5*Math.sin(u*Math.PI*6-wave*1.6);
+  e.set(Math.sin(u*Math.PI*4+wave*.4)*.22, -th+Math.PI/2+.42+fl*.35, .32+.16*Math.cos(u*Math.PI*3-wave*.5),'YXZ');q.setFromEuler(e);
+  s.set(1,1-.28*Math.abs(Math.sin(u*Math.PI*3+wave*.3)),1);m.compose(p,q,s);mesh.setMatrixAt(i,m)}
+ mesh.instanceMatrix.needsUpdate=true}
+build(0,0);
 let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',ev=>{tx=ev.clientX/innerWidth-.5;ty=ev.clientY/innerHeight-.5},{passive:true});
 const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?38:28;cam.updateProjectionMatrix()};addEventListener('resize',fit);fit();
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0,last=performance.now(),vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
 (function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;if(!vis)return;t+=dt;
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;const hp=window.__hp||0;
-  grp.rotation.y=(RM?0:t*.12)+hp*4.2;grp.rotation.x=my*.12;grp.rotation.z=-mx*.08+.08;grp.position.y=-hp*.5;
+  if(!RM)build(t,hp);grp.rotation.y=(RM?0:t*.32)+hp*5.2+mx*.6;grp.rotation.x=my*.12;grp.rotation.z=-mx*.08+.08;grp.position.y=-hp*.5;
   r.render(sc,cam)})(last);
 window.__rib={step(d){t+=d}};
 </script>
