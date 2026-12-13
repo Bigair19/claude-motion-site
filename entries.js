@@ -44,6 +44,48 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "kairos-template",
+    "title": "KAIRΩS · AI infrastructure SaaS site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Interactive"
+    ],
+    "format": "SaaS landing page · desktop & mobile",
+    "video": "media/kairos-template.mp4",
+    "poster": "media/kairos-template.jpg",
+    "card": "media/cards/kairos-template-hd.mp4",
+    "card_poster": "media/cards/kairos-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A classical-meets-signal landing page for an AI infrastructure product. Every image, from marble statues to team portraits, is drawn live as electric blue halftone pixels that part around your cursor and sweep in as you scroll. Logos, a quote that lights up word by word, a blue autonomy section, architecture cards, a scroll-tracked sequence, team, FAQ and a big serif footer.",
+    "preview_label": "Brand, copy, marble statues and portraits are original. Drop in your own images and the halftone engine redraws them.",
+    "skill": {
+      "features": [
+        "Live halftone engine: any image becomes blue pixels that react to the cursor",
+        "Marble statue hero with sweep-in reveal",
+        "Quote that lights up word by word, autonomy list that reveals on scroll",
+        "Scroll-tracked sequence with a progress rail",
+        "Team portraits rendered as white dots on blue",
+        "Instrument Serif and Geist Mono, rolling-label buttons",
+        "Hide-on-scroll nav, full-screen mobile menu, smooth scrolling",
+        "Desktop and mobile"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your product, copy and images",
+        "Claude re-renders everything in your color",
+        "Host it on Netlify, Vercel or your store"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/kairos/index.html"
+  },
+  {
     "id": "vello-template",
     "title": "Vello · AI video editor SaaS site",
     "kind": "template",
