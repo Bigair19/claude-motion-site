@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "salvia-template",
+    "title": "Salvia · Tasting-menu restaurant site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Restaurant",
+      "Fine dining",
+      "Interactive"
+    ],
+    "format": "Restaurant landing page · desktop & mobile",
+    "video": "media/salvia-template.mp4",
+    "poster": "media/salvia-template.jpg",
+    "card": "media/cards/salvia-template-hd.mp4",
+    "card_poster": "media/cards/salvia-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A dark, candlelit site for a fine-dining tasting-menu restaurant. The hero is a walnut lazy susan on a linen tablecloth carrying all eight courses: drag it to turn the table, and the course name, description and course counter change as each plate comes round, with steam rising from the plate in front of you. The headline sharpens word by word as you scroll, the menu list shows each plate floating under the cursor, and a wine-pairing toggle updates the price everywhere at once. The room is seen through a fogged window you wipe clean with your cursor, with drips running down the glass before it slowly mists over again. There is a private-dining cellar, a walnut gift card that tilts and changes as you pick an amount, a live booking panel and a footer where the table comes back round.",
+    "preview_label": "Brand, menu, copy and every photo are original, with true transparent cut-out plates.",
+    "skill": {
+      "features": [
+        "Draggable walnut turntable hero with eight plates and live course details",
+        "Plate shadows stay fixed to the light as the table turns",
+        "Scroll-sharpening headline with inline photo pills",
+        "Menu list with a cursor-following plate and a wine-pairing price toggle",
+        "Fogged window you wipe clean, with running drips and re-fogging glass",
+        "Tilting gift card, live booking panel, Instrument Serif and Geist, responsive"
+      ],
+      "steps": [
+        "Swap the name, logo and copy",
+        "Replace the plate cut-outs and photos",
+        "Edit courses, pairings, prices and hours",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/salvia/index.html"
+  },
+  {
     "id": "stacklab-template",
     "title": "Stacklab · Build-your-own burger site",
     "kind": "template",
