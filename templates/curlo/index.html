@@ -185,7 +185,7 @@ footer{background:var(--ink);color:#fff;padding:56px var(--pad) 32px;overflow:hi
 
 <section class="kind" id="kind"><div class="wrap">
   <div class="l"><h2 class="rv">Kind words, said loudly.</h2><p class="rv">Every client gets a colour, a card and the last word. Flick one off the pile to read the next.</p></div>
-  <div><div class="pile" id="pile"></div><div class="ctl"><button id="pv" aria-label="Previous"><svg><use href="#left"/></svg></button><span id="cnt">01 / 05</span><button id="nx" aria-label="Next"><svg><use href="#right"/></svg></button></div></div>
+  <div><div class="pile" id="pile"></div><div class="ctl"><button id="pv" aria-label="Previous"><svg><use href="#left"/></svg></button><span id="cnt">01 / 04</span><button id="nx" aria-label="Next"><svg><use href="#right"/></svg></button></div></div>
 </div></section>
 </main>
 
@@ -204,7 +204,7 @@ const mn=$('mnav');$('burger').onclick=()=>{const v=!mn.classList.contains('on')
 
 /* ---------- hero ribbon: tiles flow along a figure-eight, twist, and pass in front of / behind the wordmark */
 (function(){
-  const cv=$('rib'),ctx=cv.getContext('2d');const N=12,TILES=24;const imgs=[];let ready=0;
+  const cv=$('rib'),ctx=cv.getContext('2d');const N=8,TILES=16;const imgs=[];let ready=0;
   for(let i=0;i<N;i++){const im=new Image();im.src=`img/r${i}.webp`;im.onload=()=>ready++;imgs.push(im)}
   let W=0,H=0,dpr=1,off=0,vel=0,dragX=null,lastX=0,mx=0,my=0,t0=performance.now(),last=t0;
   const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr|0;cv.height=H*dpr|0};addEventListener('resize',fit);fit();
@@ -215,19 +215,19 @@ const mn=$('mnav');$('burger').onclick=()=>{const v=!mn.classList.contains('on')
   function draw(now){requestAnimationFrame(draw);const dt=Math.min(.05,(now-last)/1000);last=now;if(!seen(cv)&&now-t0>500)return;
     vel*=Math.pow(.04,dt);if(dragX===null)off+=(RM?0:.055)*dt+vel*dt*30;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    const mob=W<700;YF=mob?1.7:1.36;const A=Math.min(W*(mob?.5:.42),H*.38/(.354*YF)),B=A*.32,ribW=Math.min(175,A*(mob?.3:.27)),cx=W/2+mx*14,cy=H/2+my*10,F=A*3.2;
+    const mob=W<700;YF=mob?1.7:1.36;const A=Math.min(W*(mob?.42:.42),H*.335/(.354*YF)),B=A*.32,ribW=Math.min(250,A*(mob?.4:.37)),cx=W/2+mx*14,cy=H/2+my*10,F=A*3.2;
         const items=[];
     for(let k=0;k<TILES;k++){const u=((k/TILES+off)%1+1)%1,t=u*Math.PI*2-Math.PI/2;
       const p=P(t,A,B),q=P(t+.003,A,B);let tx=q[0]-p[0],ty=q[1]-p[1];const tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;
       const tw=Math.cos(t*.5-.35+mx*.4);                       // one half-twist: the ribbon turns edge-on once per loop
       const nxt=P(t+Math.PI*2/TILES,A,B),seg=Math.hypot(nxt[0]-p[0],nxt[1]-p[1]);
-      const sc=F/(F-p[2]);items.push({z:p[2],x:cx+p[0]*sc,y:cy+p[1]*sc,tx,ty,tw,sc,seg,i:k%N})}
+      const sc=F/(F-p[2]);items.push({z:p[2],x:cx+p[0]*sc,y:cy+p[1]*sc,tx,ty,tw,sc,seg,i:(k+(k>=TILES/2?3:0))%N})}
     items.sort((a,b)=>a.z-b.z);
     const word=()=>{ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';
       const fs=Math.min(W*(mob?.27:.215),H*.46);ctx.font=`700 ${fs}px "Bricolage Grotesque",sans-serif`;try{ctx.letterSpacing=`${-fs*.045}px`}catch(e){}ctx.fillText('curlo',cx,cy+fs*.02);ctx.restore()};
     let drawn=false;
     for(const it of items){if(!drawn&&it.z>-B*.15){word();drawn=true}
-      const im=imgs[it.i];const len=it.seg*it.sc*.9,wid=ribW*it.sc*Math.abs(it.tw);if(wid<2)continue;
+      const im=imgs[it.i];const len=it.seg*it.sc*.88,wid=ribW*it.sc*Math.abs(it.tw);if(wid<2)continue;
       // pick whichever ribbon axis is closest to screen-vertical as the photo's "down", so people always stand upright
       const tx=it.tx,ty=it.ty,nx=-ty,ny=tx;let dx,dy,dl,rl;
       if(Math.abs(ty)>Math.abs(ny)){const g=Math.sign(ty)||1;dx=tx*g;dy=ty*g;dl=len;rl=wid}else{const g=Math.sign(ny)||1;dx=nx*g;dy=ny*g;dl=wid;rl=len}
@@ -248,10 +248,10 @@ const mn=$('mnav');$('burger').onclick=()=>{const v=!mn.classList.contains('on')
     ps.forEach((p,i)=>p.classList.toggle('on',k>.08+i*.18||RM))};addEventListener('scroll',upd,{passive:true});upd()})();
 
 /* ---------- work stack */
-const WK=[['w0','2024','Night Bloom','A beauty campaign shot after midnight and made for vertical screens.','Beauty','var(--lime)','#CFF35E','#111'],
- ['w1','2025','Casa Rubra','Packaging and still life for a ceramics house that only works in red.','Ceramics','var(--pink)','#F4B9C4','#111'],
- ['w2','2025','Dust Riders','A desert film and launch kit for an all-women motorbike club.','Motorsport','var(--o)','#FF4D1A','#111'],
- ['w3','2026','Azul Skin','A rebrand that turned a quiet skincare label into a cobalt icon.','Skincare','var(--blue)','#2140E8','#fff']];
+const WK=[['w0','2024','Ember Roast','Packaging and a café identity for a roastery that opens before sunrise.','Coffee','var(--lime)','#CFF35E','#111'],
+ ['w1','2025','Sugar Hall','A shop, box and sticker system for a doughnut bakery with a queue round the block.','Bakery','var(--pink)','#F4B9C4','#111'],
+ ['w2','2025','Volt Ride','A launch film and app look for a city e-scooter fleet.','Mobility','var(--o)','#FF4D1A','#111'],
+ ['w3','2026','Hush Audio','A rebrand that gave a quiet headphone maker a loud cobalt voice.','Audio','var(--blue)','#2140E8','#fff']];
 $('stack').innerHTML=WK.map((w,i)=>`<article class="wk" style="background:${w[5]};color:${w[7]};--r:${i%2?1:-1.5}deg"><div class="im"><img src="img/${w[0]}.webp" alt="${w[2]} project" loading="lazy"><span class="yr" style="color:#111">${w[1]}</span></div>
   <div class="tx"><span class="no">0${i+1}</span><span class="th"><img src="img/${w[0]}t.webp" alt="" loading="lazy"></span><h2>${w[2]}</h2><p>${w[3]}</p><div class="ft"><span class="tag" style="color:${w[6]};background:${w[7]==='#fff'?'#fff':'#111'};${w[7]==='#fff'?'color:'+w[6]:''}">${w[4]}</span><a class="circ" href="#work" aria-label="Open ${w[2]}" style="${w[7]==='#fff'?'background:#fff;color:#111':''}"><svg><use href="#arr"/></svg></a></div></div></article>`).join('');
 (function(){const cards=[...document.querySelectorAll('.wk')];const mob=()=>innerWidth<=860;
@@ -270,13 +270,12 @@ const svs=[...document.querySelectorAll('.sv')];const setSv=i=>svs.forEach((s,k)
 svs.forEach((s,i)=>{s.addEventListener('click',()=>setSv(i));s.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches&&innerWidth>860)setSv(i)})});
 
 /* ---------- testimonial pile: drag or flick the top card off */
-const QS=[['They turned a sleepy swimwear label into the brand everyone screenshots. Sales doubled before summer even started.','Ana Ribeiro','Brand Director, Maré Swim','r1','#FFE07A','var(--blue)'],
- ['Our launch film did in a week what our old agency did in a year. People still quote it back to us.','Jonah Price','Founder, Lark Audio','r5','#2140E8','#FFE07A'],
- ['They listened, then bent every idea just enough. The new identity feels like us, only braver.','Mei Tanaka','CMO, Tsuki Tea','r2','#CFF35E','#F4B9C4'],
- ['Fast, funny and dead serious about craft. Our website finally looks as good as our product.','Kofi Mensah','CEO, Grain & Co','r7','#F4B9C4','#CFF35E'],
- ['The campaign ran in four cities and the posters kept getting stolen. Best problem we ever had.','Lena Fischer','Head of Marketing, Velo Club','r9','#FF4D1A','#FFE07A']];
-(function(){const pile=$('pile');const ROT=[0,7,-6,4,-9];let order=QS.map((_,i)=>i);
-  pile.innerHTML=QS.map((q,i)=>`<div class="qc" data-i="${i}" style="background:${q[4]};color:${q[4]==='#2140E8'||q[4]==='#FF4D1A'?(q[4]==='#2140E8'?'#fff':'#111'):'#111'}"><div class="ph" style="background:${q[5]}"><img src="img/${q[3]}.webp" alt="${q[1]}"></div><div class="q"><i>"</i><p>${q[0]}</p><b>${q[1]}<small style="display:block;font-weight:400">${q[2]}</small></b></div></div>`).join('');
+const QS=[['They turned our little roastery into the brand everyone photographs. Bag sales doubled before winter even started.','Ana Ribeiro','Founder, Ember Roast','q0','#FFE07A','var(--blue)'],
+ ['Our launch film did in a week what our old agency did in a year. People still quote it back to us.','Jonah Price','CMO, Volt Ride','q1','#2140E8','#FFE07A'],
+ ['They listened, then bent every idea just enough. The new identity feels like us, only braver.','Mei Tanaka','Owner, Sugar Hall','q2','#CFF35E','#F4B9C4'],
+ ['Fast, funny and dead serious about craft. Our website finally looks as good as our product.','Kofi Mensah','CEO, Hush Audio','q3','#F4B9C4','#CFF35E']];
+(function(){const pile=$('pile');const ROT=[0,7,-6,4];let order=QS.map((_,i)=>i);
+  pile.innerHTML=QS.map((q,i)=>`<div class="qc" data-i="${i}" style="background:${q[4]};color:${q[4]==='#2140E8'?'#fff':'#111'}"><div class="ph" style="background:${q[5]}"><img src="img/${q[3]}.webp" alt="${q[1]}"></div><div class="q"><i>"</i><p>${q[0]}</p><b>${q[1]}<small style="display:block;font-weight:400">${q[2]}</small></b></div></div>`).join('');
   const cards=[...pile.children];
   const lay=()=>{order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=QS.length-pos;c.style.transform=`translate(${pos*6}px,${pos*4}px) rotate(${ROT[pos]}deg) scale(${1-pos*.03})`});
     $('cnt').textContent=String(order[0]+1).padStart(2,'0')+' / '+String(QS.length).padStart(2,'0')};
