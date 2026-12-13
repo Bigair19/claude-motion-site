@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "torque-template",
+    "title": "Torque · Trucking & freight site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Logistics",
+      "Trucking",
+      "Interactive"
+    ],
+    "format": "Trucking landing page · desktop & mobile",
+    "video": "media/torque-template.mp4",
+    "poster": "media/torque-template.jpg",
+    "card": "media/cards/torque-template-hd.mp4",
+    "card_poster": "media/cards/torque-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A bold trucking and freight site where one truck stays with you the whole way down the page. It rolls in on load and parks under a giant BUILT TO HAUL title, solid behind and outlined in front. Scrolling is the accelerator: the wheels turn, the road lines run, wind streaks appear, a speedometer reads your speed and the menu pill keeps an odometer. In the night section the headlights and marker lamps switch on around four feature cards. Solid sections drive over the truck, frosted process cards glide past it and lean toward your pointer, and at the very end it drives off the screen.",
+    "preview_label": "Brand, copy, truck livery and every photo are original. Swap the truck photo and set the four wheel positions to make it drive.",
+    "skill": {
+      "features": [
+        "Pinned truck that drives with your scroll: turning wheels, moving road, wind streaks",
+        "Live speedometer in the hero and an odometer in the menu pill",
+        "Headlights and marker lamps switch on in the dark section",
+        "Expanding pill menu, word-by-word paragraph, count-ups",
+        "Industry rows that slide a photo in on hover, frosted process cards that tilt",
+        "Anton, Manrope, IBM Plex Sans and Figtree, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, livery wordmark and copy",
+        "Replace the truck cutout and photos",
+        "Change the figures, industries and FAQ",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/torque/index.html"
+  },
+  {
     "id": "joist-template",
     "title": "JOIST · Design + build studio site",
     "kind": "template",
