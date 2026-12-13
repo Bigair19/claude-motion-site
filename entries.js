@@ -61,7 +61,7 @@ window.ENTRIES = [
     "card_poster": "media/cards/oriel-template-v2-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-13",
-    "summary": "A quiet, gallery-like site for a residential developer or architecture studio. A real 3D fluted ribbon ripples and turns in the hero, tilts toward the pointer and unwinds as you scroll; the OR monogram gives way to a word-by-word statement, then the camera pulls back and the hero becomes a screen on the wall of a sunlit travertine lobby. A live Lisbon clock and glass chips sit over the hero. Then headlines whose lines rise into place, an about block whose photos wipe in and cross-fade, words that drift apart, a pinned residences sequence with a blurred backdrop, a centre card that tilts with the pointer and a glass progress ring, count-up figures, a partner marquee and a closing image that grows to full screen.",
+    "summary": "A quiet, gallery-like site for a residential developer or architecture studio. A real 3D fluted ribbon ripples and turns in the hero, tilts toward the pointer and unwinds as you scroll; the OR monogram gives way to a word-by-word statement, then the camera pulls back and the hero becomes a screen on the wall of a sunlit travertine lobby. A live Lisbon clock and glass chips sit over the hero. Then headlines whose lines rise into place, an about block whose photos wipe in and cross-fade, words that drift apart, a pinned residences sequence with a blurred backdrop, a centre card that tilts with the pointer and a glass progress ring, count-up figures, a partner marquee and a closing image that grows to full screen. Every residence opens its own property page with a photo gallery, description, details and features.",
     "preview_label": "Brand, monogram, copy and every photo are original. Swap the residences and they play in the pinned sequence.",
     "skill": {
       "features": [
@@ -69,6 +69,7 @@ window.ENTRIES = [
         "Pinned hero: monogram, word-by-word statement, window-into-lobby reveal",
         "Pinned residences sequence with blurred backdrop, sharp card and glass captions",
         "Rising-line headlines, words that drift apart, a glass View cursor",
+        "Full property pages: hero, description, details table, gallery with enlarge view, features and next-residence link",
         "Count-up figures, partner marquee and full-screen closing image",
         "Inter throughout with a serif monogram, smooth scroll, responsive on desktop and mobile"
       ],
