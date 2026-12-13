@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "kazoo-template",
+    "title": "Kazoo · Multi-page creative studio site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Multi-page",
+      "Interactive"
+    ],
+    "format": "8-page creative studio website · desktop & mobile",
+    "video": "media/kazoo-template.mp4",
+    "poster": "media/kazoo-template.jpg",
+    "card": "media/cards/kazoo-template-hd.mp4",
+    "card_poster": "media/cards/kazoo-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A clean, playful website for a creative studio. A giant wordmark bounces in letter by letter and its two o’s watch the visitor’s cursor, above a drifting row of arched artworks that speeds up when you scroll. The intro lights up word by word, latest projects sit in a big two-column grid, pastel service cards scatter their pixel icons on hover, and a living red-and-pink liquid pattern plays where a showreel would go. Numbers count up, testimonial cards stack and shrink as you scroll, and the FAQ, studio notes and a newsletter footer with a huge rising wordmark close the page. Behind it sit real pages: works with category filters and a grid or list view, a case study for every project, about with values and team, a journal with full articles, a contact page with service and budget chips, and a 404.",
+    "preview_label": "Brand, projects, people, copy and every image are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "8 pages driven by one editable data file",
+        "Wordmark that bounces in and watches the cursor",
+        "Arched artwork carousel that reacts to scroll",
+        "Pixel-icon service cards and a generative liquid showreel",
+        "Stacking testimonials, count-up stats, FAQ and blur-in headings",
+        "Works filters with grid/list views, case studies, journal and contact, Inter and Chivo Mono, responsive"
+      ],
+      "steps": [
+        "Swap the name, wordmark and contact details",
+        "Edit projects, services, testimonials and articles in data.js",
+        "Replace the images",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/kazoo/index.html"
+  },
+  {
     "id": "casaro-template",
     "title": "Casaro · Multi-page real estate agency site",
     "kind": "template",

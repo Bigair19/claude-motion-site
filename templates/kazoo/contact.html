@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Kazoo®</title>
+<meta name="description" content="Start a project with Kazoo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Chivo+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cg{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;padding-bottom:120px}
+.cg .side p{color:var(--mu);margin:16px 0 30px;max-width:320px}
+.cg .side .mail{font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;display:block;margin-bottom:30px}
+.cg .side .mono{display:block;margin-bottom:8px;color:var(--mu)}
+.form{background:var(--mist);border-radius:24px;padding:30px}
+.form label.t{display:block;font:400 11px var(--m);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.chips button{height:38px;padding:0 16px;border-radius:99px;background:#fff;font-size:13px;transition:background .3s,color .3s,transform .3s var(--e)}
+.chips button.on{background:var(--ink);color:#fff}
+.chips button:active{transform:scale(.96)}
+.form input,.form textarea{width:100%;border:0;border-bottom:1px solid #cfd3dd;background:none;padding:12px 0;outline:none;font-size:15px;margin-bottom:16px}
+.form input:focus,.form textarea:focus{border-color:var(--ink)}
+.form textarea{min-height:90px;resize:vertical}
+.form .btn{width:100%;margin-top:10px}
+.sum{margin-top:14px;font-size:13px;color:var(--mu);text-align:center;min-height:18px}
+@media(max-width:1000px){.cg{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="contact">
+<main>
+<section class="phead col"><span class="mono">( Contact )</span><h1 class="bw" style="margin-top:14px">Let’s make<br>some noise.</h1></section>
+<section class="col"><div class="cg"><div class="side rv"><p>Tell us a little about your project and we will reply within two working days.</p><span class="mono">( Email )</span><a class="mail" href="mailto:hello@kazoo.example">hello@kazoo.example</a><span class="mono">( Studio )</span><p style="margin-top:0;color:var(--ink)">Witte de Withstraat 12<br>3012 BP Rotterdam</p><span class="mono">( Local time )</span><p id="lt" style="margin-top:0;color:var(--ink)"></p></div>
+<form class="form rv d1" data-thanks data-done="SENT — WE’LL BE IN TOUCH"><label class="t">I’m interested in</label><div class="chips" data-multi id="svc"><button type="button">Branding</button><button type="button">Website</button><button type="button">SEO</button><button type="button">Social media</button><button type="button">Something else</button></div>
+<label class="t">Budget</label><div class="chips" id="bud"><button type="button">Under €10k</button><button type="button" class="on">€10–25k</button><button type="button">€25–50k</button><button type="button">€50k+</button></div>
+<input required placeholder="Your name" aria-label="Your name" autocomplete="name"><input required type="email" placeholder="Email" aria-label="Email" autocomplete="email"><textarea placeholder="Tell us about the project" aria-label="Project details"></textarea><button class="btn">Send enquiry</button><div class="sum" id="sum"></div></form></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=KZ,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#svc').onclick=e=>{const b=e.target.closest('button');if(b){b.classList.toggle('on');sum()}};$('#bud').onclick=e=>{const b=e.target.closest('button');if(b){$$('#bud button').forEach(x=>x.classList.toggle('on',x===b));sum()}};
+function sum(){const s=$$('#svc .on').map(b=>b.textContent.toLowerCase());$('#sum').textContent=s.length?`${s.join(', ').replace(/, ([^,]*)$/,' and $1')} · ${$('#bud .on').textContent}`:''}
+const ck=()=>{const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Amsterdam'})),h=t.getHours(),d=t.getDay();$('#lt').textContent=`${String(h).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} in Rotterdam · ${d>0&&d<6&&h>=9&&h<18?'studio is open':'studio is closed'}`};ck();setInterval(ck,30000);
+KREVEAL();})();
+</script>
+</body>
+</html>

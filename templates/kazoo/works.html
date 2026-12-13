@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Works · Kazoo®</title>
+<meta name="description" content="Selected branding, digital and campaign work from Kazoo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Chivo+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.fil button{height:34px;padding:0 14px;border-radius:99px;background:var(--mist);font:400 11px var(--m);letter-spacing:.06em;text-transform:uppercase;transition:background .3s,color .3s}
+.fil button.on{background:var(--ink);color:#fff}
+.fil button sup{margin-left:4px;opacity:.6}
+.pc.hid{display:none}
+.vt{display:flex;gap:6px;margin-left:auto}
+.vt button{width:34px;height:34px;border-radius:9px;background:var(--mist);display:grid;place-items:center}.vt button.on{background:var(--ink);color:#fff}
+.lv .pgrid{grid-template-columns:1fr}
+.lv .pc{display:grid;grid-template-columns:1fr 180px;align-items:center;border-bottom:1px solid var(--ln);padding:14px 0}
+.lv .pc .im{order:2;aspect-ratio:1.4;border-radius:12px}
+.lv .pc .cap{font-size:clamp(28px,4vw,56px);font-family:var(--f);font-weight:500;letter-spacing:-.03em;text-transform:none;padding:0;display:flex;gap:30px;justify-content:flex-start;align-items:baseline}
+.lv .pc .cap span+span{font:400 11px var(--m);color:var(--mu)}
+.lv .pc .tag{display:none}
+</style>
+</head>
+<body data-page="works">
+<main>
+<section class="phead col"><span class="mono">( Works )</span><h1 class="bw" style="margin-top:14px">Selected<br>projects.</h1><p>Brands, websites and campaigns we have made with people we like.</p></section>
+<section class="col" style="padding-bottom:120px" id="wrap"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:30px"><div class="fil" id="fil" style="margin:0"></div><div class="vt"><button class="on" data-v="g" aria-label="Grid view"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="6" height="6"/><rect x="8" width="6" height="6"/><rect y="8" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/></svg></button><button data-v="l" aria-label="List view"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="2"/><rect y="6" width="14" height="2"/><rect y="12" width="14" height="2"/></svg></button></div></div><div class="pgrid" id="pgrid"></div></section>
+<section class="cta"><span class="mono">( Have a project in mind? )</span><h2 class="bw" style="margin-top:16px">Let’s make some noise.</h2><p>We’d love to hear from you, whether you have a brief ready or just a hunch.</p><a href="contact.html" class="btn">Let’s talk</a></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=KZ,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cats=['All',...new Set(D.projects.map(p=>p.cat))];
+$('#fil').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}<sup>${c==='All'?D.projects.length:D.projects.filter(p=>p.cat===c).length}</sup></button>`).join('');
+$('#pgrid').innerHTML=D.projects.map((p,i)=>KCARD(p,i)).join('');
+$('#fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#fil button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.c;$$('#pgrid .pc').forEach((el,i)=>{const show=c==='All'||D.projects[i].cat===c;el.classList.toggle('hid',!show);if(show)el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*50,easing:'cubic-bezier(.22,1,.36,1)'})})};
+$$('.vt button').forEach(b=>b.onclick=()=>{$$('.vt button').forEach(x=>x.classList.toggle('on',x===b));$('#wrap').classList.toggle('lv',b.dataset.v==='l')});
+KREVEAL();})();
+</script>
+</body>
+</html>

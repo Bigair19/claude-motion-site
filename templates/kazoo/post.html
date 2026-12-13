@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article · Kazoo®</title>
+<meta name="description" content="From the Kazoo journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Chivo+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ph{padding:150px 0 40px;text-align:center}
+.ph h1{font:500 clamp(38px,4.6vw,68px)/1.02 var(--f);letter-spacing:-.04em;max-width:960px;margin:16px auto 0}
+.cover{border-radius:24px;overflow:hidden;aspect-ratio:2.2;margin:20px var(--pad) 60px}.cover img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.art{max-width:680px;margin:0 auto;padding:0 var(--pad) 100px}
+.art p{font-size:18px;line-height:1.7;color:#30333a;margin-bottom:22px;font-weight:400}
+.art h2{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:40px 0 14px}
+.art blockquote{margin:40px 0;padding:28px;border-radius:20px;background:#E3DCF5;font:500 26px/1.2 var(--f);letter-spacing:-.02em}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);z-index:85}
+@media(max-width:640px){.cover{aspect-ratio:1.3}.art p{font-size:16.5px}}
+</style>
+</head>
+<body data-page="journal">
+<main>
+<div class="prog" id="prog"></div>
+<section class="ph"><span class="mono" id="pd"></span><h1 id="pt" class="bw"></h1></section>
+<div class="cover rv"><img id="pimg" alt=""></div><article class="art" id="art"></article>
+<section class="sec col" style="padding-top:0"><div class="shd"><h2 class="h2 bw">Keep reading.</h2><a href="journal.html" class="lnk">All notes <i>+</i></a></div><div class="bgrid" id="more" style="grid-template-columns:1fr 1fr"></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script>(()=>{const id=new URLSearchParams(location.search).get('p'),p=KZ.posts.find(x=>x.id===id)||KZ.posts[0];window.KPo=p;document.title=p.title+' · Kazoo';document.getElementById('pt').textContent=p.title;})();</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=KZ,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const p=KPo;$('#pd').textContent=`( ${p.date} · ${p.read} read )`;$('#pimg').src=p.img;
+$('#art').innerHTML=p.body.map(([t,x])=>t==='h'?`<h2 class="rv">${x}</h2>`:t==='q'?`<blockquote class="rv">“${x}”</blockquote>`:`<p class="rv">${x}</p>`).join('');
+$('#more').innerHTML=D.posts.filter(x=>x!==p).map((q,i)=>KPOST(q,i)).join('');
+KTICK(()=>{const a=$('#art').getBoundingClientRect();$('#prog').style.transform=`scaleX(${Math.max(0,Math.min(1,(innerHeight*.5-a.top)/a.height))})`;const c=$('.cover').getBoundingClientRect();if(c.bottom>0&&c.top<innerHeight)$('#pimg').style.transform=`translateY(${(-(1-(c.top+c.height)/(innerHeight+c.height))*13).toFixed(2)}%)`});
+KREVEAL();})();
+</script>
+</body>
+</html>

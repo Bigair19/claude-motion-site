@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal · Kazoo®</title>
+<meta name="description" content="Notes from the studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Chivo+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.feat{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;margin-bottom:50px}
+.feat .im{border-radius:22px;overflow:hidden;aspect-ratio:1.45}.feat img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--e)}.feat:hover img{transform:scale(1.04)}
+.feat h2{font:500 clamp(30px,3vw,44px)/1.05 var(--f);letter-spacing:-.03em;margin:14px 0}
+@media(max-width:640px){.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="journal">
+<main>
+<section class="phead col"><span class="mono">( Journal )</span><h1 class="bw" style="margin-top:14px">Studio notes.</h1><p>Process, craft and the odd opinion, written by the people who make the work.</p></section>
+<section class="col" style="padding-bottom:120px"><div id="list"></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=KZ,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=D.posts,f=P[0];$('#list').innerHTML=`<a class="feat rv" href="post.html?p=${f.id}" data-cur="Read"><div class="im"><img src="${f.img}" alt=""></div><div><span class="mono" style="color:var(--mu)">${f.date} · ${f.read}</span><h2>${f.title}</h2><span class="lnk">Read article <i>+</i></span></div></a><div class="bgrid" style="grid-template-columns:1fr 1fr">${P.slice(1).map((p,i)=>KPOST(p,i)).join('')}</div>`;
+KREVEAL();})();
+</script>
+</body>
+</html>

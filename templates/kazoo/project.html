@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · Kazoo®</title>
+<meta name="description" content="Case study from Kazoo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Chivo+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pj{display:grid;grid-template-columns:minmax(260px,.8fr) 1.6fr;gap:50px;padding:130px var(--pad) 80px calc(var(--side) - 13vw)}
+.pj aside{position:sticky;top:110px;align-self:start}
+.pj h1{font:500 clamp(40px,4.2vw,62px)/1 var(--f);letter-spacing:-.035em}
+.pj aside>p{margin:18px 0 26px;font-size:14px;color:#3a3d44;max-width:340px}
+.kv div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln);font-size:13px}.kv span{color:var(--mu)}
+.kv a{display:inline-flex;gap:6px;align-items:center}
+.gal{display:flex;flex-direction:column;gap:14px}
+.gal .im{border-radius:22px;overflow:hidden;background:var(--mist)}.gal img{width:100%;aspect-ratio:1.25;object-fit:cover}
+.gal .txt{padding:24px 6px}.gal .txt h2{font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:10px}.gal .txt p{color:#3a3d44;max-width:520px}
+.prog{position:fixed;left:0;bottom:0;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);z-index:60}
+.nextp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){.pj{grid-template-columns:1fr;padding-left:var(--pad)}.pj aside{position:relative;top:0}}
+@media(max-width:640px){.nextp{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="works">
+<main>
+<div class="prog" id="prog"></div>
+<section class="pj"><aside><span class="mono" id="pcat"></span><h1 id="pt" style="margin-top:12px"></h1><p id="pl"></p><div class="kv" id="kv"></div></aside>
+<div class="gal" id="gal"></div></section>
+<section class="sec col" style="padding-top:20px"><div class="shd"><h2 class="h2 bw">More projects.</h2><a href="works.html" class="lnk">All works <i>+</i></a></div><div class="nextp" id="next"></div></section>
+<section class="cta"><span class="mono">( Have a project in mind? )</span><h2 class="bw" style="margin-top:16px">Let’s make some noise.</h2><p>We’d love to hear from you, whether you have a brief ready or just a hunch.</p><a href="contact.html" class="btn">Let’s talk</a></section>
+</main>
+<script src="assets/data.js"></script>
+<script>(()=>{const id=new URLSearchParams(location.search).get('p'),p=KZ.projects.find(x=>x.id===id)||KZ.projects[0];window.KP=p;document.title=p.name+'® · Kazoo';document.getElementById('pt').textContent=p.name+'®';})();</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=KZ,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const p=KP;$('#pcat').textContent='( '+p.cat+' )';$('#pl').textContent=p.lede;
+$('#kv').innerHTML=[['Client',p.client],['Year',p.date],['Scope',p.scope],['Timeline',p.timeline]].map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('')+`<div><span>Live project</span><a href="#">Preview <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>`;
+$('#gal').innerHTML=`<div class="im rv"><img src="${p.img}" alt="${p.name}"></div><div class="txt rv"><h2>${p.h}</h2><p>${p.body}</p></div>`+p.gallery.map((g,i)=>`<div class="im rv"><img src="${g}" alt="" loading="lazy"></div>`).join('');
+const i=D.projects.indexOf(p);$('#next').innerHTML=[1,2].map(k=>D.projects[(i+k)%D.projects.length]).map((q,j)=>KCARD(q,j)).join('');
+KTICK(()=>{const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${h>0?scrollY/h:0})`});
+KREVEAL();})();
+</script>
+</body>
+</html>
