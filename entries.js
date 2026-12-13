@@ -55,13 +55,13 @@ window.ENTRIES = [
       "Interactive"
     ],
     "format": "Trucking landing page · desktop & mobile",
-    "video": "media/traxa-template-v2.mp4",
-    "poster": "media/traxa-template-v2.jpg",
-    "card": "media/cards/traxa-template-v2-hd.mp4",
-    "card_poster": "media/cards/traxa-template-v2-hd.jpg",
+    "video": "media/traxa-template-v3.mp4",
+    "poster": "media/traxa-template-v3.jpg",
+    "card": "media/cards/traxa-template-v3-hd.mp4",
+    "card_poster": "media/cards/traxa-template-v3-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-13",
-    "summary": "A clean, industrial trucking site built around one image: a branded shipping container hanging from a crane above the page. Hover over the container and its wall wipes away in ragged patches to show the cargo packed inside, then heals as you move on. On load the crane lowers it under a huge BUILT TO HAUL title, solid behind and outlined in front, and the black menu pill sits on the cable like a trolley. As you scroll the rig eases back and gently swings with your speed while each section passes beneath: an about block with count-ups and a word-by-word statement, a dark features section whose cards slide in from both sides, solid industry rows that cover the rig and reveal a photo on hover, sticky frosted process cards that stack in front of it, an FAQ and a footer where the rig returns.",
+    "summary": "A clean, industrial trucking site built around one image: a branded shipping container hanging from a crane above the page. Hover over the container and its wall opens softly along your path to show neat stacks of TRAXA-branded boxes inside, then heals as you move on. On load the crane lowers it under a huge BUILT TO HAUL title, solid behind and outlined in front, and the black menu pill sits on the cable like a trolley. As you scroll the rig eases back and gently swings with your speed while each section passes beneath: an about block with count-ups and a word-by-word statement, a dark features section whose cards slide in from both sides, solid industry rows that cover the rig and reveal a photo on hover, sticky frosted process cards that stack in front of it, an FAQ and a footer where the rig returns.",
     "preview_label": "Brand, copy, container livery and every photo are original. Swap the rig and cargo images to hang your own load.",
     "skill": {
       "features": [
