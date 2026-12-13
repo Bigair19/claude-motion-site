@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "ripple-template",
+    "title": "ripple · Social media agency site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Social Media",
+      "Interactive"
+    ],
+    "format": "Agency landing page · desktop & mobile",
+    "video": "media/ripple-template.mp4",
+    "poster": "media/ripple-template.jpg",
+    "card": "media/cards/ripple-template-hd.mp4",
+    "card_poster": "media/cards/ripple-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A calm, paper-toned social media agency site. The hero is a phone-style story player with progress bars, tap-to-skip, a live viewer count and floating hearts. Then a sliding brand strip, 3D service cards that float, a mission card, two case studies with count-up results, a how-we-work timeline whose line fills as you scroll, a testimonial, an us-vs-them comparison, team cards with hover socials, an FAQ and a call-to-action where notifications pop around a rippling chat bubble.",
+    "preview_label": "Brand, copy, client names and every photo and 3D icon are original. Swap the story images and they play in the hero.",
+    "skill": {
+      "features": [
+        "Story-style hero player with progress bars, tap-to-skip and live hearts",
+        "Floating 3D service icons and count-up case-study results",
+        "How-we-work line that fills and lights each step on scroll",
+        "Us-vs-them comparison, team cards and FAQ accordion",
+        "Notification toasts around a rippling CTA",
+        "Inter and Source Serif italic accents, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, logo and copy",
+        "Replace the story, case-study and team photos",
+        "Change the results and FAQ",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/ripple/index.html"
+  },
+  {
     "id": "curlo-template",
     "title": "curlo® · Creative studio site",
     "kind": "template",
