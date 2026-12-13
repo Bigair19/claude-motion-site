@@ -55,13 +55,13 @@ window.ENTRIES = [
       "3D"
     ],
     "format": "Real-estate landing page · desktop & mobile",
-    "video": "media/oriel-template.mp4",
-    "poster": "media/oriel-template.jpg",
-    "card": "media/cards/oriel-template-hd.mp4",
-    "card_poster": "media/cards/oriel-template-hd.jpg",
+    "video": "media/oriel-template-v2.mp4",
+    "poster": "media/oriel-template-v2.jpg",
+    "card": "media/cards/oriel-template-v2-hd.mp4",
+    "card_poster": "media/cards/oriel-template-v2-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-13",
-    "summary": "A quiet, gallery-like site for a residential developer or architecture studio. A real 3D fluted ribbon ripples and turns in the hero, tilts toward the pointer and unwinds as you scroll; the OR monogram gives way to a word-by-word statement, then the view settles into a dark framed window inside a travertine lobby. A live Lisbon clock and glass chips sit over the hero. Then headlines whose lines rise into place, an about block whose photos wipe in and cross-fade, words that drift apart, a pinned residences sequence with a blurred backdrop, a centre card that tilts with the pointer and a glass progress ring, count-up figures, a partner marquee and a closing image that grows to full screen.",
+    "summary": "A quiet, gallery-like site for a residential developer or architecture studio. A real 3D fluted ribbon ripples and turns in the hero, tilts toward the pointer and unwinds as you scroll; the OR monogram gives way to a word-by-word statement, then the camera pulls back and the hero becomes a screen on the wall of a sunlit travertine lobby. A live Lisbon clock and glass chips sit over the hero. Then headlines whose lines rise into place, an about block whose photos wipe in and cross-fade, words that drift apart, a pinned residences sequence with a blurred backdrop, a centre card that tilts with the pointer and a glass progress ring, count-up figures, a partner marquee and a closing image that grows to full screen.",
     "preview_label": "Brand, monogram, copy and every photo are original. Swap the residences and they play in the pinned sequence.",
     "skill": {
       "features": [

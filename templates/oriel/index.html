@@ -38,10 +38,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 /* hero: pinned scroll story */
 #hero{position:relative;height:460vh;background:var(--bg)}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.lobby{position:absolute;inset:0;background:url(img/lobby.webp) center/cover;opacity:0;transform:scale(1.25);will-change:transform,opacity}
-.lobby::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#fff 98%)}
-.win{position:absolute;inset:var(--wt,0) var(--wl,0);background:var(--bg);box-shadow:0 0 0 var(--wb,0px) #d7d7d4,0 40px 80px -40px rgba(0,0,0,.5);overflow:hidden}
-#rib{filter:drop-shadow(0 34px 36px rgba(70,45,20,.22));position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%) scale(var(--ws,1));display:block}
+.lobby{position:absolute;background:url(img/lobby2.webp) center/cover;will-change:transform;visibility:hidden}
+.fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 62%,#fff 99%);opacity:0}
+.win{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);background:var(--bg);overflow:hidden}
+.win::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 40px rgba(0,0,0,.05);opacity:var(--wo,0)}
+#rib{filter:drop-shadow(0 34px 36px rgba(70,45,20,.22));transform-origin:50% 50%;position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%) scale(var(--ws,1));display:block}
 .mono{position:absolute;left:50%;top:50%;width:200px;height:210px;margin:-118px 0 0 -100px;pointer-events:none;transition:opacity .2s}
 .mono svg{width:100%;height:100%}
 .say{position:absolute;left:50%;top:50%;width:min(860px,88vw);transform:translate(-50%,-50%);text-align:center;font:400 34px/40px var(--f);letter-spacing:-.04em;pointer-events:none}
@@ -163,6 +164,7 @@ footer{padding:160px 24px 24px}
       <p class="hb l" id="hb1">Residential spaces, thoughtfully considered.</p><p class="hb r" id="hb2">Discover homes designed to feel as beautiful as they live.</p>
       <span class="chip l" id="chip1"><i></i>Lisbon <b id="clk">--:--</b></span><span class="chip r" id="chip2">Private viewings open</span><span class="cue glass" id="cue"><i></i>Scroll to unwind</span><span class="tw" id="tw"><b></b></span>
     </div>
+    <div class="fade" id="fade"></div>
   </div>
 </section>
 
@@ -222,7 +224,7 @@ const PN=['Studio Arcos','Field & Form','Harbour Build','Linea Landscape'];
 const pc=[0,1,2,3,0,1,2,3].map(i=>`<div class="pc"><svg viewBox="0 0 34 30"><path d="${PI[i]}" fill="${i===2?'#223':'none'}" stroke="#223" stroke-width="1.8"/></svg><span><b style="font-weight:500">${PN[i]}</b><br>Residences delivered with industry-leading partners.</span></div>`).join('');$('pq').innerHTML=pc+pc;
 
 /* ---------- one scroll handler drives every scrubbed scene */
-const nav=document.body,say=[...$('say').children],win=$('win'),lob=$('lobby'),mono=$('mono'),rib=$('rib');
+const LOB={x:.497,y:.42,w:.19};const nav=document.body,say=[...$('say').children],win=$('win'),lob=$('lobby'),mono=$('mono'),rib=$('rib');
 const rbg=[...document.querySelectorAll('.rbg')],rim=[...$('rcard').children],rtx=[...$('rtx').children],rdot=[...$('rdots').children];let ri=0;
 const spreads=[...document.querySelectorAll('.spread .row,.yours .row')];
 window.__hp=0;
@@ -231,9 +233,12 @@ function frame(){const y=scrollY,vh=innerHeight,vw=innerWidth;nav.classList.togg
   const p=prog($('hero'));window.__hp=p;$('tw').style.setProperty('--hp',p);$('chip1').style.opacity=$('chip2').style.opacity=1-cl((p-.05)/.08);
   const mo=1-cl((p-.08)/.1);mono.style.opacity=mo;$('hb1').style.opacity=$('hb2').style.opacity=$('cue').style.opacity=1-cl((p-.03)/.08);
   const sk=cl((p-.18)/.3),sn=Math.round(sk*say.length);say.forEach((s,i)=>s.classList.toggle('on',i<sn));$('say').style.opacity=Math.min(cl((p-.12)/.05),1-cl((p-.55)/.07));
-  const wk=ease(cl((p-.6)/.32));const mob=vw<900;
-  win.style.setProperty('--wt',(wk*(mob?28:22))+'vh');win.style.setProperty('--wl',(wk*(mob?8:22))+'vw');win.style.setProperty('--wb',(wk*8)+'px');win.style.background=`rgb(${Math.round(246-221*wk)},${Math.round(245-221*wk)},${Math.round(242-220*wk)})`;window.__wk=wk;rib.style.setProperty('--ws',1-wk*.35);
-  lob.style.opacity=cl(wk*1.4);lob.style.transform=`scale(${1.25-.25*wk})`;
+  const wk=ease(cl((p-.6)/.3));
+  /* camera pull-back: the lobby photo starts zoomed so its wall screen fills the view, then shrinks around that screen */
+  const lw=Math.max(vw,vh*16/9),lh=lw*9/16,SX=LOB.x,SY=LOB.y,sw=LOB.w*lw,sh=sw*9/16,S0=Math.max(vw/sw,vh/sh),S=Math.pow(S0,1-wk);
+  lob.style.cssText=`width:${lw}px;height:${lh}px;left:${vw/2-SX*lw}px;top:${vh/2-SY*lh}px;transform-origin:${SX*100}% ${SY*100}%;transform:scale(${S});visibility:${wk>0?'visible':'hidden'}`;
+  const ww=Math.min(vw,sw*S),wh=Math.min(vh,sh*S);win.style.width=ww+'px';win.style.height=wh+'px';win.style.setProperty('--wo',cl(wk*3));
+  rib.style.setProperty('--ws',Math.max(ww/vw,wh/vh));$('fade').style.opacity=cl((wk-.3)/.5);$('tw').style.opacity=1-cl((p-.5)/.06);window.__wk=wk;
   /* split headline drifts in from the sides */
   const sr=$('split').getBoundingClientRect(),sp=cl((vh-sr.top)/(vh*.55));document.querySelectorAll('[data-sx]').forEach(el=>el.style.setProperty('--sx',((1-sp)*120*+el.dataset.sx).toFixed(1)+'px'));
   /* about images cross-fade and drift */
