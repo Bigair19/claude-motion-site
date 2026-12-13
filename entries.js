@@ -2,532 +2,532 @@
 // When the videos move to Cloudflare R2, put the bucket's public URL here, e.g. 'https://media.claudemotion.live/'
 window.MEDIA_BASE = '';
 window.ENTRIES = [
- {
-  "id": "liquid-glass-saas-edit",
-  "title": "Liquid Glass SaaS Edit",
-  "kind": "skill",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Liquid glass",
-   "Glassmorphism",
-   "Product UI",
-   "Website promo"
-  ],
-  "format": "16:9 · 9:16 · 1:1 · 60 fps",
-  "video": "media/framer-concept-liquid-glass.mp4",
-  "poster": "media/framer-concept-liquid-glass.jpg",
-  "creator": "Claude Motion",
-  "preview_label": "Shown: Framer concept ad in one of the styles",
-  "summary": "Turn any website link into a premium liquid glass or glassmorphism promo film. Install the skill, paste your link, pick a style, and get a finished video with sound design.",
-  "skill": {
-   "styles": "10–14 editing styles",
-   "features": [
-    "An editing dashboard inside Claude: paste a link, pick a style, get the film",
-    "10–14 liquid glass and glassmorphism styles to choose from",
-    "Your site captured and animated: hero, sections, UI cards, cursor, typing prompts and end card",
-    "Automatic sound effects placed on every move",
-    "Add your own song, or keep it to UI sounds only",
-    "16:9, 9:16 and 1:1, 60 fps"
-   ],
-   "steps": [
-    "Install the skill in your Claude",
-    "Open the dashboard and paste your website link",
-    "Pick one of the editing styles",
-    "Add your own song (optional)",
-    "Download your finished video"
-   ],
-   "status": "Coming soon"
+  {
+    "id": "liquid-glass-saas-edit",
+    "title": "Liquid Glass SaaS Edit",
+    "kind": "skill",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Liquid glass",
+      "Glassmorphism",
+      "Product UI",
+      "Website promo"
+    ],
+    "format": "16:9 · 9:16 · 1:1 · 60 fps",
+    "video": "media/framer-concept-liquid-glass.mp4",
+    "poster": "media/framer-concept-liquid-glass.jpg",
+    "creator": "Claude Motion",
+    "preview_label": "Shown: Framer concept ad in one of the styles",
+    "summary": "Turn any website link into a premium liquid glass or glassmorphism promo film. Install the skill, paste your link, pick a style, and get a finished video with sound design.",
+    "skill": {
+      "styles": "10–14 editing styles",
+      "features": [
+        "An editing dashboard inside Claude: paste a link, pick a style, get the film",
+        "10–14 liquid glass and glassmorphism styles to choose from",
+        "Your site captured and animated: hero, sections, UI cards, cursor, typing prompts and end card",
+        "Automatic sound effects placed on every move",
+        "Add your own song, or keep it to UI sounds only",
+        "16:9, 9:16 and 1:1, 60 fps"
+      ],
+      "steps": [
+        "Install the skill in your Claude",
+        "Open the dashboard and paste your website link",
+        "Pick one of the editing styles",
+        "Add your own song (optional)",
+        "Download your finished video"
+      ],
+      "status": "Coming soon"
+    },
+    "added": "2026-12-10",
+    "audio": true,
+    "card": "media/cards/liquid-glass-saas-edit-hd.mp4",
+    "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
-  "added": "2026-12-10",
-  "audio": true,
-  "card": "media/cards/liquid-glass-saas-edit.mp4",
-  "card_poster": "media/cards/liquid-glass-saas-edit.jpg"
- },
- {
-  "id": "kestrel-template",
-  "title": "Kestrel · 3D drone product page",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Product",
-   "3D",
-   "Interactive"
-  ],
-  "format": "Product launch page · desktop & mobile",
-  "video": "media/cards/kestrel-template-v2.mp4",
-  "poster": "media/kestrel-template-v2.jpg",
-  "card": "media/cards/kestrel-template-v2.mp4",
-  "card_poster": "media/cards/kestrel-template-v2.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-12",
-  "summary": "A product page for a racing chase drone: a live 3D drone that takes itself apart as you scroll, chapter by chapter, then rebuilds. A speed gauge that counts up on scroll, a focus-pull shot you steer with your cursor, a circuit map with pins and a reserve form.",
-  "preview_label": "The drone is built in code and the chase photo is original. Swap in your own product, numbers and shots.",
-  "skill": {
-   "features": [
-    "Live 3D drone that explodes into its parts and rebuilds on scroll",
-    "Each chapter highlights a part: battery, motors, flight stack, with labels",
-    "Mass budget bars, scroll-driven speed gauge",
-    "Focus pull on a chase shot that follows your cursor or finger",
-    "Circuit map that draws itself, a moving car dot and hover pins",
-    "Tomorrow, Saira and Martian Mono, engineered spec-sheet look",
-    "Full-screen menu, reserve form, dark footer",
-    "Desktop and mobile"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your product, numbers and photos",
-    "Claude rebuilds the 3D model and sections",
-    "Host it on Netlify, Vercel or your store"
-   ],
-   "status": "Coming soon"
+  {
+    "id": "kestrel-template",
+    "title": "Kestrel · 3D drone product page",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Product",
+      "3D",
+      "Interactive"
+    ],
+    "format": "Product launch page · desktop & mobile",
+    "video": "media/kestrel-template-v3.mp4",
+    "poster": "media/kestrel-template-v3.jpg",
+    "card": "media/cards/kestrel-template-hd.mp4",
+    "card_poster": "media/cards/kestrel-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-12",
+    "summary": "A product page for a racing chase drone: a live 3D drone that takes itself apart as you scroll, chapter by chapter, then rebuilds. A speed gauge that counts up on scroll, a focus-pull shot you steer with your cursor, a circuit map with pins and a reserve form.",
+    "preview_label": "The drone is built in code and the chase photo is original. Swap in your own product, numbers and shots.",
+    "skill": {
+      "features": [
+        "Live 3D drone that explodes into its parts and rebuilds on scroll",
+        "Each chapter highlights a part: battery, motors, flight stack, with labels",
+        "Mass budget bars, scroll-driven speed gauge",
+        "Focus pull on a chase shot that follows your cursor or finger",
+        "Circuit map that draws itself, a moving car dot and hover pins",
+        "Tomorrow, Saira and Martian Mono, engineered spec-sheet look",
+        "Full-screen menu, reserve form, dark footer",
+        "Desktop and mobile"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your product, numbers and photos",
+        "Claude rebuilds the 3D model and sections",
+        "Host it on Netlify, Vercel or your store"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/kestrel/index.html"
   },
-  "live": "templates/kestrel/index.html"
- },
- {
-  "id": "plush-template",
-  "title": "Plush · 3D designer portfolio",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Portfolio",
-   "3D",
-   "Interactive"
-  ],
-  "format": "One-page portfolio · desktop & mobile",
-  "video": "media/cards/plush-template.mp4",
-  "poster": "media/plush-template.jpg",
-  "card": "media/cards/plush-template.mp4",
-  "card_poster": "media/cards/plush-template.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-12",
-  "summary": "A playful portfolio for a 3D designer: a headline with a switch you can flip and a blob whose eyes follow your cursor, a floating dock menu, soft felt-and-clay project renders, service cards that stack as you scroll, a tiled why-me grid, testimonials, pricing, FAQ and contact.",
-  "preview_label": "All 3D artwork is original and included. Swap in your own renders, name and prices.",
-  "skill": {
-   "features": [
-    "Hero with a flip switch and a blob whose eyes follow the cursor",
-    "Floating dock menu that highlights the section you are on",
-    "Project grid with a detail popup (back button and phone back work)",
-    "Words light up as you scroll the about section",
-    "Service cards that stack and settle as you scroll",
-    "Tiled why-me grid, rotating testimonials, pricing, FAQ, contact form",
-    "Urbanist throughout, light and bold pairs",
-    "Desktop and mobile, reduced-motion friendly"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your name, work and prices",
-    "Claude builds it with every image",
-    "Host it on Netlify, Vercel or your store"
-   ],
-   "status": "Coming soon"
+  {
+    "id": "plush-template",
+    "title": "Plush · 3D designer portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "3D",
+      "Interactive"
+    ],
+    "format": "One-page portfolio · desktop & mobile",
+    "video": "media/plush-template-v2.mp4",
+    "poster": "media/plush-template-v2.jpg",
+    "card": "media/cards/plush-template-hd.mp4",
+    "card_poster": "media/cards/plush-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-12",
+    "summary": "A playful portfolio for a 3D designer: a headline with a switch you can flip and a blob whose eyes follow your cursor, a floating dock menu, soft felt-and-clay project renders, service cards that stack as you scroll, a tiled why-me grid, testimonials, pricing, FAQ and contact.",
+    "preview_label": "All 3D artwork is original and included. Swap in your own renders, name and prices.",
+    "skill": {
+      "features": [
+        "Hero with a flip switch and a blob whose eyes follow the cursor",
+        "Floating dock menu that highlights the section you are on",
+        "Project grid with a detail popup (back button and phone back work)",
+        "Words light up as you scroll the about section",
+        "Service cards that stack and settle as you scroll",
+        "Tiled why-me grid, rotating testimonials, pricing, FAQ, contact form",
+        "Urbanist throughout, light and bold pairs",
+        "Desktop and mobile, reduced-motion friendly"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your name, work and prices",
+        "Claude builds it with every image",
+        "Host it on Netlify, Vercel or your store"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/plush/index.html"
   },
-  "live": "templates/plush/index.html"
- },
- {
-  "id": "strive-template",
-  "title": "Strive · gym & coaching website",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Fitness",
-   "Liquid glass",
-   "3D icons"
-  ],
-  "format": "One-page website · desktop & mobile",
-  "video": "media/strive-template.mp4",
-  "poster": "media/strive-template.jpg",
-  "card": "media/cards/strive-template.mp4",
-  "card_poster": "media/cards/strive-template.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-10",
-  "summary": "A bright, energetic one-page site for gyms, personal trainers and online coaches: full-photo hero with liquid-glass cards, big 3D icons, coach cards, program tabs, a live progress tracker visitors can play with, colour-card How-it-works with a floating athlete, pricing switch, reviews, FAQ and a pink call-to-action.",
-  "preview_label": "Photos and 3D icons included. The people are AI-generated placeholders: swap in your real coaches and members before going live.",
-  "skill": {
-   "features": [
-    "Complete one-page site, desktop and mobile",
-    "18 images included: hero, coaches, programs, members, cut-out athlete and six 3D icons",
-    "Live progress tracker: drag bars, log sets, PRs and goal ring update in real time",
-    "Liquid-glass cards, smooth scrolling, scroll reveals and counters",
-    "Monthly / yearly pricing switch, FAQ, reviews and newsletter form",
-    "Paste one prompt into Claude: it downloads everything and rebrands it for you"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your brand name and colour",
-    "Claude builds the site with every image",
-    "Upload the folder to Netlify, Vercel or any host"
-   ],
-   "status": "Coming soon"
+  {
+    "id": "strive-template",
+    "title": "Strive · gym & coaching website",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fitness",
+      "Liquid glass",
+      "3D icons"
+    ],
+    "format": "One-page website · desktop & mobile",
+    "video": "media/strive-template.mp4",
+    "poster": "media/strive-template.jpg",
+    "card": "media/cards/strive-template-hd.mp4",
+    "card_poster": "media/cards/strive-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-10",
+    "summary": "A bright, energetic one-page site for gyms, personal trainers and online coaches: full-photo hero with liquid-glass cards, big 3D icons, coach cards, program tabs, a live progress tracker visitors can play with, colour-card How-it-works with a floating athlete, pricing switch, reviews, FAQ and a pink call-to-action.",
+    "preview_label": "Photos and 3D icons included. The people are AI-generated placeholders: swap in your real coaches and members before going live.",
+    "skill": {
+      "features": [
+        "Complete one-page site, desktop and mobile",
+        "18 images included: hero, coaches, programs, members, cut-out athlete and six 3D icons",
+        "Live progress tracker: drag bars, log sets, PRs and goal ring update in real time",
+        "Liquid-glass cards, smooth scrolling, scroll reveals and counters",
+        "Monthly / yearly pricing switch, FAQ, reviews and newsletter form",
+        "Paste one prompt into Claude: it downloads everything and rebrands it for you"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your brand name and colour",
+        "Claude builds the site with every image",
+        "Upload the folder to Netlify, Vercel or any host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/strive/index.html"
   },
-  "live": "templates/strive/index.html"
- },
- {
-  "id": "ember-template",
-  "title": "Ember Slice · pizza & restaurant website",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Restaurant",
-   "Food",
-   "Online ordering"
-  ],
-  "format": "One-page website · desktop & mobile",
-  "video": "media/ember-template.mp4",
-  "poster": "media/ember-template.jpg",
-  "card": "media/cards/ember-template.mp4",
-  "card_poster": "media/cards/ember-template.jpg",
-  "live": "templates/ember/index.html",
-  "creator": "Claude Motion",
-  "added": "2026-12-10",
-  "summary": "A warm, appetising one-page site for pizzerias and restaurants: a floating hero pizza ringed by fresh ingredients, a filterable menu with live size pricing, a build-your-own pizza where toppings land on the pizza as you pick them, deals with a live countdown, desserts, a working cart drawer, locations that show open or closed in each city's local time, reviews and an order call-to-action.",
-  "preview_label": "Food photos, ingredients and desserts included. The people are AI-generated placeholders: swap in real customers' reviews before going live.",
-  "skill": {
-   "features": [
-    "Complete one-page restaurant site, desktop and mobile",
-    "28 images included: 7 top-down pizzas, 8 ingredient cut-outs, 3 desserts, customer faces",
-    "Build-your-own pizza: toppings drop onto the pizza, size and sauce change it, price updates live",
-    "Working cart drawer with quantities, free-delivery progress bar and totals",
-    "Menu filters and S/M/L pricing, deals with a live countdown to midnight",
-    "Locations with a live Google map, open/closed status in each city's own time zone and directions",
-    "Menu, deals, desserts, toppings and locations all edited in one simple data list"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your restaurant name, colour and menu",
-    "Claude builds the site with every image",
-    "Upload the folder to Netlify, Vercel or any host"
-   ],
-   "status": "Coming soon"
+  {
+    "id": "ember-template",
+    "title": "Ember Slice · pizza & restaurant website",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Restaurant",
+      "Food",
+      "Online ordering"
+    ],
+    "format": "One-page website · desktop & mobile",
+    "video": "media/ember-template.mp4",
+    "poster": "media/ember-template.jpg",
+    "card": "media/cards/ember-template-hd.mp4",
+    "card_poster": "media/cards/ember-template-hd.jpg",
+    "live": "templates/ember/index.html",
+    "creator": "Claude Motion",
+    "added": "2026-12-10",
+    "summary": "A warm, appetising one-page site for pizzerias and restaurants: a floating hero pizza ringed by fresh ingredients, a filterable menu with live size pricing, a build-your-own pizza where toppings land on the pizza as you pick them, deals with a live countdown, desserts, a working cart drawer, locations that show open or closed in each city's local time, reviews and an order call-to-action.",
+    "preview_label": "Food photos, ingredients and desserts included. The people are AI-generated placeholders: swap in real customers' reviews before going live.",
+    "skill": {
+      "features": [
+        "Complete one-page restaurant site, desktop and mobile",
+        "28 images included: 7 top-down pizzas, 8 ingredient cut-outs, 3 desserts, customer faces",
+        "Build-your-own pizza: toppings drop onto the pizza, size and sauce change it, price updates live",
+        "Working cart drawer with quantities, free-delivery progress bar and totals",
+        "Menu filters and S/M/L pricing, deals with a live countdown to midnight",
+        "Locations with a live Google map, open/closed status in each city's own time zone and directions",
+        "Menu, deals, desserts, toppings and locations all edited in one simple data list"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your restaurant name, colour and menu",
+        "Claude builds the site with every image",
+        "Upload the folder to Netlify, Vercel or any host"
+      ],
+      "status": "Coming soon"
+    }
+  },
+  {
+    "id": "ostra-template",
+    "title": "Ostra · fine jewellery store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Jewellery",
+      "Live 3D",
+      "E-commerce"
+    ],
+    "format": "One-page store website · desktop & mobile",
+    "video": "media/ostra-template.mp4",
+    "poster": "media/ostra-template.jpg",
+    "card": "media/cards/ostra-template-hd.mp4",
+    "card_poster": "media/cards/ostra-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-11",
+    "summary": "A dark, luxurious one-page store for jewellers: a spotlight showroom where each piece turns in live 3D gold and diamonds as you scroll, drag-to-rotate, metal swatches that really re-colour the gold, sizes, prices and a working bag, plus a collection grid, atelier story, velvet lookbook, ring-size finder, journal and a light mode.",
+    "preview_label": "Every image is rendered from the included 3D models: no stock photos and no people.",
+    "skill": {
+      "features": [
+        "Live 3D rings, pendant, cuff and earrings in gold and diamonds",
+        "Scroll showroom: pieces spin and glide, drag to turn",
+        "Yellow, white and rose gold swatches change the metal live",
+        "Sizes, Add to bag, engraving, details drawer, bag remembered",
+        "Collection grid, lookbook, ring-size finder (US, UK, EU), journal",
+        "Dark and light mode, desktop and mobile"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your brand name, pieces and prices",
+        "Claude builds the store with every asset",
+        "Upload the folder to Netlify, Vercel or any host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/ostra/index.html"
+  },
+  {
+    "id": "rinse-template",
+    "title": "Rinse · playful clothing store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fashion",
+      "Clothing",
+      "E-commerce"
+    ],
+    "format": "One-page store website · desktop & mobile",
+    "video": "media/rinse-template.mp4",
+    "poster": "media/rinse-template.jpg",
+    "card": "media/cards/rinse-template-hd.mp4",
+    "card_poster": "media/cards/rinse-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-11",
+    "summary": "A cheerful pastel clothing store built around a washing machine: press Spin and the drum tumbles a new outfit while the whole page changes colour. Category tiles, a swaying clothesline of products, an editorial look, shop-the-look cards, tap-to-learn care labels, search, product popups with sizes and a bag with a free-delivery bar.",
+    "preview_label": "Product cut-outs and look photos included. The people are AI-generated placeholders: swap in your own shoot before going live.",
+    "skill": {
+      "features": [
+        "Washing-machine hero: Spin for a new outfit, page changes colour",
+        "12 clothing cut-outs and 3 look photos included",
+        "Clothesline product rail with quick add, category filters",
+        "Shop-the-look cards: add one piece or the whole look",
+        "Search, product popup with sizes, bag with free-delivery bar",
+        "Interactive care-label guide, desktop and mobile"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your brand name, colours and products",
+        "Claude builds the store with every asset",
+        "Upload the folder to Netlify, Vercel or any host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/rinse/index.html"
+  },
+  {
+    "id": "runway-template",
+    "title": "Loom Runway · Try the look section",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fashion",
+      "3D carousel",
+      "E-commerce"
+    ],
+    "format": "Shop section · desktop & mobile",
+    "video": "media/runway-template.mp4",
+    "poster": "media/runway-template.jpg",
+    "card": "media/cards/runway-template-hd.mp4",
+    "card_poster": "media/cards/runway-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-11",
+    "summary": "A shoppable runway section for fashion stores: six full-body looks stand on a turning 3D ring with soft-focus figures behind, autoplaying with a numbered progress bar. Open a look to see numbered pins on each piece, pick sizes in the In this look panel, and add a single piece or the full look with a bundle discount to a styling bag. On phones it becomes a walking line with swipeable product cards and a bottom size sheet.",
+    "preview_label": "Model cut-outs and product images included. The people are AI-generated placeholders: swap in your own shoot before going live.",
+    "skill": {
+      "features": [
+        "3D runway ring: drag, swipe, arrows, keyboard and trackpad",
+        "Autoplay with numbered progress bar and pause",
+        "View look popup with numbered pins linked to the panel",
+        "Size pickers, add piece or full look, 10% bundle price",
+        "Styling bag that remembers pieces, toast and counter",
+        "Phone layout: walking line, swipe cards, bottom size sheet"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your looks, products and prices",
+        "Claude builds the section with every image",
+        "Drop it into your store or host it on its own"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/runway/index.html"
+  },
+  {
+    "id": "velours-template",
+    "title": "Velours · salon of looks",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fashion",
+      "Lookbook",
+      "Interactive"
+    ],
+    "format": "Full-screen lookbook · desktop & mobile",
+    "video": "media/velours-template.mp4",
+    "poster": "media/velours-template.jpg",
+    "card": "media/cards/velours-template-hd.mp4",
+    "card_poster": "media/cards/velours-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-11",
+    "summary": "A dark, candle-lit fashion salon: dozens of full-length looks stand across a deep floor. Drag to wander, scroll to move through the room, and click a look to step closer, see each piece with its price and add the whole look to a bag. Endless floor, depth blur, menu with Surprise me and a how-to.",
+    "preview_label": "Model cut-outs included. The people are AI-generated placeholders: swap in your own shoot before going live.",
+    "skill": {
+      "features": [
+        "Walk-through room of 42 full-length looks",
+        "Drag to wander, scroll or arrow keys to move",
+        "Click a look to step closer: pieces, prices, total",
+        "Add the look to a bag, next and previous look",
+        "Depth blur, warm spotlight, endless floor",
+        "Phone view tilts so the look sits above the panel",
+        "Separate pages: Collection, Journal and Client care",
+        "Light and dark mode switch, remembered per visitor",
+        "Full-screen menu with search, language and appearance",
+        "Clean product photos for every piece in the Collection"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your brand, looks and pieces",
+        "Claude builds it with every image",
+        "Host it on Netlify, Vercel or your store"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/velours/index.html"
+  },
+  {
+    "id": "fiora-template",
+    "title": "fiora · fabric waitlist page",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fashion",
+      "Waitlist",
+      "3D cloth"
+    ],
+    "format": "Launch / waitlist page · desktop & mobile",
+    "video": "media/fiora-template.mp4",
+    "poster": "media/fiora-template.jpg",
+    "card": "media/cards/fiora-template-hd.mp4",
+    "card_poster": "media/cards/fiora-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-11",
+    "summary": "A soft launch page for a new collection: a woven tapestry hangs from rings like a real curtain. Scroll and it is drawn aside, bunching into deep folds while the hem swings, uncovering a group of friends dancing and a Be one of the first waitlist with a live counter. Real-time cloth physics you can grab and brush.",
+    "preview_label": "Tapestry artwork and group photo included. The people are AI-generated placeholders: swap in your own shoot before going live.",
+    "skill": {
+      "features": [
+        "Real cloth simulation: a curtain on rings that scrolling draws aside into folds",
+        "Grab it or brush past it: it lifts, ripples, swings and settles",
+        "Original woven artwork, woven back and shadow",
+        "Waitlist form with validation and live counter",
+        "Noto Sans light + Geist Mono, editorial layout",
+        "Works without 3D too (simple fallback)",
+        "Desktop and mobile"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your brand, looks and pieces",
+        "Claude builds it with every image",
+        "Host it on Netlify, Vercel or your store"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/fiora/index.html"
+  },
+  {
+    "id": "gpt-image-2-launch-film",
+    "title": "GPT Image 2 launch film",
+    "kind": "prompt",
+    "price": null,
+    "categories": [
+      "Launch film",
+      "Liquid glass",
+      "Voice-over",
+      "Kinetic type"
+    ],
+    "format": "1440×1440 · 60 fps · 23 s",
+    "video": "media/gpt-image-2-launch-film.mp4",
+    "poster": "media/gpt-image-2-launch-film.jpg",
+    "card": "media/cards/gpt-image-2-launch-film-hd.mp4",
+    "card_poster": "media/cards/gpt-image-2-launch-film-hd.jpg",
+    "creator": "Claude Motion",
+    "audio": true,
+    "summary": "An AI-lab style launch film: white canvas, real photos, captions typed at the exact moment they're spoken, a glass prompt bar that rolls through eight styles on the drop, a sketch that turns into a photo, a glass settings panel, and the name built from images. Concept film, with no company logo.",
+    "inputs": [
+      "Connect Unsplash (or Pexels / Pixabay): Claude picks and downloads the photos",
+      "Product name and one-line pitch (default: GPT Image 2)",
+      "Male or female voice: made automatically with free open-source Kokoro",
+      "A track with a clear drop (optional; otherwise Claude writes one)"
+    ],
+    "prompt": "{\n  \"title\": \"GPT Image 2 launch film (concept)\",\n  \"how_to_use\": \"Paste this whole JSON into Claude. Claude asks for the inputs, then builds the film exactly as specified. Every time is in seconds from the start of the film.\",\n  \"ask_me_first\": [\n    \"Product name and one-line pitch. Default: \\\"GPT Image 2\\\", \\\"an image model that thinks before it draws\\\".\",\n    \"Images: ask me to connect the Unsplash connector (or Pexels or Pixabay if I prefer). Search it yourself and pick about 45 photos: portraits and fashion with real adult people (about a third), film stills, packaging, neon signs with readable words, abstract 3D renders, and 4 lighthouse photos. Never use photos of children. Download each one through the connector's download action so it is registered with the source, and keep a credits list (photographer + link). If I upload my own 40+ images instead, use those.\",\n    \"A music track with a clear drop and the drop time in seconds. If I give none, write a simple original 120 BPM bed in code (pad, arp, hats, kick from the drop on) with its drop at 5.78 s.\",\n    \"Male or female voice (default female). Nothing else; never ask for API keys in the chat.\"\n  ],\n  \"voice\": {\n    \"engine\": \"Make it automatically with open-source text-to-speech on my computer, no account or key. Ask me one question first: male or female voice (default female). Kokoro-82M (Apache 2.0; pip install kokoro soundfile): female af_heart, male am_michael, speed 1.0, 24 kHz. If Kokoro can't install, use Piper (MIT): female en_US-amy-medium, male en_US-ryan-high. Only if I ask, use ElevenLabs with ELEVENLABS_API_KEY from my environment.\",\n    \"script\": [\n      \"This is GPT Image 2.\",\n      \"An image model... that thinks before it draws.\",\n      \"Create in ANY style.\",\n      \"Give it a sketch - and it just... understands.\",\n      \"Even the words come out RIGHT.\",\n      \"Adjust its quality. Its shape. Its size.\",\n      \"Every image - exactly as you pictured it.\",\n      \"GPT Image 2. Out now.\"\n    ],\n    \"adapt\": \"Swap the name and the value line for my product, claim only what it really does, keep the rhythm and word count.\",\n    \"process\": [\n      \"Generate each line separately, 3 takes per line; keep the take closest to the target phrase lengths below.\",\n      \"Join with 0.24-0.28 s gaps, start the first word at 0.39 s.\",\n      \"Bring every phrase 85% of the way to the median level (gain changes only inside pauses). Total length about 21.5 s.\",\n      \"Word timings: split at pauses of 100 ms or more, transcribe each piece with open-source Whisper (faster-whisper, small.en), align its first word to the measured onset.\"\n    ],\n    \"target_phrases_s\": {\n      \"This is GPT Image 2.\": [\n        0.39,\n        2.62\n      ],\n      \"An image model\": [\n        2.9,\n        3.83\n      ],\n      \"that thinks before it draws.\": [\n        4.07,\n        5.5\n      ],\n      \"Create in\": [\n        5.78,\n        6.36\n      ],\n      \"ANY style.\": [\n        6.49,\n        7.41\n      ],\n      \"Give it a sketch -\": [\n        7.69,\n        8.54\n      ],\n      \"and it just...\": [\n        8.82,\n        9.42\n      ],\n      \"understands.\": [\n        9.7,\n        10.68\n      ],\n      \"Even the words come out RIGHT.\": [\n        10.96,\n        12.4\n      ],\n      \"Adjust its quality.\": [\n        12.68,\n        13.88\n      ],\n      \"Its shape.\": [\n        14.12,\n        14.85\n      ],\n      \"Its size.\": [\n        15.13,\n        15.97\n      ],\n      \"Every image -\": [\n        16.25,\n        17.15\n      ],\n      \"exactly as you pictured it.\": [\n        17.32,\n        18.88\n      ],\n      \"GPT Image 2.\": [\n        19.16,\n        20.63\n      ],\n      \"Out now.\": [\n        20.91,\n        21.47\n      ]\n    },\n    \"rule\": \"After the voice is made, re-time every scene below to its real phrase times (shift each scene start to its phrase start).\"\n  },\n  \"canvas\": {\n    \"size\": [\n      1440,\n      1440\n    ],\n    \"fps\": 60,\n    \"duration_s\": 23.5,\n    \"background\": \"#F6F6F3 with a slow pastel aura: three 120 px-blurred circles at 42% opacity, #10A37F at (30%,32%) r 22%, #7C5CFF at (70%,30%) r 24%, #FF8A3D at (55%,78%) r 22%, each orbiting ±5-6% on slow sines\",\n    \"type\": \"Inter (or Geist), one family. Ink #111214. Captions weight 600-650, letter-spacing -1 to -3 px.\",\n    \"camera\": \"Every scene pushes in from 1.00 to 1.04 (scene 6: 1.00 to 1.03), linear over the scene.\",\n    \"concept_label\": \"\\\"Concept\\\", 22 px, weight 500, rgba(17,18,20,.55), bottom-left at (48, 1396), on every frame. No company logo anywhere.\",\n    \"typing\": \"Captions type letter by letter across the phrase's spoken time; each letter fades in over 0.14 s and rises 10 px. Full stops are never drawn.\",\n    \"fades\": \"Every element enters with an eased fade of at least 0.3 s (ease-out cubic). Springs: damping 0.72-0.85, 9-16 rad/s.\",\n    \"scene_handoff\": \"0.3 s cross-dissolve between scenes, except into scene 2 and into the drop (scene 3), which cut on the beat.\"\n  },\n  \"liquid_glass\": {\n    \"used_on\": [\n      \"Thinking pill\",\n      \"prompt bar\",\n      \"caption pills\",\n      \"settings panel\"\n    ],\n    \"recipe\": [\n      \"Copy the canvas behind the shape.\",\n      \"Lift shadow: rgba(17,18,20,.16), blur 50, y +20.\",\n      \"Body: the copy blurred 14 px, saturate 150%, clipped to the rounded rect.\",\n      \"Edge: inside a 12 px band along the edge, draw the copy magnified 1.06x around the shape's centre, blurred 3 px (the thick-glass bend).\",\n      \"Milk: white 22% (caption pills 42-50%, panel 34%).\",\n      \"Sheen: top 60% gradient white 55% to 0; bottom 30% caustic white 0 to 18%.\",\n      \"Rim: 1.5 px stroke, white 95% top, 35% middle, 75% bottom; inner 1 px stroke rgba(17,18,20,.06) inset 3 px.\"\n    ]\n  },\n  \"scenes\": [\n    {\n      \"n\": 1,\n      \"time\": [\n        0,\n        4.07\n      ],\n      \"say\": \"This is GPT Image 2. / An image model\",\n      \"do\": [\n        \"16 images in a ring (alternating radius 560/640 px, ellipse y 0.92), tiles 180 or 230 px, 22 px corners, tilt ±0.04 rad, soft shadow; each fades in 0.4 s, 50 ms apart from 0.00.\",\n        \"The ring drifts outward 18% over the scene (ease-in-out).\",\n        \"\\\"GPT Image 2\\\" types 0.39-1.44 at centre, 150 px, weight 650, letter-spacing -3.\",\n        \"At 2.75: the name rises 70 px, the collage fades to 25%, a glass pill 250x64 (radius 32) fades in 40 px under centre with a violet #7C5CFF dot and \\\"Thinking…\\\" 28 px; dot and text pulse twice.\",\n        \"\\\"An image model\\\" types 2.90-3.73, 64 px, weight 550, 190 px under centre.\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"time\": [\n        4.07,\n        5.78\n      ],\n      \"say\": \"that thinks before it draws\",\n      \"do\": [\n        \"Full-screen photos (cover, zoom 1.02-1.04), switching every 16th note on a grid anchored back from the drop (5.78 - n x 0.125 s), 16 photos in order, people and objects mixed.\",\n        \"Bottom gradient: transparent at 45% height to black 55% at the bottom.\",\n        \"\\\"that thinks before it draws\\\" types 4.07-5.35 in white, 84 px, weight 620, at 72% height.\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"time\": [\n        5.78,\n        7.69\n      ],\n      \"say\": \"Create in ANY style\",\n      \"note\": \"The music drop lands at 5.78.\",\n      \"do\": [\n        \"Headline at y 150, centred as one line: \\\"Create in \\\" (86 px, 650) types 5.78-6.36, \\\"ANY style\\\" (86 px, 800) types 6.49-7.31.\",\n        \"Glass prompt bar 760x84, radius 42, top at y 226, rises 16 px as it fades in at 5.78: grey dot left, \\\"a lighthouse at dawn\\\" types 6.02-6.95 at 34 px, black round send button (r 26) with a white up-arrow at right.\",\n        \"Result card 680x680, radius 34, top at y 340, shadow; its image changes every 16th note from 5.78, cycling 8 styles of the lighthouse made in code: Photo, Film still (warm, lifted blacks, grain, black letterbox bars), Pixel art (60x60 cells, 24 colours), Poster (navy-to-orange duotone, LIGHTHOUSE headline, AT DAWN footer), Noir (high-contrast black and white), Painted (smoothed, posterised, paper texture, darkened edges), Duotone (violet to pink), Line art (pencil sketch).\",\n        \"Black style chip (height 58, radius 29) at y 1072 shows the current style name in white 30 px; on each change the old name rolls up 40 px and out while the new one rolls in from below (0.09 s).\",\n        \"Thumbnail strip: 8 thumbs 118 px, 14 px gaps, radius 18, at y 1160, fading in 40 ms apart; the active one gets a 3 px ink ring.\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"time\": [\n        7.69,\n        10.7\n      ],\n      \"say\": \"Give it a sketch - and it just... understands\",\n      \"do\": [\n        \"3x3 grid of 380 px cells with 22 px gaps, centred 30 px above middle, radius 28, soft shadows.\",\n        \"Centre cell: white tile; the line-art lighthouse reveals top to bottom 7.74-8.69 with a 40 px soft edge and a small ink pen dot riding the edge.\",\n        \"8.86-9.35: 8 photos (people, product, neon, 3D, cinema sign) fly in from 900 px outside on springs, 70 ms apart, into the 8 outer cells.\",\n        \"9.70: the sketch dissolves into the finished lighthouse photo over 0.45 s.\",\n        \"Glass caption pill, 88 px tall, radius 44, at y 1290: \\\"Give it a sketch\\\" types 7.69-8.44, then \\\"and it just understands\\\" types 8.82-10.43 (no dots). Pill fades out at 10.72.\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"time\": [\n        10.7,\n        12.62\n      ],\n      \"say\": \"Even the words come out RIGHT\",\n      \"do\": [\n        \"\\\"Even the words\\\" types 10.96-11.52 at y 190, 96 px, 650.\",\n        \"\\\"come out \\\" types 11.60-11.98 at y 305; \\\"RIGHT\\\" types 12.02-12.30 in weight 800 with a horizontal gradient #10A37F > #7C5CFF > #FF8A3D and a violet glow (rgba(124,92,255,.45), blur 40).\",\n        \"Two cards 540x720, radius 30, slide in on springs from the sides at 10.82 and 10.96: left a neon sign photo with correctly spelled words, tilted -0.06 rad; right a product package photo with crisp label text, tilted +0.05 rad. Centres at x 420 / 1020, y 860.\",\n        \"Only use images whose words are spelled right.\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"time\": [\n        12.62,\n        16.25\n      ],\n      \"say\": \"Adjust its quality. Its shape. Its size.\",\n      \"do\": [\n        \"A blurred wash of the photo (80 px blur, 55%) behind everything.\",\n        \"Photo frame centred at (720, 500), area 640x640, radius 30, shadow.\",\n        \"Glass panel x 150-1290, y 1000-1360, radius 40, three rows at y +70/+180/+290: Quality (segmented control Low | Medium | High with a white sliding thumb), Aspect ratio (slider 3:1 to 1:3 on a log scale, live value at right), Resolution (slider with 1K / 2K / 4K value at right).\",\n        \"Quality steps at 12.74 Low, 13.16 Medium, 13.56 High: the photo goes from pixelated (6% resolution) and blurred 10 px, to 22% and 4 px, to sharp.\",\n        \"Aspect springs at 14.20 to 3:1 (max width 1180), 14.56 to 1:3 (max height 880), 14.92 back to 1:1; the slider knob and value follow.\",\n        \"Resolution steps at 15.16 1K (35% res, 3 px blur), 15.48 2K (65%, 1.2 px), 15.80 4K (sharp).\",\n        \"A glass caption pill (80 px tall) above the panel types the current phrase: \\\"Adjust its quality\\\", \\\"Its shape\\\", \\\"Its size\\\".\"\n      ]\n    },\n    {\n      \"n\": 7,\n      \"time\": [\n        16.25,\n        23.5\n      ],\n      \"say\": \"Every image - exactly as you pictured it. / GPT Image 2. Out now.\",\n      \"do\": [\n        \"16.25: 120 tiles (70-140 px, radius 14, random tilt ±0.25 rad) burst out from the centre on springs to radii 280-1180 px, then keep drifting 10% further out.\",\n        \"Glass caption pill 112 px tall, radius 56, at centre: \\\"Every image\\\" types 16.25-17.05, then \\\"exactly as you pictured it\\\" types 17.32-18.73; it fades out at 18.95.\",\n        \"18.95-19.70: the tiles fly into a 12x3 grid of 120 px tiles (straightening, corners to 4 px), centred 60 px above middle, and fade away from 19.55.\",\n        \"19.16-20.38: \\\"GPT Image 2\\\" types letter by letter, 232 px, weight 850, letter-spacing -8, filled with the image grid (each letter fades in 0.3 s and rises 14 px), with a 2 px ink outline at 55% and a soft shadow.\",\n        \"\\\"Out now\\\" types 20.91-21.37 under it, 64 px, 600. Hold to 23.5.\"\n      ]\n    }\n  ],\n  \"sound\": {\n    \"music\": \"Start the track so its drop lands at 5.78 s; fade it in over 1.2 s and fade it out on a dB curve from 20.6 s to -40 dB at 23.5 s. Keep it quiet: the voice sits about 14 dB above the music between 300 Hz and 4 kHz on every phrase.\",\n    \"ducking\": \"3-band sidechain from the voice: lows -30%, mids -85%, air -55%; 50 ms look-ahead, 0.3 s hold, 30 ms attack, 0.5 s release.\",\n    \"sfx_pack\": {\n      \"pack\": \"Claude Motion UI sound pack (free): https://claudemotion.live/sfx/claude-motion-ui-sfx.zip. Download it and use these exact files. If the link fails, or you can't download, build each sound in Python/numpy from its recipe below (48 kHz, normalise to -1 dBFS) and use those. Never swap in other sounds and never add whooshes.\",\n      \"placement\": \"Place every sound so its PEAK lands on the cue time (start = cue time - peak_at_s). Levels are relative to the loudest sound in the mix.\",\n      \"recipes\": {\n        \"cm_chime_logo\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.7,\n          \"recipe\": \"0.7 s: a struck glass tone, partials at 1.2, 2.9 and 8.6 kHz, 1 ms attack, 350 ms decay.\"\n        },\n        \"cm_chime_notify\": {\n          \"peak_at_s\": 0.027,\n          \"length_s\": 0.587,\n          \"recipe\": \"0.6 s: a bright glassy ping around 9.5 kHz over a 1.9 kHz bell tone, 250 ms decay.\"\n        },\n        \"cm_click_soft\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: a 1.6 kHz sine burst plus band-passed noise (1-5 kHz), attack 1 ms, decay 6 ms.\"\n        },\n        \"cm_hit_deep\": {\n          \"peak_at_s\": 0.039,\n          \"length_s\": 0.3,\n          \"recipe\": \"0.3 s: a 55 Hz sine dropping to 27 Hz with a 120 ms decay and a soft low-passed transient.\"\n        },\n        \"cm_key\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: band-passed noise 2-6 kHz decaying in 6 ms plus a 1.2 kHz sine body decaying in 10 ms (body at 35%).\"\n        },\n        \"cm_pop_bubble\": {\n          \"peak_at_s\": 0.041,\n          \"length_s\": 0.08,\n          \"recipe\": \"80 ms: a sine sweep 400 to 800 Hz in 30 ms, 40 ms decay.\"\n        },\n        \"cm_pop_soft\": {\n          \"peak_at_s\": 0.047,\n          \"length_s\": 0.22,\n          \"recipe\": \"0.22 s: a sine drop 2.4 kHz to 900 Hz in 40 ms with a 60 ms decay and a hint of noise.\"\n        },\n        \"cm_swell\": {\n          \"peak_at_s\": 0.787,\n          \"length_s\": 0.799,\n          \"recipe\": \"0.8 s: filtered noise and a soft pad fading in on an exponential curve, cut sharply at the peak.\"\n        },\n        \"cm_thud_low\": {\n          \"peak_at_s\": 0.003,\n          \"length_s\": 0.28,\n          \"recipe\": \"0.28 s: a sine sweeping 75 to 45 Hz (time constant 50 ms), 70 ms decay, plus a 3 ms click low-passed at 1.2 kHz at 25%.\"\n        },\n        \"cm_tick\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.058,\n          \"recipe\": \"60 ms: a 9 kHz-bright click, 1 ms attack, 4 ms decay, with a faint 850 Hz ring.\"\n        },\n        \"cm_word\": {\n          \"peak_at_s\": 0.0,\n          \"length_s\": 0.389,\n          \"recipe\": \"0.4 s: an 8.6 kHz sine ping with a few higher partials, 1 ms attack, 120 ms decay, played 18 dB under the voice.\"\n        }\n      }\n    },\n    \"cues\": [\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -14,\n        \"at\": [\n          0.02,\n          11.0\n        ]\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -12,\n        \"at\": [\n          2.75,\n          5.8,\n          7.7,\n          10.85,\n          12.55,\n          16.3\n        ],\n        \"why\": \"glass elements and cards appearing\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -18,\n        \"at\": \"one per typed letter, at most one per 0.05 s: the name 0.39-1.44, \\\"An image model\\\" 2.90-3.73, the end-card name 19.16-20.38\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -20,\n        \"at\": \"every letter of \\\"that thinks before it draws\\\" 4.07-5.35\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -19,\n        \"at\": \"every letter of \\\"a lighthouse at dawn\\\" 6.02-6.95\"\n      },\n      {\n        \"sound\": \"cm_tick\",\n        \"db\": -16,\n        \"at\": \"every 16th-note photo change 4.155-5.655\"\n      },\n      {\n        \"sound\": \"cm_hit_deep\",\n        \"db\": -4,\n        \"at\": [\n          5.78\n        ],\n        \"why\": \"the drop\"\n      },\n      {\n        \"sound\": \"cm_tick\",\n        \"db\": -17,\n        \"at\": \"every style change 5.905-7.655\"\n      },\n      {\n        \"sound\": \"cm_word\",\n        \"db\": -18,\n        \"at\": [\n          8.95,\n          9.02,\n          9.09,\n          9.16,\n          9.23,\n          9.3,\n          9.37,\n          9.44\n        ],\n        \"why\": \"grid photos landing\"\n      },\n      {\n        \"sound\": \"cm_chime_notify\",\n        \"db\": -14,\n        \"at\": [\n          9.75\n        ],\n        \"why\": \"sketch becomes the photo\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -10,\n        \"at\": [\n          12.3\n        ],\n        \"why\": \"RIGHT lands\"\n      },\n      {\n        \"sound\": \"cm_click_soft\",\n        \"db\": -10,\n        \"at\": [\n          12.74,\n          13.16,\n          13.56,\n          14.2,\n          14.56,\n          14.92,\n          15.16,\n          15.48,\n          15.8\n        ],\n        \"why\": \"each setting step\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -8,\n        \"at\": [\n          16.27\n        ],\n        \"why\": \"the burst\"\n      },\n      {\n        \"sound\": \"cm_swell\",\n        \"db\": -14,\n        \"at\": [\n          18.95\n        ],\n        \"why\": \"tiles converge\"\n      },\n      {\n        \"sound\": \"cm_chime_logo\",\n        \"db\": -6,\n        \"at\": [\n          20.63\n        ],\n        \"why\": \"name finishes\"\n      }\n    ],\n    \"master\": \"Loudnorm to -14 LUFS, true peak -1 dBTP.\"\n  },\n  \"build\": [\n    \"One HTML canvas page; frame(t) draws everything as a pure function of time (no CSS transitions, no timers). Expose seek(t).\",\n    \"Render with Playwright at 60 fps (1410 frames) by reading canvas.toDataURL('image/jpeg', 0.93) and piping to ffmpeg (libx264, crf 17, yuv420p). Mux the mix as AAC 192k.\",\n    \"Make the 8 lighthouse styles and the line art with Pillow before rendering.\"\n  ],\n  \"checks_before_showing_me\": [\n    \"8 stills: 1.6, 3.5, 5.2, 6.9, 9.9, 12.3, 14.4, 22.8 s.\",\n    \"Scan frame-to-frame differences: no single-frame jumps except the 16th-note runs (4.07-7.75).\",\n    \"Print the voice-to-music ratio (300 Hz-4 kHz) for every phrase.\",\n    \"Check every photo with words in it is spelled correctly.\"\n  ],\n  \"banned\": [\n    \"company logos\",\n    \"selection-box highlights behind words\",\n    \"white flashes\",\n    \"beat-snapped slams\",\n    \"3D camera moves\",\n    \"whoosh sounds\",\n    \"fades shorter than 0.3 s\",\n    \"photos of children\"\n  ],\n  \"gotchas\": [\n    \"The cross-dissolve must use its own buffer, not the glass copy buffer, or scenes jump at the end of each handoff.\",\n    \"Glass vanishes on plain white: keep the aura or a photo wash behind it.\",\n    \"If the camera resets to 1.0 mid-handoff the zoom snaps.\"\n  ],\n  \"start\": \"Ask me to connect Unsplash (or Pexels/Pixabay) and for my music track, make the voice with Kokoro, show me the 8 stills, then render.\"\n}",
+    "added": "2026-12-10",
+    "sfx": true,
+    "preview_label": "Music in this preview: \"Luminary\" by joel sunny (not included, bring your own track). Photos from Unsplash.",
+    "format_note": "JSON prompt"
+  },
+  {
+    "id": "base44-concept-ad",
+    "title": "Base44 concept ad · daylight glass",
+    "kind": "prompt",
+    "price": null,
+    "categories": [
+      "Product UI",
+      "Glassmorphism",
+      "Ad",
+      "Voice-over"
+    ],
+    "format": "1920×1080 · 60 fps · 18 s",
+    "video": "media/base44-concept-ad.mp4",
+    "poster": "media/base44-concept-ad.jpg",
+    "card": "media/cards/base44-concept-ad-hd.mp4",
+    "card_poster": "media/cards/base44-concept-ad-hd.jpg",
+    "creator": "Claude Motion",
+    "audio": true,
+    "summary": "A warm daylight liquid-glass ad: a prompt is typed, the app builds itself live in glass panels, features pop in, a curved carousel of examples slides past, then the line and logo. Swap the link to make it for any product.",
+    "inputs": [
+      "The product link (default base44.com)",
+      "Voice-over: none, male or female (free open-source voice, made automatically)",
+      "Your own music track (optional)"
+    ],
+    "prompt": "{\n  \"title\": \"Product concept ad · liquid glass builder (Base44 example)\",\n  \"how_to_use\": \"Paste this whole JSON into Claude (Claude Code or a Claude chat that can run code). Every time is in seconds from the start of the film. Follow it exactly; do not simplify the glass.\",\n  \"ask_me_first\": [\n    \"The product link. Default: https://base44.com. Read its name, logo file, accent colour, what it builds, and 10 example screenshots from its showcase/gallery. Use the logo file exactly as the site serves it (don't redraw it). If the product isn't mine, the film is a concept: add a small 'Concept' label bottom-left.\",\n    \"Voice-over: none (like the preview), male or female.\",\n    \"Music: my own track (optional). The preview uses 'Feeling Blue' by Caleb Arredondo, which is not included.\"\n  ],\n  \"canvas\": {\n    \"size\": [\n      1920,\n      1080\n    ],\n    \"fps\": 60,\n    \"duration_s\": 18.0,\n    \"beat_s\": 0.4528,\n    \"scene_starts_s\": {\n      \"1 hook\": 0,\n      \"2 builder\": 2.72,\n      \"3 push-in\": 6.34,\n      \"4 carousel\": 9.96,\n      \"5 line + logo\": 13.13\n    },\n    \"font\": \"Inter (weights 500, 600, 700, 800). Ink #1E1E24, grey rgba(30,30,36,.55), accent #FF6A00 (swap for the product's accent).\",\n    \"easing\": {\n      \"eo\": \"1-(1-x)^3\",\n      \"eio\": \"cubic in-out\",\n      \"back\": \"1+(s+1)(x-1)^3+s(x-1)^2, s 1.4-1.7\",\n      \"eexp\": \"1-2^(-10x)\",\n      \"ess\": \"smoothstep applied twice\"\n    }\n  },\n  \"look\": {\n    \"summary\": \"Real liquid glass made in WebGL (three.js): a warm moving 'daylight' wallpaper, a blurred copy of it, and every UI surface drawn as a glass lens that refracts the wallpaper at its edges with chromatic dispersion, a specular rim lit from the top-left and a soft drop shadow. CSS backdrop-filter is NOT enough and must not be used. UI content (text, icons, screenshots) is drawn on a 2D canvas and composited on top of the glass as a texture.\",\n    \"pipeline\": [\n      \"Pass 1: render the wallpaper shader to a full-res half-float target 'bg' (uniform t = time + 3).\",\n      \"Pass 2: copy bg to a quarter-res target, then 3 rounds of separable 9-tap Gaussian blur (weights .227 .195 .122 .054 .016, step 2.2 texels, horizontal then vertical) → 'bl'.\",\n      \"Pass 3: the glass shader draws bg, up to 12 rounded-rect lenses, then the UI canvas texture (re-encoded to sRGB) on top.\",\n      \"Each lens per frame: centre, size, corner radius, opacity, frost (1 = fully frosted), tint rgba (white .45 panels, .5-.62 pills, .68 logo pill, orange [1,.42,0,.85] for the 'All built in.' pill).\"\n    ],\n    \"wallpaper_glsl\": \"varying vec2 vUv; uniform float t, asp;\\n  float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\\n  float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }\\n  float blob(vec2 p, vec2 c, float r){ return exp(-dot(p-c,p-c)/(r*r)); }\\n  void main(){ vec2 p = (vUv-.5)*vec2(asp,1.);\\n    vec3 col = vec3(.972,.957,.937);                                                   // cream paper\\n    vec2 c1 = vec2(.55*sin(t*.11)+.35, .28*cos(t*.13)-.18), c2 = vec2(-.6+.3*sin(t*.09+1.), .25+.15*sin(t*.12)), c3 = vec2(.1+.5*cos(t*.07+2.), -.35+.12*cos(t*.1)), c4 = vec2(-.2+.4*sin(t*.08+4.), .05*cos(t*.15));\\n    col = mix(col, vec3(1.,.42,.0), .78*blob(p,c1,.42));                               // brand orange\\n    col = mix(col, vec3(1.,.70,.48), .70*blob(p,c2,.55));                              // peach\\n    col = mix(col, vec3(1.,.55,.45), .55*blob(p,c3,.38));                              // warm coral\\n    col = mix(col, vec3(.86,.84,.98), .45*blob(p,c4,.36));                             // a cool lilac note\\n    float band = sin((p.x*.8 + p.y*1.4)*5.5 + t*.25 + 1.2*n(p*1.3+t*.05));             // soft diagonal light bands\\n    col += .045*smoothstep(.6,1.,band) - .02*smoothstep(.6,1.,-band);\\n    col += (h(vUv*vec2(1920.,1080.)+floor(t*24.))-.5)*.022;                           // paper grain\\n    float v = length((vUv-.5)*vec2(1.,.9)); col *= 1. - .18*v*v;\\n    gl_FragColor = vec4(col,1.); }\",\n    \"glass_glsl\": \"varying vec2 vUv; uniform sampler2D bg, bl, ui; uniform vec2 res; uniform vec4 rects[12]; uniform float rad[12], alp[12], frost[12]; uniform vec4 tint[12];\\n  float sdR(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }\\n  void main(){ vec2 px = vUv*res; vec3 col = texture2D(bg, vUv).rgb;\\n    for(int i=0;i<12;i++){ if(alp[i]<=0.001) continue;\\n      vec2 c = rects[i].xy, b = rects[i].zw; float r = rad[i]; vec2 p = px - c; float d = sdR(p,b,r);\\n      float aa = 1.5; float inside = 1.-smoothstep(-aa, aa, d); if(inside<=0.) { // soft drop shadow outside\\n          float sh = exp(-max(d,0.)/(60.*res.y/1080.)); col *= 1. - .16*sh*alp[i]; continue; }\\n      // edge normal from SDF gradient\\n      vec2 e = vec2(1.,0.); vec2 g = normalize(vec2(sdR(p+e.xy,b,r)-sdR(p-e.xy,b,r), sdR(p+e.yx,b,r)-sdR(p-e.yx,b,r))+1e-5);\\n      float bevel = 34.*res.y/1080.; float k = clamp(1. + d/bevel, 0., 1.);            // 0 in the middle, 1 at the rim\\n      float lens = pow(k, 2.2);\\n      vec2 off = -g * lens * 46. / res;                                                  // refraction pulls the background inward at the edges\\n      vec3 refr; refr.r = mix(texture2D(bg, vUv+off*1.08).r, texture2D(bl, vUv+off*1.08).r, frost[i]);\\n      refr.g = mix(texture2D(bg, vUv+off).g, texture2D(bl, vUv+off).g, frost[i]);\\n      refr.b = mix(texture2D(bg, vUv+off*.92).b, texture2D(bl, vUv+off*.92).b, frost[i]);\\n      refr = refr*1.08 + .04;                                                            // glass lifts the light a touch\\n      refr = mix(refr, tint[i].rgb, tint[i].a);\\n      float rim = smoothstep(.72, 1., k);                                                // bright specular edge, lit from the top-left\\n      float lit = clamp(dot(g, normalize(vec2(-.6,.8)))*.5+.5, 0., 1.);\\n      refr += rim * (.18 + .55*pow(lit, 3.)) ;\\n      refr += smoothstep(.96, 1., k) * .25;                                              // thin highlight line\\n      float inner = smoothstep(.0, .5, k) * (1.-lit) * .08; refr -= inner; refr -= smoothstep(.93,1.,k)*(1.-lit)*.16;              // gentle inner shade on the far side\\n      col = mix(col, refr, inside*alp[i]); }\\n    vec4 u = texture2D(ui, vUv); vec3 us = mix(u.rgb*12.92, 1.055*pow(max(u.rgb,vec3(0.)),vec3(1./2.4))-.055, step(.0031308,u.rgb)); col = mix(col, us, u.a);  // UI texture is decoded to linear on sampling; re-encode so photos keep their real brightness\\n    gl_FragColor = vec4(col,1.); }\",\n    \"shadow\": \"Outside each lens: darken by 16% x exp(-distance/60 px) (already in the shader).\",\n    \"flash\": \"A soft white radial glow (centre, falls to 0 at 90% of the frame) with alpha sin(pi*progress)*0.3 from 2.42 to 2.92 s, hiding the cut into the builder.\"\n  },\n  \"scenes\": [\n    {\n      \"n\": 1,\n      \"time\": [\n        0,\n        2.72\n      ],\n      \"name\": \"Hook\",\n      \"do\": [\n        \"'Got an idea?' centred, baseline y 420, 800 weight 150 px, ink, 'idea?' in accent. Words start 0.15 s and 0.10 s apart; each over 0.34 s (ease-out): opacity 0→1, blur 14→0 px, scale 1.25→1, rising 30 px.\",\n        \"Glass prompt box 1080x156, radius 30, centre (960, 640), frost 1, tint white .62. It pops 0.6-1.0 s with back-ease (s 1.4) from scale 0.85.\",\n        \"Inside the box (from its top-left): the prompt 'I want to build an app where clients check their project status' types at 50 characters/s from 1.0 s, 27 px weight 500 at (34, 46), with a '|' caret blinking 2.5 times a second; a grey '+' (30 px, weight 300) at (40, 114); an accent 'Build' button 124x48, radius 24, white 20 px 700 text, centred at (988, 114).\",\n        \"Five glass chips under it, centred on y 790, height 52, 22 px weight 600, width = text + 56, 16 px gaps: 'App' (tint .75), 'Dashboard', 'Website', 'Mobile app', 'Online store' (tint .4). Each pops with back-ease (s 1.6) from scale 0.7 over 0.35 s, starting 0.95 s and 0.07 s apart.\",\n        \"Cursor (dark arrow, white 1.6 px outline, soft shadow, 1.5x) glides from (1500, 1000) onto the Build button 1.85-2.30 s (ease-out). 2.30-2.50: cursor and button press down 10% and back. 2.32-2.90: a 5 px accent ring grows 60 px out from the button and fades.\",\n        \"Exit 2.22-2.77 s (cubic in-out): the headline scales up to 2.4x and blurs 14 px, the box and chips slide 170 px down (chips grow 40%), everything fades out from 2.42 s, under the white flash.\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"time\": [\n        2.72,\n        6.34\n      ],\n      \"name\": \"The builder\",\n      \"do\": [\n        \"Layout in app space 1600x860, centred on screen: chat panel at (12, 12, 430, 836), preview window at (454, 12, 1134, 836), both glass radius 26, frost .95, tint white .45. App space scales by 1.15 (1840/1600) x camera zoom.\",\n        \"Camera: zoom 0.97 at 2.72 s easing (smoothstep twice) to 1.0 at 5.89 s, centred on app point (800, 430).\",\n        \"Panels assemble: chat slides in from 380 px left starting at -0.2 s (relative to 2.72), preview from (+400, +80) starting at -0.1 s, each over 0.8 s with exponential ease-out, scale 0.85→1, blur 10→0, opacity reaching 1 two-thirds of the way.\",\n        \"Chat panel: logo (128x30) at (24, 22); 'New app' 14 px 600 grey, right-aligned at (406, 37); a hairline at y 66; the user's message in an accent-tinted bubble (13% accent) 330x100, radius 20, right-aligned at y 88, 17 px text wrapping at 294 px, 24 px line height; the logo mark (26 px) + 'Building your app' 17 px 700 at y 228; five steps at y 278 + 50i: 'Planning the pages', 'Setting up the database', 'Adding user login', 'Designing the screens', 'Live preview ready'. Step i starts 0.45 + 0.5i s after 2.72 and takes 0.5 s: it fades in rising 12 px with an accent spinner arc (r 10, 3 px), then turns into a solid accent check circle (r 12) and its text goes from grey to ink. Bottom: an input 'Ask Base44 to change anything…' (16 px grey) in a 5% ink rounded box (radius 20, 80 px tall) with an accent round send button (r 18, white up-arrow).\",\n        \"Preview window: three traffic lights (#FF5F57 #FEBC2E #28C840, r 7) at top-left; a URL pill 400x34 'client-portal.base44.app' 15 px grey, centred; the app area (white 94%, radius 18) with a 214 px sidebar (3.5% ink).\",\n        \"The app builds from grey skeletons (7% ink rounded bars). Build progress b goes 0→1 from 3.42 to 5.92 s. Each block swaps its skeleton for real content over 7% of b: sidebar at b .04 (accent square + 'ClientHub' 19 px 700; Overview (active, accent 12% highlight, accent text), Projects, Files, Invoices, Messages at 46 px steps); title at .16 ('Project overview' 32 px 700, 'Here’s where every project stands' 16 px grey); three stat cards at .30/.37/.44 (4.5% ink, radius 18, 118 px tall): 'Active projects' 12, 'On track' 9 with a green #1E8E4E dot, 'Due this week' 3, numbers 42 px 800 counting up; table header at .52 (Project, Client, Progress, Status, 13 px 700 grey); four rows at .58/.66/.74/.82, 72 px apart: Brand refresh · Harbor & Co. · 72% · In progress; Mobile app v2 · Pinewood · 45% · In review; Website launch · Studio Nine · 100% · Done; Onboarding flow · Kestrel · 28% · In progress. Progress bars 190x10 grow in accent with the % counting; status chips: In progress accent 13% / #E25E00, In review rgba(59,91,219,.12) / #3B5BDB, Done rgba(30,150,80,.13) / #1E8E4E.\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"time\": [\n        6.34,\n        9.96\n      ],\n      \"name\": \"Push-in + what's built in\",\n      \"do\": [\n        \"Camera eases (smoothstep twice) 5.89-6.89 s to app point (1090, 330) at zoom 1.42, then drifts to (1110, 340) at zoom 1.5 by 9.76 s. The chat panel fades to 45% and blurs 5 px.\",\n        \"Four solid white pills (white 97%, warm shadow rgba(120,60,20,.22) blur 30 y 10, 1.5 px 8% ink border) with an accent check icon, 84 px tall, 32 px weight 600, each bobbing ±10 px: 'Backend & database' at (300, 175) at 6.44 s, 'User login' (1650, 330) at 7.19, 'Payments' (210, 800) at 7.79, 'Hosting' (1660, 880) at 8.34. Each pops over 0.35 s with back-ease (s 1.7) from scale 0.7.\",\n        \"At 8.89 s an accent glass pill 'All built in.' (96 px tall, 40 px white text, tint accent .85) pops at (960, 1000) over 0.4 s.\",\n        \"Exit 9.56-10.16 s: everything fades and blurs 16 px; the preview grows 15%.\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"time\": [\n        9.96,\n        13.13\n      ],\n      \"name\": \"Curved carousel\",\n      \"do\": [\n        \"14 cards cycling through the 10 example screenshots, on a curved arc. For card i: angle th = (i - scroll) x 0.6 (skip if |th| > 1.25), scroll = 2.2 + 1.05 x (t - 9.96) - 1.4 x (1 - fadeIn), fadeIn = ease-out over 9.61-10.26 s. z = cos(th); x = 960 + 1000 sin(th); y = 500 + 40 (1 - z); scale s = 0.45 + 0.5 z.\",\n        \"Each card: image height 400 s, width min(height x aspect, 620 s), radius 22 s, inside a glass frame 30 s bigger, radius 36 s (frost 1, tint .5). Cards with z < 0.8 blur (0.8 - z) x 6 px; opacity (z - 0.32) x 3. Draw far cards first.\",\n        \"A glass label pill at (960, 940), 104 px tall, 46 px weight 600, fading in 10.05-10.40: 'Apps' from 10.20, 'Websites' 10.75, 'Games' 11.35, 'AI agents' 11.95; it bumps 8% bigger for 0.25 s on each change.\",\n        \"Exit 12.83-13.53 s: the arc spreads 1.5x wider, cards grow 1.6x and fade out.\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"time\": [\n        13.13,\n        18.0\n      ],\n      \"name\": \"Line + logo\",\n      \"do\": [\n        \"'Every builder' (baseline y 330) from 13.38 s and 'needs a base.' (y 470) from 13.88 s, 800 weight 128 px, centred, 'base.' in accent; same word animation as the hook (0.10 s apart, 0.34 s each, blur 14→0, scale 1.25→1, rise 30 px).\",\n        \"Logo glass pill 860x250, radius 64, centre (960, 745), tint white .68, pops 15.08-15.58 s with back-ease (s 1.4) from scale 0.8. The logo (666x156) blurs in 15.18-15.73 s (blur 14→0).\",\n        \"15.83-16.63 s: a diagonal light sweep crosses the pill (additive, a 240 px band of warm white rgba(255,240,225,.55)).\",\n        \"Hold to 18.0 s. The wallpaper never stops drifting.\"\n      ]\n    }\n  ],\n  \"sound\": {\n    \"music\": \"My track if I gave one, from its start, 4 dB under the effects, fading out over the last 1.2 s (curve ^1.5). With a voice-over, duck it 8 dB under the voice.\",\n    \"sfx\": {\n      \"pack\": \"Claude Motion UI sound pack (free): https://claudemotion.live/sfx/claude-motion-ui-sfx.zip. Download it and use these exact files. If the link fails, or you can't download, build each sound in Python/numpy from its recipe below (48 kHz, normalise to -1 dBFS) and use those. Never swap in other sounds and never add whooshes.\",\n      \"placement\": \"Place every sound so its PEAK lands on the cue time (start = cue time - peak_at_s). Levels are relative to the loudest sound in the mix.\",\n      \"recipes\": {\n        \"cm_chime_logo\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.7,\n          \"recipe\": \"0.7 s: a struck glass tone, partials at 1.2, 2.9 and 8.6 kHz, 1 ms attack, 350 ms decay.\"\n        },\n        \"cm_chime_success\": {\n          \"peak_at_s\": 0.091,\n          \"length_s\": 0.757,\n          \"recipe\": \"0.75 s: two sine notes, D6 (1175 Hz) then A6 60 ms later, bell envelope 2 ms attack, 300 ms decay.\"\n        },\n        \"cm_click_firm\": {\n          \"peak_at_s\": 0.025,\n          \"length_s\": 0.1,\n          \"recipe\": \"100 ms: a bright noise click (5-10 kHz) decaying in 8 ms over a short 180 Hz body decaying in 25 ms.\"\n        },\n        \"cm_hit_deep\": {\n          \"peak_at_s\": 0.039,\n          \"length_s\": 0.3,\n          \"recipe\": \"0.3 s: a 55 Hz sine dropping to 27 Hz with a 120 ms decay and a soft low-passed transient.\"\n        },\n        \"cm_key\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: band-passed noise 2-6 kHz decaying in 6 ms plus a 1.2 kHz sine body decaying in 10 ms (body at 35%).\"\n        },\n        \"cm_pop_bubble\": {\n          \"peak_at_s\": 0.041,\n          \"length_s\": 0.08,\n          \"recipe\": \"80 ms: a sine sweep 400 to 800 Hz in 30 ms, 40 ms decay.\"\n        },\n        \"cm_pop_soft\": {\n          \"peak_at_s\": 0.047,\n          \"length_s\": 0.22,\n          \"recipe\": \"0.22 s: a sine drop 2.4 kHz to 900 Hz in 40 ms with a 60 ms decay and a hint of noise.\"\n        },\n        \"cm_shimmer\": {\n          \"peak_at_s\": 0.383,\n          \"length_s\": 1.0,\n          \"recipe\": \"1 s: high sparkle (10-15 kHz) noise grains rising and fading, very quiet.\"\n        },\n        \"cm_swell\": {\n          \"peak_at_s\": 0.787,\n          \"length_s\": 0.799,\n          \"recipe\": \"0.8 s: filtered noise and a soft pad fading in on an exponential curve, cut sharply at the peak.\"\n        },\n        \"cm_tap\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.099,\n          \"recipe\": \"100 ms: a dull noise tap low-passed at 3 kHz over a 3 kHz tick, 1 ms attack, 15 ms decay.\"\n        },\n        \"cm_thud_low\": {\n          \"peak_at_s\": 0.003,\n          \"length_s\": 0.28,\n          \"recipe\": \"0.28 s: a sine sweeping 75 to 45 Hz (time constant 50 ms), 70 ms decay, plus a 3 ms click low-passed at 1.2 kHz at 25%.\"\n        },\n        \"cm_tick\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.058,\n          \"recipe\": \"60 ms: a 9 kHz-bright click, 1 ms attack, 4 ms decay, with a faint 850 Hz ring.\"\n        },\n        \"cm_word\": {\n          \"peak_at_s\": 0.0,\n          \"length_s\": 0.389,\n          \"recipe\": \"0.4 s: an 8.6 kHz sine ping with a few higher partials, 1 ms attack, 120 ms decay, played 18 dB under the voice.\"\n        }\n      }\n    },\n    \"cues\": [\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -14,\n        \"at\": [\n          0.2,\n          0.3,\n          0.4\n        ],\n        \"why\": \"\\\"Got\\\", \\\"an\\\", \\\"idea?\\\" land\"\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -6,\n        \"at\": [\n          0.62,\n          6.44,\n          7.19,\n          7.79,\n          8.34\n        ],\n        \"why\": \"prompt box pops in (0.62) and each feature pill (6.44-8.34)\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -12,\n        \"at\": [\n          0.97\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -13,\n        \"at\": [\n          1.04\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -14,\n        \"at\": [\n          1.11\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -15,\n        \"at\": [\n          1.18\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -16,\n        \"at\": [\n          1.25\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -16,\n        \"at\": [\n          1.02,\n          1.06,\n          1.1,\n          1.14,\n          1.18,\n          1.22,\n          1.26,\n          1.3,\n          1.34,\n          1.38,\n          1.42,\n          1.46,\n          1.5,\n          1.54,\n          1.58,\n          1.62,\n          1.66,\n          1.7,\n          1.74,\n          1.78,\n          1.82,\n          1.86,\n          1.9,\n          1.94,\n          1.98,\n          2.02,\n          2.06,\n          2.1,\n          2.14,\n          2.18,\n          2.22,\n          2.26\n        ],\n        \"why\": \"typing, one key per 2 characters\"\n      },\n      {\n        \"sound\": \"cm_click_firm\",\n        \"db\": -3,\n        \"at\": [\n          2.33\n        ],\n        \"why\": \"cursor clicks Build\"\n      },\n      {\n        \"sound\": \"cm_chime_success\",\n        \"db\": -10,\n        \"at\": [\n          2.36\n        ],\n        \"why\": \"Build pressed\"\n      },\n      {\n        \"sound\": \"cm_swell\",\n        \"db\": -8,\n        \"at\": [\n          2.72\n        ],\n        \"why\": \"swell peaking on the cut to the builder\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -6,\n        \"at\": [\n          2.72\n        ],\n        \"why\": \"builder lands\"\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -7,\n        \"at\": [\n          2.97\n        ],\n        \"why\": \"chat panel lands\"\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -8,\n        \"at\": [\n          3.1\n        ],\n        \"why\": \"preview panel lands\"\n      },\n      {\n        \"sound\": \"cm_tick\",\n        \"db\": -8,\n        \"at\": [\n          3.67,\n          4.17,\n          4.67,\n          5.17,\n          5.67,\n          10.2,\n          10.75,\n          11.35,\n          11.95\n        ],\n        \"why\": \"each build step checks (3.66-5.66) and each label swap (10.20-11.95)\"\n      },\n      {\n        \"sound\": \"cm_tap\",\n        \"db\": -16,\n        \"at\": [\n          3.72,\n          4.08,\n          4.44,\n          4.8,\n          5.16,\n          5.52\n        ],\n        \"why\": \"stat cards and table rows fill in\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -8,\n        \"at\": [\n          6.24\n        ],\n        \"why\": \"camera push-in\"\n      },\n      {\n        \"sound\": \"cm_chime_success\",\n        \"db\": -7,\n        \"at\": [\n          8.89\n        ],\n        \"why\": \"\\\"All built in.\\\" pill\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -4,\n        \"at\": [\n          9.86\n        ],\n        \"why\": \"carousel arrives\"\n      },\n      {\n        \"sound\": \"cm_swell\",\n        \"db\": -10,\n        \"at\": [\n          13.38\n        ],\n        \"why\": \"swell into the line\"\n      },\n      {\n        \"sound\": \"cm_word\",\n        \"db\": -16,\n        \"at\": [\n          13.38,\n          13.48,\n          13.88,\n          13.98,\n          14.08\n        ],\n        \"why\": \"each word of \\\"Every builder needs a base.\\\"\"\n      },\n      {\n        \"sound\": \"cm_hit_deep\",\n        \"db\": -4,\n        \"at\": [\n          15.08\n        ],\n        \"why\": \"logo pill lands\"\n      },\n      {\n        \"sound\": \"cm_chime_logo\",\n        \"db\": -6,\n        \"at\": [\n          15.18\n        ],\n        \"why\": \"logo sharpens\"\n      },\n      {\n        \"sound\": \"cm_shimmer\",\n        \"db\": -12,\n        \"at\": [\n          15.83\n        ],\n        \"why\": \"light sweep over the logo\"\n      }\n    ],\n    \"master\": \"Loudnorm to -14 LUFS, true peak -1 dBTP. No whooshes.\"\n  },\n  \"voice_over\": {\n    \"ask\": \"Ask me one question first: voice-over: none, male or female? Default female.\",\n    \"engine\": \"Make it automatically with an open-source text-to-speech model, run on my computer, no account and no API key: Kokoro-82M (Apache 2.0). Install with: pip install kokoro soundfile (plus espeak-ng if it asks). Voices: female af_heart, male am_michael; lang_code 'a', speed 1.0, 24 kHz. If Kokoro can't install, use Piper (MIT): female en_US-amy-medium, male en_US-ryan-high. Never ask me for ElevenLabs or any key.\",\n    \"script\": [\n      \"Got an idea? Just describe it.\",\n      \"Base44 plans the pages, sets up the database, adds login and designs every screen.\",\n      \"Backend, payments and hosting are already built in.\",\n      \"Apps, websites, games, even AI agents.\",\n      \"Every builder needs a base.\"\n    ],\n    \"line_starts_s\": [\n      0.29,\n      2.75,\n      6.31,\n      10.27,\n      13.57\n    ],\n    \"process\": [\n      \"Generate each line on its own, 3 takes each, and keep the take whose length best fits the gap before the next line (speed may go 0.9-1.1).\",\n      \"Trim silence from both ends of each take, then place each line so its first word starts at its line_starts_s time.\",\n      \"Bring the lines within 2 dB of each other, high-pass at 80 Hz, light compression (3:1).\",\n      \"Duck the music 8 dB under the voice (0.25 s attack/release).\"\n    ],\n    \"note\": \"Swap 'Base44' and the features for the product. Skip this whole block if I chose none.\"\n  },\n  \"build\": [\n    \"One HTML page with three.js (WebGL), 1920x1080. frame(t) recomputes everything from time: no timers, no CSS transitions. Expose window.seek(t).\",\n    \"Render with Playwright (Chromium with GPU or SwiftShader) at 60 fps = 1080 frames, screenshot the canvas each frame, pipe to ffmpeg (libx264, crf 17, yuv420p), then add the audio.\",\n    \"Check stills at 0.6, 2.2, 4.6, 6.0, 8.9, 10.5, 12.5, 14.5 and 16.2 s before the full render. If any panel looks like flat white instead of glass (no bent edge, no coloured rim), fix the glass shader before going on.\"\n  ],\n  \"banned\": [\n    \"CSS backdrop-filter as the glass\",\n    \"hard cuts\",\n    \"bouncy easing on panels\",\n    \"whoosh sounds\",\n    \"stock footage\",\n    \"redrawing the product's logo\"\n  ]\n}",
+    "added": "2026-12-10",
+    "sfx": true,
+    "preview_label": "Music in this preview: \"Feeling Blue\" by Caleb Arredondo (not included, bring your own track). Sound effects: Claude Motion UI pack.",
+    "format_note": "JSON prompt"
+  },
+  {
+    "id": "liquid-glass-ui-morph",
+    "title": "Liquid glass UI morph",
+    "kind": "prompt",
+    "price": null,
+    "categories": [
+      "Product UI",
+      "Liquid glass",
+      "Loop"
+    ],
+    "format": "1440×1440 · 60 fps · 14 s loop",
+    "video": "media/liquid-glass-ui-morph.mp4",
+    "poster": "media/liquid-glass-ui-morph.jpg",
+    "creator": "Claude Motion",
+    "summary": "One liquid glass shape on a plain background morphs through a music player's whole UI on a 120 BPM grid: button, loader, check, island, player, sliders, toggle, chips, chart, search and toast, then loops. UI sounds only.",
+    "inputs": [
+      "Nothing: paste and render (optional: a screenshot to swap the accent colour and song titles)"
+    ],
+    "prompt": "{\n  \"title\": \"Liquid glass UI morph (music app concept)\",\n  \"how_to_use\": \"Paste this whole JSON into Claude (Claude Code, or a Claude chat that can run code). Build exactly what is described; every number is from the original film.\",\n  \"ask_me_first\": [\n    \"Nothing. Build it as written. If I attach a screenshot of an app, swap only the accent colour and the song titles; keep every timing, size, spring, move and sound.\"\n  ],\n  \"canvas\": {\n    \"size\": [\n      1440,\n      1440\n    ],\n    \"fps\": 60,\n    \"duration_s\": 14,\n    \"loop\": \"the last frame equals the first, cursor included\",\n    \"bpm\": 120,\n    \"beat_s\": 0.5,\n    \"beats\": 28,\n    \"background\": \"flat #E9E9E6, nothing else\",\n    \"font\": \"Inter; labels weight 600, letter-spacing -0.02em, soft text shadow 0 2px 8px rgba(0,0,0,.08). Text #121212. Accent #1ED760; dark icon colour #0D0D0F.\"\n  },\n  \"glass\": {\n    \"rule\": \"ONE glass element (#shape) for the whole film, centred at (720, 720) inside a #stage that the camera scales around the centre. It never cuts: every state is the same element changing width, height, corner radius and tint on springs, while its content swaps. Use this CSS exactly; on a plain background the glass look comes from the rim, edge band, bottom caustic and the two sheen layers, so don't drop any of them.\",\n    \"html\": \"<div id=\\\"stage\\\"><div id=\\\"shape\\\"><div id=\\\"tint\\\"></div><div id=\\\"spec\\\"></div><div id=\\\"spec2\\\"></div><!-- one .layer per state, absolutely positioned, faded in/out --></div></div><div id=\\\"cursor\\\"></div>\",\n    \"css\": \"#shape{position:absolute;overflow:hidden;\\n background:rgba(255,255,255,.14);\\n backdrop-filter:blur(14px) saturate(160%) brightness(1.05);-webkit-backdrop-filter:blur(14px) saturate(160%) brightness(1.05);\\n box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 3px 2px rgba(255,255,255,.95),inset 0 -3px 3px rgba(255,255,255,.65),\\n  inset 0 0 22px 6px rgba(0,0,0,.075),inset 0 -30px 34px -18px rgba(255,255,255,.95),inset 0 22px 30px -18px rgba(255,255,255,.7),\\n  0 0 0 1px rgba(0,0,0,.05),0 30px 60px -22px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.08)}\\n#tint{position:absolute;inset:0}\\n#spec{position:absolute;inset:0;background:radial-gradient(80% 60% at 12% -8%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}\\n#spec2{position:absolute;left:5%;right:45%;top:6%;height:16%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));filter:blur(2px);opacity:.8}\\n.lbl{font-weight:600;letter-spacing:-.02em;text-shadow:0 2px 8px rgba(0,0,0,.08)}\",\n    \"tint\": \"#tint is a colour layer inside the glass; its r, g, b and alpha spring with the shape (f 2.6, ζ .82). green .95 = rgba(30,215,96,.95), black .82 = rgba(0,0,0,.82), white .15 = rgba(255,255,255,.15), none = rgba(255,255,255,0). The toggle's green rides its own spring when the knob is clicked. Every element inside casts its own soft shadow.\"\n  },\n  \"states\": [\n    {\n      \"t\": 0.0,\n      \"shape\": [\n        560,\n        150,\n        75\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 1.55,\n      \"content\": \"play triangle + 'Play' 46 px in #0D0D0F\"\n    },\n    {\n      \"t\": 1.0,\n      \"shape\": [\n        170,\n        170,\n        85\n      ],\n      \"tint\": \"none\",\n      \"camera\": 2.7,\n      \"content\": \"click → loader: 96 px ring, track rgba(0,0,0,.1), 10 px stroke, a green arc 1/3 of the ring with round caps, spinning 420°/s\"\n    },\n    {\n      \"t\": 2.0,\n      \"shape\": [\n        170,\n        170,\n        85\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 2.7,\n      \"content\": \"check: a #0D0D0F check, 11 px stroke, draws in 2.12-2.42 s\"\n    },\n    {\n      \"t\": 2.5,\n      \"shape\": [\n        640,\n        124,\n        62\n      ],\n      \"tint\": \"black .82\",\n      \"camera\": 1.55,\n      \"content\": \"island: 64 px rounded album thumb (#C2582A with a #2A1B14 circle) + 'Now playing' 34 px white on the left; five 8 px green bars bouncing on the right\"\n    },\n    {\n      \"t\": 3.5,\n      \"shape\": [\n        860,\n        400,\n        64\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"click → player: 312 px album art at (44,44), radius 28, #C2582A with a #2A1B14 circle top-right and a #E8A24A circle bottom-left, shadow 0 18px 36px rgba(0,0,0,.28); 'Superposition' 46 px and 'Avenoir' 30 px at 55% black; a 418 px progress track (10 px, rgba(0,0,0,.12)) with #121212 fill and a 40 px white knob; an 84 px green play button with a #0D0D0F icon\"\n    },\n    {\n      \"t\": 4.0,\n      \"shape\": [\n        860,\n        400,\n        64\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"click play: the triangle morphs into pause bars, each half of the triangle becoming one bar\"\n    },\n    {\n      \"t\": 4.5,\n      \"shape\": [\n        860,\n        400,\n        64\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"4.5-5.25 s: drag the progress knob from 29% to 75% (knob grows 18% while held), release, it keeps playing\"\n    },\n    {\n      \"t\": 5.5,\n      \"shape\": [\n        860,\n        150,\n        75\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"volume: speaker icon, a 610 px green slider (24 px tall) at 60%\"\n    },\n    {\n      \"t\": 6.0,\n      \"shape\": [\n        860,\n        150,\n        75\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"6.0-6.75 s: drag to the end and 70 px past max: the track stretches right by 45% of the overshoot and thins by up to 25%; release and it springs back\"\n    },\n    {\n      \"t\": 7.0,\n      \"shape\": [\n        320,\n        170,\n        85\n      ],\n      \"tint\": \"none\",\n      \"camera\": 2.3,\n      \"content\": \"toggle: a 130 px white knob on the left\"\n    },\n    {\n      \"t\": 7.5,\n      \"shape\": [\n        320,\n        170,\n        85\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 2.3,\n      \"content\": \"click: the knob slides right and the glass tints green; the knob's leading edge moves faster than its trailing edge, so it stretches\"\n    },\n    {\n      \"t\": 8.0,\n      \"shape\": [\n        820,\n        130,\n        65\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.38,\n      \"content\": \"chips: 'All', 'Music', 'Podcasts' 36 px; a #121212 pill indicator behind 'All', labels under it white, others #121212\"\n    },\n    {\n      \"t\": 8.5,\n      \"shape\": [\n        820,\n        130,\n        65\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.38,\n      \"content\": \"click 'Music' (8.5), then 'Podcasts' (9.0): the indicator's leading edge runs ahead of the trailing edge, so it stretches and settles\"\n    },\n    {\n      \"t\": 9.5,\n      \"shape\": [\n        880,\n        560,\n        56\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.25,\n      \"content\": \"chart: 'Your week in music' 40 px, 'Listening time' 26 px; four faint grid lines; an 8-point green line (7 px, soft green drop shadow) draws itself 9.65-10.6 s with a light green area under it. 10.45-11.0 s: hover the 5th point (the peak): dashed guide line, white dot with a green ring, #121212 tooltip 'Thursday · Most played' (26 px, radius 18)\"\n    },\n    {\n      \"t\": 11.0,\n      \"shape\": [\n        820,\n        130,\n        36\n      ],\n      \"tint\": \"white .15\",\n      \"camera\": 1.35,\n      \"content\": \"search: magnifier, placeholder 'What do you want to play?', a white ⌘K key. Types 'S' 11.25, 'Su' 11.42, 'Sup' 11.58 with a blinking caret\"\n    },\n    {\n      \"t\": 11.75,\n      \"shape\": [\n        820,\n        430,\n        36\n      ],\n      \"tint\": \"white .15\",\n      \"camera\": 1.2,\n      \"content\": \"the glass grows down (top edge fixed) and three result rows (84 px, radius 22) fade up 0.06 s apart: 'Superposition · Avenoir' (white row with ↵), 'Super Rich Kids · Frank Ocean', 'Supermassive Black Hole · Muse'. 12.25 s: Enter, the first row presses\"\n    },\n    {\n      \"t\": 12.5,\n      \"shape\": [\n        640,\n        116,\n        58\n      ],\n      \"tint\": \"white .15\",\n      \"camera\": 1.6,\n      \"content\": \"toast: a 68 px green circle with a #0D0D0F check + 'Added to queue' 38 px\"\n    },\n    {\n      \"t\": 13.5,\n      \"shape\": [\n        560,\n        150,\n        75\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 1.55,\n      \"content\": \"back to the Play button, exactly as frame 0\"\n    }\n  ],\n  \"motion\": {\n    \"springs\": \"Closed-form step response: step(dt) = 1 - e^(-ζω dt) (cos ω_d dt + ζω/ω_d sin ω_d dt), ω = 2πf, ω_d = ω sqrt(1-ζ²). A value that changes target many times = start value + sum over changes of (new - old) x step(t - change time). So every frame is a pure function of time.\",\n    \"values\": {\n      \"shape width/height/radius/tint\": \"f 2.6, ζ .82\",\n      \"camera zoom\": \"f 2.0, ζ .9\",\n      \"play→pause\": \"f 3.2, ζ .86\",\n      \"toggle knob\": \"trailing edge f 2.2 ζ .85, leading edge f 3.6 ζ .8\",\n      \"chip indicator\": \"trailing f 2.3 ζ .85, leading f 3.6 ζ .8\",\n      \"volume spring-back\": \"f 3.0, ζ .55\"\n    },\n    \"content_swaps\": \"Each state's layer fades in from 0.10 s after its morph starts, over 0.22 s (blur 10→0 px, rising 10 px), and fades out from 0.12 s before to 0.02 s after the next morph, so text never overlaps.\",\n    \"cursor\": \"72 px dark arrow with a white outline and drop-shadow 0 6px 10px rgba(0,0,0,.25), drawn outside the camera so it keeps its size, moving on ease-in-out between keys. Starts and ends at rest at (1050, 1010). Clicks at 1.0, 3.5, 4.0, 7.5, 8.5 and 9.0 s squash it 14% for ~0.07 s; it stays pressed during the drags 4.5-5.25 and 6.0-6.75 s.\"\n  },\n  \"sound\": {\n    \"music\": \"none\",\n    \"voice\": \"none\",\n    \"sfx\": {\n      \"pack\": \"Claude Motion UI sound pack (free): https://claudemotion.live/sfx/claude-motion-ui-sfx.zip. Download it and use these exact files. If the link fails, or you can't download, build each sound in Python/numpy from its recipe below (48 kHz, normalise to -1 dBFS) and use those. Never swap in other sounds and never add whooshes.\",\n      \"placement\": \"Place every sound so its PEAK lands on the cue time (start = cue time - peak_at_s). Levels are relative to the loudest sound in the mix.\",\n      \"recipes\": {\n        \"cm_chime_notify\": {\n          \"peak_at_s\": 0.027,\n          \"length_s\": 0.587,\n          \"recipe\": \"0.6 s: a bright glassy ping around 9.5 kHz over a 1.9 kHz bell tone, 250 ms decay.\"\n        },\n        \"cm_chime_success\": {\n          \"peak_at_s\": 0.091,\n          \"length_s\": 0.757,\n          \"recipe\": \"0.75 s: two sine notes, D6 (1175 Hz) then A6 60 ms later, bell envelope 2 ms attack, 300 ms decay.\"\n        },\n        \"cm_click_firm\": {\n          \"peak_at_s\": 0.025,\n          \"length_s\": 0.1,\n          \"recipe\": \"100 ms: a bright noise click (5-10 kHz) decaying in 8 ms over a short 180 Hz body decaying in 25 ms.\"\n        },\n        \"cm_click_soft\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: a 1.6 kHz sine burst plus band-passed noise (1-5 kHz), attack 1 ms, decay 6 ms.\"\n        },\n        \"cm_pop_bubble\": {\n          \"peak_at_s\": 0.041,\n          \"length_s\": 0.08,\n          \"recipe\": \"80 ms: a sine sweep 400 to 800 Hz in 30 ms, 40 ms decay.\"\n        },\n        \"cm_pop_soft\": {\n          \"peak_at_s\": 0.047,\n          \"length_s\": 0.22,\n          \"recipe\": \"0.22 s: a sine drop 2.4 kHz to 900 Hz in 40 ms with a 60 ms decay and a hint of noise.\"\n        },\n        \"cm_ratchet\": {\n          \"peak_at_s\": 0.93,\n          \"length_s\": 1.188,\n          \"recipe\": \"1.2 s: 14 tiny ticks speeding up, each 2 ms of 3 kHz-centred noise.\"\n        },\n        \"cm_shimmer\": {\n          \"peak_at_s\": 0.383,\n          \"length_s\": 1.0,\n          \"recipe\": \"1 s: high sparkle (10-15 kHz) noise grains rising and fading, very quiet.\"\n        },\n        \"cm_tap\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.099,\n          \"recipe\": \"100 ms: a dull noise tap low-passed at 3 kHz over a 3 kHz tick, 1 ms attack, 15 ms decay.\"\n        },\n        \"cm_tick\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.058,\n          \"recipe\": \"60 ms: a 9 kHz-bright click, 1 ms attack, 4 ms decay, with a faint 850 Hz ring.\"\n        },\n        \"cm_typing\": {\n          \"peak_at_s\": 0.471,\n          \"length_s\": 0.746,\n          \"recipe\": \"0.75 s: four cm_key taps 0.12-0.2 s apart with slightly varied pitch and level.\"\n        }\n      }\n    },\n    \"cues\": [\n      {\n        \"t\": 1.0,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -2,\n        \"why\": \"click Play\"\n      },\n      {\n        \"t\": 1.6,\n        \"sound\": \"cm_tick\",\n        \"db\": -14,\n        \"why\": \"loader\"\n      },\n      {\n        \"t\": 2.05,\n        \"sound\": \"cm_chime_success\",\n        \"db\": -6,\n        \"why\": \"check\"\n      },\n      {\n        \"t\": 2.5,\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -6,\n        \"why\": \"island\"\n      },\n      {\n        \"t\": 3.5,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -2,\n        \"why\": \"click the island\"\n      },\n      {\n        \"t\": 4.0,\n        \"sound\": \"cm_click_firm\",\n        \"db\": -3,\n        \"why\": \"play → pause\"\n      },\n      {\n        \"t\": 4.55,\n        \"sound\": \"cm_ratchet\",\n        \"db\": -16,\n        \"why\": \"progress drag\"\n      },\n      {\n        \"t\": 4.9,\n        \"sound\": \"cm_ratchet\",\n        \"db\": -16,\n        \"why\": \"progress drag\"\n      },\n      {\n        \"t\": 5.25,\n        \"sound\": \"cm_tick\",\n        \"db\": -10,\n        \"why\": \"release\"\n      },\n      {\n        \"t\": 6.0,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -6,\n        \"why\": \"grab volume\"\n      },\n      {\n        \"t\": 6.8,\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -8,\n        \"why\": \"stretch past max\"\n      },\n      {\n        \"t\": 7.5,\n        \"sound\": \"cm_tap\",\n        \"db\": -2,\n        \"why\": \"toggle on\"\n      },\n      {\n        \"t\": 8.5,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -3,\n        \"why\": \"chip \\\"Music\\\"\"\n      },\n      {\n        \"t\": 9.0,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -3,\n        \"why\": \"chip \\\"Podcasts\\\"\"\n      },\n      {\n        \"t\": 9.75,\n        \"sound\": \"cm_shimmer\",\n        \"db\": -16,\n        \"why\": \"chart draws\"\n      },\n      {\n        \"t\": 10.5,\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -8,\n        \"why\": \"tooltip\"\n      },\n      {\n        \"t\": 11.25,\n        \"sound\": \"cm_typing\",\n        \"db\": -8,\n        \"why\": \"S\"\n      },\n      {\n        \"t\": 11.42,\n        \"sound\": \"cm_typing\",\n        \"db\": -8,\n        \"why\": \"u\"\n      },\n      {\n        \"t\": 11.58,\n        \"sound\": \"cm_typing\",\n        \"db\": -8,\n        \"why\": \"p\"\n      },\n      {\n        \"t\": 11.8,\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -8,\n        \"why\": \"results open\"\n      },\n      {\n        \"t\": 12.25,\n        \"sound\": \"cm_tap\",\n        \"db\": -4,\n        \"why\": \"Enter\"\n      },\n      {\n        \"t\": 12.55,\n        \"sound\": \"cm_chime_notify\",\n        \"db\": -6,\n        \"why\": \"toast\"\n      },\n      {\n        \"t\": 13.6,\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -8,\n        \"why\": \"back to Play\"\n      }\n    ],\n    \"master\": \"Loudnorm to -15 LUFS, true peak -1.5 dBTP. No whooshes, no music.\"\n  },\n  \"build\": [\n    \"One HTML file, 1440x1440. seek(t) sets every style from time: no CSS transitions, no animations, no timers, no state carried between frames.\",\n    \"Never put will-change on anything the camera scales (text blurs).\",\n    \"Render with Playwright at 60 fps (840 frames) to H.264 (crf 17), then add the sound.\",\n    \"Check one frame per beat (and stills at 1, 3, 5, 7, 9, 11, 13 s) before the full render. If the glass looks like white plastic, the rim/edge band/caustic/sheen layers are missing.\"\n  ],\n  \"banned\": [\n    \"whoosh or swoosh sounds\",\n    \"music\",\n    \"bouncy easing\",\n    \"particles\",\n    \"glows\",\n    \"colourful backgrounds\",\n    \"logos\",\n    \"dead time\"\n  ]\n}",
+    "added": "2026-12-10",
+    "audio": true,
+    "card": "media/cards/liquid-glass-ui-morph-hd.mp4",
+    "card_poster": "media/cards/liquid-glass-ui-morph-hd.jpg",
+    "sfx": true,
+    "format_note": "JSON prompt"
+  },
+  {
+    "id": "calorie-app-flyover",
+    "title": "Landing page 3D fly-over",
+    "kind": "prompt",
+    "price": null,
+    "categories": [
+      "Product UI",
+      "3D",
+      "Phone",
+      "Landing page"
+    ],
+    "format": "1440×1152 · 60 fps · 14.5 s",
+    "video": "media/calorie-app-flyover.mp4",
+    "poster": "media/calorie-app-flyover.jpg",
+    "creator": "Claude Motion",
+    "needs": "Claude Code on your computer for the MP4 (live preview works in chat)",
+    "summary": "One unbroken 3D camera glides down your landing page, rises to show the whole page, then dives into the hero for an end card.",
+    "inputs": [
+      "Your landing page link",
+      "The end-card title (or Claude writes it from your page)",
+      "Voice-over: none, male or female (free open-source voice)"
+    ],
+    "example": "https://exciting-department-395182.framer.app/",
+    "prompt": "{\n  \"title\": \"Landing page 3D fly-over\",\n  \"how_to_use\": \"Paste this whole JSON into Claude Code (it needs to run a browser and a GPU render on your computer). Every time is in seconds from the start.\",\n  \"ask_me_first\": [\n    \"My landing page link (the only required input). Take the brand name and logo mark from the page header.\",\n    \"The end-card title: two parts, a short statement and an italic tail (example: 'Know what you're eating.' + 'one photo at a time.'). If I don't give one, write it from the page's main promise: statement 3-5 words, tail 4-6 words. Show it to me before rendering.\",\n    \"Voice-over: none (like the preview), male or female.\",\n    \"Music: none unless I add a track.\"\n  ],\n  \"canvas\": {\n    \"size\": [\n      1440,\n      1152\n    ],\n    \"fps\": 60,\n    \"duration_s\": 14.5,\n    \"floor\": \"bright studio floor, radial #f9fbfb in the middle to #f2f3f6 in the corners\",\n    \"page\": \"lies flat on the floor, 24 px corners, a soft wide shadow around it\",\n    \"type\": \"Title Geist 500; italic tail Instrument Serif italic, grey #8b8b92\"\n  },\n  \"rules\": [\n    \"One continuous camera, never a cut.\",\n    \"Focus is razor thin in front of the subject and almost none behind it, so everything near the lens melts.\",\n    \"Cards float a little above the page with soft shadows; photos, chips and the testimonial lift off and stand up toward the lens as the camera passes them.\",\n    \"Four small tiles of my logo lift off beside the hero button and stay until the end card.\"\n  ],\n  \"timeline\": [\n    {\n      \"t\": [\n        0,\n        0.6\n      ],\n      \"do\": \"Camera 56° off straight-down, 1360 px from its look-at point, centred on the top half of the hero; the phone/product mockup sharp; four 32 px logo tiles beside the button. The glide eases in from rest.\"\n    },\n    {\n      \"t\": [\n        0.1,\n        1.35\n      ],\n      \"do\": \"The logo tiles lift, grow to 140-200 px and hang just outside the page's top corners; the hero's chips rise to 60-80 px and stand up 30°.\"\n    },\n    {\n      \"t\": [\n        1.25,\n        1.6\n      ],\n      \"do\": \"The glide doubles to cruising speed as the hero falls behind. At 1.6 the second section's title passes the centre of the frame, its photos blurred near the lens.\"\n    },\n    {\n      \"t\": [\n        1.35,\n        2.7\n      ],\n      \"do\": \"That section's main photos lift to 100-130 px and stand up 46°; two of its chips fly up to ~200 px, stand up 54° and pass the left and right edges at 2.5. 1.2-2.4: the tiles trail the camera 300 px down the page, then drift out of the top.\"\n    },\n    {\n      \"t\": [\n        3.0,\n        7.3\n      ],\n      \"do\": \"Every following section passes at the same steady speed, each sharp as it crosses the middle of the frame and soft below it. A logo tile drifts past the left edge, close and blurred, at 5.4. 5.45-6.3: the testimonial card rises from 22 to 112 px, stands up 30° and shows a 34 px white edge.\"\n    },\n    {\n      \"t\": [\n        7.3,\n        8.2\n      ],\n      \"do\": \"The glide eases off as the footer arrives; the footer title is sharp at 8.0.\"\n    },\n    {\n      \"t\": [\n        7.75,\n        9.25\n      ],\n      \"do\": \"The rise: zoom out at an even rate while the tilt flattens (8.15-8.95); the page's bottom edge settles 42 px above the frame bottom.\"\n    },\n    {\n      \"t\": [\n        9.25,\n        9.47\n      ],\n      \"do\": \"The whole page as one centred strip, creeping 3.5% closer.\"\n    },\n    {\n      \"t\": [\n        9.47,\n        9.97\n      ],\n      \"do\": \"The dive: the page's top edge pinned to the frame top while it grows, everything below the hero fading out, then the top drops to y 283 so the hero lands as a 1018 px wide card with 38 px corners and a soft shadow. Two logo tiles sit on its top corners (one crisp at the right edge); two huge soft blurred tiles drift in at the bottom corners.\"\n    },\n    {\n      \"t\": [\n        10.02,\n        10.02\n      ],\n      \"do\": \"A white badge pill (logo + brand name, 21 px) fades in at y 44.\"\n    },\n    {\n      \"t\": [\n        10.12,\n        10.6\n      ],\n      \"do\": \"Title statement at 74 px, one word every 0.06 s from 10.12; italic tail at 82 px in #8b8b92, one word every 0.05 s from 10.36. Each word rises 16 px out of a 12 px blur over 0.34 s.\"\n    },\n    {\n      \"t\": [\n        10.6,\n        14.5\n      ],\n      \"do\": \"Hold: the card creeps 2% closer, the tiles drift a few px.\"\n    }\n  ],\n  \"build\": [\n    \"Capture: open my link in headless Chromium (Playwright) at 1440 px wide, device scale 2; scroll to the bottom once so lazy images and scroll animations finish. Mark the pieces that lift (cards, phone/product mockups, chips, feature photos, the testimonial, the hero button) with data-layer. Screenshot the full page with them hidden, then each piece alone on a transparent background with 28 px padding, and save every piece's page position to JSON.\",\n    \"One WebGL2 film page, 1440x1152; every frame computed from time inside seek(t), no timers, no CSS transitions. The page is a textured quad on the floor and each piece its own quad at its height, drawn lowest first with no depth buffer. Use mipmaps and 16x anisotropic filtering.\",\n    \"Camera from one speed curve (never position keys): focal length 1880 px, 56° tilt, distance easing out 1360→1700 px and never back in, no turning. Speed down the page as a share of cruise (~770 page px/s): 0 at 0 s, 0.5 by 0.6 s, held 0.5 to 1.25 s, 1.0 by 1.6 s, held between 0.94 and 1.1 to 7.3 s, easing to 0.12 by 8.3 s. Integrate it into the page position.\",\n    \"Depth of field per pixel: blur radius = 75 x (focus - depth)/depth in front of focus and 6 x (depth - focus)/depth behind, capped at 120 px; 40 taps on a golden-angle disc, each tap from a mip level matched to the blur. Focus on whatever crosses the middle of the frame.\",\n    \"A lifted piece stands up by turning about its own middle, top edge rising toward the lens. Its shadow on whatever is under it: the same picture in flat #1a2133, offset (0.10z, 4 + 0.36z), blurred 7 + 0.5z, 26% opacity.\",\n    \"Rise: zoom out in log scale with a smooth trapezoid speed (accelerating 7.75-8.35, even 8.35-8.95, stopping at 9.25) and hand the glide to a camera that holds the page's bottom edge on the 42 px line from 8.3 to 8.65. Dive: log scale on a quadratic ease in-out, solve the look-at point from the pinned top edge. A rounded-rect mask morphs from the full page to the hero, 24→38 px corners.\",\n    \"Render with Playwright on the real GPU (--use-angle=d3d11 or metal, --enable-gpu --ignore-gpu-blocklist): 60 fps, 16 subframes across 0.7 of a frame for motion blur, H.264.\"\n  ],\n  \"sound\": {\n    \"music\": \"none unless I give a track (then its hit lands at 9.97 s)\",\n    \"sound_effects\": \"none: no sound effects at all\",\n    \"master\": \"If there is a track or voice, loudnorm to -16 LUFS, true peak -1 dBTP.\"\n  },\n  \"voice_over\": {\n    \"ask\": \"Ask me one question first: voice-over: none, male or female? Default female.\",\n    \"engine\": \"Make it automatically with an open-source text-to-speech model, run on my computer, no account and no API key: Kokoro-82M (Apache 2.0). Install with: pip install kokoro soundfile (plus espeak-ng if it asks). Voices: female af_heart, male am_michael; lang_code 'a', speed 1.0, 24 kHz. If Kokoro can't install, use Piper (MIT): female en_US-amy-medium, male en_US-ryan-high. Never ask me for ElevenLabs or any key.\",\n    \"script\": [\n      \"Meet [brand].\",\n      \"[What it does, one short sentence].\",\n      \"Know what you're eating — one photo at a time.\"\n    ],\n    \"line_starts_s\": [\n      0.4,\n      3.0,\n      10.1\n    ],\n    \"process\": [\n      \"Generate each line on its own, 3 takes each, and keep the take whose length best fits the gap before the next line (speed may go 0.9-1.1).\",\n      \"Trim silence from both ends of each take, then place each line so its first word starts at its line_starts_s time.\",\n      \"Bring the lines within 2 dB of each other, high-pass at 80 Hz, light compression (3:1).\",\n      \"Duck the music 8 dB under the voice (0.25 s attack/release).\"\n    ],\n    \"note\": \"Only if I chose male or female. Rewrite the lines from my page; keep the last line equal to the end-card title.\"\n  },\n  \"checks\": [\n    \"Stills at 0, 1.6, 2.5, 5, 6.5, 9.3 and 11 s before the full render.\",\n    \"Measure a quick 30 fps preview with optical flow: speed down the page never dips and the zoom never turns into a zoom-in during the flight.\"\n  ],\n  \"gotchas\": [\n    \"If you can't run code on my computer, say so straight away: you can only make a live preview here and the MP4 needs Claude Code.\",\n    \"Pieces that fade out show what's behind them: fade them into the haze colour first, cut to transparent only at the very end.\",\n    \"Keep most lifts tiny (20-40 px) and lock the page before timing anything: any change in a section's height shifts everything after it.\"\n  ],\n  \"banned\": [\n    \"cuts\",\n    \"crossfades\",\n    \"stops or surges in the glide\",\n    \"the camera turning or swinging sideways\",\n    \"zooming in and back out\",\n    \"glows\",\n    \"text over the page before the end card\",\n    \"whoosh sounds\"\n  ]\n}",
+    "added": "2026-12-09",
+    "audio": false,
+    "card": "media/cards/calorie-app-flyover-hd.mp4",
+    "card_poster": "media/cards/calorie-app-flyover-hd.jpg",
+    "format_note": "JSON prompt"
   }
- },
- {
-  "id": "ostra-template",
-  "title": "Ostra · fine jewellery store",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Jewellery",
-   "Live 3D",
-   "E-commerce"
-  ],
-  "format": "One-page store website · desktop & mobile",
-  "video": "media/ostra-template.mp4",
-  "poster": "media/ostra-template.jpg",
-  "card": "media/cards/ostra-template.mp4",
-  "card_poster": "media/cards/ostra-template.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-11",
-  "summary": "A dark, luxurious one-page store for jewellers: a spotlight showroom where each piece turns in live 3D gold and diamonds as you scroll, drag-to-rotate, metal swatches that really re-colour the gold, sizes, prices and a working bag, plus a collection grid, atelier story, velvet lookbook, ring-size finder, journal and a light mode.",
-  "preview_label": "Every image is rendered from the included 3D models: no stock photos and no people.",
-  "skill": {
-   "features": [
-    "Live 3D rings, pendant, cuff and earrings in gold and diamonds",
-    "Scroll showroom: pieces spin and glide, drag to turn",
-    "Yellow, white and rose gold swatches change the metal live",
-    "Sizes, Add to bag, engraving, details drawer, bag remembered",
-    "Collection grid, lookbook, ring-size finder (US, UK, EU), journal",
-    "Dark and light mode, desktop and mobile"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your brand name, pieces and prices",
-    "Claude builds the store with every asset",
-    "Upload the folder to Netlify, Vercel or any host"
-   ],
-   "status": "Coming soon"
-  },
-  "live": "templates/ostra/index.html"
- },
- {
-  "id": "rinse-template",
-  "title": "Rinse · playful clothing store",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Fashion",
-   "Clothing",
-   "E-commerce"
-  ],
-  "format": "One-page store website · desktop & mobile",
-  "video": "media/rinse-template.mp4",
-  "poster": "media/rinse-template.jpg",
-  "card": "media/cards/rinse-template.mp4",
-  "card_poster": "media/cards/rinse-template.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-11",
-  "summary": "A cheerful pastel clothing store built around a washing machine: press Spin and the drum tumbles a new outfit while the whole page changes colour. Category tiles, a swaying clothesline of products, an editorial look, shop-the-look cards, tap-to-learn care labels, search, product popups with sizes and a bag with a free-delivery bar.",
-  "preview_label": "Product cut-outs and look photos included. The people are AI-generated placeholders: swap in your own shoot before going live.",
-  "skill": {
-   "features": [
-    "Washing-machine hero: Spin for a new outfit, page changes colour",
-    "12 clothing cut-outs and 3 look photos included",
-    "Clothesline product rail with quick add, category filters",
-    "Shop-the-look cards: add one piece or the whole look",
-    "Search, product popup with sizes, bag with free-delivery bar",
-    "Interactive care-label guide, desktop and mobile"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your brand name, colours and products",
-    "Claude builds the store with every asset",
-    "Upload the folder to Netlify, Vercel or any host"
-   ],
-   "status": "Coming soon"
-  },
-  "live": "templates/rinse/index.html"
- },
- {
-  "id": "runway-template",
-  "title": "Loom Runway · Try the look section",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Fashion",
-   "3D carousel",
-   "E-commerce"
-  ],
-  "format": "Shop section · desktop & mobile",
-  "video": "media/runway-template.mp4",
-  "poster": "media/runway-template.jpg",
-  "card": "media/cards/runway-template.mp4",
-  "card_poster": "media/cards/runway-template.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-11",
-  "summary": "A shoppable runway section for fashion stores: six full-body looks stand on a turning 3D ring with soft-focus figures behind, autoplaying with a numbered progress bar. Open a look to see numbered pins on each piece, pick sizes in the In this look panel, and add a single piece or the full look with a bundle discount to a styling bag. On phones it becomes a walking line with swipeable product cards and a bottom size sheet.",
-  "preview_label": "Model cut-outs and product images included. The people are AI-generated placeholders: swap in your own shoot before going live.",
-  "skill": {
-   "features": [
-    "3D runway ring: drag, swipe, arrows, keyboard and trackpad",
-    "Autoplay with numbered progress bar and pause",
-    "View look popup with numbered pins linked to the panel",
-    "Size pickers, add piece or full look, 10% bundle price",
-    "Styling bag that remembers pieces, toast and counter",
-    "Phone layout: walking line, swipe cards, bottom size sheet"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your looks, products and prices",
-    "Claude builds the section with every image",
-    "Drop it into your store or host it on its own"
-   ],
-   "status": "Coming soon"
-  },
-  "live": "templates/runway/index.html"
- },
- {
-  "id": "velours-template",
-  "title": "Velours · salon of looks",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Fashion",
-   "Lookbook",
-   "Interactive"
-  ],
-  "format": "Full-screen lookbook · desktop & mobile",
-  "video": "media/velours-template.mp4",
-  "poster": "media/velours-template.jpg",
-  "card": "media/cards/velours-template.mp4",
-  "card_poster": "media/cards/velours-template.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-11",
-  "summary": "A dark, candle-lit fashion salon: dozens of full-length looks stand across a deep floor. Drag to wander, scroll to move through the room, and click a look to step closer, see each piece with its price and add the whole look to a bag. Endless floor, depth blur, menu with Surprise me and a how-to.",
-  "preview_label": "Model cut-outs included. The people are AI-generated placeholders: swap in your own shoot before going live.",
-  "skill": {
-   "features": [
-    "Walk-through room of 42 full-length looks",
-    "Drag to wander, scroll or arrow keys to move",
-    "Click a look to step closer: pieces, prices, total",
-    "Add the look to a bag, next and previous look",
-    "Depth blur, warm spotlight, endless floor",
-    "Phone view tilts so the look sits above the panel",
-    "Separate pages: Collection, Journal and Client care",
-    "Light and dark mode switch, remembered per visitor",
-    "Full-screen menu with search, language and appearance",
-    "Clean product photos for every piece in the Collection"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your brand, looks and pieces",
-    "Claude builds it with every image",
-    "Host it on Netlify, Vercel or your store"
-   ],
-   "status": "Coming soon"
-  },
-  "live": "templates/velours/index.html"
- },
- {
-  "id": "fiora-template",
-  "title": "fiora · fabric waitlist page",
-  "kind": "template",
-  "price": "[YOUR PRICE]",
-  "categories": [
-   "Website",
-   "Fashion",
-   "Waitlist",
-   "3D cloth"
-  ],
-  "format": "Launch / waitlist page · desktop & mobile",
-  "video": "media/fiora-template.mp4",
-  "poster": "media/fiora-template.jpg",
-  "card": "media/cards/fiora-template.mp4",
-  "card_poster": "media/cards/fiora-template.jpg",
-  "creator": "Claude Motion",
-  "added": "2026-12-11",
-  "summary": "A soft launch page for a new collection: a woven tapestry hangs from rings like a real curtain. Scroll and it is drawn aside, bunching into deep folds while the hem swings, uncovering a group of friends dancing and a Be one of the first waitlist with a live counter. Real-time cloth physics you can grab and brush.",
-  "preview_label": "Tapestry artwork and group photo included. The people are AI-generated placeholders: swap in your own shoot before going live.",
-  "skill": {
-   "features": [
-    "Real cloth simulation: a curtain on rings that scrolling draws aside into folds",
-    "Grab it or brush past it: it lifts, ripples, swings and settles",
-    "Original woven artwork, woven back and shadow",
-    "Waitlist form with validation and live counter",
-    "Noto Sans light + Geist Mono, editorial layout",
-    "Works without 3D too (simple fallback)",
-    "Desktop and mobile"
-   ],
-   "steps": [
-    "Buy the template",
-    "Paste the prompt into Claude Code",
-    "Give it your brand, looks and pieces",
-    "Claude builds it with every image",
-    "Host it on Netlify, Vercel or your store"
-   ],
-   "status": "Coming soon"
-  },
-  "live": "templates/fiora/index.html"
- },
- {
-  "id": "gpt-image-2-launch-film",
-  "title": "GPT Image 2 launch film",
-  "kind": "prompt",
-  "price": null,
-  "categories": [
-   "Launch film",
-   "Liquid glass",
-   "Voice-over",
-   "Kinetic type"
-  ],
-  "format": "1440×1440 · 60 fps · 23 s",
-  "video": "media/gpt-image-2-launch-film.mp4",
-  "poster": "media/gpt-image-2-launch-film.jpg",
-  "card": "media/cards/gpt-image-2-launch-film.mp4",
-  "card_poster": "media/cards/gpt-image-2-launch-film.jpg",
-  "creator": "Claude Motion",
-  "audio": true,
-  "summary": "An AI-lab style launch film: white canvas, real photos, captions typed at the exact moment they're spoken, a glass prompt bar that rolls through eight styles on the drop, a sketch that turns into a photo, a glass settings panel, and the name built from images. Concept film, with no company logo.",
-  "inputs": [
-   "Connect Unsplash (or Pexels / Pixabay): Claude picks and downloads the photos",
-   "Product name and one-line pitch (default: GPT Image 2)",
-   "Male or female voice: made automatically with free open-source Kokoro",
-   "A track with a clear drop (optional; otherwise Claude writes one)"
-  ],
-  "prompt": "{\n  \"title\": \"GPT Image 2 launch film (concept)\",\n  \"how_to_use\": \"Paste this whole JSON into Claude. Claude asks for the inputs, then builds the film exactly as specified. Every time is in seconds from the start of the film.\",\n  \"ask_me_first\": [\n    \"Product name and one-line pitch. Default: \\\"GPT Image 2\\\", \\\"an image model that thinks before it draws\\\".\",\n    \"Images: ask me to connect the Unsplash connector (or Pexels or Pixabay if I prefer). Search it yourself and pick about 45 photos: portraits and fashion with real adult people (about a third), film stills, packaging, neon signs with readable words, abstract 3D renders, and 4 lighthouse photos. Never use photos of children. Download each one through the connector's download action so it is registered with the source, and keep a credits list (photographer + link). If I upload my own 40+ images instead, use those.\",\n    \"A music track with a clear drop and the drop time in seconds. If I give none, write a simple original 120 BPM bed in code (pad, arp, hats, kick from the drop on) with its drop at 5.78 s.\",\n    \"Male or female voice (default female). Nothing else; never ask for API keys in the chat.\"\n  ],\n  \"voice\": {\n    \"engine\": \"Make it automatically with open-source text-to-speech on my computer, no account or key. Ask me one question first: male or female voice (default female). Kokoro-82M (Apache 2.0; pip install kokoro soundfile): female af_heart, male am_michael, speed 1.0, 24 kHz. If Kokoro can't install, use Piper (MIT): female en_US-amy-medium, male en_US-ryan-high. Only if I ask, use ElevenLabs with ELEVENLABS_API_KEY from my environment.\",\n    \"script\": [\n      \"This is GPT Image 2.\",\n      \"An image model... that thinks before it draws.\",\n      \"Create in ANY style.\",\n      \"Give it a sketch - and it just... understands.\",\n      \"Even the words come out RIGHT.\",\n      \"Adjust its quality. Its shape. Its size.\",\n      \"Every image - exactly as you pictured it.\",\n      \"GPT Image 2. Out now.\"\n    ],\n    \"adapt\": \"Swap the name and the value line for my product, claim only what it really does, keep the rhythm and word count.\",\n    \"process\": [\n      \"Generate each line separately, 3 takes per line; keep the take closest to the target phrase lengths below.\",\n      \"Join with 0.24-0.28 s gaps, start the first word at 0.39 s.\",\n      \"Bring every phrase 85% of the way to the median level (gain changes only inside pauses). Total length about 21.5 s.\",\n      \"Word timings: split at pauses of 100 ms or more, transcribe each piece with open-source Whisper (faster-whisper, small.en), align its first word to the measured onset.\"\n    ],\n    \"target_phrases_s\": {\n      \"This is GPT Image 2.\": [\n        0.39,\n        2.62\n      ],\n      \"An image model\": [\n        2.9,\n        3.83\n      ],\n      \"that thinks before it draws.\": [\n        4.07,\n        5.5\n      ],\n      \"Create in\": [\n        5.78,\n        6.36\n      ],\n      \"ANY style.\": [\n        6.49,\n        7.41\n      ],\n      \"Give it a sketch -\": [\n        7.69,\n        8.54\n      ],\n      \"and it just...\": [\n        8.82,\n        9.42\n      ],\n      \"understands.\": [\n        9.7,\n        10.68\n      ],\n      \"Even the words come out RIGHT.\": [\n        10.96,\n        12.4\n      ],\n      \"Adjust its quality.\": [\n        12.68,\n        13.88\n      ],\n      \"Its shape.\": [\n        14.12,\n        14.85\n      ],\n      \"Its size.\": [\n        15.13,\n        15.97\n      ],\n      \"Every image -\": [\n        16.25,\n        17.15\n      ],\n      \"exactly as you pictured it.\": [\n        17.32,\n        18.88\n      ],\n      \"GPT Image 2.\": [\n        19.16,\n        20.63\n      ],\n      \"Out now.\": [\n        20.91,\n        21.47\n      ]\n    },\n    \"rule\": \"After the voice is made, re-time every scene below to its real phrase times (shift each scene start to its phrase start).\"\n  },\n  \"canvas\": {\n    \"size\": [\n      1440,\n      1440\n    ],\n    \"fps\": 60,\n    \"duration_s\": 23.5,\n    \"background\": \"#F6F6F3 with a slow pastel aura: three 120 px-blurred circles at 42% opacity, #10A37F at (30%,32%) r 22%, #7C5CFF at (70%,30%) r 24%, #FF8A3D at (55%,78%) r 22%, each orbiting ±5-6% on slow sines\",\n    \"type\": \"Inter (or Geist), one family. Ink #111214. Captions weight 600-650, letter-spacing -1 to -3 px.\",\n    \"camera\": \"Every scene pushes in from 1.00 to 1.04 (scene 6: 1.00 to 1.03), linear over the scene.\",\n    \"concept_label\": \"\\\"Concept\\\", 22 px, weight 500, rgba(17,18,20,.55), bottom-left at (48, 1396), on every frame. No company logo anywhere.\",\n    \"typing\": \"Captions type letter by letter across the phrase's spoken time; each letter fades in over 0.14 s and rises 10 px. Full stops are never drawn.\",\n    \"fades\": \"Every element enters with an eased fade of at least 0.3 s (ease-out cubic). Springs: damping 0.72-0.85, 9-16 rad/s.\",\n    \"scene_handoff\": \"0.3 s cross-dissolve between scenes, except into scene 2 and into the drop (scene 3), which cut on the beat.\"\n  },\n  \"liquid_glass\": {\n    \"used_on\": [\n      \"Thinking pill\",\n      \"prompt bar\",\n      \"caption pills\",\n      \"settings panel\"\n    ],\n    \"recipe\": [\n      \"Copy the canvas behind the shape.\",\n      \"Lift shadow: rgba(17,18,20,.16), blur 50, y +20.\",\n      \"Body: the copy blurred 14 px, saturate 150%, clipped to the rounded rect.\",\n      \"Edge: inside a 12 px band along the edge, draw the copy magnified 1.06x around the shape's centre, blurred 3 px (the thick-glass bend).\",\n      \"Milk: white 22% (caption pills 42-50%, panel 34%).\",\n      \"Sheen: top 60% gradient white 55% to 0; bottom 30% caustic white 0 to 18%.\",\n      \"Rim: 1.5 px stroke, white 95% top, 35% middle, 75% bottom; inner 1 px stroke rgba(17,18,20,.06) inset 3 px.\"\n    ]\n  },\n  \"scenes\": [\n    {\n      \"n\": 1,\n      \"time\": [\n        0,\n        4.07\n      ],\n      \"say\": \"This is GPT Image 2. / An image model\",\n      \"do\": [\n        \"16 images in a ring (alternating radius 560/640 px, ellipse y 0.92), tiles 180 or 230 px, 22 px corners, tilt ±0.04 rad, soft shadow; each fades in 0.4 s, 50 ms apart from 0.00.\",\n        \"The ring drifts outward 18% over the scene (ease-in-out).\",\n        \"\\\"GPT Image 2\\\" types 0.39-1.44 at centre, 150 px, weight 650, letter-spacing -3.\",\n        \"At 2.75: the name rises 70 px, the collage fades to 25%, a glass pill 250x64 (radius 32) fades in 40 px under centre with a violet #7C5CFF dot and \\\"Thinking…\\\" 28 px; dot and text pulse twice.\",\n        \"\\\"An image model\\\" types 2.90-3.73, 64 px, weight 550, 190 px under centre.\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"time\": [\n        4.07,\n        5.78\n      ],\n      \"say\": \"that thinks before it draws\",\n      \"do\": [\n        \"Full-screen photos (cover, zoom 1.02-1.04), switching every 16th note on a grid anchored back from the drop (5.78 - n x 0.125 s), 16 photos in order, people and objects mixed.\",\n        \"Bottom gradient: transparent at 45% height to black 55% at the bottom.\",\n        \"\\\"that thinks before it draws\\\" types 4.07-5.35 in white, 84 px, weight 620, at 72% height.\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"time\": [\n        5.78,\n        7.69\n      ],\n      \"say\": \"Create in ANY style\",\n      \"note\": \"The music drop lands at 5.78.\",\n      \"do\": [\n        \"Headline at y 150, centred as one line: \\\"Create in \\\" (86 px, 650) types 5.78-6.36, \\\"ANY style\\\" (86 px, 800) types 6.49-7.31.\",\n        \"Glass prompt bar 760x84, radius 42, top at y 226, rises 16 px as it fades in at 5.78: grey dot left, \\\"a lighthouse at dawn\\\" types 6.02-6.95 at 34 px, black round send button (r 26) with a white up-arrow at right.\",\n        \"Result card 680x680, radius 34, top at y 340, shadow; its image changes every 16th note from 5.78, cycling 8 styles of the lighthouse made in code: Photo, Film still (warm, lifted blacks, grain, black letterbox bars), Pixel art (60x60 cells, 24 colours), Poster (navy-to-orange duotone, LIGHTHOUSE headline, AT DAWN footer), Noir (high-contrast black and white), Painted (smoothed, posterised, paper texture, darkened edges), Duotone (violet to pink), Line art (pencil sketch).\",\n        \"Black style chip (height 58, radius 29) at y 1072 shows the current style name in white 30 px; on each change the old name rolls up 40 px and out while the new one rolls in from below (0.09 s).\",\n        \"Thumbnail strip: 8 thumbs 118 px, 14 px gaps, radius 18, at y 1160, fading in 40 ms apart; the active one gets a 3 px ink ring.\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"time\": [\n        7.69,\n        10.7\n      ],\n      \"say\": \"Give it a sketch - and it just... understands\",\n      \"do\": [\n        \"3x3 grid of 380 px cells with 22 px gaps, centred 30 px above middle, radius 28, soft shadows.\",\n        \"Centre cell: white tile; the line-art lighthouse reveals top to bottom 7.74-8.69 with a 40 px soft edge and a small ink pen dot riding the edge.\",\n        \"8.86-9.35: 8 photos (people, product, neon, 3D, cinema sign) fly in from 900 px outside on springs, 70 ms apart, into the 8 outer cells.\",\n        \"9.70: the sketch dissolves into the finished lighthouse photo over 0.45 s.\",\n        \"Glass caption pill, 88 px tall, radius 44, at y 1290: \\\"Give it a sketch\\\" types 7.69-8.44, then \\\"and it just understands\\\" types 8.82-10.43 (no dots). Pill fades out at 10.72.\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"time\": [\n        10.7,\n        12.62\n      ],\n      \"say\": \"Even the words come out RIGHT\",\n      \"do\": [\n        \"\\\"Even the words\\\" types 10.96-11.52 at y 190, 96 px, 650.\",\n        \"\\\"come out \\\" types 11.60-11.98 at y 305; \\\"RIGHT\\\" types 12.02-12.30 in weight 800 with a horizontal gradient #10A37F > #7C5CFF > #FF8A3D and a violet glow (rgba(124,92,255,.45), blur 40).\",\n        \"Two cards 540x720, radius 30, slide in on springs from the sides at 10.82 and 10.96: left a neon sign photo with correctly spelled words, tilted -0.06 rad; right a product package photo with crisp label text, tilted +0.05 rad. Centres at x 420 / 1020, y 860.\",\n        \"Only use images whose words are spelled right.\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"time\": [\n        12.62,\n        16.25\n      ],\n      \"say\": \"Adjust its quality. Its shape. Its size.\",\n      \"do\": [\n        \"A blurred wash of the photo (80 px blur, 55%) behind everything.\",\n        \"Photo frame centred at (720, 500), area 640x640, radius 30, shadow.\",\n        \"Glass panel x 150-1290, y 1000-1360, radius 40, three rows at y +70/+180/+290: Quality (segmented control Low | Medium | High with a white sliding thumb), Aspect ratio (slider 3:1 to 1:3 on a log scale, live value at right), Resolution (slider with 1K / 2K / 4K value at right).\",\n        \"Quality steps at 12.74 Low, 13.16 Medium, 13.56 High: the photo goes from pixelated (6% resolution) and blurred 10 px, to 22% and 4 px, to sharp.\",\n        \"Aspect springs at 14.20 to 3:1 (max width 1180), 14.56 to 1:3 (max height 880), 14.92 back to 1:1; the slider knob and value follow.\",\n        \"Resolution steps at 15.16 1K (35% res, 3 px blur), 15.48 2K (65%, 1.2 px), 15.80 4K (sharp).\",\n        \"A glass caption pill (80 px tall) above the panel types the current phrase: \\\"Adjust its quality\\\", \\\"Its shape\\\", \\\"Its size\\\".\"\n      ]\n    },\n    {\n      \"n\": 7,\n      \"time\": [\n        16.25,\n        23.5\n      ],\n      \"say\": \"Every image - exactly as you pictured it. / GPT Image 2. Out now.\",\n      \"do\": [\n        \"16.25: 120 tiles (70-140 px, radius 14, random tilt ±0.25 rad) burst out from the centre on springs to radii 280-1180 px, then keep drifting 10% further out.\",\n        \"Glass caption pill 112 px tall, radius 56, at centre: \\\"Every image\\\" types 16.25-17.05, then \\\"exactly as you pictured it\\\" types 17.32-18.73; it fades out at 18.95.\",\n        \"18.95-19.70: the tiles fly into a 12x3 grid of 120 px tiles (straightening, corners to 4 px), centred 60 px above middle, and fade away from 19.55.\",\n        \"19.16-20.38: \\\"GPT Image 2\\\" types letter by letter, 232 px, weight 850, letter-spacing -8, filled with the image grid (each letter fades in 0.3 s and rises 14 px), with a 2 px ink outline at 55% and a soft shadow.\",\n        \"\\\"Out now\\\" types 20.91-21.37 under it, 64 px, 600. Hold to 23.5.\"\n      ]\n    }\n  ],\n  \"sound\": {\n    \"music\": \"Start the track so its drop lands at 5.78 s; fade it in over 1.2 s and fade it out on a dB curve from 20.6 s to -40 dB at 23.5 s. Keep it quiet: the voice sits about 14 dB above the music between 300 Hz and 4 kHz on every phrase.\",\n    \"ducking\": \"3-band sidechain from the voice: lows -30%, mids -85%, air -55%; 50 ms look-ahead, 0.3 s hold, 30 ms attack, 0.5 s release.\",\n    \"sfx_pack\": {\n      \"pack\": \"Claude Motion UI sound pack (free): https://claudemotion.live/sfx/claude-motion-ui-sfx.zip. Download it and use these exact files. If the link fails, or you can't download, build each sound in Python/numpy from its recipe below (48 kHz, normalise to -1 dBFS) and use those. Never swap in other sounds and never add whooshes.\",\n      \"placement\": \"Place every sound so its PEAK lands on the cue time (start = cue time - peak_at_s). Levels are relative to the loudest sound in the mix.\",\n      \"recipes\": {\n        \"cm_chime_logo\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.7,\n          \"recipe\": \"0.7 s: a struck glass tone, partials at 1.2, 2.9 and 8.6 kHz, 1 ms attack, 350 ms decay.\"\n        },\n        \"cm_chime_notify\": {\n          \"peak_at_s\": 0.027,\n          \"length_s\": 0.587,\n          \"recipe\": \"0.6 s: a bright glassy ping around 9.5 kHz over a 1.9 kHz bell tone, 250 ms decay.\"\n        },\n        \"cm_click_soft\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: a 1.6 kHz sine burst plus band-passed noise (1-5 kHz), attack 1 ms, decay 6 ms.\"\n        },\n        \"cm_hit_deep\": {\n          \"peak_at_s\": 0.039,\n          \"length_s\": 0.3,\n          \"recipe\": \"0.3 s: a 55 Hz sine dropping to 27 Hz with a 120 ms decay and a soft low-passed transient.\"\n        },\n        \"cm_key\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: band-passed noise 2-6 kHz decaying in 6 ms plus a 1.2 kHz sine body decaying in 10 ms (body at 35%).\"\n        },\n        \"cm_pop_bubble\": {\n          \"peak_at_s\": 0.041,\n          \"length_s\": 0.08,\n          \"recipe\": \"80 ms: a sine sweep 400 to 800 Hz in 30 ms, 40 ms decay.\"\n        },\n        \"cm_pop_soft\": {\n          \"peak_at_s\": 0.047,\n          \"length_s\": 0.22,\n          \"recipe\": \"0.22 s: a sine drop 2.4 kHz to 900 Hz in 40 ms with a 60 ms decay and a hint of noise.\"\n        },\n        \"cm_swell\": {\n          \"peak_at_s\": 0.787,\n          \"length_s\": 0.799,\n          \"recipe\": \"0.8 s: filtered noise and a soft pad fading in on an exponential curve, cut sharply at the peak.\"\n        },\n        \"cm_thud_low\": {\n          \"peak_at_s\": 0.003,\n          \"length_s\": 0.28,\n          \"recipe\": \"0.28 s: a sine sweeping 75 to 45 Hz (time constant 50 ms), 70 ms decay, plus a 3 ms click low-passed at 1.2 kHz at 25%.\"\n        },\n        \"cm_tick\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.058,\n          \"recipe\": \"60 ms: a 9 kHz-bright click, 1 ms attack, 4 ms decay, with a faint 850 Hz ring.\"\n        },\n        \"cm_word\": {\n          \"peak_at_s\": 0.0,\n          \"length_s\": 0.389,\n          \"recipe\": \"0.4 s: an 8.6 kHz sine ping with a few higher partials, 1 ms attack, 120 ms decay, played 18 dB under the voice.\"\n        }\n      }\n    },\n    \"cues\": [\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -14,\n        \"at\": [\n          0.02,\n          11.0\n        ]\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -12,\n        \"at\": [\n          2.75,\n          5.8,\n          7.7,\n          10.85,\n          12.55,\n          16.3\n        ],\n        \"why\": \"glass elements and cards appearing\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -18,\n        \"at\": \"one per typed letter, at most one per 0.05 s: the name 0.39-1.44, \\\"An image model\\\" 2.90-3.73, the end-card name 19.16-20.38\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -20,\n        \"at\": \"every letter of \\\"that thinks before it draws\\\" 4.07-5.35\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -19,\n        \"at\": \"every letter of \\\"a lighthouse at dawn\\\" 6.02-6.95\"\n      },\n      {\n        \"sound\": \"cm_tick\",\n        \"db\": -16,\n        \"at\": \"every 16th-note photo change 4.155-5.655\"\n      },\n      {\n        \"sound\": \"cm_hit_deep\",\n        \"db\": -4,\n        \"at\": [\n          5.78\n        ],\n        \"why\": \"the drop\"\n      },\n      {\n        \"sound\": \"cm_tick\",\n        \"db\": -17,\n        \"at\": \"every style change 5.905-7.655\"\n      },\n      {\n        \"sound\": \"cm_word\",\n        \"db\": -18,\n        \"at\": [\n          8.95,\n          9.02,\n          9.09,\n          9.16,\n          9.23,\n          9.3,\n          9.37,\n          9.44\n        ],\n        \"why\": \"grid photos landing\"\n      },\n      {\n        \"sound\": \"cm_chime_notify\",\n        \"db\": -14,\n        \"at\": [\n          9.75\n        ],\n        \"why\": \"sketch becomes the photo\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -10,\n        \"at\": [\n          12.3\n        ],\n        \"why\": \"RIGHT lands\"\n      },\n      {\n        \"sound\": \"cm_click_soft\",\n        \"db\": -10,\n        \"at\": [\n          12.74,\n          13.16,\n          13.56,\n          14.2,\n          14.56,\n          14.92,\n          15.16,\n          15.48,\n          15.8\n        ],\n        \"why\": \"each setting step\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -8,\n        \"at\": [\n          16.27\n        ],\n        \"why\": \"the burst\"\n      },\n      {\n        \"sound\": \"cm_swell\",\n        \"db\": -14,\n        \"at\": [\n          18.95\n        ],\n        \"why\": \"tiles converge\"\n      },\n      {\n        \"sound\": \"cm_chime_logo\",\n        \"db\": -6,\n        \"at\": [\n          20.63\n        ],\n        \"why\": \"name finishes\"\n      }\n    ],\n    \"master\": \"Loudnorm to -14 LUFS, true peak -1 dBTP.\"\n  },\n  \"build\": [\n    \"One HTML canvas page; frame(t) draws everything as a pure function of time (no CSS transitions, no timers). Expose seek(t).\",\n    \"Render with Playwright at 60 fps (1410 frames) by reading canvas.toDataURL('image/jpeg', 0.93) and piping to ffmpeg (libx264, crf 17, yuv420p). Mux the mix as AAC 192k.\",\n    \"Make the 8 lighthouse styles and the line art with Pillow before rendering.\"\n  ],\n  \"checks_before_showing_me\": [\n    \"8 stills: 1.6, 3.5, 5.2, 6.9, 9.9, 12.3, 14.4, 22.8 s.\",\n    \"Scan frame-to-frame differences: no single-frame jumps except the 16th-note runs (4.07-7.75).\",\n    \"Print the voice-to-music ratio (300 Hz-4 kHz) for every phrase.\",\n    \"Check every photo with words in it is spelled correctly.\"\n  ],\n  \"banned\": [\n    \"company logos\",\n    \"selection-box highlights behind words\",\n    \"white flashes\",\n    \"beat-snapped slams\",\n    \"3D camera moves\",\n    \"whoosh sounds\",\n    \"fades shorter than 0.3 s\",\n    \"photos of children\"\n  ],\n  \"gotchas\": [\n    \"The cross-dissolve must use its own buffer, not the glass copy buffer, or scenes jump at the end of each handoff.\",\n    \"Glass vanishes on plain white: keep the aura or a photo wash behind it.\",\n    \"If the camera resets to 1.0 mid-handoff the zoom snaps.\"\n  ],\n  \"start\": \"Ask me to connect Unsplash (or Pexels/Pixabay) and for my music track, make the voice with Kokoro, show me the 8 stills, then render.\"\n}",
-  "added": "2026-12-10",
-  "sfx": true,
-  "preview_label": "Music in this preview: \"Luminary\" by joel sunny (not included, bring your own track). Photos from Unsplash.",
-  "format_note": "JSON prompt"
- },
- {
-  "id": "base44-concept-ad",
-  "title": "Base44 concept ad · daylight glass",
-  "kind": "prompt",
-  "price": null,
-  "categories": [
-   "Product UI",
-   "Glassmorphism",
-   "Ad",
-   "Voice-over"
-  ],
-  "format": "1920×1080 · 60 fps · 18 s",
-  "video": "media/base44-concept-ad.mp4",
-  "poster": "media/base44-concept-ad.jpg",
-  "card": "media/cards/base44-concept-ad.mp4",
-  "card_poster": "media/cards/base44-concept-ad.jpg",
-  "creator": "Claude Motion",
-  "audio": true,
-  "summary": "A warm daylight liquid-glass ad: a prompt is typed, the app builds itself live in glass panels, features pop in, a curved carousel of examples slides past, then the line and logo. Swap the link to make it for any product.",
-  "inputs": [
-   "The product link (default base44.com)",
-   "Voice-over: none, male or female (free open-source voice, made automatically)",
-   "Your own music track (optional)"
-  ],
-  "prompt": "{\n  \"title\": \"Product concept ad · liquid glass builder (Base44 example)\",\n  \"how_to_use\": \"Paste this whole JSON into Claude (Claude Code or a Claude chat that can run code). Every time is in seconds from the start of the film. Follow it exactly; do not simplify the glass.\",\n  \"ask_me_first\": [\n    \"The product link. Default: https://base44.com. Read its name, logo file, accent colour, what it builds, and 10 example screenshots from its showcase/gallery. Use the logo file exactly as the site serves it (don't redraw it). If the product isn't mine, the film is a concept: add a small 'Concept' label bottom-left.\",\n    \"Voice-over: none (like the preview), male or female.\",\n    \"Music: my own track (optional). The preview uses 'Feeling Blue' by Caleb Arredondo, which is not included.\"\n  ],\n  \"canvas\": {\n    \"size\": [\n      1920,\n      1080\n    ],\n    \"fps\": 60,\n    \"duration_s\": 18.0,\n    \"beat_s\": 0.4528,\n    \"scene_starts_s\": {\n      \"1 hook\": 0,\n      \"2 builder\": 2.72,\n      \"3 push-in\": 6.34,\n      \"4 carousel\": 9.96,\n      \"5 line + logo\": 13.13\n    },\n    \"font\": \"Inter (weights 500, 600, 700, 800). Ink #1E1E24, grey rgba(30,30,36,.55), accent #FF6A00 (swap for the product's accent).\",\n    \"easing\": {\n      \"eo\": \"1-(1-x)^3\",\n      \"eio\": \"cubic in-out\",\n      \"back\": \"1+(s+1)(x-1)^3+s(x-1)^2, s 1.4-1.7\",\n      \"eexp\": \"1-2^(-10x)\",\n      \"ess\": \"smoothstep applied twice\"\n    }\n  },\n  \"look\": {\n    \"summary\": \"Real liquid glass made in WebGL (three.js): a warm moving 'daylight' wallpaper, a blurred copy of it, and every UI surface drawn as a glass lens that refracts the wallpaper at its edges with chromatic dispersion, a specular rim lit from the top-left and a soft drop shadow. CSS backdrop-filter is NOT enough and must not be used. UI content (text, icons, screenshots) is drawn on a 2D canvas and composited on top of the glass as a texture.\",\n    \"pipeline\": [\n      \"Pass 1: render the wallpaper shader to a full-res half-float target 'bg' (uniform t = time + 3).\",\n      \"Pass 2: copy bg to a quarter-res target, then 3 rounds of separable 9-tap Gaussian blur (weights .227 .195 .122 .054 .016, step 2.2 texels, horizontal then vertical) → 'bl'.\",\n      \"Pass 3: the glass shader draws bg, up to 12 rounded-rect lenses, then the UI canvas texture (re-encoded to sRGB) on top.\",\n      \"Each lens per frame: centre, size, corner radius, opacity, frost (1 = fully frosted), tint rgba (white .45 panels, .5-.62 pills, .68 logo pill, orange [1,.42,0,.85] for the 'All built in.' pill).\"\n    ],\n    \"wallpaper_glsl\": \"varying vec2 vUv; uniform float t, asp;\\n  float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\\n  float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }\\n  float blob(vec2 p, vec2 c, float r){ return exp(-dot(p-c,p-c)/(r*r)); }\\n  void main(){ vec2 p = (vUv-.5)*vec2(asp,1.);\\n    vec3 col = vec3(.972,.957,.937);                                                   // cream paper\\n    vec2 c1 = vec2(.55*sin(t*.11)+.35, .28*cos(t*.13)-.18), c2 = vec2(-.6+.3*sin(t*.09+1.), .25+.15*sin(t*.12)), c3 = vec2(.1+.5*cos(t*.07+2.), -.35+.12*cos(t*.1)), c4 = vec2(-.2+.4*sin(t*.08+4.), .05*cos(t*.15));\\n    col = mix(col, vec3(1.,.42,.0), .78*blob(p,c1,.42));                               // brand orange\\n    col = mix(col, vec3(1.,.70,.48), .70*blob(p,c2,.55));                              // peach\\n    col = mix(col, vec3(1.,.55,.45), .55*blob(p,c3,.38));                              // warm coral\\n    col = mix(col, vec3(.86,.84,.98), .45*blob(p,c4,.36));                             // a cool lilac note\\n    float band = sin((p.x*.8 + p.y*1.4)*5.5 + t*.25 + 1.2*n(p*1.3+t*.05));             // soft diagonal light bands\\n    col += .045*smoothstep(.6,1.,band) - .02*smoothstep(.6,1.,-band);\\n    col += (h(vUv*vec2(1920.,1080.)+floor(t*24.))-.5)*.022;                           // paper grain\\n    float v = length((vUv-.5)*vec2(1.,.9)); col *= 1. - .18*v*v;\\n    gl_FragColor = vec4(col,1.); }\",\n    \"glass_glsl\": \"varying vec2 vUv; uniform sampler2D bg, bl, ui; uniform vec2 res; uniform vec4 rects[12]; uniform float rad[12], alp[12], frost[12]; uniform vec4 tint[12];\\n  float sdR(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }\\n  void main(){ vec2 px = vUv*res; vec3 col = texture2D(bg, vUv).rgb;\\n    for(int i=0;i<12;i++){ if(alp[i]<=0.001) continue;\\n      vec2 c = rects[i].xy, b = rects[i].zw; float r = rad[i]; vec2 p = px - c; float d = sdR(p,b,r);\\n      float aa = 1.5; float inside = 1.-smoothstep(-aa, aa, d); if(inside<=0.) { // soft drop shadow outside\\n          float sh = exp(-max(d,0.)/(60.*res.y/1080.)); col *= 1. - .16*sh*alp[i]; continue; }\\n      // edge normal from SDF gradient\\n      vec2 e = vec2(1.,0.); vec2 g = normalize(vec2(sdR(p+e.xy,b,r)-sdR(p-e.xy,b,r), sdR(p+e.yx,b,r)-sdR(p-e.yx,b,r))+1e-5);\\n      float bevel = 34.*res.y/1080.; float k = clamp(1. + d/bevel, 0., 1.);            // 0 in the middle, 1 at the rim\\n      float lens = pow(k, 2.2);\\n      vec2 off = -g * lens * 46. / res;                                                  // refraction pulls the background inward at the edges\\n      vec3 refr; refr.r = mix(texture2D(bg, vUv+off*1.08).r, texture2D(bl, vUv+off*1.08).r, frost[i]);\\n      refr.g = mix(texture2D(bg, vUv+off).g, texture2D(bl, vUv+off).g, frost[i]);\\n      refr.b = mix(texture2D(bg, vUv+off*.92).b, texture2D(bl, vUv+off*.92).b, frost[i]);\\n      refr = refr*1.08 + .04;                                                            // glass lifts the light a touch\\n      refr = mix(refr, tint[i].rgb, tint[i].a);\\n      float rim = smoothstep(.72, 1., k);                                                // bright specular edge, lit from the top-left\\n      float lit = clamp(dot(g, normalize(vec2(-.6,.8)))*.5+.5, 0., 1.);\\n      refr += rim * (.18 + .55*pow(lit, 3.)) ;\\n      refr += smoothstep(.96, 1., k) * .25;                                              // thin highlight line\\n      float inner = smoothstep(.0, .5, k) * (1.-lit) * .08; refr -= inner; refr -= smoothstep(.93,1.,k)*(1.-lit)*.16;              // gentle inner shade on the far side\\n      col = mix(col, refr, inside*alp[i]); }\\n    vec4 u = texture2D(ui, vUv); vec3 us = mix(u.rgb*12.92, 1.055*pow(max(u.rgb,vec3(0.)),vec3(1./2.4))-.055, step(.0031308,u.rgb)); col = mix(col, us, u.a);  // UI texture is decoded to linear on sampling; re-encode so photos keep their real brightness\\n    gl_FragColor = vec4(col,1.); }\",\n    \"shadow\": \"Outside each lens: darken by 16% x exp(-distance/60 px) (already in the shader).\",\n    \"flash\": \"A soft white radial glow (centre, falls to 0 at 90% of the frame) with alpha sin(pi*progress)*0.3 from 2.42 to 2.92 s, hiding the cut into the builder.\"\n  },\n  \"scenes\": [\n    {\n      \"n\": 1,\n      \"time\": [\n        0,\n        2.72\n      ],\n      \"name\": \"Hook\",\n      \"do\": [\n        \"'Got an idea?' centred, baseline y 420, 800 weight 150 px, ink, 'idea?' in accent. Words start 0.15 s and 0.10 s apart; each over 0.34 s (ease-out): opacity 0→1, blur 14→0 px, scale 1.25→1, rising 30 px.\",\n        \"Glass prompt box 1080x156, radius 30, centre (960, 640), frost 1, tint white .62. It pops 0.6-1.0 s with back-ease (s 1.4) from scale 0.85.\",\n        \"Inside the box (from its top-left): the prompt 'I want to build an app where clients check their project status' types at 50 characters/s from 1.0 s, 27 px weight 500 at (34, 46), with a '|' caret blinking 2.5 times a second; a grey '+' (30 px, weight 300) at (40, 114); an accent 'Build' button 124x48, radius 24, white 20 px 700 text, centred at (988, 114).\",\n        \"Five glass chips under it, centred on y 790, height 52, 22 px weight 600, width = text + 56, 16 px gaps: 'App' (tint .75), 'Dashboard', 'Website', 'Mobile app', 'Online store' (tint .4). Each pops with back-ease (s 1.6) from scale 0.7 over 0.35 s, starting 0.95 s and 0.07 s apart.\",\n        \"Cursor (dark arrow, white 1.6 px outline, soft shadow, 1.5x) glides from (1500, 1000) onto the Build button 1.85-2.30 s (ease-out). 2.30-2.50: cursor and button press down 10% and back. 2.32-2.90: a 5 px accent ring grows 60 px out from the button and fades.\",\n        \"Exit 2.22-2.77 s (cubic in-out): the headline scales up to 2.4x and blurs 14 px, the box and chips slide 170 px down (chips grow 40%), everything fades out from 2.42 s, under the white flash.\"\n      ]\n    },\n    {\n      \"n\": 2,\n      \"time\": [\n        2.72,\n        6.34\n      ],\n      \"name\": \"The builder\",\n      \"do\": [\n        \"Layout in app space 1600x860, centred on screen: chat panel at (12, 12, 430, 836), preview window at (454, 12, 1134, 836), both glass radius 26, frost .95, tint white .45. App space scales by 1.15 (1840/1600) x camera zoom.\",\n        \"Camera: zoom 0.97 at 2.72 s easing (smoothstep twice) to 1.0 at 5.89 s, centred on app point (800, 430).\",\n        \"Panels assemble: chat slides in from 380 px left starting at -0.2 s (relative to 2.72), preview from (+400, +80) starting at -0.1 s, each over 0.8 s with exponential ease-out, scale 0.85→1, blur 10→0, opacity reaching 1 two-thirds of the way.\",\n        \"Chat panel: logo (128x30) at (24, 22); 'New app' 14 px 600 grey, right-aligned at (406, 37); a hairline at y 66; the user's message in an accent-tinted bubble (13% accent) 330x100, radius 20, right-aligned at y 88, 17 px text wrapping at 294 px, 24 px line height; the logo mark (26 px) + 'Building your app' 17 px 700 at y 228; five steps at y 278 + 50i: 'Planning the pages', 'Setting up the database', 'Adding user login', 'Designing the screens', 'Live preview ready'. Step i starts 0.45 + 0.5i s after 2.72 and takes 0.5 s: it fades in rising 12 px with an accent spinner arc (r 10, 3 px), then turns into a solid accent check circle (r 12) and its text goes from grey to ink. Bottom: an input 'Ask Base44 to change anything…' (16 px grey) in a 5% ink rounded box (radius 20, 80 px tall) with an accent round send button (r 18, white up-arrow).\",\n        \"Preview window: three traffic lights (#FF5F57 #FEBC2E #28C840, r 7) at top-left; a URL pill 400x34 'client-portal.base44.app' 15 px grey, centred; the app area (white 94%, radius 18) with a 214 px sidebar (3.5% ink).\",\n        \"The app builds from grey skeletons (7% ink rounded bars). Build progress b goes 0→1 from 3.42 to 5.92 s. Each block swaps its skeleton for real content over 7% of b: sidebar at b .04 (accent square + 'ClientHub' 19 px 700; Overview (active, accent 12% highlight, accent text), Projects, Files, Invoices, Messages at 46 px steps); title at .16 ('Project overview' 32 px 700, 'Here’s where every project stands' 16 px grey); three stat cards at .30/.37/.44 (4.5% ink, radius 18, 118 px tall): 'Active projects' 12, 'On track' 9 with a green #1E8E4E dot, 'Due this week' 3, numbers 42 px 800 counting up; table header at .52 (Project, Client, Progress, Status, 13 px 700 grey); four rows at .58/.66/.74/.82, 72 px apart: Brand refresh · Harbor & Co. · 72% · In progress; Mobile app v2 · Pinewood · 45% · In review; Website launch · Studio Nine · 100% · Done; Onboarding flow · Kestrel · 28% · In progress. Progress bars 190x10 grow in accent with the % counting; status chips: In progress accent 13% / #E25E00, In review rgba(59,91,219,.12) / #3B5BDB, Done rgba(30,150,80,.13) / #1E8E4E.\"\n      ]\n    },\n    {\n      \"n\": 3,\n      \"time\": [\n        6.34,\n        9.96\n      ],\n      \"name\": \"Push-in + what's built in\",\n      \"do\": [\n        \"Camera eases (smoothstep twice) 5.89-6.89 s to app point (1090, 330) at zoom 1.42, then drifts to (1110, 340) at zoom 1.5 by 9.76 s. The chat panel fades to 45% and blurs 5 px.\",\n        \"Four solid white pills (white 97%, warm shadow rgba(120,60,20,.22) blur 30 y 10, 1.5 px 8% ink border) with an accent check icon, 84 px tall, 32 px weight 600, each bobbing ±10 px: 'Backend & database' at (300, 175) at 6.44 s, 'User login' (1650, 330) at 7.19, 'Payments' (210, 800) at 7.79, 'Hosting' (1660, 880) at 8.34. Each pops over 0.35 s with back-ease (s 1.7) from scale 0.7.\",\n        \"At 8.89 s an accent glass pill 'All built in.' (96 px tall, 40 px white text, tint accent .85) pops at (960, 1000) over 0.4 s.\",\n        \"Exit 9.56-10.16 s: everything fades and blurs 16 px; the preview grows 15%.\"\n      ]\n    },\n    {\n      \"n\": 4,\n      \"time\": [\n        9.96,\n        13.13\n      ],\n      \"name\": \"Curved carousel\",\n      \"do\": [\n        \"14 cards cycling through the 10 example screenshots, on a curved arc. For card i: angle th = (i - scroll) x 0.6 (skip if |th| > 1.25), scroll = 2.2 + 1.05 x (t - 9.96) - 1.4 x (1 - fadeIn), fadeIn = ease-out over 9.61-10.26 s. z = cos(th); x = 960 + 1000 sin(th); y = 500 + 40 (1 - z); scale s = 0.45 + 0.5 z.\",\n        \"Each card: image height 400 s, width min(height x aspect, 620 s), radius 22 s, inside a glass frame 30 s bigger, radius 36 s (frost 1, tint .5). Cards with z < 0.8 blur (0.8 - z) x 6 px; opacity (z - 0.32) x 3. Draw far cards first.\",\n        \"A glass label pill at (960, 940), 104 px tall, 46 px weight 600, fading in 10.05-10.40: 'Apps' from 10.20, 'Websites' 10.75, 'Games' 11.35, 'AI agents' 11.95; it bumps 8% bigger for 0.25 s on each change.\",\n        \"Exit 12.83-13.53 s: the arc spreads 1.5x wider, cards grow 1.6x and fade out.\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"time\": [\n        13.13,\n        18.0\n      ],\n      \"name\": \"Line + logo\",\n      \"do\": [\n        \"'Every builder' (baseline y 330) from 13.38 s and 'needs a base.' (y 470) from 13.88 s, 800 weight 128 px, centred, 'base.' in accent; same word animation as the hook (0.10 s apart, 0.34 s each, blur 14→0, scale 1.25→1, rise 30 px).\",\n        \"Logo glass pill 860x250, radius 64, centre (960, 745), tint white .68, pops 15.08-15.58 s with back-ease (s 1.4) from scale 0.8. The logo (666x156) blurs in 15.18-15.73 s (blur 14→0).\",\n        \"15.83-16.63 s: a diagonal light sweep crosses the pill (additive, a 240 px band of warm white rgba(255,240,225,.55)).\",\n        \"Hold to 18.0 s. The wallpaper never stops drifting.\"\n      ]\n    }\n  ],\n  \"sound\": {\n    \"music\": \"My track if I gave one, from its start, 4 dB under the effects, fading out over the last 1.2 s (curve ^1.5). With a voice-over, duck it 8 dB under the voice.\",\n    \"sfx\": {\n      \"pack\": \"Claude Motion UI sound pack (free): https://claudemotion.live/sfx/claude-motion-ui-sfx.zip. Download it and use these exact files. If the link fails, or you can't download, build each sound in Python/numpy from its recipe below (48 kHz, normalise to -1 dBFS) and use those. Never swap in other sounds and never add whooshes.\",\n      \"placement\": \"Place every sound so its PEAK lands on the cue time (start = cue time - peak_at_s). Levels are relative to the loudest sound in the mix.\",\n      \"recipes\": {\n        \"cm_chime_logo\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.7,\n          \"recipe\": \"0.7 s: a struck glass tone, partials at 1.2, 2.9 and 8.6 kHz, 1 ms attack, 350 ms decay.\"\n        },\n        \"cm_chime_success\": {\n          \"peak_at_s\": 0.091,\n          \"length_s\": 0.757,\n          \"recipe\": \"0.75 s: two sine notes, D6 (1175 Hz) then A6 60 ms later, bell envelope 2 ms attack, 300 ms decay.\"\n        },\n        \"cm_click_firm\": {\n          \"peak_at_s\": 0.025,\n          \"length_s\": 0.1,\n          \"recipe\": \"100 ms: a bright noise click (5-10 kHz) decaying in 8 ms over a short 180 Hz body decaying in 25 ms.\"\n        },\n        \"cm_hit_deep\": {\n          \"peak_at_s\": 0.039,\n          \"length_s\": 0.3,\n          \"recipe\": \"0.3 s: a 55 Hz sine dropping to 27 Hz with a 120 ms decay and a soft low-passed transient.\"\n        },\n        \"cm_key\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: band-passed noise 2-6 kHz decaying in 6 ms plus a 1.2 kHz sine body decaying in 10 ms (body at 35%).\"\n        },\n        \"cm_pop_bubble\": {\n          \"peak_at_s\": 0.041,\n          \"length_s\": 0.08,\n          \"recipe\": \"80 ms: a sine sweep 400 to 800 Hz in 30 ms, 40 ms decay.\"\n        },\n        \"cm_pop_soft\": {\n          \"peak_at_s\": 0.047,\n          \"length_s\": 0.22,\n          \"recipe\": \"0.22 s: a sine drop 2.4 kHz to 900 Hz in 40 ms with a 60 ms decay and a hint of noise.\"\n        },\n        \"cm_shimmer\": {\n          \"peak_at_s\": 0.383,\n          \"length_s\": 1.0,\n          \"recipe\": \"1 s: high sparkle (10-15 kHz) noise grains rising and fading, very quiet.\"\n        },\n        \"cm_swell\": {\n          \"peak_at_s\": 0.787,\n          \"length_s\": 0.799,\n          \"recipe\": \"0.8 s: filtered noise and a soft pad fading in on an exponential curve, cut sharply at the peak.\"\n        },\n        \"cm_tap\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.099,\n          \"recipe\": \"100 ms: a dull noise tap low-passed at 3 kHz over a 3 kHz tick, 1 ms attack, 15 ms decay.\"\n        },\n        \"cm_thud_low\": {\n          \"peak_at_s\": 0.003,\n          \"length_s\": 0.28,\n          \"recipe\": \"0.28 s: a sine sweeping 75 to 45 Hz (time constant 50 ms), 70 ms decay, plus a 3 ms click low-passed at 1.2 kHz at 25%.\"\n        },\n        \"cm_tick\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.058,\n          \"recipe\": \"60 ms: a 9 kHz-bright click, 1 ms attack, 4 ms decay, with a faint 850 Hz ring.\"\n        },\n        \"cm_word\": {\n          \"peak_at_s\": 0.0,\n          \"length_s\": 0.389,\n          \"recipe\": \"0.4 s: an 8.6 kHz sine ping with a few higher partials, 1 ms attack, 120 ms decay, played 18 dB under the voice.\"\n        }\n      }\n    },\n    \"cues\": [\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -14,\n        \"at\": [\n          0.2,\n          0.3,\n          0.4\n        ],\n        \"why\": \"\\\"Got\\\", \\\"an\\\", \\\"idea?\\\" land\"\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -6,\n        \"at\": [\n          0.62,\n          6.44,\n          7.19,\n          7.79,\n          8.34\n        ],\n        \"why\": \"prompt box pops in (0.62) and each feature pill (6.44-8.34)\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -12,\n        \"at\": [\n          0.97\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -13,\n        \"at\": [\n          1.04\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -14,\n        \"at\": [\n          1.11\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -15,\n        \"at\": [\n          1.18\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -16,\n        \"at\": [\n          1.25\n        ],\n        \"why\": \"each chip pops in\"\n      },\n      {\n        \"sound\": \"cm_key\",\n        \"db\": -16,\n        \"at\": [\n          1.02,\n          1.06,\n          1.1,\n          1.14,\n          1.18,\n          1.22,\n          1.26,\n          1.3,\n          1.34,\n          1.38,\n          1.42,\n          1.46,\n          1.5,\n          1.54,\n          1.58,\n          1.62,\n          1.66,\n          1.7,\n          1.74,\n          1.78,\n          1.82,\n          1.86,\n          1.9,\n          1.94,\n          1.98,\n          2.02,\n          2.06,\n          2.1,\n          2.14,\n          2.18,\n          2.22,\n          2.26\n        ],\n        \"why\": \"typing, one key per 2 characters\"\n      },\n      {\n        \"sound\": \"cm_click_firm\",\n        \"db\": -3,\n        \"at\": [\n          2.33\n        ],\n        \"why\": \"cursor clicks Build\"\n      },\n      {\n        \"sound\": \"cm_chime_success\",\n        \"db\": -10,\n        \"at\": [\n          2.36\n        ],\n        \"why\": \"Build pressed\"\n      },\n      {\n        \"sound\": \"cm_swell\",\n        \"db\": -8,\n        \"at\": [\n          2.72\n        ],\n        \"why\": \"swell peaking on the cut to the builder\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -6,\n        \"at\": [\n          2.72\n        ],\n        \"why\": \"builder lands\"\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -7,\n        \"at\": [\n          2.97\n        ],\n        \"why\": \"chat panel lands\"\n      },\n      {\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -8,\n        \"at\": [\n          3.1\n        ],\n        \"why\": \"preview panel lands\"\n      },\n      {\n        \"sound\": \"cm_tick\",\n        \"db\": -8,\n        \"at\": [\n          3.67,\n          4.17,\n          4.67,\n          5.17,\n          5.67,\n          10.2,\n          10.75,\n          11.35,\n          11.95\n        ],\n        \"why\": \"each build step checks (3.66-5.66) and each label swap (10.20-11.95)\"\n      },\n      {\n        \"sound\": \"cm_tap\",\n        \"db\": -16,\n        \"at\": [\n          3.72,\n          4.08,\n          4.44,\n          4.8,\n          5.16,\n          5.52\n        ],\n        \"why\": \"stat cards and table rows fill in\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -8,\n        \"at\": [\n          6.24\n        ],\n        \"why\": \"camera push-in\"\n      },\n      {\n        \"sound\": \"cm_chime_success\",\n        \"db\": -7,\n        \"at\": [\n          8.89\n        ],\n        \"why\": \"\\\"All built in.\\\" pill\"\n      },\n      {\n        \"sound\": \"cm_thud_low\",\n        \"db\": -4,\n        \"at\": [\n          9.86\n        ],\n        \"why\": \"carousel arrives\"\n      },\n      {\n        \"sound\": \"cm_swell\",\n        \"db\": -10,\n        \"at\": [\n          13.38\n        ],\n        \"why\": \"swell into the line\"\n      },\n      {\n        \"sound\": \"cm_word\",\n        \"db\": -16,\n        \"at\": [\n          13.38,\n          13.48,\n          13.88,\n          13.98,\n          14.08\n        ],\n        \"why\": \"each word of \\\"Every builder needs a base.\\\"\"\n      },\n      {\n        \"sound\": \"cm_hit_deep\",\n        \"db\": -4,\n        \"at\": [\n          15.08\n        ],\n        \"why\": \"logo pill lands\"\n      },\n      {\n        \"sound\": \"cm_chime_logo\",\n        \"db\": -6,\n        \"at\": [\n          15.18\n        ],\n        \"why\": \"logo sharpens\"\n      },\n      {\n        \"sound\": \"cm_shimmer\",\n        \"db\": -12,\n        \"at\": [\n          15.83\n        ],\n        \"why\": \"light sweep over the logo\"\n      }\n    ],\n    \"master\": \"Loudnorm to -14 LUFS, true peak -1 dBTP. No whooshes.\"\n  },\n  \"voice_over\": {\n    \"ask\": \"Ask me one question first: voice-over: none, male or female? Default female.\",\n    \"engine\": \"Make it automatically with an open-source text-to-speech model, run on my computer, no account and no API key: Kokoro-82M (Apache 2.0). Install with: pip install kokoro soundfile (plus espeak-ng if it asks). Voices: female af_heart, male am_michael; lang_code 'a', speed 1.0, 24 kHz. If Kokoro can't install, use Piper (MIT): female en_US-amy-medium, male en_US-ryan-high. Never ask me for ElevenLabs or any key.\",\n    \"script\": [\n      \"Got an idea? Just describe it.\",\n      \"Base44 plans the pages, sets up the database, adds login and designs every screen.\",\n      \"Backend, payments and hosting are already built in.\",\n      \"Apps, websites, games, even AI agents.\",\n      \"Every builder needs a base.\"\n    ],\n    \"line_starts_s\": [\n      0.29,\n      2.75,\n      6.31,\n      10.27,\n      13.57\n    ],\n    \"process\": [\n      \"Generate each line on its own, 3 takes each, and keep the take whose length best fits the gap before the next line (speed may go 0.9-1.1).\",\n      \"Trim silence from both ends of each take, then place each line so its first word starts at its line_starts_s time.\",\n      \"Bring the lines within 2 dB of each other, high-pass at 80 Hz, light compression (3:1).\",\n      \"Duck the music 8 dB under the voice (0.25 s attack/release).\"\n    ],\n    \"note\": \"Swap 'Base44' and the features for the product. Skip this whole block if I chose none.\"\n  },\n  \"build\": [\n    \"One HTML page with three.js (WebGL), 1920x1080. frame(t) recomputes everything from time: no timers, no CSS transitions. Expose window.seek(t).\",\n    \"Render with Playwright (Chromium with GPU or SwiftShader) at 60 fps = 1080 frames, screenshot the canvas each frame, pipe to ffmpeg (libx264, crf 17, yuv420p), then add the audio.\",\n    \"Check stills at 0.6, 2.2, 4.6, 6.0, 8.9, 10.5, 12.5, 14.5 and 16.2 s before the full render. If any panel looks like flat white instead of glass (no bent edge, no coloured rim), fix the glass shader before going on.\"\n  ],\n  \"banned\": [\n    \"CSS backdrop-filter as the glass\",\n    \"hard cuts\",\n    \"bouncy easing on panels\",\n    \"whoosh sounds\",\n    \"stock footage\",\n    \"redrawing the product's logo\"\n  ]\n}",
-  "added": "2026-12-10",
-  "sfx": true,
-  "preview_label": "Music in this preview: \"Feeling Blue\" by Caleb Arredondo (not included, bring your own track). Sound effects: Claude Motion UI pack.",
-  "format_note": "JSON prompt"
- },
- {
-  "id": "liquid-glass-ui-morph",
-  "title": "Liquid glass UI morph",
-  "kind": "prompt",
-  "price": null,
-  "categories": [
-   "Product UI",
-   "Liquid glass",
-   "Loop"
-  ],
-  "format": "1440×1440 · 60 fps · 14 s loop",
-  "video": "media/liquid-glass-ui-morph.mp4",
-  "poster": "media/liquid-glass-ui-morph.jpg",
-  "creator": "Claude Motion",
-  "summary": "One liquid glass shape on a plain background morphs through a music player's whole UI on a 120 BPM grid: button, loader, check, island, player, sliders, toggle, chips, chart, search and toast, then loops. UI sounds only.",
-  "inputs": [
-   "Nothing: paste and render (optional: a screenshot to swap the accent colour and song titles)"
-  ],
-  "prompt": "{\n  \"title\": \"Liquid glass UI morph (music app concept)\",\n  \"how_to_use\": \"Paste this whole JSON into Claude (Claude Code, or a Claude chat that can run code). Build exactly what is described; every number is from the original film.\",\n  \"ask_me_first\": [\n    \"Nothing. Build it as written. If I attach a screenshot of an app, swap only the accent colour and the song titles; keep every timing, size, spring, move and sound.\"\n  ],\n  \"canvas\": {\n    \"size\": [\n      1440,\n      1440\n    ],\n    \"fps\": 60,\n    \"duration_s\": 14,\n    \"loop\": \"the last frame equals the first, cursor included\",\n    \"bpm\": 120,\n    \"beat_s\": 0.5,\n    \"beats\": 28,\n    \"background\": \"flat #E9E9E6, nothing else\",\n    \"font\": \"Inter; labels weight 600, letter-spacing -0.02em, soft text shadow 0 2px 8px rgba(0,0,0,.08). Text #121212. Accent #1ED760; dark icon colour #0D0D0F.\"\n  },\n  \"glass\": {\n    \"rule\": \"ONE glass element (#shape) for the whole film, centred at (720, 720) inside a #stage that the camera scales around the centre. It never cuts: every state is the same element changing width, height, corner radius and tint on springs, while its content swaps. Use this CSS exactly; on a plain background the glass look comes from the rim, edge band, bottom caustic and the two sheen layers, so don't drop any of them.\",\n    \"html\": \"<div id=\\\"stage\\\"><div id=\\\"shape\\\"><div id=\\\"tint\\\"></div><div id=\\\"spec\\\"></div><div id=\\\"spec2\\\"></div><!-- one .layer per state, absolutely positioned, faded in/out --></div></div><div id=\\\"cursor\\\"></div>\",\n    \"css\": \"#shape{position:absolute;overflow:hidden;\\n background:rgba(255,255,255,.14);\\n backdrop-filter:blur(14px) saturate(160%) brightness(1.05);-webkit-backdrop-filter:blur(14px) saturate(160%) brightness(1.05);\\n box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 3px 2px rgba(255,255,255,.95),inset 0 -3px 3px rgba(255,255,255,.65),\\n  inset 0 0 22px 6px rgba(0,0,0,.075),inset 0 -30px 34px -18px rgba(255,255,255,.95),inset 0 22px 30px -18px rgba(255,255,255,.7),\\n  0 0 0 1px rgba(0,0,0,.05),0 30px 60px -22px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.08)}\\n#tint{position:absolute;inset:0}\\n#spec{position:absolute;inset:0;background:radial-gradient(80% 60% at 12% -8%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}\\n#spec2{position:absolute;left:5%;right:45%;top:6%;height:16%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));filter:blur(2px);opacity:.8}\\n.lbl{font-weight:600;letter-spacing:-.02em;text-shadow:0 2px 8px rgba(0,0,0,.08)}\",\n    \"tint\": \"#tint is a colour layer inside the glass; its r, g, b and alpha spring with the shape (f 2.6, ζ .82). green .95 = rgba(30,215,96,.95), black .82 = rgba(0,0,0,.82), white .15 = rgba(255,255,255,.15), none = rgba(255,255,255,0). The toggle's green rides its own spring when the knob is clicked. Every element inside casts its own soft shadow.\"\n  },\n  \"states\": [\n    {\n      \"t\": 0.0,\n      \"shape\": [\n        560,\n        150,\n        75\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 1.55,\n      \"content\": \"play triangle + 'Play' 46 px in #0D0D0F\"\n    },\n    {\n      \"t\": 1.0,\n      \"shape\": [\n        170,\n        170,\n        85\n      ],\n      \"tint\": \"none\",\n      \"camera\": 2.7,\n      \"content\": \"click → loader: 96 px ring, track rgba(0,0,0,.1), 10 px stroke, a green arc 1/3 of the ring with round caps, spinning 420°/s\"\n    },\n    {\n      \"t\": 2.0,\n      \"shape\": [\n        170,\n        170,\n        85\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 2.7,\n      \"content\": \"check: a #0D0D0F check, 11 px stroke, draws in 2.12-2.42 s\"\n    },\n    {\n      \"t\": 2.5,\n      \"shape\": [\n        640,\n        124,\n        62\n      ],\n      \"tint\": \"black .82\",\n      \"camera\": 1.55,\n      \"content\": \"island: 64 px rounded album thumb (#C2582A with a #2A1B14 circle) + 'Now playing' 34 px white on the left; five 8 px green bars bouncing on the right\"\n    },\n    {\n      \"t\": 3.5,\n      \"shape\": [\n        860,\n        400,\n        64\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"click → player: 312 px album art at (44,44), radius 28, #C2582A with a #2A1B14 circle top-right and a #E8A24A circle bottom-left, shadow 0 18px 36px rgba(0,0,0,.28); 'Superposition' 46 px and 'Avenoir' 30 px at 55% black; a 418 px progress track (10 px, rgba(0,0,0,.12)) with #121212 fill and a 40 px white knob; an 84 px green play button with a #0D0D0F icon\"\n    },\n    {\n      \"t\": 4.0,\n      \"shape\": [\n        860,\n        400,\n        64\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"click play: the triangle morphs into pause bars, each half of the triangle becoming one bar\"\n    },\n    {\n      \"t\": 4.5,\n      \"shape\": [\n        860,\n        400,\n        64\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"4.5-5.25 s: drag the progress knob from 29% to 75% (knob grows 18% while held), release, it keeps playing\"\n    },\n    {\n      \"t\": 5.5,\n      \"shape\": [\n        860,\n        150,\n        75\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"volume: speaker icon, a 610 px green slider (24 px tall) at 60%\"\n    },\n    {\n      \"t\": 6.0,\n      \"shape\": [\n        860,\n        150,\n        75\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.32,\n      \"content\": \"6.0-6.75 s: drag to the end and 70 px past max: the track stretches right by 45% of the overshoot and thins by up to 25%; release and it springs back\"\n    },\n    {\n      \"t\": 7.0,\n      \"shape\": [\n        320,\n        170,\n        85\n      ],\n      \"tint\": \"none\",\n      \"camera\": 2.3,\n      \"content\": \"toggle: a 130 px white knob on the left\"\n    },\n    {\n      \"t\": 7.5,\n      \"shape\": [\n        320,\n        170,\n        85\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 2.3,\n      \"content\": \"click: the knob slides right and the glass tints green; the knob's leading edge moves faster than its trailing edge, so it stretches\"\n    },\n    {\n      \"t\": 8.0,\n      \"shape\": [\n        820,\n        130,\n        65\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.38,\n      \"content\": \"chips: 'All', 'Music', 'Podcasts' 36 px; a #121212 pill indicator behind 'All', labels under it white, others #121212\"\n    },\n    {\n      \"t\": 8.5,\n      \"shape\": [\n        820,\n        130,\n        65\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.38,\n      \"content\": \"click 'Music' (8.5), then 'Podcasts' (9.0): the indicator's leading edge runs ahead of the trailing edge, so it stretches and settles\"\n    },\n    {\n      \"t\": 9.5,\n      \"shape\": [\n        880,\n        560,\n        56\n      ],\n      \"tint\": \"none\",\n      \"camera\": 1.25,\n      \"content\": \"chart: 'Your week in music' 40 px, 'Listening time' 26 px; four faint grid lines; an 8-point green line (7 px, soft green drop shadow) draws itself 9.65-10.6 s with a light green area under it. 10.45-11.0 s: hover the 5th point (the peak): dashed guide line, white dot with a green ring, #121212 tooltip 'Thursday · Most played' (26 px, radius 18)\"\n    },\n    {\n      \"t\": 11.0,\n      \"shape\": [\n        820,\n        130,\n        36\n      ],\n      \"tint\": \"white .15\",\n      \"camera\": 1.35,\n      \"content\": \"search: magnifier, placeholder 'What do you want to play?', a white ⌘K key. Types 'S' 11.25, 'Su' 11.42, 'Sup' 11.58 with a blinking caret\"\n    },\n    {\n      \"t\": 11.75,\n      \"shape\": [\n        820,\n        430,\n        36\n      ],\n      \"tint\": \"white .15\",\n      \"camera\": 1.2,\n      \"content\": \"the glass grows down (top edge fixed) and three result rows (84 px, radius 22) fade up 0.06 s apart: 'Superposition · Avenoir' (white row with ↵), 'Super Rich Kids · Frank Ocean', 'Supermassive Black Hole · Muse'. 12.25 s: Enter, the first row presses\"\n    },\n    {\n      \"t\": 12.5,\n      \"shape\": [\n        640,\n        116,\n        58\n      ],\n      \"tint\": \"white .15\",\n      \"camera\": 1.6,\n      \"content\": \"toast: a 68 px green circle with a #0D0D0F check + 'Added to queue' 38 px\"\n    },\n    {\n      \"t\": 13.5,\n      \"shape\": [\n        560,\n        150,\n        75\n      ],\n      \"tint\": \"green .95\",\n      \"camera\": 1.55,\n      \"content\": \"back to the Play button, exactly as frame 0\"\n    }\n  ],\n  \"motion\": {\n    \"springs\": \"Closed-form step response: step(dt) = 1 - e^(-ζω dt) (cos ω_d dt + ζω/ω_d sin ω_d dt), ω = 2πf, ω_d = ω sqrt(1-ζ²). A value that changes target many times = start value + sum over changes of (new - old) x step(t - change time). So every frame is a pure function of time.\",\n    \"values\": {\n      \"shape width/height/radius/tint\": \"f 2.6, ζ .82\",\n      \"camera zoom\": \"f 2.0, ζ .9\",\n      \"play→pause\": \"f 3.2, ζ .86\",\n      \"toggle knob\": \"trailing edge f 2.2 ζ .85, leading edge f 3.6 ζ .8\",\n      \"chip indicator\": \"trailing f 2.3 ζ .85, leading f 3.6 ζ .8\",\n      \"volume spring-back\": \"f 3.0, ζ .55\"\n    },\n    \"content_swaps\": \"Each state's layer fades in from 0.10 s after its morph starts, over 0.22 s (blur 10→0 px, rising 10 px), and fades out from 0.12 s before to 0.02 s after the next morph, so text never overlaps.\",\n    \"cursor\": \"72 px dark arrow with a white outline and drop-shadow 0 6px 10px rgba(0,0,0,.25), drawn outside the camera so it keeps its size, moving on ease-in-out between keys. Starts and ends at rest at (1050, 1010). Clicks at 1.0, 3.5, 4.0, 7.5, 8.5 and 9.0 s squash it 14% for ~0.07 s; it stays pressed during the drags 4.5-5.25 and 6.0-6.75 s.\"\n  },\n  \"sound\": {\n    \"music\": \"none\",\n    \"voice\": \"none\",\n    \"sfx\": {\n      \"pack\": \"Claude Motion UI sound pack (free): https://claudemotion.live/sfx/claude-motion-ui-sfx.zip. Download it and use these exact files. If the link fails, or you can't download, build each sound in Python/numpy from its recipe below (48 kHz, normalise to -1 dBFS) and use those. Never swap in other sounds and never add whooshes.\",\n      \"placement\": \"Place every sound so its PEAK lands on the cue time (start = cue time - peak_at_s). Levels are relative to the loudest sound in the mix.\",\n      \"recipes\": {\n        \"cm_chime_notify\": {\n          \"peak_at_s\": 0.027,\n          \"length_s\": 0.587,\n          \"recipe\": \"0.6 s: a bright glassy ping around 9.5 kHz over a 1.9 kHz bell tone, 250 ms decay.\"\n        },\n        \"cm_chime_success\": {\n          \"peak_at_s\": 0.091,\n          \"length_s\": 0.757,\n          \"recipe\": \"0.75 s: two sine notes, D6 (1175 Hz) then A6 60 ms later, bell envelope 2 ms attack, 300 ms decay.\"\n        },\n        \"cm_click_firm\": {\n          \"peak_at_s\": 0.025,\n          \"length_s\": 0.1,\n          \"recipe\": \"100 ms: a bright noise click (5-10 kHz) decaying in 8 ms over a short 180 Hz body decaying in 25 ms.\"\n        },\n        \"cm_click_soft\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.03,\n          \"recipe\": \"30 ms: a 1.6 kHz sine burst plus band-passed noise (1-5 kHz), attack 1 ms, decay 6 ms.\"\n        },\n        \"cm_pop_bubble\": {\n          \"peak_at_s\": 0.041,\n          \"length_s\": 0.08,\n          \"recipe\": \"80 ms: a sine sweep 400 to 800 Hz in 30 ms, 40 ms decay.\"\n        },\n        \"cm_pop_soft\": {\n          \"peak_at_s\": 0.047,\n          \"length_s\": 0.22,\n          \"recipe\": \"0.22 s: a sine drop 2.4 kHz to 900 Hz in 40 ms with a 60 ms decay and a hint of noise.\"\n        },\n        \"cm_ratchet\": {\n          \"peak_at_s\": 0.93,\n          \"length_s\": 1.188,\n          \"recipe\": \"1.2 s: 14 tiny ticks speeding up, each 2 ms of 3 kHz-centred noise.\"\n        },\n        \"cm_shimmer\": {\n          \"peak_at_s\": 0.383,\n          \"length_s\": 1.0,\n          \"recipe\": \"1 s: high sparkle (10-15 kHz) noise grains rising and fading, very quiet.\"\n        },\n        \"cm_tap\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.099,\n          \"recipe\": \"100 ms: a dull noise tap low-passed at 3 kHz over a 3 kHz tick, 1 ms attack, 15 ms decay.\"\n        },\n        \"cm_tick\": {\n          \"peak_at_s\": 0.001,\n          \"length_s\": 0.058,\n          \"recipe\": \"60 ms: a 9 kHz-bright click, 1 ms attack, 4 ms decay, with a faint 850 Hz ring.\"\n        },\n        \"cm_typing\": {\n          \"peak_at_s\": 0.471,\n          \"length_s\": 0.746,\n          \"recipe\": \"0.75 s: four cm_key taps 0.12-0.2 s apart with slightly varied pitch and level.\"\n        }\n      }\n    },\n    \"cues\": [\n      {\n        \"t\": 1.0,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -2,\n        \"why\": \"click Play\"\n      },\n      {\n        \"t\": 1.6,\n        \"sound\": \"cm_tick\",\n        \"db\": -14,\n        \"why\": \"loader\"\n      },\n      {\n        \"t\": 2.05,\n        \"sound\": \"cm_chime_success\",\n        \"db\": -6,\n        \"why\": \"check\"\n      },\n      {\n        \"t\": 2.5,\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -6,\n        \"why\": \"island\"\n      },\n      {\n        \"t\": 3.5,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -2,\n        \"why\": \"click the island\"\n      },\n      {\n        \"t\": 4.0,\n        \"sound\": \"cm_click_firm\",\n        \"db\": -3,\n        \"why\": \"play → pause\"\n      },\n      {\n        \"t\": 4.55,\n        \"sound\": \"cm_ratchet\",\n        \"db\": -16,\n        \"why\": \"progress drag\"\n      },\n      {\n        \"t\": 4.9,\n        \"sound\": \"cm_ratchet\",\n        \"db\": -16,\n        \"why\": \"progress drag\"\n      },\n      {\n        \"t\": 5.25,\n        \"sound\": \"cm_tick\",\n        \"db\": -10,\n        \"why\": \"release\"\n      },\n      {\n        \"t\": 6.0,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -6,\n        \"why\": \"grab volume\"\n      },\n      {\n        \"t\": 6.8,\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -8,\n        \"why\": \"stretch past max\"\n      },\n      {\n        \"t\": 7.5,\n        \"sound\": \"cm_tap\",\n        \"db\": -2,\n        \"why\": \"toggle on\"\n      },\n      {\n        \"t\": 8.5,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -3,\n        \"why\": \"chip \\\"Music\\\"\"\n      },\n      {\n        \"t\": 9.0,\n        \"sound\": \"cm_click_soft\",\n        \"db\": -3,\n        \"why\": \"chip \\\"Podcasts\\\"\"\n      },\n      {\n        \"t\": 9.75,\n        \"sound\": \"cm_shimmer\",\n        \"db\": -16,\n        \"why\": \"chart draws\"\n      },\n      {\n        \"t\": 10.5,\n        \"sound\": \"cm_pop_bubble\",\n        \"db\": -8,\n        \"why\": \"tooltip\"\n      },\n      {\n        \"t\": 11.25,\n        \"sound\": \"cm_typing\",\n        \"db\": -8,\n        \"why\": \"S\"\n      },\n      {\n        \"t\": 11.42,\n        \"sound\": \"cm_typing\",\n        \"db\": -8,\n        \"why\": \"u\"\n      },\n      {\n        \"t\": 11.58,\n        \"sound\": \"cm_typing\",\n        \"db\": -8,\n        \"why\": \"p\"\n      },\n      {\n        \"t\": 11.8,\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -8,\n        \"why\": \"results open\"\n      },\n      {\n        \"t\": 12.25,\n        \"sound\": \"cm_tap\",\n        \"db\": -4,\n        \"why\": \"Enter\"\n      },\n      {\n        \"t\": 12.55,\n        \"sound\": \"cm_chime_notify\",\n        \"db\": -6,\n        \"why\": \"toast\"\n      },\n      {\n        \"t\": 13.6,\n        \"sound\": \"cm_pop_soft\",\n        \"db\": -8,\n        \"why\": \"back to Play\"\n      }\n    ],\n    \"master\": \"Loudnorm to -15 LUFS, true peak -1.5 dBTP. No whooshes, no music.\"\n  },\n  \"build\": [\n    \"One HTML file, 1440x1440. seek(t) sets every style from time: no CSS transitions, no animations, no timers, no state carried between frames.\",\n    \"Never put will-change on anything the camera scales (text blurs).\",\n    \"Render with Playwright at 60 fps (840 frames) to H.264 (crf 17), then add the sound.\",\n    \"Check one frame per beat (and stills at 1, 3, 5, 7, 9, 11, 13 s) before the full render. If the glass looks like white plastic, the rim/edge band/caustic/sheen layers are missing.\"\n  ],\n  \"banned\": [\n    \"whoosh or swoosh sounds\",\n    \"music\",\n    \"bouncy easing\",\n    \"particles\",\n    \"glows\",\n    \"colourful backgrounds\",\n    \"logos\",\n    \"dead time\"\n  ]\n}",
-  "added": "2026-12-10",
-  "audio": true,
-  "card": "media/cards/liquid-glass-ui-morph.mp4",
-  "card_poster": "media/cards/liquid-glass-ui-morph.jpg",
-  "sfx": true,
-  "format_note": "JSON prompt"
- },
- {
-  "id": "calorie-app-flyover",
-  "title": "Landing page 3D fly-over",
-  "kind": "prompt",
-  "price": null,
-  "categories": [
-   "Product UI",
-   "3D",
-   "Phone",
-   "Landing page"
-  ],
-  "format": "1440×1152 · 60 fps · 14.5 s",
-  "video": "media/calorie-app-flyover.mp4",
-  "poster": "media/calorie-app-flyover.jpg",
-  "creator": "Claude Motion",
-  "needs": "Claude Code on your computer for the MP4 (live preview works in chat)",
-  "summary": "One unbroken 3D camera glides down your landing page, rises to show the whole page, then dives into the hero for an end card.",
-  "inputs": [
-   "Your landing page link",
-   "The end-card title (or Claude writes it from your page)",
-   "Voice-over: none, male or female (free open-source voice)"
-  ],
-  "example": "https://exciting-department-395182.framer.app/",
-  "prompt": "{\n  \"title\": \"Landing page 3D fly-over\",\n  \"how_to_use\": \"Paste this whole JSON into Claude Code (it needs to run a browser and a GPU render on your computer). Every time is in seconds from the start.\",\n  \"ask_me_first\": [\n    \"My landing page link (the only required input). Take the brand name and logo mark from the page header.\",\n    \"The end-card title: two parts, a short statement and an italic tail (example: 'Know what you're eating.' + 'one photo at a time.'). If I don't give one, write it from the page's main promise: statement 3-5 words, tail 4-6 words. Show it to me before rendering.\",\n    \"Voice-over: none (like the preview), male or female.\",\n    \"Music: none unless I add a track.\"\n  ],\n  \"canvas\": {\n    \"size\": [\n      1440,\n      1152\n    ],\n    \"fps\": 60,\n    \"duration_s\": 14.5,\n    \"floor\": \"bright studio floor, radial #f9fbfb in the middle to #f2f3f6 in the corners\",\n    \"page\": \"lies flat on the floor, 24 px corners, a soft wide shadow around it\",\n    \"type\": \"Title Geist 500; italic tail Instrument Serif italic, grey #8b8b92\"\n  },\n  \"rules\": [\n    \"One continuous camera, never a cut.\",\n    \"Focus is razor thin in front of the subject and almost none behind it, so everything near the lens melts.\",\n    \"Cards float a little above the page with soft shadows; photos, chips and the testimonial lift off and stand up toward the lens as the camera passes them.\",\n    \"Four small tiles of my logo lift off beside the hero button and stay until the end card.\"\n  ],\n  \"timeline\": [\n    {\n      \"t\": [\n        0,\n        0.6\n      ],\n      \"do\": \"Camera 56° off straight-down, 1360 px from its look-at point, centred on the top half of the hero; the phone/product mockup sharp; four 32 px logo tiles beside the button. The glide eases in from rest.\"\n    },\n    {\n      \"t\": [\n        0.1,\n        1.35\n      ],\n      \"do\": \"The logo tiles lift, grow to 140-200 px and hang just outside the page's top corners; the hero's chips rise to 60-80 px and stand up 30°.\"\n    },\n    {\n      \"t\": [\n        1.25,\n        1.6\n      ],\n      \"do\": \"The glide doubles to cruising speed as the hero falls behind. At 1.6 the second section's title passes the centre of the frame, its photos blurred near the lens.\"\n    },\n    {\n      \"t\": [\n        1.35,\n        2.7\n      ],\n      \"do\": \"That section's main photos lift to 100-130 px and stand up 46°; two of its chips fly up to ~200 px, stand up 54° and pass the left and right edges at 2.5. 1.2-2.4: the tiles trail the camera 300 px down the page, then drift out of the top.\"\n    },\n    {\n      \"t\": [\n        3.0,\n        7.3\n      ],\n      \"do\": \"Every following section passes at the same steady speed, each sharp as it crosses the middle of the frame and soft below it. A logo tile drifts past the left edge, close and blurred, at 5.4. 5.45-6.3: the testimonial card rises from 22 to 112 px, stands up 30° and shows a 34 px white edge.\"\n    },\n    {\n      \"t\": [\n        7.3,\n        8.2\n      ],\n      \"do\": \"The glide eases off as the footer arrives; the footer title is sharp at 8.0.\"\n    },\n    {\n      \"t\": [\n        7.75,\n        9.25\n      ],\n      \"do\": \"The rise: zoom out at an even rate while the tilt flattens (8.15-8.95); the page's bottom edge settles 42 px above the frame bottom.\"\n    },\n    {\n      \"t\": [\n        9.25,\n        9.47\n      ],\n      \"do\": \"The whole page as one centred strip, creeping 3.5% closer.\"\n    },\n    {\n      \"t\": [\n        9.47,\n        9.97\n      ],\n      \"do\": \"The dive: the page's top edge pinned to the frame top while it grows, everything below the hero fading out, then the top drops to y 283 so the hero lands as a 1018 px wide card with 38 px corners and a soft shadow. Two logo tiles sit on its top corners (one crisp at the right edge); two huge soft blurred tiles drift in at the bottom corners.\"\n    },\n    {\n      \"t\": [\n        10.02,\n        10.02\n      ],\n      \"do\": \"A white badge pill (logo + brand name, 21 px) fades in at y 44.\"\n    },\n    {\n      \"t\": [\n        10.12,\n        10.6\n      ],\n      \"do\": \"Title statement at 74 px, one word every 0.06 s from 10.12; italic tail at 82 px in #8b8b92, one word every 0.05 s from 10.36. Each word rises 16 px out of a 12 px blur over 0.34 s.\"\n    },\n    {\n      \"t\": [\n        10.6,\n        14.5\n      ],\n      \"do\": \"Hold: the card creeps 2% closer, the tiles drift a few px.\"\n    }\n  ],\n  \"build\": [\n    \"Capture: open my link in headless Chromium (Playwright) at 1440 px wide, device scale 2; scroll to the bottom once so lazy images and scroll animations finish. Mark the pieces that lift (cards, phone/product mockups, chips, feature photos, the testimonial, the hero button) with data-layer. Screenshot the full page with them hidden, then each piece alone on a transparent background with 28 px padding, and save every piece's page position to JSON.\",\n    \"One WebGL2 film page, 1440x1152; every frame computed from time inside seek(t), no timers, no CSS transitions. The page is a textured quad on the floor and each piece its own quad at its height, drawn lowest first with no depth buffer. Use mipmaps and 16x anisotropic filtering.\",\n    \"Camera from one speed curve (never position keys): focal length 1880 px, 56° tilt, distance easing out 1360→1700 px and never back in, no turning. Speed down the page as a share of cruise (~770 page px/s): 0 at 0 s, 0.5 by 0.6 s, held 0.5 to 1.25 s, 1.0 by 1.6 s, held between 0.94 and 1.1 to 7.3 s, easing to 0.12 by 8.3 s. Integrate it into the page position.\",\n    \"Depth of field per pixel: blur radius = 75 x (focus - depth)/depth in front of focus and 6 x (depth - focus)/depth behind, capped at 120 px; 40 taps on a golden-angle disc, each tap from a mip level matched to the blur. Focus on whatever crosses the middle of the frame.\",\n    \"A lifted piece stands up by turning about its own middle, top edge rising toward the lens. Its shadow on whatever is under it: the same picture in flat #1a2133, offset (0.10z, 4 + 0.36z), blurred 7 + 0.5z, 26% opacity.\",\n    \"Rise: zoom out in log scale with a smooth trapezoid speed (accelerating 7.75-8.35, even 8.35-8.95, stopping at 9.25) and hand the glide to a camera that holds the page's bottom edge on the 42 px line from 8.3 to 8.65. Dive: log scale on a quadratic ease in-out, solve the look-at point from the pinned top edge. A rounded-rect mask morphs from the full page to the hero, 24→38 px corners.\",\n    \"Render with Playwright on the real GPU (--use-angle=d3d11 or metal, --enable-gpu --ignore-gpu-blocklist): 60 fps, 16 subframes across 0.7 of a frame for motion blur, H.264.\"\n  ],\n  \"sound\": {\n    \"music\": \"none unless I give a track (then its hit lands at 9.97 s)\",\n    \"sound_effects\": \"none: no sound effects at all\",\n    \"master\": \"If there is a track or voice, loudnorm to -16 LUFS, true peak -1 dBTP.\"\n  },\n  \"voice_over\": {\n    \"ask\": \"Ask me one question first: voice-over: none, male or female? Default female.\",\n    \"engine\": \"Make it automatically with an open-source text-to-speech model, run on my computer, no account and no API key: Kokoro-82M (Apache 2.0). Install with: pip install kokoro soundfile (plus espeak-ng if it asks). Voices: female af_heart, male am_michael; lang_code 'a', speed 1.0, 24 kHz. If Kokoro can't install, use Piper (MIT): female en_US-amy-medium, male en_US-ryan-high. Never ask me for ElevenLabs or any key.\",\n    \"script\": [\n      \"Meet [brand].\",\n      \"[What it does, one short sentence].\",\n      \"Know what you're eating — one photo at a time.\"\n    ],\n    \"line_starts_s\": [\n      0.4,\n      3.0,\n      10.1\n    ],\n    \"process\": [\n      \"Generate each line on its own, 3 takes each, and keep the take whose length best fits the gap before the next line (speed may go 0.9-1.1).\",\n      \"Trim silence from both ends of each take, then place each line so its first word starts at its line_starts_s time.\",\n      \"Bring the lines within 2 dB of each other, high-pass at 80 Hz, light compression (3:1).\",\n      \"Duck the music 8 dB under the voice (0.25 s attack/release).\"\n    ],\n    \"note\": \"Only if I chose male or female. Rewrite the lines from my page; keep the last line equal to the end-card title.\"\n  },\n  \"checks\": [\n    \"Stills at 0, 1.6, 2.5, 5, 6.5, 9.3 and 11 s before the full render.\",\n    \"Measure a quick 30 fps preview with optical flow: speed down the page never dips and the zoom never turns into a zoom-in during the flight.\"\n  ],\n  \"gotchas\": [\n    \"If you can't run code on my computer, say so straight away: you can only make a live preview here and the MP4 needs Claude Code.\",\n    \"Pieces that fade out show what's behind them: fade them into the haze colour first, cut to transparent only at the very end.\",\n    \"Keep most lifts tiny (20-40 px) and lock the page before timing anything: any change in a section's height shifts everything after it.\"\n  ],\n  \"banned\": [\n    \"cuts\",\n    \"crossfades\",\n    \"stops or surges in the glide\",\n    \"the camera turning or swinging sideways\",\n    \"zooming in and back out\",\n    \"glows\",\n    \"text over the page before the end card\",\n    \"whoosh sounds\"\n  ]\n}",
-  "added": "2026-12-09",
-  "audio": false,
-  "card": "media/cards/calorie-app-flyover.mp4",
-  "card_poster": "media/cards/calorie-app-flyover.jpg",
-  "format_note": "JSON prompt"
- }
 ];
