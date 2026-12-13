@@ -116,6 +116,13 @@ footer{position:relative;background:var(--cr);height:633px;padding:21px 40px 0}
  .faq{padding:90px 16px}.faq h2{font-size:40px;line-height:44px}.qs{margin-top:50px;gap:12px}.q button{font-size:17px;line-height:25px;padding:16px 18px}.q .a p{padding:0 18px 18px}
  footer{height:auto;min-height:560px;padding:30px 16px 0}.ft{flex-direction:column;gap:0}.ft p{width:auto}.ft nav{margin:30px 0 0;flex-wrap:wrap;gap:12px 18px}.ft nav a{font-size:17px}.giant{left:0;right:0;height:240px}
  .pill nav a{font-size:13px;padding:12px 6px}.pill.open nav{max-width:72vw;overflow-x:auto}}
+/* phones: the trailer hangs low so text stays clear, the cable runs up to the menu, and cards slide in from just off their edge */
+@media(max-width:760px){
+ .rig{width:170vw;top:calc(66svh - 45.9vw)}
+ .hero .sub{top:214px;bottom:auto;width:auto;right:16px}.gs{top:330px;bottom:auto;left:16px;right:auto}
+ .rig::before{content:"";position:absolute;left:50%;bottom:calc(100% - 2px);width:1.1vw;height:100svh;transform:translateX(-50%);background:linear-gradient(90deg,#8d8f93,#e9eaec 35%,#9a9ca0 55%,#d8d9db 80%,#7d7f83)}
+ .col.l .card{transform:translateX(-36px)}.col.r .card{transform:translateX(36px)}.card.in{transform:none}
+ .col{gap:34vh}.cols{gap:34vh}.card{width:86%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.card{opacity:1;transform:none!important}}
 </style>
 </head>
@@ -195,7 +202,7 @@ fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',f
 const rig=$('rig');requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.classList.add('ready');rig.classList.add('in');setTimeout(()=>rig.classList.add('live'),2100)}));
 
 /* feature cards slide in from the sides */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -46% 0px'});document.querySelectorAll('.card').forEach(c=>io.observe(c));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:innerWidth<760?'0px 0px -12% 0px':'0px 0px -46% 0px'});document.querySelectorAll('.card').forEach(c=>io.observe(c));
 
 /* words */
 const wd=$('words');[...wd.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(t.trim()){const s=document.createElement('span');s.textContent=t;f.appendChild(s)}else f.appendChild(document.createTextNode(t))});n.replaceWith(f)}});const ws=[...wd.querySelectorAll('span')];

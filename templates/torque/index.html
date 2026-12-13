@@ -122,6 +122,14 @@ footer{position:relative;background:var(--cr);padding:70px 24px 0;height:100vh;m
  .proc{padding:100px 16px 46vh}.step:nth-child(odd),.step:nth-child(even){margin:0}
  .q button{font-size:17px;line-height:25px}.ft{grid-template-columns:1fr}.ft nav{flex-wrap:wrap;gap:14px}footer{padding:60px 16px 0}
  .pill .odo{display:none}.spd{display:none}.pill.open nav{max-width:80vw;overflow-x:auto}.pill nav a{font-size:13px;padding:10px 7px}}
+/* phone hero: title, text and button stacked in the open space, a bigger truck parked along the bottom */
+@media(max-width:900px){
+ .stage{height:calc(140vw / 4.03 + 30px)}
+ .truck{width:140vw;left:5vw;transform:translateX(var(--tx,0px)) translateY(var(--ty,0px))}
+ .beam{width:60vw}
+ .ttl{top:27vh}
+ .hero .sub{top:calc(27vh + 19vw * .9 + 30px);bottom:auto;left:16px;right:16px;max-width:none;font-size:15px;line-height:22px}
+ .hero .gs{top:calc(27vh + 19vw * .9 + 150px);bottom:auto;left:16px;right:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
