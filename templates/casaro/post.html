@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article · Casaro</title>
+<meta name="description" content="From the Casaro journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--co);z-index:60;width:100%;transform-origin:left;transform:scaleX(0)}
+.ph{padding:140px 0 30px;text-align:center}.ph .tg{display:inline-flex;height:26px;padding:0 10px;border-radius:7px;background:var(--sand);font:600 11px/26px var(--b);letter-spacing:.04em;text-transform:uppercase}
+.ph h1{font-size:clamp(40px,5.2vw,76px);max-width:1000px;margin:20px auto 18px}.ph p{max-width:560px;margin:0 auto;color:var(--ink2);font-size:17px}
+.ph .dt{margin-top:18px;font-size:13px;color:var(--mu);display:flex;gap:14px;justify-content:center}
+.cover{aspect-ratio:2.3;border-radius:22px;overflow:hidden;margin:20px 0 60px}.cover img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.art{max-width:720px;margin:0 auto;padding-bottom:90px}
+.art p{font-size:18px;line-height:1.7;color:#2a363d;margin-bottom:22px}
+.art h2{font-size:30px;margin:44px 0 16px}
+.art blockquote{margin:40px 0;padding:26px 30px;border-radius:18px;background:var(--sky);font:italic 400 30px/1.2 var(--s);color:var(--ink)}
+.share{display:flex;justify-content:space-between;align-items:center;padding-top:26px;border-top:1px solid var(--ln);font-size:14px}
+.share button{height:38px;padding:0 14px;border-radius:9px;background:#fff;font-size:13px;font-weight:500;box-shadow:0 1px 0 var(--ln)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:110px}
+.nc{position:relative;display:block;height:260px;border-radius:18px;overflow:hidden;color:#fff}.nc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}.nc:hover img{transform:scale(1.05)}
+.nc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,25,35,.7))}
+.nc div{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}.nc small{font-size:12px;opacity:.85}.nc h3{font-size:26px;margin-top:6px}
+@media(max-width:760px){.ph{padding-top:110px}.cover{aspect-ratio:1.4}.art p{font-size:16.5px}.next{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="journal">
+<main>
+<div class="prog" id="prog"></div>
+<section class="ph"><div class="wrap"><span class="tg" id="ptg"></span><h1 class="wl" id="pt"></h1><p class="rv" id="pl"></p><div class="dt rv" id="pd"></div></div></section>
+<section><div class="wrap"><div class="cover rv"><img id="pimg" alt=""></div><article class="art" id="art"></article></div></section>
+<section><div class="wrap"><span class="eyebrow">Keep reading</span><div class="next" id="next"></div></div></section>
+<section data-inquiry></section>
+</main>
+<script src="assets/data.js"></script>
+<script>(()=>{const D=CASARO,id=new URLSearchParams(location.search).get('p'),p=D.posts.find(x=>x.id===id)||D.posts[0];window.CP=p;document.title=p.title+' · Casaro';document.getElementById('pt').textContent=p.title;})();</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const p=CP;$('#ptg').textContent=p.tag;$('#pl').textContent=p.lede;$('#pd').innerHTML=`<span>${p.date}</span><span>${p.read}</span><span>By Casaro editors</span>`;$('#pimg').src=p.img;
+$('#art').innerHTML=p.body.map(([t,x])=>t==='h'?`<h2 class="rv">${x}</h2>`:t==='q'?`<blockquote class="rv">“${x}”</blockquote>`:`<p class="rv">${x}</p>`).join('')+`<div class="share"><span>Found this useful?</span><button id="cp">Copy link</button></div>`;
+$('#cp').onclick=function(){try{navigator.clipboard.writeText(location.href)}catch(e){};this.textContent='Link copied'};
+$('#next').innerHTML=D.posts.filter(x=>x.id!==p.id).map(x=>`<a class="nc" href="post.html?p=${x.id}" data-view="Read"><img src="${x.img}" alt="" loading="lazy"><div><small>${x.tag} · ${x.read}</small><h3>${x.title}</h3></div></a>`).join('');
+CTICK(()=>{const a=$('#art').getBoundingClientRect();$('#prog').style.transform=`scaleX(${Math.max(0,Math.min(1,(innerHeight*.5-a.top)/a.height))})`;const c=$('.cover').getBoundingClientRect();if(c.top<innerHeight&&c.bottom>0)$('#pimg').style.transform=`translateY(${(-(1-(c.top+c.height)/(innerHeight+c.height))*14).toFixed(2)}%)`});
+CREVEAL();})();
+</script>
+</body>
+</html>

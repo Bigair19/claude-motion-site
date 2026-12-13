@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms and privacy · Casaro</title>
+<meta name="description" content="Terms of service and privacy policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lg{display:grid;grid-template-columns:240px 1fr;gap:60px;padding-bottom:110px}
+.toc{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:4px}.toc a{padding:10px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink2)}.toc a.on{background:#fff;color:var(--ink)}
+.doc{max-width:720px}.doc h2{font-size:26px;margin:36px 0 12px}.doc p{color:var(--ink2);margin-bottom:14px}.doc .upd{font-size:13px;color:var(--mu)}
+@media(max-width:760px){.lg{grid-template-columns:1fr;gap:20px}.toc{position:relative;top:0;flex-direction:row}}
+</style>
+</head>
+<body data-page="">
+<main>
+<section class="phero"><div class="wrap"><span class="eyebrow">Legal</span><h1 id="lgt">Terms and Conditions</h1></div></section>
+<section><div class="wrap lg"><nav class="toc"><a href="legal.html?d=terms" id="tt">Terms and Conditions</a><a href="legal.html?d=privacy" id="tp">Privacy Policy</a></nav><div class="doc" id="doc"></div></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pv=CQ('d')==='privacy';$('#lgt').textContent=pv?'Privacy Policy':'Terms and Conditions';$(pv?'#tp':'#tt').classList.add('on');document.title=(pv?'Privacy Policy':'Terms and Conditions')+' · Casaro';
+const T=[['Using this site','This website is provided by Casaro to share information about properties and our services. By using it you agree to these terms.'],['Listings','We take care to keep listing details accurate, but prices, availability and descriptions can change and do not form part of any contract. Please confirm details with your advisor.'],['Enquiries','Sending an enquiry does not create an agreement. Any purchase, sale or rental is governed by its own written contract.'],['Changes','We may update these terms from time to time. The date below shows when they last changed.']];
+const Pv=[['What we collect','When you send a message or request a tour we keep your name, contact details and what you tell us about your plans.'],['How we use it','Only to reply to you, arrange viewings and send listing updates you asked for. We never sell your data.'],['Saved homes','Homes you save are kept in your own browser and are not sent to us.'],['Your rights','You can ask to see, correct or delete your data at any time by writing to hello@casaro.example.']];
+$('#doc').innerHTML='<p class="upd">Last updated 1 December 2026.</p>'+(pv?Pv:T).map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('');
+CREVEAL();})();
+</script>
+</body>
+</html>

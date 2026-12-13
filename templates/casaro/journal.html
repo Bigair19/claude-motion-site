@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal · Casaro</title>
+<meta name="description" content="Guides, market notes and practical advice for buying and renting by the sea.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.feat{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;background:#fff;border-radius:22px;padding:8px;margin-bottom:16px}
+.feat .im{aspect-ratio:1.5;border-radius:16px;overflow:hidden}.feat img,.pc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.feat:hover img,.pc:hover img{transform:scale(1.05)}
+.feat .tx{padding:26px 26px 26px 10px;display:flex;flex-direction:column}
+.tg{display:inline-flex;align-self:flex-start;height:26px;padding:0 10px;border-radius:7px;background:var(--sand);font:600 11px/26px var(--b);letter-spacing:.04em;text-transform:uppercase}
+.feat h2{font-size:clamp(30px,3vw,44px);margin:18px 0 14px}.feat p{color:var(--ink2)}
+.dt{margin-top:auto;font-size:13px;color:var(--mu);display:flex;gap:14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:110px}
+.pc{display:block;background:#fff;border-radius:18px;padding:8px}.pc .im{aspect-ratio:1.7;border-radius:12px;overflow:hidden}
+.pc .bd{padding:18px 12px 12px}.pc h3{font-size:24px;margin:12px 0 8px}.pc p{color:var(--ink2);font-size:14px;margin-bottom:14px}
+@media(max-width:760px){.feat,.pgrid{grid-template-columns:1fr}.feat .tx{padding:14px}}
+</style>
+</head>
+<body data-page="journal">
+<main>
+<section class="phero"><div class="wrap"><div class="split"><div><span class="eyebrow">Company journal</span><h1 class="wl">Real estate insights</h1></div><p>Guides, market notes and practical advice for choosing the right home, neighbourhood and timing.</p></div></div></section>
+<section><div class="wrap" id="posts"></div></section>
+<section data-inquiry></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=D.posts,p0=P[0];
+$('#posts').innerHTML=`<a class="feat rv" href="post.html?p=${p0.id}" data-view="Read"><div class="im"><img src="${p0.img}" alt="" ></div><div class="tx"><span class="tg">${p0.tag}</span><h2>${p0.title}</h2><p>${p0.lede}</p><div class="dt"><span>${p0.date}</span><span>${p0.read}</span></div></div></a><div class="pgrid">${P.slice(1).map((p,i)=>`<a class="pc rv d${i}" href="post.html?p=${p.id}" data-view="Read"><div class="im"><img src="${p.img}" alt="" loading="lazy"></div><div class="bd"><span class="tg">${p.tag}</span><h3>${p.title}</h3><p>${p.lede}</p><div class="dt"><span>${p.date}</span><span>${p.read}</span></div></div></a>`).join('')}</div>`;
+CREVEAL();})();
+</script>
+</body>
+</html>

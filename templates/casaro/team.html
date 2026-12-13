@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our team · Casaro</title>
+<meta name="description" content="Meet the advisors behind Casaro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:110px}
+.tc{display:block;background:#fff;border-radius:20px;padding:8px}
+.tc .im{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.tc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}.tc:hover img{transform:scale(1.05)}
+.tc .bd{padding:16px 10px 10px;display:flex;justify-content:space-between;align-items:flex-end}
+.tc b{display:block;font:500 20px var(--h);letter-spacing:-.02em}.tc small{font-size:13px;color:var(--ink2)}
+.tc .go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .4s var(--e),background .3s,color .3s}.tc:hover .go{transform:rotate(-45deg);background:var(--ink);color:#fff}
+.tc .lng{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.85);font-size:12px;font-weight:500;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.join{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.join h3{font-size:34px}.join p{color:rgba(255,255,255,.75);margin:14px 0}
+@media(max-width:1000px){.tgrid{grid-template-columns:1fr 1fr}}@media(max-width:760px){.tgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="about">
+<main>
+<section class="phero"><div class="wrap"><div class="split"><div><span class="eyebrow">Team</span><h1 class="wl">Meet our experts</h1></div><p>Advisors who live where they sell, speak your language and stay with you until the keys are in your hand.</p></div></div></section>
+<section><div class="wrap tgrid" id="tg"></div></section>
+<section data-inquiry></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#tg').innerHTML=D.agents.map((a,i)=>`<a class="tc rv d${i%3}" href="agent.html?a=${a.id}" data-view="Profile"><div class="im"><img src="${a.img}" alt="${a.name}" loading="lazy"><span class="lng">${a.langs}</span></div><div class="bd"><div><b>${a.name}</b><small>${a.role}</small></div><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>`).join('')+`<div class="tc join rv"><div><h3>Join Casaro</h3><p>We are always glad to meet advisors who care more about the right home than the quick sale.</p></div><a href="contact.html" class="btn light" style="align-self:flex-start">Get in touch</a></div>`;
+CREVEAL();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Casaro · Real estate enquiries</title>
+<meta name="description" content="Call, write or visit our Marbella office.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:110px}
+.cbox{background:#fff;border-radius:22px;padding:34px}
+.cbox h2{font-size:30px;margin-bottom:8px}.cbox>p{color:var(--ink2);margin-bottom:24px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.topics button{height:36px;padding:0 14px;border-radius:99px;background:var(--bg);font-size:13px;font-weight:500;transition:background .3s,color .3s}.topics button.on{background:var(--ink);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.cinfo{display:flex;flex-direction:column;gap:16px}
+.ci{background:#fff;border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:transform .4s var(--e)}
+.ci:hover{transform:translateY(-3px)}.ci small{display:block;font-size:12px;color:var(--mu);margin-bottom:6px}.ci b{font:500 22px/1.25 var(--h);letter-spacing:-.02em}
+.ci .go{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .4s var(--e)}.ci:hover .go{transform:rotate(-45deg)}
+.officeim{position:relative;flex:1;min-height:260px;border-radius:22px;overflow:hidden}.officeim img{width:100%;height:100%;object-fit:cover}
+.clock{position:absolute;left:16px;bottom:16px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.clock i{width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 4px rgba(47,179,107,.18)}.clock.off i{background:#c9a14a;box-shadow:0 0 0 4px rgba(201,161,74,.18)}
+@media(max-width:1000px){.cgrid{grid-template-columns:1fr}}@media(max-width:760px){.row2{grid-template-columns:1fr}.cbox{padding:22px}.ci b{font-size:18px}}
+</style>
+</head>
+<body data-page="contact">
+<main>
+<section class="phero"><div class="wrap"><div class="split"><div><span class="eyebrow">Contacts</span><h1 class="wl">Let’s talk about your next home</h1></div><p>Write, call or visit. A real advisor replies within one working day.</p></div></div></section>
+<section><div class="wrap cgrid">
+<div class="cbox rv"><h2>Send a message</h2><p>Tell us a little about what you are planning.</p>
+<div class="topics" id="topics"><button class="on">Buying</button><button>Selling</button><button>Renting</button><button>Valuation</button><button>Something else</button></div>
+<form data-go-thanks><div class="row2"><label class="fld"><span>Name</span><input required placeholder="Anna Keller" autocomplete="name"></label><label class="fld"><span>Email</span><input required type="email" placeholder="anna@example.com" autocomplete="email"></label></div>
+<div class="row2"><label class="fld"><span>Phone</span><input placeholder="+44 20 0000 0000" autocomplete="tel"></label><label class="fld"><span>Location</span><select id="cloc"><option>Any</option></select></label></div>
+<label class="fld"><span>Budget <b id="bv" style="float:right;font-weight:600"></b></span><input type="range" id="bud" min="300" max="6000" step="100" value="1500" style="accent-color:var(--ink);border:0"></label>
+<label class="fld"><span>Message</span><textarea placeholder="We would like a three-bedroom home near the sea, ready by summer."></textarea></label>
+<button class="btn dark" style="width:100%">Send message</button></form></div>
+<div class="cinfo"><a class="ci rv d1" href="tel:+34600000100"><div><small>Phone</small><b>+34 600 000 100</b></div><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+<a class="ci rv d2" href="mailto:hello@casaro.example"><div><small>Email</small><b>hello@casaro.example</b></div><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+<div class="ci rv d3"><div><small>Office</small><b>Avenida del Mar 18, Office 3<br>29602 Marbella, Spain</b></div></div>
+<div class="officeim rv"><img src="img/c1.webp" alt="Marbella old town" loading="lazy"><div class="clock" id="clock"><i></i><span></span></div></div></div>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#cloc').innerHTML+=D.locations.map(c=>`<option>${c.name}</option>`).join('');
+$('#topics').onclick=e=>{const b=e.target.closest('button');if(b)$$('#topics button').forEach(x=>x.classList.toggle('on',x===b))};
+const bud=$('#bud'),bv=()=>$('#bv').textContent=+bud.value>=6000?'€6M+':'€'+(bud.value>=1000?(bud.value/1000).toFixed(1).replace('.0','')+'M':bud.value+'k');bud.oninput=bv;bv();
+const ck=()=>{const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'})),h=t.getHours(),d=t.getDay(),open=d>0&&d<6&&h>=9&&h<18;$('#clock').classList.toggle('off',!open);$('#clock span').textContent=`${String(h).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} in Marbella · ${open?'Office open':'Office closed'}`};ck();setInterval(ck,30000);
+CREVEAL();})();
+</script>
+</body>
+</html>

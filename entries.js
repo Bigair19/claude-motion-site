@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "casaro-template",
+    "title": "Casaro · Multi-page real estate agency site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Real estate",
+      "Multi-page",
+      "Interactive"
+    ],
+    "format": "14-page real estate website · desktop & mobile",
+    "video": "media/casaro-template.mp4",
+    "poster": "media/casaro-template.jpg",
+    "card": "media/cards/casaro-template-hd.mp4",
+    "card_poster": "media/cards/casaro-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A bright, airy multi-page website for a real estate agency selling coastal homes. The home page opens on a full-screen villa with a giant headline and a glass card cycling through featured homes, then filterable listings, an about section with stacking cards and a tall parallax building, counting stats, a showreel that plays as a slow photo film, location cards, a draggable review slider, a staggered team row, FAQ and an inquiry form. Behind it sit real pages: listings with category, deal, location, bedroom and sort filters; a full listing page with photo switcher, lightbox, property details, a map and a mortgage or move-in calculator; location pages, an about page, team and agent profiles, a journal with articles, contact, thank-you, 404 and legal pages. Visitors can save homes with a heart and see them all on one shortlist.",
+    "preview_label": "Brand, listings, people, copy and every photo are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "14 pages driven by one editable data file",
+        "Hero with a glass featured-homes card that cycles itself",
+        "Listings with live filters, sorting and a saved-homes shortlist",
+        "Listing pages with photo switcher, lightbox, map and cost calculator",
+        "Stacking about cards, parallax tower, count-up stats and photo-film showreel",
+        "Location, team, agent, journal and article pages, Inter Tight and Instrument Serif, responsive"
+      ],
+      "steps": [
+        "Swap the name, logo and contact details",
+        "Edit listings, locations, agents and articles in data.js",
+        "Replace the photos",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/casaro/index.html"
+  },
+  {
     "id": "salvia-template",
     "title": "Salvia · Tasting-menu restaurant site",
     "kind": "template",

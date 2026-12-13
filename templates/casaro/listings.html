@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property listings · Casaro</title>
+<meta name="description" content="Homes for sale and rent in Marbella, Mallorca, Lisbon, Nice, Dubai and Cape Town.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin:34px 0 26px}
+.fg label{display:block;font-size:12px;font-weight:600;margin-bottom:10px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:500;box-shadow:0 1px 0 var(--ln);transition:background .3s,color .3s}
+.cats button i{width:14px;height:14px;border-radius:50%;border:1.5px solid #c3c9cc;transition:border .3s}
+.cats button.on{background:var(--ink);color:#fff}.cats button.on i{border:4px solid #fff}
+.sels{display:flex;flex-wrap:wrap;gap:10px}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;height:40px;min-width:150px;padding:0 36px 0 14px;border:0;border-radius:10px;background:#fff;font-size:13px;font-weight:500;box-shadow:0 1px 0 var(--ln);cursor:pointer;outline:none}
+.sel::after{content:"";position:absolute;right:14px;top:16px;width:7px;height:7px;border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.bar2{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:13px;color:var(--ink2)}
+.svt{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--ink)}
+.svt b{position:relative;width:36px;height:20px;border-radius:99px;background:#dfe3e5;transition:background .3s}
+.svt b::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}
+.svt.on b{background:var(--co)}.svt.on b::after{transform:translateX(16px)}
+.empty{display:none;text-align:center;padding:80px 20px;background:#fff;border-radius:16px}
+.empty h3{font-size:28px;margin-bottom:10px}.empty p{color:var(--ink2);margin-bottom:20px}
+.lgrid .lcard{animation:pop .6s var(--e) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.sec{padding-bottom:110px}
+</style>
+</head>
+<body data-page="listings">
+<main>
+<section class="phero"><div class="wrap">
+  <div class="split"><div><span class="eyebrow">Properties</span><h1 class="wl">Property listings</h1></div><p>Homes chosen for their setting, their light and their character, in six coastal markets.</p></div>
+  <div class="filters">
+    <div class="fg"><label>Property category</label><div class="cats" id="cats"><button class="on" data-t="all"><i></i>All</button><button data-t="House"><i></i>House</button><button data-t="Apartment"><i></i>Apartment</button><button data-t="Condo"><i></i>Condo</button><button data-t="Villa"><i></i>Villa</button></div></div>
+    <div class="sels">
+      <div class="fg"><label>For rent or sale</label><div class="sel"><select id="deal"><option value="all">All</option><option>Sale</option><option>Rent</option></select></div></div>
+      <div class="fg"><label>Location</label><div class="sel"><select id="city"><option value="all">All</option></select></div></div>
+      <div class="fg"><label>Bedrooms</label><div class="sel"><select id="beds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div></div>
+      <div class="fg"><label>Sort by</label><div class="sel"><select id="sort"><option value="new">Newest</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="big">Largest first</option></select></div></div>
+    </div>
+  </div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="bar2"><span id="count"></span><button class="svt" id="svt"><b></b>Saved homes only</button></div>
+  <div class="grid3 lgrid" id="grid"></div>
+  <div class="empty" id="empty"><h3>No homes match yet</h3><p>Try a wider search, or tell us what you are looking for and we will look off-market too.</p><a href="contact.html" class="btn dark">Tell us what you need</a></div>
+</div></section>
+<section data-inquiry></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{
+const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const city=$('#city');city.innerHTML+=D.locations.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+const st={t:CQ('type')||'all',savedOnly:CQ('saved')==='1'};if(CQ('city'))city.value=CQ('city');
+$$('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.t===st.t));
+function render(){
+  let L=D.listings.filter(l=>(st.t==='all'||l.type===st.t)&&($('#deal').value==='all'||l.deal===$('#deal').value)&&(city.value==='all'||l.city===city.value)&&l.beds>=+$('#beds').value&&(!st.savedOnly||CSAVED().includes(l.id)));
+  const s=$('#sort').value;if(s==='lo')L.sort((a,b)=>a.priceN-b.priceN);if(s==='hi')L.sort((a,b)=>b.priceN-a.priceN);if(s==='big')L.sort((a,b)=>b.area-a.area);
+  $('#grid').innerHTML=L.map((l,i)=>CCARD(l,i).replace('class="lcard rv','style="animation-delay:'+i*.05+'s" class="lcard')).join('');
+  $('#count').textContent=`${L.length} ${L.length===1?'home':'homes'} found`;$('#empty').style.display=L.length?'none':'block';$('#svt').classList.toggle('on',st.savedOnly);
+  document.querySelectorAll('[data-save]').forEach(b=>b.classList.toggle('on',CSAVED().includes(b.dataset.save)))}
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.t=b.dataset.t;$$('#cats button').forEach(x=>x.classList.toggle('on',x===b));render()};
+['deal','city','beds','sort'].forEach(id=>$('#'+id).onchange=render);
+$('#svt').onclick=()=>{st.savedOnly=!st.savedOnly;render()};
+document.addEventListener('saved',()=>{if(st.savedOnly)render()});
+render();
+})();
+</script>
+</body>
+</html>

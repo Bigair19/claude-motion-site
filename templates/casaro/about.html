@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Casaro · Independent coastal real estate</title>
+<meta name="description" content="Who we are, what we do and where to find us.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ihero{position:relative;height:78vh;min-height:540px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.ihero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.ihero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,35,.35),rgba(10,25,35,0) 35%,rgba(10,25,35,.55))}
+.ihero .wrap{position:relative;z-index:1;width:100%;padding-bottom:44px}
+.ihero h1{font-size:clamp(56px,8vw,120px);letter-spacing:-.05em}
+.ihero p{max-width:440px;margin-top:16px;font-size:16px;color:rgba(255,255,255,.9)}
+.ihero .crumb{color:rgba(255,255,255,.8)}
+.sec{padding:100px 0}
+.par{will-change:transform}
+.who{display:grid;grid-template-columns:1fr 2fr;gap:60px}
+.who h2{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;line-height:1.2}
+.who p{color:var(--ink2);margin-top:22px;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.stat{background:#fff;border-radius:18px;padding:26px;min-height:210px;display:flex;flex-direction:column}
+.stat:nth-child(1){background:var(--sky)}.stat:nth-child(3){background:var(--ink);color:#fff}
+.stat .n{font:500 70px/1 var(--h);letter-spacing:-.05em}.stat .l{font:500 15px var(--h);margin-top:8px}.stat p{margin-top:auto;font-size:14px;opacity:.75;max-width:200px}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sv2{background:#fff;border-radius:18px;padding:8px;display:flex;flex-direction:column}
+.sv2 .im{aspect-ratio:1.2;border-radius:12px;overflow:hidden}.sv2 .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}.sv2:hover .im img{transform:scale(1.06)}
+.sv2 h3{font-size:21px;margin:16px 10px 8px}.sv2 p{font-size:14px;color:var(--ink2);margin:0 10px 12px}
+.office{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.office .im{border-radius:20px;overflow:hidden;min-height:440px}.office .im img{width:100%;height:100%;object-fit:cover}
+.office .tx{background:#fff;border-radius:20px;padding:40px;display:flex;flex-direction:column}
+.office h2{font-size:clamp(34px,3.4vw,50px);margin-bottom:16px}.office p{color:var(--ink2)}
+.office address{font-style:normal;margin:auto 0 20px;font:500 18px/1.4 var(--h)}
+.quote{text-align:center;max-width:1000px;margin:0 auto}
+.quote blockquote{font:500 clamp(30px,3.6vw,52px)/1.12 var(--h);letter-spacing:-.035em}
+.quote .ser{font-size:1.1em}
+.quote img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:30px auto 10px}
+.quote b{display:block;font:600 13px var(--b);letter-spacing:.06em}.quote small{color:var(--mu);font-size:13px}
+.trow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tcard .im{aspect-ratio:.94;border-radius:18px;overflow:hidden}.tcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}.tcard:hover img{transform:scale(1.05)}
+.tcard b{display:block;margin-top:12px;font:600 13px var(--b);letter-spacing:.04em;text-transform:uppercase}.tcard small{font-size:13px;color:var(--ink2)}
+@media(max-width:1000px){.svcs{grid-template-columns:1fr 1fr}.trow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.who,.office{grid-template-columns:1fr;gap:20px}.stats{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}.trow{grid-template-columns:1fr 1fr}.office .im{min-height:260px}.office .tx{padding:26px}}
+</style>
+</head>
+<body data-page="about" data-dark>
+<main>
+<section class="ihero"><img src="img/about.webp" alt="Terrace of a villa with palm trees"><div class="wrap"><h1 class="wl">Real estate,<br>made personal</h1><p class="rv">We are an independent agency helping people find homes by the sea that fit the way they want to live.</p></div></section>
+<section class="sec"><div class="wrap"><div class="who"><span class="eyebrow">Who we are</span><div><h2 class="wl">We believe an agency should do more than open doors. It should help you understand a market, decide with confidence and move without pressure.</h2><p class="rv">Founded in 2006, Casaro brings together property advisors, local market experts and transaction specialists. We work across sales, long lets and investment homes, with a focus on carefully chosen properties and relationships that last longer than a single sale.</p></div></div>
+<div class="stats"><div class="stat rv"><div class="n"><span data-to="250">0</span>+</div><div class="l">Homes sold</div><p>Deals closed with care and no surprises.</p></div><div class="stat rv d1"><div class="n"><span data-to="98">0</span>%</div><div class="l">Client satisfaction</div><p>Trusted from first call to final keys.</p></div><div class="stat rv d2"><div class="n"><span data-to="6">0</span></div><div class="l">Coastal markets</div><p>Advisors on the ground in every one.</p></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="split"><div><span class="eyebrow">What we do</span><h2 class="h2 wl">Expertise for every move</h2></div><p>Four ways we help, whether you are buying your first home abroad or selling one you have loved for years.</p></div>
+<div class="svcs"><div class="sv2 rv"><div class="im"><img src="img/i1.webp" alt="" loading="lazy"></div><h3>Buy a home</h3><p>Personal search, private viewings, price comparison, negotiation and full transaction support.</p></div><div class="sv2 rv d1"><div class="im"><img src="img/d2.webp" alt="" loading="lazy"></div><h3>Sell a property</h3><p>Honest valuation, careful presentation and a sales plan built around your timeline.</p></div><div class="sv2 rv d2"><div class="im"><img src="img/c5.webp" alt="" loading="lazy"></div><h3>Invest</h3><p>Opportunity scouting, rental potential and advice for long-term, income-generating homes.</p></div><div class="sv2 rv d3"><div class="im"><img src="img/i5.webp" alt="" loading="lazy"></div><h3>Relocate</h3><p>Neighbourhood tours, remote search, paperwork and practical help for a smoother move.</p></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap office"><div class="im rv"><img src="img/d4.webp" alt="Our office building" loading="lazy"></div><div class="tx rv d1"><span class="eyebrow">Main office</span><h2 class="wl">Come visit our office</h2><p>Stop by to meet the team, talk through your plans and see what is coming to market before it goes online.</p><address>Avenida del Mar 18, Office 3<br>29602 Marbella, Spain</address><a href="contact.html" class="btn dark" style="align-self:flex-start">Contacts</a></div></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap quote"><blockquote class="wl">“The best result is a client who feels <span class="ser">certain</span> they made the right decision.”</blockquote><img src="img/a1.webp" alt="Lucas Moreau"><b>LUCAS MOREAU</b><small>Founder &amp; Managing Broker</small></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="shead"><span class="eyebrow">Team</span><h2 class="h2 wl">Meet Our Experts</h2></div><div class="trow" id="trow"></div></div></section>
+<section data-inquiry></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#trow').innerHTML=D.agents.map((a,i)=>`<a class="tcard rv d${i%3}" href="agent.html?a=${a.id}" data-view="Profile"><div class="im"><img src="${a.img}" alt="${a.name}" loading="lazy"></div><b>${a.name}</b><small>${a.role}</small></a>`).join('');CTICK(()=>{const i=$(".ihero>img");if(i&&scrollY<innerHeight*1.2)i.style.transform=`translateY(${scrollY*.25}px) scale(${1.05+scrollY/innerHeight*.08})`});
+CREVEAL();})();
+</script>
+</body>
+</html>

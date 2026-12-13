@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing · Casaro</title>
+<meta name="description" content="Property details, photos, location and a tour request.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lhead{padding:130px 0 26px}
+.lchips{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-bottom:16px}
+.lchips .chip{position:static;height:24px;line-height:24px}
+.lhead h1{font-size:clamp(40px,4.6vw,66px);max-width:1000px}
+.lsub{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;padding-bottom:26px;border-bottom:1px solid var(--ln)}
+.lsub p{max-width:300px;color:var(--ink2)}
+.lsub .pr{text-align:right}.lsub .pr small{display:block;font-size:12px;color:var(--mu)}.lsub .pr b{font:600 28px var(--h);letter-spacing:-.03em}
+.lmain{position:relative;aspect-ratio:2.2;border-radius:20px;overflow:hidden;margin-top:24px;background:var(--sky2)}
+.lmain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s var(--e)}
+.thumbs{position:absolute;right:16px;bottom:16px;display:flex;gap:6px;padding:6px;border-radius:14px;background:rgba(255,255,255,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.5)}
+.thumbs button{width:62px;height:46px;border-radius:9px;overflow:hidden;opacity:.7;transition:opacity .3s,transform .3s var(--e);outline:2px solid transparent}
+.thumbs button.on{opacity:1;outline-color:#fff}.thumbs button:hover{opacity:1;transform:translateY(-2px)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.lbody{display:grid;grid-template-columns:1fr 380px;gap:40px;padding:50px 0 90px}
+.lbody h2{font-size:32px;margin-bottom:18px}
+.blk{padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--ln)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.dh .meta{border:0;margin:0;padding:0}
+.blk p{color:var(--ink2);max-width:720px}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;list-style:none}
+.det li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--ln);font-size:14px}
+.det li span{color:var(--mu)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal button{aspect-ratio:1.4;border-radius:14px;overflow:hidden;display:block}
+.gal button:first-child{grid-column:1/-1;aspect-ratio:2.2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.gal button:hover img{transform:scale(1.05)}
+.mapw{position:relative;aspect-ratio:2.1;border-radius:16px;overflow:hidden;background:#e7eef1}
+.mapw svg{position:absolute;inset:0;width:100%;height:100%}
+.pinm{position:absolute;left:52%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pinm b{background:var(--ink);color:#fff;font:600 12px var(--b);padding:8px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 10px 24px rgba(22,35,43,.3)}
+.pinm i{width:14px;height:14px;border-radius:50%;background:var(--co);border:3px solid #fff;margin-top:6px;box-shadow:0 0 0 0 rgba(224,122,95,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(224,122,95,0)}100%{box-shadow:0 0 0 0 rgba(224,122,95,0)}}
+.near{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.near div{background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2)}.near b{display:block;font:600 16px var(--h);color:var(--ink)}
+.side{position:sticky;top:100px;display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border-radius:18px;padding:22px}
+.box h3{font-size:24px;margin-bottom:16px}
+.ag{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ag img{width:48px;height:48px;border-radius:50%;object-fit:cover}.ag small{display:block;font-size:12px;color:var(--mu)}.ag b{font-weight:600;font-size:14px}.ag span{font-size:13px;color:var(--ink2)}
+.box .btn{width:100%}
+.calc label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin:12px 0 6px}.calc label b{color:var(--ink);font-weight:600}
+.calc input[type=range]{width:100%;accent-color:var(--ink)}
+.calc .out{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.calc .out b{font:600 26px var(--h);letter-spacing:-.03em}.calc .out small{font-size:12px;color:var(--mu)}
+.calc .note{font-size:11px;color:var(--mu);margin-top:8px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,18,24,.92);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:90vw;max-height:84vh;border-radius:12px;transform:scale(.96);transition:transform .5s var(--e)}.lb.on img{transform:none}
+.lb button{position:absolute;color:#fff;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.lb .x{top:20px;right:20px}.lb .p{left:20px;top:50%}.lb .n{right:20px;top:50%}
+.lb .c{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px}
+.more-sec{padding-bottom:110px}
+@media (max-width:1000px){.lbody{grid-template-columns:1fr}.side{position:relative;top:0}.near{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.lhead{padding-top:100px}.lsub{flex-direction:column;align-items:flex-start}.lsub .pr{text-align:left}.lmain{aspect-ratio:1.1}.thumbs button{width:46px;height:36px}.det{grid-template-columns:1fr}.dh{flex-direction:column}.mapw{aspect-ratio:1.3}}
+</style>
+</head>
+<body data-page="listings">
+<main>
+<section class="lhead"><div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a>/<a href="listings.html">Listings</a>/<span id="cb"></span></div>
+  <div class="lchips" id="lch"></div>
+  <h1 class="wl" id="lt"></h1>
+  <div class="lsub"><p id="ll"></p><div class="pr"><small id="plbl">Listing price</small><b id="lp"></b></div></div>
+  <div class="lmain" data-view="Open" id="lmain"><img id="mimg" alt=""><div class="thumbs" id="thumbs"></div></div>
+</div></section>
+<section><div class="wrap lbody">
+  <div>
+    <div class="blk rv"><div class="dh"><h2>Description</h2><div class="meta" id="lmeta"></div></div><p id="ld"></p></div>
+    <div class="blk rv"><h2>Property details</h2><ul class="det" id="det"></ul></div>
+    <div class="blk rv"><h2>Image gallery</h2><div class="gal" id="gal"></div></div>
+    <div class="rv"><h2>Location &amp; surroundings</h2>
+      <div class="mapw"><svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice"><rect width="800" height="380" fill="#E7EEF1"/><path d="M0 300 C160 270 260 330 420 300 S700 250 800 280 V380 H0Z" fill="#CFE2EA"/><path d="M0 312 C160 282 260 342 420 312 S700 262 800 292" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M-20 120 L820 190"/><path d="M300 -20 L360 400"/><path d="M560 -20 C520 120 600 220 540 400"/></g><g fill="none" stroke="#fff" stroke-width="4"><path d="M0 60 L800 40"/><path d="M120 -10 L180 300"/><path d="M700 -10 L660 270"/><path d="M380 160 L760 120"/></g><g fill="#dbe6d6"><rect x="190" y="150" width="90" height="70" rx="14"/><rect x="610" y="40" width="70" height="60" rx="14"/></g></svg>
+        <div class="pinm"><b id="mapl"></b><i></i></div></div>
+      <div class="near" id="near"></div></div>
+  </div>
+  <aside class="side">
+    <div class="box"><h3>Schedule a tour</h3><div class="ag" id="ag"></div>
+      <form data-go-thanks><label class="fld"><span>Name</span><input required placeholder="Anna Keller" autocomplete="name"></label><label class="fld"><span>Email</span><input required type="email" placeholder="anna@example.com" autocomplete="email"></label><label class="fld"><span>Preferred date</span><input type="date" id="tdate"></label><button class="btn dark">Request a tour</button></form></div>
+    <div class="box calc" id="calc"></div>
+  </aside>
+</div></section>
+<section class="more-sec"><div class="wrap"><div class="split"><div><span class="eyebrow">Properties</span><h2 class="h2 wl">More homes you may like</h2></div><a href="listings.html" class="btn dark">View all listings</a></div><div class="grid3" id="more"></div></div></section>
+</main>
+<div class="lb" id="lb"><img alt="" id="lbi"><button class="x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="p" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="n" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><div class="c" id="lbc"></div></div>
+<script src="assets/data.js"></script>
+<script>
+/* fill text before site.js splits headings into words */
+(()=>{const D=CASARO,id=new URLSearchParams(location.search).get('id'),l=D.listings.find(x=>x.id===id)||D.listings[0];window.CL=l;
+document.title=l.title+' · Casaro';document.getElementById('lt').textContent=l.title;})();
+</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{
+const D=CASARO,l=CL,$=s=>document.querySelector(s),c=D.locations.find(x=>x.id===l.city),a=D.agents.find(x=>x.id===l.agent);
+const pics=[l.img,...l.gallery];
+$('#cb').textContent=l.title;
+$('#lch').innerHTML=`${CICON.pin}<a href="location.html?c=${c.id}">${c.name}</a><span class="chip t">${l.type}</span><span class="chip">${l.deal}</span><button class="sv" data-save="${l.id}" style="position:static;margin-left:6px" aria-label="Save this home">${CICON.heart}</button>`;
+$('#ll').textContent=l.lede;$('#lp').innerHTML=l.price+(l.per?` <small style="display:inline;font-size:14px">/${l.per}</small>`:'');$('#plbl').textContent=l.deal==='Rent'?'Monthly rent':'Listing price';
+$('#lmeta').innerHTML=`<span>${CICON.area}${l.area} m²</span><span>${CICON.bed}${l.beds}</span><span>${CICON.bath}${l.baths}</span>`;
+$('#ld').textContent=l.desc;
+$('#det').innerHTML=Object.entries(l.details).map(([k,v])=>`<li><span>${k}</span>${v}</li>`).join('');
+let cur=0;const mimg=$('#mimg');mimg.src=pics[0];mimg.alt=l.title;
+$('#thumbs').innerHTML=pics.map((p,i)=>`<button class="${i?'':'on'}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${p}" alt=""></button>`).join('');
+function show(i){cur=(i+pics.length)%pics.length;mimg.style.opacity=0;setTimeout(()=>{mimg.src=pics[cur];mimg.style.opacity=1},220);document.querySelectorAll('#thumbs button').forEach((b,k)=>b.classList.toggle('on',k===cur))}
+$('#thumbs').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('#gal').innerHTML=pics.slice(1).concat(pics[0]).map((p,i)=>`<button data-i="${(i+1)%pics.length}" data-view="Open"><img src="${p}" alt="" loading="lazy"></button>`).join('');
+/* lightbox */
+const lb=$('#lb'),lbi=$('#lbi');let li=0;
+const open=i=>{li=(i+pics.length)%pics.length;lbi.src=pics[li];$('#lbc').textContent=`${li+1} / ${pics.length}`;lb.classList.add('on')};
+$('#lmain').onclick=()=>open(cur);$('#gal').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=()=>open(li-1);lb.querySelector('.n').onclick=()=>open(li+1);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')open(li+1);if(e.key==='ArrowLeft')open(li-1)});
+/* map + nearby (illustrative) */
+$('#mapl').textContent=l.title.split(' with ')[0].split(' under ')[0];
+$('#near').innerHTML=[['Beach','6 min'],['Old town','10 min'],['School','8 min'],['Airport','35 min']].map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('');
+/* agent */
+$('#ag').innerHTML=`<img src="${a.img}" alt="${a.name}"><div><small>Your advisor</small><a href="agent.html?a=${a.id}"><b>${a.name}</b></a><br><span>${a.phone}</span></div>`;
+const d=new Date(Date.now()+3*864e5);$('#tdate').value=d.toISOString().slice(0,10);
+/* cost calculator: mortgage for sales, move-in costs for rentals */
+const calc=$('#calc');
+if(l.deal==='Sale'){const cur$=l.price.replace(/[\d,.\s]/g,'').trim()||'€';const P=l.priceN;
+  calc.innerHTML=`<h3>Monthly estimate</h3><label>Deposit <b id="dpv"></b></label><input type="range" id="dp" min="10" max="60" value="30"><label>Term <b id="tmv"></b></label><input type="range" id="tm" min="10" max="30" value="25"><label>Interest rate <b id="irv"></b></label><input type="range" id="ir" min="1" max="7" step=".1" value="3.4"><div class="out"><small>Per month</small><b id="mo"></b></div><p class="note">Illustrative only, based on the listed price. Ask your lender for a real quote.</p>`;
+  const f=n=>(cur$==='AED'?'AED ':cur$)+Math.round(n).toLocaleString('en-US');
+  const run=()=>{const dp=+$('#dp').value,tm=+$('#tm').value,ir=+$('#ir').value;const loan=P*(1-dp/100),r=ir/1200,n=tm*12,m=loan*r/(1-Math.pow(1+r,-n));$('#dpv').textContent=dp+'%';$('#tmv').textContent=tm+' years';$('#irv').textContent=ir.toFixed(1)+'%';$('#mo').textContent=f(cur$==='AED'?m*3.97:m)};
+  ['dp','tm','ir'].forEach(i=>$('#'+i).oninput=run);run()}
+else{calc.innerHTML=`<h3>Move-in costs</h3><label>Lease length <b id="lmv"></b></label><input type="range" id="lm" min="6" max="36" step="6" value="12"><div class="out"><small>Rent + 2-month deposit</small><b id="mo"></b></div><p class="note">Illustrative only. Deposits and terms are agreed with the owner.</p>`;
+  const run=()=>{$('#lmv').textContent=$('#lm').value+' months';$('#mo').textContent=l.price.replace(/[\d,]+/,m=>(+m.replace(/,/g,'')*3).toLocaleString('en-US'))};$('#lm').oninput=run;run()}
+/* more */
+$('#more').innerHTML=D.listings.filter(x=>x.id!==l.id).slice(0,3).map((x,i)=>CCARD(x,i)).join('');
+CREVEAL();document.querySelectorAll('[data-save]').forEach(b=>b.classList.toggle('on',CSAVED().includes(b.dataset.save)));
+})();
+</script>
+</body>
+</html>

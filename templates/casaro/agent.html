@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent · Casaro</title>
+<meta name="description" content="Advisor profile and their current listings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Host+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ap{display:grid;grid-template-columns:420px 1fr;gap:50px;padding:140px 0 80px;align-items:start}
+.ap .im{position:sticky;top:110px;aspect-ratio:.86;border-radius:22px;overflow:hidden}.ap .im img{width:100%;height:100%;object-fit:cover}
+.ap h1{font-size:clamp(46px,5.4vw,80px)}
+.role{font:500 16px var(--h);color:var(--ink2);margin-top:12px}
+.bio{font:400 20px/1.5 var(--b);color:var(--ink);max-width:640px;margin:30px 0}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+.kv div{background:#fff;border-radius:14px;padding:16px}.kv small{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}.kv b{font:500 16px var(--h)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.al h2{font-size:30px;margin:60px 0 20px}
+.al .grid3{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.ap{grid-template-columns:1fr}.ap .im{position:relative;top:0;max-width:420px}}
+@media(max-width:760px){.ap{padding-top:100px}.kv{grid-template-columns:1fr}.al .grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="about">
+<main>
+<section><div class="wrap ap"><div class="im rv"><img id="aimg" alt=""></div><div><div class="crumb"><a href="index.html">Home</a>/<a href="team.html">Team</a>/<span id="cb"></span></div><h1 class="wl" id="an"></h1><div class="role" id="ar"></div><p class="bio rv" id="ab"></p>
+<div class="kv rv"><div><small>Phone</small><b id="aph"></b></div><div><small>Languages</small><b id="alg"></b></div><div><small>Listings</small><b id="acn"></b></div></div>
+<div class="acts rv"><a href="contact.html" class="btn dark">Book a call</a><a href="#" id="acall" class="btn light">Call now</a></div>
+<div class="al"><h2>Current listings</h2><div class="grid3" id="grid"></div></div></div></div></section>
+<section data-inquiry></section>
+</main>
+<script src="assets/data.js"></script>
+<script>(()=>{const D=CASARO,id=new URLSearchParams(location.search).get('a'),a=D.agents.find(x=>x.id===id)||D.agents[0];window.CA=a;document.title=a.name+' · Casaro';document.getElementById('an').textContent=a.name;})();</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=CASARO,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const a=CA;$('#aimg').src=a.img;$('#aimg').alt=a.name;$('#cb').textContent=a.name;$('#ar').textContent=a.role;$('#ab').textContent=a.bio;$('#aph').textContent=a.phone;$('#alg').textContent=a.langs;$('#acall').href='tel:'+a.phone.replace(/\s/g,'');
+const L=D.listings.filter(l=>l.agent===a.id);$('#acn').textContent=L.length;$('#grid').innerHTML=L.length?L.map((l,i)=>CCARD(l,i)).join(''):'<p style="color:var(--ink2)">New homes coming soon. Ask for a private preview.</p>';
+document.querySelectorAll('[data-save]').forEach(b=>b.classList.toggle('on',CSAVED().includes(b.dataset.save)));
+CREVEAL();})();
+</script>
+</body>
+</html>
