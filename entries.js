@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "joist-template",
+    "title": "JOIST · Design + build studio site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Construction",
+      "Renovation",
+      "Interactive"
+    ],
+    "format": "Builder landing page · desktop & mobile",
+    "video": "media/joist-template.mp4",
+    "poster": "media/joist-template.jpg",
+    "card": "media/cards/joist-template-hd.mp4",
+    "card_poster": "media/cards/joist-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A bold, plain-spoken site for a renovation and design-build company. After a short counting loader, a huge wordmark works as a window cut into the wall: finished rooms cycle through the letters, then slide up as a full-screen photo with the headline. A scroll-reactive services marquee, a pinned lime section where two giant lines slide past each other while a photo grows and the statement lights up word by word, stacking project cards that sink back as the next arrives, a founder block with count-up figures, process steps that light up in turn, a site photo that widens to full bleed, review cards, an FAQ and a footer wordmark that shows the work through its letters.",
+    "preview_label": "Brand, copy, client names and every photo are original. Swap the rooms and they cycle through the hero letters.",
+    "skill": {
+      "features": [
+        "Wordmark-as-window hero with rooms cycling through the letters",
+        "Pinned statement: sliding giant lines, growing photo, word-by-word reveal",
+        "Stacking project cards with depth and image zoom",
+        "Scroll-reactive marquee that follows your scroll direction",
+        "Hide-on-scroll glass nav, count-ups, lighting process steps, full-bleed site photo",
+        "Archivo Black, IBM Plex Mono and Inter, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, wordmark and copy",
+        "Replace the room, project and founder photos",
+        "Change the figures, reviews and FAQ",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/joist/index.html"
+  },
+  {
     "id": "oriel-template",
     "title": "Oriel · Residences & architecture site",
     "kind": "template",
