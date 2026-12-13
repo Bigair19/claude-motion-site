@@ -44,8 +44,8 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
-    "id": "crusto-template",
-    "title": "Crusto · Smash burger restaurant site",
+    "id": "stacklab-template",
+    "title": "Stacklab · Build-your-own burger site",
     "kind": "template",
     "price": "[YOUR PRICE]",
     "categories": [
@@ -55,32 +55,32 @@ window.ENTRIES = [
       "Interactive"
     ],
     "format": "Restaurant landing page · desktop & mobile",
-    "video": "media/crusto-template.mp4",
-    "poster": "media/crusto-template.jpg",
-    "card": "media/cards/crusto-template-hd.mp4",
-    "card_poster": "media/cards/crusto-template-hd.jpg",
+    "video": "media/stacklab-template.mp4",
+    "poster": "media/stacklab-template.jpg",
+    "card": "media/cards/stacklab-template-hd.mp4",
+    "card_poster": "media/cards/stacklab-template-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-13",
-    "summary": "A loud, late-night smash burger site. Three burgers glow on a warm stage under BURGERS WITH A CRUST, the centre one rotating through the menu while steam curls away from your cursor, above a tilted yellow ticker. A pinned scroll story follows one patty: giant ROLL, SEAR and STACK words slide past as a ball of beef rolls in, gets pressed on hot steel, crisps up and is stacked into a burger, with a flat-top heat gauge climbing to 230°C. Then a tabbed nine-burger menu, a tray builder that swaps the burger and counts up the price, a draggable kitchens carousel that shows live open or closed status, a reel of guest reviews, an FAQ, a yellow order card and a footer where a burger is the O.",
-    "preview_label": "Brand, menu, copy and every food, place and guest photo are original.",
+    "summary": "A bright, playful burger site where every burger is a stack of layers. The hero starts as an exploded burger, eight real cut-out ingredients floating apart with labels, and as you scroll they drop and press together into a finished double. A build-your-own section lets visitors tap layers onto a plate where they fall and bounce into place, while the burger's name, height meter and price update live. Signature burgers spin through on a turntable that changes the whole section's colour, a receipt prints line by line and stamps READY as you read how it's made, kitchen rows show a photo that follows the cursor and live open status, and guest polaroids can be picked up and tossed.",
+    "preview_label": "Brand, copy, ingredients, burgers and every photo are original, with true transparent cut-outs.",
     "skill": {
       "features": [
-        "Hero burgers that lean toward the pointer, with steam that curls away from it",
-        "Pinned ROLL / SEAR / STACK story with a live flat-top heat gauge",
-        "Tabbed menu cards with hover lift and quick-add",
-        "Tray builder that swaps the burger and animates the price",
-        "Kitchens carousel with live open/closed status from the visitor's clock",
-        "Titan One and Archivo, responsive on desktop and mobile"
+        "Exploded-burger hero that stacks itself as you scroll",
+        "Build-your-own plate: layers drop and bounce, live name, height and price",
+        "Signature turntable that recolours the section per burger",
+        "Receipt that prints line by line and stamps READY",
+        "Kitchen rows with a cursor-following photo and live open status",
+        "Draggable guest polaroids, Bricolage Grotesque and Instrument Serif, responsive"
       ],
       "steps": [
         "Swap the name, logo and copy",
-        "Replace the burger, kitchen and guest photos",
-        "Edit the menu, prices, kitchens and FAQ",
+        "Replace the ingredient and burger cut-outs",
+        "Edit prices, signatures, kitchens and FAQ",
         "Publish"
       ],
       "status": "Coming soon"
     },
-    "live": "templates/crusto/index.html"
+    "live": "templates/stacklab/index.html"
   },
   {
     "id": "traxa-template",
