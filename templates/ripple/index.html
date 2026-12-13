@@ -187,6 +187,52 @@ footer h2{font-size:32px;line-height:35px;letter-spacing:-.06em;margin:22px 0 10
 .fcols h6{font-size:14px;font-weight:500;letter-spacing:-.04em;margin-bottom:18px}.fcols a{display:block;font-size:14px;line-height:21px;color:#000;margin-bottom:24px;letter-spacing:-.04em;transition:color .2s}.fcols a:hover{color:var(--mute)}.fcols a.cur{color:var(--mute)}
 .copy{font-size:14px;color:var(--mute);margin-top:10px;line-height:36px}
 
+/* ---------- liquid glass layer ---------- */
+:root{--gl:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.16) 55%,rgba(255,255,255,.34));--gb:1px solid rgba(255,255,255,.7);
+  --gsh:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 18px rgba(255,255,255,.18),0 24px 44px -22px rgba(40,20,0,.38);--gblur:blur(20px) saturate(1.9)}
+.glass{background:var(--gl);border:var(--gb);box-shadow:var(--gsh);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 68%,rgba(255,255,255,.28) 100%);mix-blend-mode:soft-light;pointer-events:none}
+.glass::after{content:"";position:absolute;top:-60%;left:-30%;width:40%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg) translateX(-160%);pointer-events:none;animation:sheen 7s var(--ease) infinite}
+@keyframes sheen{0%,70%{transform:rotate(18deg) translateX(-160%)}100%{transform:rotate(18deg) translateX(520%)}}
+.glass>*{position:relative;z-index:1}
+/* hero glow orbs, so the glass has colour to bend */
+.blob{inset:-90px -150px;background:radial-gradient(closest-side at 30% 30%,rgba(255,138,76,.75),transparent),radial-gradient(closest-side at 75% 70%,rgba(150,120,255,.6),transparent),radial-gradient(closest-side at 70% 15%,rgba(255,200,90,.55),transparent),radial-gradient(closest-side at 20% 85%,rgba(80,200,255,.45),transparent);filter:blur(28px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(18px,-14px) rotate(8deg) scale(1.05)}}
+/* stickers */
+.stk{background:var(--gl);border:var(--gb);box-shadow:var(--gsh);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);border-radius:20px;padding:10px 16px 10px 10px}
+.stk small{color:rgba(0,0,0,.55)}
+.stk i{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.12),0 6px 12px -6px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.35)}
+.stk i::after{content:"";position:absolute;left:4px;right:4px;top:2px;height:45%;border-radius:8px 8px 14px 14px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0))}
+/* story phone: glass bezel + glass UI */
+.story .frame{padding:10px;border-radius:38px;background:var(--gl);border:var(--gb);box-shadow:var(--gsh);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur)}
+.story .frame>div{border-radius:29px}
+.bars{left:22px;right:22px;top:22px}.who{left:22px;top:36px}
+.who{padding:4px 10px 4px 4px;border-radius:30px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6)}
+.live{right:22px;bottom:150px;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.reply{position:absolute;left:22px;right:22px;bottom:88px;z-index:4;display:flex;align-items:center;gap:8px}
+.reply span{flex:1;height:38px;border-radius:30px;display:flex;align-items:center;padding:0 14px;font-size:12px;color:rgba(255,255,255,.92);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.reply b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);font-weight:400}
+.story .shade{background:linear-gradient(rgba(0,0,0,.35),transparent 22%,transparent 60%,rgba(0,0,0,.35))}
+.story .app{bottom:-24px}
+/* header turns into a glass pill once you scroll */
+.hd{transition:top .6s var(--ease),left .6s var(--ease),right .6s var(--ease),background .4s,box-shadow .4s,border-radius .6s var(--ease);border:1px solid transparent}
+.scrolled .hd{top:10px;left:16px;right:16px;padding:0 10px 0 22px;border-radius:22px;background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -24px rgba(40,20,0,.35);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur)}
+.menu{padding:10px 16px;border-radius:16px;margin-top:8px;background:rgba(255,255,255,0);transition:background .4s,box-shadow .4s}
+.menu-on .menu{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -24px rgba(40,20,0,.35);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur)}
+/* touches across the page */
+.chip{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 6px 16px -10px rgba(40,20,0,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sv .pl span{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.case .badges span,.tm .so a{background:rgba(255,255,255,.28);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7)}
+.tm .so a{color:#000;background:rgba(255,255,255,.5)}
+.toast{background:var(--gl);border:var(--gb);box-shadow:var(--gsh);backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);border-radius:18px}
+.cta2::after{content:"";position:absolute;inset:-20%;background:radial-gradient(closest-side at 22% 40%,rgba(255,138,76,.5),transparent),radial-gradient(closest-side at 80% 55%,rgba(150,120,255,.45),transparent),radial-gradient(closest-side at 50% 90%,rgba(80,200,255,.3),transparent);filter:blur(30px);animation:drift 12s ease-in-out infinite alternate}
+.cta2 .toast,.cta2 img,.cta2 .ring{z-index:3}
+.ask{background:var(--gl);border:var(--gb);box-shadow:var(--gsh)}
+.mission .app,.cta .app,.story .app{background:linear-gradient(145deg,#2a2a2a,#000 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 30px -14px rgba(0,0,0,.55)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px -12px rgba(0,0,0,.6)}
+.collage .tag{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.collage .t2{background:rgba(255,154,60,.7)}
+
 @media(max-width:1000px){.hero{grid-template-columns:1fr;gap:70px;justify-items:center;min-height:0;padding:130px 0 40px}.stk.a{left:-60px}.stk.b{right:-50px}.stk.c{left:-40px}.mgrid,.fgrid,.quote{grid-template-columns:1fr}.collage{height:480px;max-width:560px;width:100%;margin:0 auto}.fl{position:static}footer{grid-template-columns:1fr}.case,.case.r{grid-template-columns:1fr;gap:40px}.case.r .tx{order:0}.case .frame,.case.r .frame{height:460px}
   .svc{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}.team{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.hd .bk{display:none}.stk{transform:scale(.85)}.stk.a{left:-24px;top:60px}.stk.b{right:-20px}.stk.c{display:none}.hring{width:320px;height:320px;margin:-160px 0 0 -160px}.collage{height:380px}.collage img{width:150px;height:270px}.case,.case.r{padding:16px}.steps{grid-template-columns:1fr;gap:16px}.steps::before,.steps .prog{display:none}.creators{font-size:13px}.fcols{grid-template-columns:1fr 1fr}.hd{padding:0 20px}.menu{left:20px}.hero h1{font-size:38px;line-height:40px}.hero p{font-size:19px;line-height:28px}.story{width:300px;height:542px}
@@ -224,12 +270,13 @@ footer h2{font-size:32px;line-height:35px;letter-spacing:-.06em;margin:22px 0 10
     <div class="creators rv d3"><span class="av"><img src="img/m0.webp" alt=""><img src="img/m1.webp" alt=""><img src="img/m2.webp" alt=""><img src="img/st1.webp" alt=""></span><span><b>Strategists, editors and creators</b><br>under one roof, posting every day.</span></div>
   </div>
   <div class="story rv d2" id="story"><span class="blob"></span><span class="hring"></span><span class="hring"></span><span class="hring"></span>
-    <span class="stk a"><i style="background:#ff5a5f">♥</i><span>halcyon.coffee liked<small>your reel · now</small></span></span>
-    <span class="stk b"><i style="background:#000">↗</i><span>Shared to 3 stories<small>2m ago</small></span></span>
-    <span class="stk c"><i style="background:#ff9a3c">✦</i><span>Trending in Food &amp; Drink<small>this week</small></span></span>
+    <span class="stk a glass"><i style="background:#ff5a5f">♥</i><span>halcyon.coffee liked<small>your reel · now</small></span></span>
+    <span class="stk b glass"><i style="background:#000">↗</i><span>Shared to 3 stories<small>2m ago</small></span></span>
+    <span class="stk c glass"><i style="background:#ff9a3c">✦</i><span>Trending in Food &amp; Drink<small>this week</small></span></span>
     <div class="frame"><div id="slides"></div></div>
     <div class="bars" id="bars"></div>
     <div class="who"><i><svg><use href="#mk"/></svg></i>ripple.studio <span id="ago">3h</span></div>
+    <div class="reply"><span>Send message…</span><b>♡</b><b>↗</b></div>
     <span class="live" id="live">2,481 watching</span>
     <div class="taps"><button aria-label="Previous story" id="tp"></button><button aria-label="Next story" id="tn"></button></div>
     <span class="app"><svg><use href="#mk"/></svg></span>
@@ -301,10 +348,10 @@ footer h2{font-size:32px;line-height:35px;letter-spacing:-.06em;margin:22px 0 10
 <section class="wrap" id="cta">
   <div class="cta rv"><span class="app"><svg><use href="#mk"/></svg></span><span class="chip">Get started</span><h2>Your ripple starts<br><em>right here.</em></h2><p>Book a free 30-minute strategy call and we'll show you how to turn followers into customers.</p><a class="btn" href="#cta"><span>Book a call</span><span>Book a call</span></a></div>
   <div class="cta2 rv" id="cta2"><span class="ring"></span><span class="ring"></span><span class="ring"></span><img src="img/i3.webp" alt="" loading="lazy">
-    <div class="toast t1" style="left:14%;top:22%"><i>♥</i><span>maya.cooks liked your reel<small>just now</small></span></div>
-    <div class="toast t2" style="right:13%;top:30%"><i>+</i><span>128 new followers<small>today</small></span></div>
-    <div class="toast t3" style="left:18%;bottom:18%"><i>↗</i><span>Reel shared 340 times<small>2m ago</small></span></div>
-    <div class="toast t4" style="right:17%;bottom:16%"><i>✉</i><span>"Where can I buy this?"<small>new DM</small></span></div>
+    <div class="glass toast t1" style="left:14%;top:22%"><i>♥</i><span>maya.cooks liked your reel<small>just now</small></span></div>
+    <div class="glass toast t2" style="right:13%;top:30%"><i>+</i><span>128 new followers<small>today</small></span></div>
+    <div class="glass toast t3" style="left:18%;bottom:18%"><i>↗</i><span>Reel shared 340 times<small>2m ago</small></span></div>
+    <div class="glass toast t4" style="right:17%;bottom:16%"><i>✉</i><span>"Where can I buy this?"<small>new DM</small></span></div>
   </div>
 </section>
 </main>
