@@ -44,6 +44,48 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "tallis-template",
+    "title": "Tallis · AI finance SaaS site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Interactive"
+    ],
+    "format": "SaaS landing page · desktop & mobile",
+    "video": "media/tallis-template.mp4",
+    "poster": "media/tallis-template.jpg",
+    "card": "media/cards/tallis-template-hd.mp4",
+    "card_poster": "media/cards/tallis-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A landing page for an AI finance product: live chrome ribbons behind a working dashboard, a sticky capabilities list with four live demos (chat, streaming dashboard, workflow, sources), industry tabs with photos, expanding customer stories, a growth chart, security, an MCP section with copy-to-clipboard, changelog, FAQ and a dark footer.",
+    "preview_label": "Brand, copy, photos and icons are original. Swap in your own product, numbers and story.",
+    "skill": {
+      "features": [
+        "Chrome ribbon shader behind a live HTML dashboard",
+        "Sticky capabilities nav with four animated product demos",
+        "Industry tabs with a ruler indicator, photos and a typing prompt",
+        "Expanding customer story cards with counters",
+        "Count-up stats and a hairline growth chart",
+        "Security, MCP and changelog sections, FAQ accordion",
+        "Helvetica Neue, Inter and Geist Mono, ruled-sheet layout",
+        "Dropdown nav, mobile menu, desktop and mobile"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your product, copy and photos",
+        "Claude rewires the demos to your story",
+        "Host it on Netlify, Vercel or your store"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/tallis/index.html"
+  },
+  {
     "id": "kestrel-template",
     "title": "Kestrel · 3D drone product page",
     "kind": "template",
