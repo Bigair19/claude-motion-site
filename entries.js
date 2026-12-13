@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "noir-template",
+    "title": "Noir · Personal portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Personal",
+      "Interactive"
+    ],
+    "format": "Portfolio site · desktop & mobile",
+    "video": "media/noir-template.mp4",
+    "poster": "media/noir-template.jpg",
+    "card": "media/cards/noir-template-hd.mp4",
+    "card_poster": "media/cards/noir-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A dark, black-and-white personal portfolio for a designer. The hero is live ink smoke drawn in WebGL, with a liquid-glass lens you move with the cursor to see the smoke bent and magnified through it, floating glass project cards that drift with the pointer, and a headline word that keeps changing. Below: a three-column project wall with a parallax middle column, photos that turn to colour on hover, a glass cursor bubble, an about section with a live local clock, recent works carousel, sticky process steps with a spotlight glow, services with sliding tag rows, review marquee, count-up stats, FAQ and a smoke-filled contact ending.",
+    "preview_label": "Name, copy and every photo are original. Swap the photos and they appear in black and white, turning to colour on hover.",
+    "skill": {
+      "features": [
+        "Live WebGL ink-smoke hero with a liquid-glass lens that follows the cursor",
+        "Floating glass project cards and a rotating headline word",
+        "Parallax project wall, colour-on-hover photos and a glass cursor bubble",
+        "Sticky process steps with spotlight glow, sliding service tags and review marquee",
+        "Glass nav that turns into a floating pill, magnetic buttons, live local clock",
+        "Satoshi, Inter and Plus Jakarta Sans, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, city and copy",
+        "Replace the project photos and portrait",
+        "Edit services, reviews and FAQ",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/noir/index.html"
+  },
+  {
     "id": "ripple-template",
     "title": "ripple · Social media agency site",
     "kind": "template",
