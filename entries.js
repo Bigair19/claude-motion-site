@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "curlo-template",
+    "title": "curlo® · Creative studio site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Portfolio",
+      "Interactive"
+    ],
+    "format": "Studio landing page · desktop & mobile",
+    "video": "media/curlo-template.mp4",
+    "poster": "media/curlo-template.jpg",
+    "card": "media/cards/curlo-template-hd.mp4",
+    "card_poster": "media/cards/curlo-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A bold, colourful studio site. The hero is a figure-eight ribbon of portrait tiles that flows, twists and passes in front of and behind the giant wordmark, and you can drag it. Then a headline that lights up word by word as image pills open, four project cards that stack and tilt as you scroll, service cards that expand on hover, a pile of testimonial cards you flick away, and a footer where the text runs around an orange infinity loop. Smooth scroll throughout.",
+    "preview_label": "Brand, copy and every photo are original. Swap the tile images and the ribbon rebuilds itself.",
+    "skill": {
+      "features": [
+        "Draggable figure-eight ribbon of photo tiles around the wordmark",
+        "Headline that lights up word by word with opening image pills",
+        "Sticky, tilting project card stack",
+        "Expanding service cards and a flickable testimonial pile",
+        "Footer text that runs around an infinity loop",
+        "Bricolage Grotesque and Geist, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, wordmark and copy",
+        "Replace the 12 ribbon tiles and project photos",
+        "Change the card colours",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/curlo/index.html"
+  },
+  {
     "id": "kiln-template",
     "title": "Kiln · Fintech SaaS site",
     "kind": "template",
