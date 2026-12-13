@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "kiln-template",
+    "title": "Kiln · Fintech SaaS site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "Fintech",
+      "Interactive"
+    ],
+    "format": "SaaS landing page · desktop & mobile",
+    "video": "media/kiln-template.mp4",
+    "poster": "media/kiln-template.jpg",
+    "card": "media/cards/kiln-template-hd.mp4",
+    "card_poster": "media/cards/kiln-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A warm, orange fintech landing page on a ruled ledger grid. A live dashboard hero with a moving cash-flow heatmap and gauge, count-up stats, four feature cards with charts that draw themselves, a three-step how-it-works, an auto-cycling product tour with floating UI cards, built-for tabs, an integrations grid, a comparison table, a monthly/yearly pricing toggle, a testimonial slider, blog, FAQ and footer. Every button rolls its letters on hover and the page glides with smooth scroll.",
+    "preview_label": "Brand, copy, charts and photos are original. All charts are built in code, so you can change the numbers directly.",
+    "skill": {
+      "features": [
+        "Live dashboard hero: cash-flow heatmap, spending gauge, count-up KPIs",
+        "Charts built in code: hatched bar chart, radar, line forecast, automation heatmap",
+        "Letter-roll hover on every button and nav link",
+        "Product tour that cycles itself, with floating UI cards",
+        "Pricing toggle, testimonial slider, FAQ accordion, smooth scroll",
+        "Geist and Geist Mono, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, logo and copy",
+        "Replace the four glow images and photos with your own",
+        "Change chart numbers in the script",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/kiln/index.html"
+  },
+  {
     "id": "kairos-template",
     "title": "KAIRΩS · AI infrastructure SaaS site",
     "kind": "template",
