@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "traxa-template",
+    "title": "Traxa · Trucking company site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Logistics",
+      "Trucking",
+      "Interactive"
+    ],
+    "format": "Trucking landing page · desktop & mobile",
+    "video": "media/traxa-template.mp4",
+    "poster": "media/traxa-template.jpg",
+    "card": "media/cards/traxa-template-hd.mp4",
+    "card_poster": "media/cards/traxa-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A clean, industrial trucking site built around one image: a branded trailer hanging from a crane above the page. On load the crane lowers it under a huge BUILT TO HAUL title, solid behind and outlined in front, and the black menu pill sits on the cable like a trolley. As you scroll the rig eases back and gently swings with your speed while each section passes beneath: an about block with count-ups and a word-by-word statement, a dark features section whose cards slide in from both sides, solid industry rows that cover the rig and reveal a photo on hover, sticky frosted process cards that stack in front of it, an FAQ and a footer where the rig returns.",
+    "preview_label": "Brand, copy, trailer livery and every photo are original. Swap the rig image to hang your own load.",
+    "skill": {
+      "features": [
+        "Pinned crane rig that lowers in on load, eases back and swings with scroll speed",
+        "Giant solid + outline headline that fits any screen",
+        "Expanding black pill menu on the crane cable",
+        "Feature cards that slide in from both sides, word-by-word statement, count-ups",
+        "Industry rows with hover photos, sticky stacking frosted process cards",
+        "Anton, Manrope, IBM Plex Sans and Figtree, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, logo and copy",
+        "Replace the rig image and photos",
+        "Change the figures, industries and FAQ",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/traxa/index.html"
+  },
+  {
     "id": "torque-template",
     "title": "Torque · Trucking & freight site",
     "kind": "template",
