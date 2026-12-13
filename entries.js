@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "vela-template",
+    "title": "Vela · Residences & architecture site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Real Estate",
+      "Architecture",
+      "3D"
+    ],
+    "format": "Real-estate landing page · desktop & mobile",
+    "video": "media/vela-template.mp4",
+    "poster": "media/vela-template.jpg",
+    "card": "media/cards/vela-template-hd.mp4",
+    "card_poster": "media/cards/vela-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A quiet, gallery-like site for a residential developer or architecture studio. A real 3D fluted ribbon turns in the hero and tilts toward the pointer; on scroll the monogram gives way to a word-by-word statement, then the whole view settles into a framed window inside a travertine lobby. Then split headlines that slide in, an about block whose photos cross-fade, words that drift apart, a pinned residences sequence with a blurred backdrop and sharp centre card, count-up figures, a partner marquee and a closing image that grows to full screen.",
+    "preview_label": "Brand, monogram, copy and every photo are original. Swap the residences and they play in the pinned sequence.",
+    "skill": {
+      "features": [
+        "Real 3D fluted-ribbon hero that reacts to scroll and pointer",
+        "Pinned hero: monogram, word-by-word statement, window-into-lobby reveal",
+        "Pinned residences sequence with blurred backdrop, sharp card and glass captions",
+        "Split and spreading headlines driven by scroll",
+        "Count-up figures, partner marquee and full-screen closing image",
+        "Inter throughout with a serif monogram, smooth scroll, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, monogram and copy",
+        "Replace the lobby, about and residence photos",
+        "Change the residences list and figures",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/vela/index.html"
+  },
+  {
     "id": "noir-template",
     "title": "Noir · Personal portfolio",
     "kind": "template",
