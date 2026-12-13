@@ -44,6 +44,48 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "vello-template",
+    "title": "Vello · AI video editor SaaS site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Interactive"
+    ],
+    "format": "SaaS landing page · desktop & mobile",
+    "video": "media/vello-template.mp4",
+    "poster": "media/vello-template.jpg",
+    "card": "media/cards/vello-template-hd.mp4",
+    "card_poster": "media/cards/vello-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A playful landing page for an AI video editor with five plush agent characters. On scroll they hop into a sentence that lights up word by word, then drop into a dark dock you can hover. Then numbers, how it works, expanding create modes, services, a live project timeline, fanned project stacks, albums, team, stories, testimonials, pricing, FAQ, a contact form and a big gradient finish.",
+    "preview_label": "The five plush agents, brand, copy and photos are original. Swap in your own product, crew and story.",
+    "skill": {
+      "features": [
+        "Scroll-driven hero: plush agents hop into a lit-up sentence, then dock",
+        "Menu pill that opens into a glass panel and shows scroll progress",
+        "Expanding create modes with typing prompt and live code",
+        "Process timeline with a moving week marker",
+        "Fanned project stacks, album switcher, team portrait carousel",
+        "Stories with autoplay progress, masonry testimonials, pricing toggle",
+        "Switzer, Geist and Geist Mono, neon green accent, smooth scrolling",
+        "Desktop and mobile"
+      ],
+      "steps": [
+        "Buy the template",
+        "Paste the prompt into Claude Code",
+        "Give it your product, characters and photos",
+        "Claude rebuilds the sections around your story",
+        "Host it on Netlify, Vercel or your store"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/vello/index.html"
+  },
+  {
     "id": "tallis-template",
     "title": "Tallis · AI finance SaaS site",
     "kind": "template",
