@@ -204,7 +204,7 @@ const mn=$('mnav');$('burger').onclick=()=>{const v=!mn.classList.contains('on')
 
 /* ---------- hero ribbon: tiles flow along a figure-eight, twist, and pass in front of / behind the wordmark */
 (function(){
-  const cv=$('rib'),ctx=cv.getContext('2d');const N=12,TILES=44;const imgs=[];let ready=0;
+  const cv=$('rib'),ctx=cv.getContext('2d');const N=12,TILES=24;const imgs=[];let ready=0;
   for(let i=0;i<N;i++){const im=new Image();im.src=`img/r${i}.webp`;im.onload=()=>ready++;imgs.push(im)}
   let W=0,H=0,dpr=1,off=0,vel=0,dragX=null,lastX=0,mx=0,my=0,t0=performance.now(),last=t0;
   const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr|0;cv.height=H*dpr|0};addEventListener('resize',fit);fit();
@@ -215,7 +215,7 @@ const mn=$('mnav');$('burger').onclick=()=>{const v=!mn.classList.contains('on')
   function draw(now){requestAnimationFrame(draw);const dt=Math.min(.05,(now-last)/1000);last=now;if(!seen(cv)&&now-t0>500)return;
     vel*=Math.pow(.04,dt);if(dragX===null)off+=(RM?0:.055)*dt+vel*dt*30;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    const mob=W<700;YF=mob?1.7:1.36;const A=Math.min(W*(mob?.58:.44),H*.45/(.354*YF)),B=A*.32,ribW=Math.min(165,A*.24),cx=W/2+mx*14,cy=H/2+my*10,F=A*3.2;
+    const mob=W<700;YF=mob?1.7:1.36;const A=Math.min(W*(mob?.5:.42),H*.38/(.354*YF)),B=A*.32,ribW=Math.min(175,A*(mob?.3:.27)),cx=W/2+mx*14,cy=H/2+my*10,F=A*3.2;
         const items=[];
     for(let k=0;k<TILES;k++){const u=((k/TILES+off)%1+1)%1,t=u*Math.PI*2-Math.PI/2;
       const p=P(t,A,B),q=P(t+.003,A,B);let tx=q[0]-p[0],ty=q[1]-p[1];const tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;
@@ -227,11 +227,14 @@ const mn=$('mnav');$('burger').onclick=()=>{const v=!mn.classList.contains('on')
       const fs=Math.min(W*(mob?.27:.215),H*.46);ctx.font=`700 ${fs}px "Bricolage Grotesque",sans-serif`;try{ctx.letterSpacing=`${-fs*.045}px`}catch(e){}ctx.fillText('curlo',cx,cy+fs*.02);ctx.restore()};
     let drawn=false;
     for(const it of items){if(!drawn&&it.z>-B*.15){word();drawn=true}
-      const im=imgs[it.i];const len=it.seg*it.sc*.94,wid=ribW*it.sc*Math.abs(it.tw);if(wid<2)continue;
-      const nx=-it.ty,ny=it.tx,flip=1;
-      ctx.setTransform(dpr*it.tx*len,dpr*it.ty*len,dpr*nx*wid*flip,dpr*ny*wid*flip,dpr*it.x,dpr*it.y);
-      ctx.beginPath();ctx.roundRect(-.5,-.5,1,1,[Math.min(.16,14/len),Math.min(.16,14/wid)].reduce((a,b)=>Math.min(a,b)));ctx.save();ctx.clip();
-      if(im.complete&&im.naturalWidth){const ar=im.naturalWidth/im.naturalHeight,tar=len/Math.max(wid,1);let sw=1,sh=1;if(ar>tar)sw=ar/tar;else sh=tar/ar;ctx.drawImage(im,-sw/2,-sh/2,sw,sh)}
+      const im=imgs[it.i];const len=it.seg*it.sc*.9,wid=ribW*it.sc*Math.abs(it.tw);if(wid<2)continue;
+      // pick whichever ribbon axis is closest to screen-vertical as the photo's "down", so people always stand upright
+      const tx=it.tx,ty=it.ty,nx=-ty,ny=tx;let dx,dy,dl,rl;
+      if(Math.abs(ty)>Math.abs(ny)){const g=Math.sign(ty)||1;dx=tx*g;dy=ty*g;dl=len;rl=wid}else{const g=Math.sign(ny)||1;dx=nx*g;dy=ny*g;dl=wid;rl=len}
+      ctx.setTransform(dpr*dy*rl,-dpr*dx*rl,dpr*dx*dl,dpr*dy*dl,dpr*it.x,dpr*it.y);
+      const rad=Math.min(16,rl*.2,dl*.2);
+      ctx.beginPath();ctx.roundRect(-.5,-.5,1,1,[{x:rad/Math.max(rl,1),y:rad/Math.max(dl,1)}]);ctx.save();ctx.clip();
+      if(im.complete&&im.naturalWidth){const ar=im.naturalWidth/im.naturalHeight,tar=rl/Math.max(dl,1);let sw=1,sh=1;if(ar>tar)sw=ar/tar;else sh=tar/ar;ctx.drawImage(im,-sw/2,-sh/2,sw,sh)}
       else{ctx.fillStyle='#ddd';ctx.fillRect(-.5,-.5,1,1)}
             const sh=1-Math.abs(it.tw);if(sh>.25){ctx.fillStyle=`rgba(0,0,0,${(sh-.25)*.35})`;ctx.fillRect(-.5,-.5,1,1)}
       ctx.restore()}
