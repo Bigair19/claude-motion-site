@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "crusto-template",
+    "title": "Crusto · Smash burger restaurant site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Restaurant",
+      "Food",
+      "Interactive"
+    ],
+    "format": "Restaurant landing page · desktop & mobile",
+    "video": "media/crusto-template.mp4",
+    "poster": "media/crusto-template.jpg",
+    "card": "media/cards/crusto-template-hd.mp4",
+    "card_poster": "media/cards/crusto-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-13",
+    "summary": "A loud, late-night smash burger site. Three burgers glow on a warm stage under BURGERS WITH A CRUST, the centre one rotating through the menu while steam curls away from your cursor, above a tilted yellow ticker. A pinned scroll story follows one patty: giant ROLL, SEAR and STACK words slide past as a ball of beef rolls in, gets pressed on hot steel, crisps up and is stacked into a burger, with a flat-top heat gauge climbing to 230°C. Then a tabbed nine-burger menu, a tray builder that swaps the burger and counts up the price, a draggable kitchens carousel that shows live open or closed status, a reel of guest reviews, an FAQ, a yellow order card and a footer where a burger is the O.",
+    "preview_label": "Brand, menu, copy and every food, place and guest photo are original.",
+    "skill": {
+      "features": [
+        "Hero burgers that lean toward the pointer, with steam that curls away from it",
+        "Pinned ROLL / SEAR / STACK story with a live flat-top heat gauge",
+        "Tabbed menu cards with hover lift and quick-add",
+        "Tray builder that swaps the burger and animates the price",
+        "Kitchens carousel with live open/closed status from the visitor's clock",
+        "Titan One and Archivo, responsive on desktop and mobile"
+      ],
+      "steps": [
+        "Swap the name, logo and copy",
+        "Replace the burger, kitchen and guest photos",
+        "Edit the menu, prices, kitchens and FAQ",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/crusto/index.html"
+  },
+  {
     "id": "traxa-template",
     "title": "Traxa · Trucking company site",
     "kind": "template",
