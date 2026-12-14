@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sasha Lind, Film Editor</title>
+<meta name="description" content="Sasha Lind edits, grades and mixes campaign and brand films from Oslo.">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/geist.woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-page="home">
+<main class="stage">
+ <div class="spill" id="spill" aria-hidden="true"></div>
+ <div class="grp enter" id="grp">
+  <div class="car" id="car" aria-label="Films. Drag, scroll or use the arrow keys." tabindex="0"><div class="ring" id="ring"></div></div>
+  <div class="bar gl win" id="bar">
+   <button class="pp" id="pp" aria-label="Pause"><svg viewBox="0 0 20 20"><rect class="pa" x="5" y="4" width="3.4" height="12" rx="1"/><rect class="pa" x="11.6" y="4" width="3.4" height="12" rx="1"/><path class="pl" d="M6 4l10 6-10 6z"/></svg></button>
+   <div class="ti"><b id="ft">Fjord Hours</b><span id="fc">Nordhav Ferries, 2026</span></div>
+   <div class="strip" id="strip" aria-label="Timeline"></div>
+   <span class="tc num" id="tc">00:00:00:00</span>
+   <button class="ib" id="ib" aria-label="About this film"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+   <button class="ib" id="lb" aria-label="All films"><svg viewBox="0 0 20 20"><path d="M7 6h9M7 10h9M7 14h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="4" cy="14" r="1" fill="currentColor"/></svg></button>
+   <button class="sp" id="sp" aria-label="Playback speed">1x</button>
+   <div class="grab" id="grab" title="Drag to move, double-click to reset"><i></i></div>
+  </div>
+  <div class="info gl" id="info" role="dialog" aria-label="Film details"></div>
+ </div>
+ <div class="list gl" id="list" role="dialog" aria-label="All films"><div class="lh"><b>All films</b><button id="lx" aria-label="Close">✕</button></div><div class="lg" id="lg"></div></div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

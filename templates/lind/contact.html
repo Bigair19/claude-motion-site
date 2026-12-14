@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact, Sasha Lind</title>
+<meta name="description" content="Get in touch with Sasha Lind about a film edit, grade or mix.">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/geist.woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="contact">
+<main class="stage">
+<div class="page win enter" id="win" style="width:min(900px,calc(100vw - 32px))">
+ <section class="cgrid gl" id="cg"><div class="txt"><span class="lab">Contact</span><h1 id="ah">Have a film that needs a fresh pair of eyes?</h1><button class="mail" id="mail">hello@sashalind.film <span>Copy</span></button><p style="color:var(--mut)">Booking edits from March. I reply within two days.</p></div>
+ <form id="cf" novalidate><span class="lab">What do you need?</span><div class="chips" id="chips"><button type="button" class="on">Full edit</button><button type="button">Colour</button><button type="button">Sound</button><button type="button">Social cuts</button></div><label class="fld"><span>Name</span><input required name="name" autocomplete="name"></label><label class="fld"><span>Email</span><input required type="email" name="email" autocomplete="email"></label><label class="fld"><span>Project</span><textarea name="msg" placeholder="Length, deadline, where it will run"></textarea></label><button class="btn" style="width:100%">Send message</button></form>
+ <div class="sent" id="sent"><b>Message sent</b><p style="color:var(--mut);margin-top:6px">Thanks. I will get back to you within two days.</p></div></section>
+ <div class="grab" id="grab" title="Drag to move, double-click to reset"><i></i></div>
+</div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

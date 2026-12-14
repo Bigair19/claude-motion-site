@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "lind-template",
+    "title": "Sasha Lind · Film editor portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Portfolio"
+    ],
+    "format": "Website · 4 pages",
+    "video": "media/lind-template.mp4",
+    "poster": "media/lind-template.jpg",
+    "card": "media/cards/lind-template-hd.mp4",
+    "card_poster": "media/cards/lind-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A spatial, glass-window portfolio for a film editor. Films float in a curved carousel inside a room you can swap, a player bar runs a live timecode over a scrubbable filmstrip, and an immersion dial blurs the room away so the work takes over.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Curved film carousel with slow-motion previews, film grain and light that spills into the room",
+        "Glass player bar with play, live timecode, scrubbable filmstrip, film info, list view and speed control",
+        "Four switchable rooms, an immersion dial and windows that tilt with the cursor and drag by their handle",
+        "About and contact windows with a recording portrait, counters, a client marquee and a brief form"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change films, credits and rooms in assets/data.js",
+        "Replace the stills and room photos in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/lind/index.html"
+  },
+  {
     "id": "kessa-template",
     "title": "Kessa · Studio portfolio",
     "kind": "template",

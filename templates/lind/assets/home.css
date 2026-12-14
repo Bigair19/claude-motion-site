@@ -1,0 +1,56 @@
+.grp{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;transform-style:preserve-3d;margin-top:2vh}
+.car{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;cursor:grab;touch-action:pan-y;outline:0}
+.car:active{cursor:grabbing}
+.ring{position:absolute;inset:0;transform-style:preserve-3d}
+.pn{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#222;transform-origin:50% 50%;box-shadow:0 30px 60px -24px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.14);transition:filter .6s}
+.pn .im{position:absolute;inset:0;overflow:hidden}
+.pn img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.pn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 30%,transparent 70%,rgba(0,0,0,.25));border-radius:inherit}
+.pn .grain{position:absolute;inset:-50%;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .5s steps(4) infinite;pointer-events:none}
+@keyframes gr{25%{transform:translate(4%,-3%)}50%{transform:translate(-3%,5%)}75%{transform:translate(5%,2%)}}
+.pn:not(.on) .grain{animation-play-state:paused}
+.pn .cap{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--e)}
+.pn.on .cap{opacity:1;transform:none}
+.pn .bigp{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .5s var(--sp)}
+.pn .bigp svg{width:22px;fill:#fff;margin-left:3px}
+.paused .pn.on .bigp{opacity:1;transform:none}
+.spill{position:fixed;left:50%;top:44%;width:80vw;height:60vh;transform:translate(-50%,-50%);background-size:cover;background-position:center;filter:blur(90px) saturate(1.4);opacity:.55;pointer-events:none;transition:background-image 1s;z-index:-1;border-radius:50%}
+/* bar */
+.bar{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:24px;max-width:calc(100vw - 24px);z-index:3}
+.pp{width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;transition:background .3s,transform .4s var(--sp)}
+.pp:hover{background:rgba(255,255,255,.26)}.pp:active{transform:scale(.9)}
+.pp svg{width:18px;fill:#fff}.pp .pl{display:none}.paused .pp .pa{display:none}.paused .pp .pl{display:block}
+.ti{display:flex;flex-direction:column;min-width:130px;line-height:1.25}
+.ti b{font-size:14px;font-weight:600}.ti span{font-size:11px;color:var(--mut)}
+.strip{position:relative;display:flex;gap:3px;height:38px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);touch-action:none;cursor:ew-resize}
+.strip button{position:relative;width:38px;height:32px;border-radius:7px;overflow:hidden;opacity:.55;transition:width .6s var(--sp),opacity .3s}
+.strip button img{width:100%;height:100%;object-fit:cover}
+.strip button.on{width:64px;opacity:1;box-shadow:0 0 0 1.5px #fff}
+.strip button:hover{opacity:.9}
+.strip .ph{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 8px var(--acc);pointer-events:none}
+.strip .ph::before{content:'';position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tc{font-size:12px;font-variant-numeric:tabular-nums;color:var(--mut);min-width:84px}
+.ib,.sp{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mut);transition:background .3s,color .3s}
+.ib svg{width:18px}.ib:hover,.sp:hover,.ib.on{background:rgba(255,255,255,.14);color:#fff}
+.sp{font-size:12px;font-weight:600;width:38px}
+@media(max-width:900px){.ti{min-width:0;max-width:110px}.tc,.sp{display:none}.strip button{width:24px}.strip button.on{width:44px}}
+@media(max-width:520px){.ti{display:none}.strip{gap:2px}.strip button{width:20px}.bar{gap:6px}}
+/* info + list */
+.info{position:absolute;left:50%;bottom:calc(100% - var(--h) + 76px);bottom:76px;width:min(420px,92vw);border-radius:22px;padding:18px;transform:translate(-50%,16px) scale(.95);opacity:0;pointer-events:none;transition:transform .6s var(--sp),opacity .3s;z-index:4}
+.info.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.info .k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.info h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:2px 0 8px}
+.info p{color:rgba(255,255,255,.84);font-size:14px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:13px}
+.info dt{color:var(--mut)}
+.list{position:fixed;left:50%;top:50%;z-index:30;width:min(900px,94vw);max-height:80vh;overflow:auto;border-radius:28px;padding:18px;transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;transition:transform .6s var(--sp),opacity .3s}
+.list.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:2px 4px}
+.lh b{font-size:18px;font-weight:600}.lh button{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14)}
+.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lg button{text-align:left;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.18);transition:transform .4s var(--sp),background .3s}
+.lg button:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.lg img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.lg span{display:block;padding:8px 10px 10px;font-size:13px;font-weight:500}.lg small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+@media(max-width:700px){.lg{grid-template-columns:1fr 1fr}}
+/* Ken Burns moves */
