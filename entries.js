@@ -18,11 +18,11 @@ window.ENTRIES = [
     "card_poster": "media/cards/ondra-template-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-14",
-    "summary": "A site for a small web and brand studio. A giant wordmark that thickens under the cursor, a project list with a live browser preview, a page that builds itself as you scroll, a quote builder and a contact brief that fills in as you type.",
+    "summary": "A site for a small web and brand studio. A bold lime hero with liquid-glass cards, a project list with a live browser preview, a page that builds itself as you scroll, a quote builder and a contact brief that fills in as you type.",
     "preview_label": "Open live preview",
     "skill": {
       "features": [
-        "Hero wordmark that reacts to the cursor, with a live 'recently shipped' card",
+        "Lime hero with liquid-glass cards and a live 'recently shipped' card",
         "Project list with a sticky browser preview and wipe transitions",
         "Scroll-driven 'watch a site get built' sequence, swipeable review deck",
         "Pricing toggle with rolling digits, add-on quote builder, live brief on the contact page"

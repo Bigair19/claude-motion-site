@@ -13,16 +13,8 @@ P.forEach((p,i)=>{if(i){const im=new Image();im.src=p.img;im.alt='';im.style.cli
 const ims=$$('img',box);
 const go=()=>{const p=P[k];$('#nowName').textContent=p.n+'.';$('#nowMeta').textContent=p.ind+' · '+p.y;$('#now').href='project.html?id='+p.id;ims.forEach((im,i)=>{im.style.zIndex=i==k?2:1;im.style.clipPath=i==k?'inset(0)':(im.style.zIndex==1&&i==(k-1+P.length)%P.length?'inset(0)':'inset(0 0 0 100%)')})};
 (function lp(t){const v=(t-t0)/T;bar.style.transform=`scaleX(${Math.min(1,v)})`;if(v>=1){k=(k+1)%P.length;t0=t;go()}requestAnimationFrame(lp)})(t0)})();
-// wordmark: letters thicken and lift near the cursor
-const word=$('#word'),wl=$$('.wl',word),hero=$('#hero');
-let mx=-1e4,my=0,wt=wl.map(()=>600),wy=wl.map(()=>0);
-if(fine){hero.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});hero.addEventListener('pointerleave',()=>{mx=-1e4})}
-else{let a=0;setInterval(()=>{a++},16);(function auto(){const r=word.getBoundingClientRect();mx=r.left+r.width*(.5+.45*Math.sin(performance.now()/1400));my=r.top+r.height*.5;requestAnimationFrame(auto)})()}
-const img=$('.hbg img');
-(function wlp(){const ready=document.body.classList.contains('ready');
- if(ready){wl.forEach((l,i)=>{const r=l.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot((mx-cx)*.8,(my-cy)*.6),k=Math.exp(-Math.pow(d/(innerWidth*.16),2));wt[i]+=(600+220*k-wt[i])*.12;wy[i]+=(-k*.05-wy[i])*.12;l.style.fontVariationSettings=`'wght' ${wt[i].toFixed(1)}`;l.style.transform=`translateY(${(wy[i]).toFixed(4)}em)`})}
- const y=scrollY;if(y<innerHeight*1.2){img.style.transform=`translateY(${y*.25}px) scale(1.02)`;word.style.translate=`0 ${-y*.12}px`}
- requestAnimationFrame(wlp)})();
+// wordmark stays static; only a gentle drift of the background blobs on scroll
+const hbg=$('.hbg');addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2)hbg.style.transform=`translateY(${y*.2}px)`},{passive:true});
 // magnetic CTA
 const mg=$('#magnet');if(fine){mg.addEventListener('pointermove',e=>{const r=mg.getBoundingClientRect();mg.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});mg.addEventListener('pointerleave',()=>{mg.style.transform=''});mg.style.transition='transform .5s cubic-bezier(.16,1,.3,1)'}
 // clients marquee (invented names, simple original marks)
@@ -48,7 +40,7 @@ const IC={web:'<svg class="ic" viewBox="0 0 120 120" fill="none"><rect x="10" y=
 brand:'<svg class="ic" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="40" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><circle cx="60" cy="60" r="18" fill="#D2FF37"><animate attributeName="r" values="14;24;14" dur="3.4s" repeatCount="indefinite"/></circle><g><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="9s" repeatCount="indefinite"/><circle cx="60" cy="20" r="6" fill="#fff"/></g></svg>',
 social:'<svg class="ic" viewBox="0 0 120 120" fill="none"><rect x="20" y="30" width="34" height="34" rx="8" fill="#fff" fill-opacity=".15"><animate attributeName="y" values="30;24;30" dur="2.6s" repeatCount="indefinite"/></rect><rect x="62" y="30" width="34" height="34" rx="8" fill="#D2FF37"><animate attributeName="y" values="30;36;30" dur="2.6s" repeatCount="indefinite"/></rect><rect x="20" y="72" width="76" height="20" rx="8" fill="#fff" fill-opacity=".15"/></svg>',
 seo:'<svg class="ic" viewBox="0 0 120 120" fill="none"><path d="M14 96 40 70l18 12 34-40" stroke="#D2FF37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="120" stroke-dashoffset="120"><animate attributeName="stroke-dashoffset" values="120;0;0;120" dur="4s" repeatCount="indefinite"/></path><path d="M14 104h92" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></svg>'};
-const acc=$('#acc');acc.innerHTML=D.services.map((s,i)=>`<div class="ac ${i?'':'on'}" tabindex="0"><span class="an mono">(00${i+1})</span><div class="at">${s.n}</div><span class="av">${s.n}</span>${IC[s.k]}<span class="plus">+</span><div class="ab"><p>${s.s}</p><span class="lab">Categories</span><div class="tags">${s.tags.map((t,j)=>`<span class="chip" style="transition-delay:${.3+j*.05}s">${t}</span>`).join('')}</div>${D.btn('Get started','contact.html?service='+s.k,'lime')}</div></div>`).join('');
+const acc=$('#acc');acc.innerHTML=D.services.map((s,i)=>`<div class="ac lgd ${i?'':'on'}" tabindex="0"><span class="an mono">(00${i+1})</span><div class="at">${s.n}</div><span class="av">${s.n}</span>${IC[s.k]}<span class="plus">+</span><div class="ab"><p>${s.s}</p><span class="lab">Categories</span><div class="tags">${s.tags.map((t,j)=>`<span class="chip" style="transition-delay:${.3+j*.05}s">${t}</span>`).join('')}</div>${D.btn('Get started','contact.html?service='+s.k,'lime')}</div></div>`).join('');
 const acs=$$('.ac',acc);acs.forEach(a=>{const open=()=>acs.forEach(b=>b.classList.toggle('on',b==a));a.addEventListener(fine?'pointerenter':'click',open);a.addEventListener('focus',open)});
 // build sequence
 const build=$('#build'),bpg=$('#bpg'),bst=$$('#bsteps li'),bcur=$('#bcur'),bb=$('#bb');
@@ -59,7 +51,7 @@ const bset=s=>{if(s==bs)return;bs=s;bst.forEach((l,i)=>{l.classList.toggle('on',
 const deck=$('#deck');const R=D.reviews,TI=['img/t1.webp','img/t3.webp','img/t2.webp','img/t4.webp'];
 deck.innerHTML=R.map((r,i)=>`<article class="tc"><span class="qm" aria-hidden="true">”</span><q>${r[2]}</q><div class="who"><img src="${D.projects[i].img}" alt=""><div><b>${r[0]}</b><span>${r[1]}</span></div></div></article>`).join('');
 const cards=$$('.tc',deck);let order=cards.map((_,i)=>i),busy=false;
-const lay=()=>{order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=10-pos;c.style.transform=`translate(${pos*16}px,${pos*10}px) rotate(${pos*1.6}deg) scale(${1-pos*.04})`;c.style.opacity=pos>2?0:1-pos*.18;c.style.boxShadow=pos?'none':'0 30px 60px -30px rgba(0,0,0,.25)'});$('#tcount').textContent=String(order[0]+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')};
+const lay=()=>{order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=10-pos;const m=innerWidth<900?.6:1;c.style.transform=`translate(${pos*16*m}px,${pos*10}px) rotate(${pos*1.6*m}deg) scale(${1-pos*.04})`;c.style.opacity=pos>2?0:1-pos*.18;c.style.boxShadow=pos?'none':'0 30px 60px -30px rgba(0,0,0,.25)'});$('#tcount').textContent=String(order[0]+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')};
 const next=(dir=1)=>{if(busy)return;busy=true;if(dir>0){const c=cards[order[0]];c.style.transform=`translate(120%,-30px) rotate(14deg)`;c.style.opacity=0;setTimeout(()=>{order.push(order.shift());lay();setTimeout(()=>busy=false,300)},450)}else{order.unshift(order.pop());const c=cards[order[0]];c.style.transition='none';c.style.transform='translate(-120%,-30px) rotate(-14deg)';c.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='';lay();setTimeout(()=>busy=false,500)}))}};
 lay();$('#tnext').onclick=()=>next(1);$('#tprev').onclick=()=>next(-1);
 let dx0=null;deck.addEventListener('pointerdown',e=>{dx0=e.clientX;const c=cards[order[0]];c.style.transition='none';deck.setPointerCapture(e.pointerId)});
@@ -70,7 +62,7 @@ let auto=setInterval(()=>next(1),5500);deck.addEventListener('pointerenter',()=>
 $('#nums').innerHTML=[[2,'M+','Ad impressions managed'],[120,'+','Sites launched'],[98,'%','Client satisfaction'],[340,'K','Monthly visitors from search']].map(n=>`<div class="rv"><b><span data-count="${n[0]}">0</span>${n[1]}</b><span class="lab">${n[2]}</span></div>`).join('');
 const ph=$('#ph');ph.innerHTML=ph.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');const pw=$$('.w',ph);
 // case study
-$('#csm').innerHTML=[['+48%','Faster page loads'],['−23%','Bounce rate'],['4.2→5.9%','Sign-up rate'],['2 steps','To create an account']].map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+$('#csm').innerHTML=[['+48%','Faster page loads'],['−23%','Bounce rate'],['4.2→5.9%','Sign-up rate'],['2 steps','To create an account']].map(m=>`<div class="lgd"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
 $('#csb').innerHTML=D.btn('Read the case','project.html?id=marlow','lime');
 (()=>{const S=$('#chsvg'),W=600,H=260,pts=[34,38,36,41,39,44,42,47,52,70,82,88,95,101,99,112];const X=i=>i/(pts.length-1)*W,Y=v=>H-(v-20)/(120-20)*H;
 let g='';for(let i=1;i<4;i++)g+=`<line x1="0" x2="${W}" y1="${i*H/4}" y2="${i*H/4}"/>`;$('.grid',S).innerHTML=g;
