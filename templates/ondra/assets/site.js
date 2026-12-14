@@ -50,7 +50,7 @@ m.innerHTML=`<div class="mb"><div class="tick"><svg width="26" height="26" viewB
 // loader
 const ld=document.createElement('div');ld.className='ld';
 let seen=false;try{seen=sessionStorage.getItem('od_seen')}catch(e){}
-const start=()=>{document.dispatchEvent(new Event('od:ready'));D.observe();D.counters()};
+const start=()=>{document.body.classList.add('ready');document.dispatchEvent(new Event('od:ready'));D.observe();D.counters()};
 if(seen||page!='home'){start()}else{
 ld.innerHTML=`<div class="lt"><span>${D.full}</span><span>${D.city}</span></div><div><div class="lt"><span class="ln mono">000</span><span>Websites · Brands · Growth</span></div><div class="lbar"><i></i></div><div class="lw" style="margin-top:20px">${[...D.brand].map((c,i)=>`<span style="transition-delay:${i*.06}s">${c}</span>`).join('')}</div></div>`;
 document.body.append(ld);document.documentElement.style.overflow='hidden';
