@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "elun-template",
+    "title": "ELUN · Clinical skincare store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "E-commerce"
+    ],
+    "format": "Website · 8 pages",
+    "video": "media/elun-template.mp4",
+    "poster": "media/elun-template.jpg",
+    "card": "media/cards/elun-template-hd.mp4",
+    "card_poster": "media/cards/elun-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A technical skincare brand with four metal tubes. The hero is a live skin scan you move across a face, tubes squeeze when you hold them, a routine builder picks products for your concerns, and a skin cross-section shows where each active works.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero skin-scan lens with live readouts over a portrait",
+        "Tube system with spec panels, active-percentage bars and press-to-squeeze",
+        "Routine builder by concern and time of day, add the whole routine to bag",
+        "Skin-layer depth diagram, clinical results chart, pH scale and working bag drawer"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change products, actives, prices and reviews in assets/data.js",
+        "Replace the images in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/elun/index.html"
+  },
+  {
     "id": "velde-template",
     "title": "Velde · Single-product skincare store",
     "kind": "template",

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELUN Skin Lab · Clinical skincare in four tubes</title>
+<meta name="description" content="ELUN makes measured, fragrance-free skincare. Four products, exact percentages, recyclable aluminium tubes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/woman.webp">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-page="home" data-inv="1">
+<main>
+<!-- HERO: a live skin scan -->
+<section class="hero" id="hero" aria-label="ELUN Skin Lab">
+ <h1 class="ttl" aria-label="ELUN">ELUN</h1>
+ <div class="subj" id="subj"><img class="base" src="img/woman.webp" alt="A woman in her sixties with silver hair and healthy skin, smiling"><img class="scan" id="scanimg" src="img/woman.webp" alt="" aria-hidden="true"><canvas id="grid" aria-hidden="true"></canvas></div>
+ <div class="vfo" aria-hidden="true"><i class="br"></i><i class="br"></i><i class="br"></i><i class="br"></i></div>
+ <div class="lens" id="lens" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="2 6"/><path d="M100 0v14M100 186v14M0 100h14M186 100h14" stroke="#fff" stroke-width="1.5"/></svg><div class="read" id="read"><span><b id="rh">72</b>% hydration</span><span><b id="rb">0.86</b> barrier index</span><span><b id="rt">31.8</b>°C surface</span></div></div>
+ <p class="hintro" id="hintro">Clinical skincare, measured to the percent. Move across her skin to see what we measure.</p>
+ <div class="hud" aria-hidden="true"><div class="l"><span><i class="dot"></i>SCAN</span><span id="zone">Zone · cheek</span></div><div class="r"><span>Fragrance free</span><span>pH 5.5</span><span id="clock">00:00:00</span></div></div>
+ <div class="hcta"><a class="btn w" href="#system">Explore the system</a><a class="btn" href="#builder" style="background:rgba(11,11,12,.75)">Build my routine</a></div>
+</section>
+
+<!-- TRUST -->
+<section class="trust wrap">
+ <p class="lab">Formulated in London. Tested on people, never on animals.</p>
+ <div class="tr" id="tr"></div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philo wrap" id="philo">
+ <span class="pill"><i></i>Our approach</span>
+ <p class="big" id="big">Skincare should come with numbers, not adjectives. Every ELUN tube lists its actives and their exact percentages, so you know what you put on your skin and why.</p>
+</section>
+
+<!-- SYSTEM -->
+<section class="sec wrap" id="system">
+ <div class="head"><span class="pill"><i></i>The system</span><h2 class="rv">Four tubes. One routine.</h2><p class="lead rv d1">Each formula does one job, very well. Pick a tube to see what is inside. Press and hold to give it a squeeze.</p></div>
+ <div class="sys" id="sys"></div>
+ <div class="spec card rv" id="spec"></div>
+</section>
+
+<!-- BUILDER -->
+<section class="sec wrap" id="builder" style="padding-top:40px">
+ <div class="bld">
+  <div class="bl">
+   <span class="pill dk">Routine builder</span>
+   <h2 class="rv" style="margin:18px 0 14px">Tell us about your skin.</h2>
+   <p class="lead rv d1">Choose what bothers you most. We suggest the fewest tubes that cover it, in the right order.</p>
+   <div class="cz" id="cz"></div>
+   <div class="tg2" id="ampm"><button class="on" data-t="AM">Morning</button><button data-t="PM">Evening</button><i></i></div>
+  </div>
+  <div class="br2 card">
+   <div class="bt"><span class="mono" id="bcount">0 steps</span><span class="mono" id="btime">≈ 0 min</span></div>
+   <ol class="steps" id="steps"></ol>
+   <div class="bfoot"><div><span class="lab">Your routine</span><b class="mono" id="btot">£0</b></div><button class="btn a" id="addr">Add routine to bag</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- DEPTH -->
+<section class="sec wrap" id="depth" style="padding-top:40px">
+ <div class="head"><span class="pill"><i></i>Inside the skin</span><h2 class="rv">Where each active works.</h2><p class="lead rv d1">Different molecules reach different layers. Choose a tube to see where its actives go to work.</p></div>
+ <div class="dtabs" id="dtabs"></div>
+ <div class="skin" id="skin">
+  <div class="lay l0"><span>Surface</span></div><div class="lay l1"><span>Epidermis</span></div><div class="lay l2"><span>Dermis</span></div>
+  <svg class="cells" id="cells" aria-hidden="true"></svg>
+  <div class="dots" id="dots"></div>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec wrap" id="results" style="padding-top:40px">
+ <div class="res">
+  <div class="rl"><span class="pill"><i></i>Clinical results</span><h2 class="rv" style="margin:18px 0 14px">Measured, not promised.</h2><p class="lead rv d1">An eight-week study with volunteers aged 28 to 67, using the full system morning and night.</p><div class="nums" id="nums"></div></div>
+  <div class="chart card rv" id="chart"><div class="ch-h"><span>Skin hydration</span><span class="mono" id="chv">+0%</span></div><div class="bars" id="bars"></div><div class="ch-x mono"><span>Week 0</span><span>2</span><span>4</span><span>6</span><span>8</span></div></div>
+ </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews" style="padding-top:40px">
+ <div class="head wrap"><span class="stars">★★★★★</span><h2 class="rv">4.9 out of 5, from real skin.</h2></div>
+ <div class="rrow" id="rrow"><div class="rtr"></div></div>
+</section>
+
+<!-- JOURNAL -->
+<section class="sec wrap" style="padding-top:40px">
+ <div class="jh"><h2 class="rv">From the lab notebook.</h2><a class="btn l" href="journal.html">All articles</a></div>
+ <div class="jg" id="jg"></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec wrap faq" style="padding-top:40px">
+ <div><span class="pill"><i></i>FAQ</span><h2 class="rv" style="margin:18px 0 14px">Questions, answered.</h2><p class="lead">Anything else? Our skin team replies within a day.</p><a class="btn l" href="contact.html" style="margin-top:22px">Ask the lab</a></div>
+ <div id="fq"></div>
+</section>
+
+<!-- CTA -->
+<section class="cta wrap">
+ <div class="ctb"><img src="img/line.webp" alt="The four ELUN tubes standing in a row" loading="lazy"><div class="ctt"><h2>Your routine,<br>in four tubes.</h2><a class="btn w" href="shop.html">Shop the system · <span class="mono">£136</span></a></div></div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

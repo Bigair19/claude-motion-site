@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · ELUN Skin Lab</title>
+<meta name="description" content="Talk to the ELUN skin team.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="contact">
+<main>
+ 
+<section class="ph wrap"><span class="pill"><i></i>Contact</span><h1>Ask the lab.</h1><p class="lead">Questions about your skin, an order or working with us. A member of the skin team answers every message.</p></section>
+<section class="wrap cg" style="padding-bottom:60px">
+ <div class="cf"><form id="cf"><h3 style="margin-bottom:14px">What is it about?</h3><div class="chips" id="ct" style="margin-bottom:18px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Name*</span><input required autocomplete="name"></label><label class="fld"><span>Email*</span><input type="email" required autocomplete="email"></label></div>
+  <div id="skinq"><label class="fld"><span>Skin type</span><select><option>Dry</option><option>Normal</option><option>Combination</option><option>Oily</option><option>Not sure</option></select></label></div>
+  <label class="fld"><span>Message*</span><textarea required></textarea></label><button class="btn" style="width:100%" type="submit">Send message</button></form>
+  <div class="ok" id="ok"><div class="tk">✓</div><h3>Message received.</h3><p class="lead" style="margin:8px auto 0">Thank you. We will reply within one working day.</p></div></div>
+ <div class="ci"><div class="cbox dk"><span>Status</span><b class="live" id="live"></b></div><div class="cbox"><span>Email</span><b>lab@elun.skin</b></div><div class="cbox"><span>Phone</span><b>+44 00 0000 0000</b></div><div class="cbox"><span>Lab</span><b>00 Clerkenwell Road, London EC1M</b></div><figure class="cbox" style="padding:0;overflow:hidden;aspect-ratio:16/10"><img src="img/lab.webp" alt="The ELUN lab" style="width:100%;height:100%;object-fit:cover" loading="lazy"></figure></div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
