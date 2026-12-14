@@ -14,21 +14,21 @@ window.ENTRIES = [
       "Interactive"
     ],
     "format": "6-page café website with ordering · desktop & mobile",
-    "video": "media/mollo-template.mp4",
-    "poster": "media/mollo-template.jpg",
-    "card": "media/cards/mollo-template-hd.mp4",
-    "card_poster": "media/cards/mollo-template-hd.jpg",
+    "video": "media/mollo-template-v2.mp4",
+    "poster": "media/mollo-template-v2.jpg",
+    "card": "media/cards/mollo-template-v2-hd.mp4",
+    "card_poster": "media/cards/mollo-template-v2-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-14",
-    "summary": "A warm, playful website for a neighbourhood coffee shop, set in stamped, ink-textured headlines. The hero is a real cappuccino seen from above, and moving your cursor over it stirs the latte art like a spoon, with steam rising and stickers you can peel off and drag around the page. A tilted ticker leads into a caramel section where an iced latte, coffee beans and a spinning badge move with your scroll. A mood dial recommends a drink, menu cards switch sizes with the price counting and fly into a real order tray, and the words Fresh, Specialty and Warm thump down like rubber stamps. You can flick through a stack of café photos, watch a sentence fill with coffee as you scroll, punch a loyalty card until the free cup bursts into beans, and print reviews from a little receipt printer. Behind it sit real pages: a full menu with a build-your-own drink whose glass fills layer by layer, a journal with articles and a cup that fills as you read, a visit page with an illustrated map, live open-now status and weekly hours, and a 404 with a spilled cup. Orders can be placed for pickup at either café.",
+    "summary": "A warm, playful website for a neighbourhood coffee shop, set in stamped, ink-textured headlines. Real photographed coffee beans pour into the hero, bounce off the headline and pile up on the floor, and you can grab a bean and throw it. A real cappuccino seen from above sits beside them, and moving your cursor over it stirs the latte art like a spoon. Further down you pull your own espresso shot: hold the button, two streams run from the portafilter into the cup, the crema rises and the timer tells you if you got it short, perfect or burnt. The menu sits on a turning counter you can spin, a mood dial recommends a drink, and everything goes into a real order tray with pickup café and time. Fresh, Specialty and Warm thump down like rubber stamps, café photos flick like a stack of prints, a loyalty card bursts into real beans when the free cup is punched and reviews print from a receipt printer. Behind it sit real pages: a full menu with a build-your-own drink whose glass fills layer by layer, a journal with a cup that fills as you read, a visit page with an illustrated map, live open-now status and weekly hours, and a 404.",
     "preview_label": "Brand, menu, copy and every photo are original. All pages share one data file.",
     "skill": {
       "features": [
         "6 pages driven by one editable data file",
-        "Cappuccino hero you can stir with your cursor",
-        "Working order tray: sizes, quantities, pickup café and time",
-        "Build-your-own drink with a glass that fills layer by layer",
-        "Mood dial, draggable stickers, punch card and receipt-printer reviews",
+        "Real coffee beans with physics: they pour, pile up and can be thrown",
+        "Pull-your-own-espresso-shot game and a cappuccino you can stir",
+        "Menu on a spinning counter and a working order tray",
+        "Build-your-own drink, mood dial, punch card and receipt-printer reviews",
         "Live open-now status, illustrated map, Fira Sans Extra Condensed and Akshar, responsive"
       ],
       "steps": [

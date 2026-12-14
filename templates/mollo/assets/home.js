@@ -10,7 +10,7 @@ $$('.btn .ic:empty').forEach(i=>i.innerHTML=ML.ARROW);
 /* ---------- hero: stir the foam of a real cappuccino ---------- */
 const cv=$('#lat'),wrap=$('#cupw');
 /* foam circle inside the photo, as fractions of the image */
-const FOAM={x:.5,y:.504,rx:.215,ry:.24,r:.22};
+const FOAM={x:.537,y:.489,rx:.25,ry:.262,r:.25};
 const img=new Image();img.src='img/hero.webp';
 const N=72;let gl=null,uvB,uvs,base,off,vel,pg,W=0,H=0,dpr=1,ready=false;
 function glInit(){gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true});if(!gl)return false;
@@ -54,13 +54,21 @@ $$('.stk').forEach(s=>{let x=0,y=0,r=+s.dataset.r,vr=0,tr=r,dn=false,sx=0,sy=0,l
  const up=()=>{dn=false;s.classList.remove('drag')};s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
  (function sp(){vr+=(tr-r)*.08;vr*=.82;r+=vr;set();requestAnimationFrame(sp)})()});
 
+/* ---------- real beans pour into the hero ---------- */
+const hero=$('#hero');
+const hc=()=>{const H=hero.getBoundingClientRect(),o=[];[...hero.querySelectorAll('h1 .hd,h1 .tag,.ctas .btn')].forEach(el=>{const r=el.getBoundingClientRect();o.push({t:'r',x:r.left-H.left,y:r.top-H.top+6,w:r.width,h:r.height-6})});
+ const c=wrap.getBoundingClientRect();o.push({t:'c',x:c.left-H.left+c.width*.5,y:c.top-H.top+c.height*.5,r:c.width*.47});return o};
+let BN=null;const startBeans=()=>{if(BN)return;BN=ML.beans(hero,{colliders:hc})};
+if(document.readyState==='complete')setTimeout(startBeans,500);else addEventListener('load',()=>setTimeout(startBeans,400));
+$('#refill').onclick=()=>BN&&BN.refill();
+ML.shot($('#shotw'));
+
 /* ---------- ticker ---------- */
 const TK=['Roasted this week','Oat milk ok','Baked at 5 am','Order ahead','Slow mornings welcome'];
-$('#tick').innerHTML=[...TK,...TK,...TK,...TK].map(t=>`<span>${t}${ML.BEAN}</span>`).join('');
+$('#tick').innerHTML=[...TK,...TK,...TK,...TK].map((t,i)=>`<span>${t}<img src="img/bean${i%8+1}.webp" alt="" style="width:26px;transform:rotate(${i*47%180}deg)"></span>`).join('');
 
 /* ---------- about: beans, glass and badge move with scroll ---------- */
-const BEANSVG='<svg viewBox="0 0 60 80"><defs><radialGradient id="bgr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9a5a30"/><stop offset=".55" stop-color="#55280f"/><stop offset="1" stop-color="#2b130a"/></radialGradient></defs><ellipse cx="30" cy="40" rx="25" ry="35" fill="url(#bgr)"/><path d="M31 7C17 27 44 52 29 73" stroke="#1b0b04" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="19" cy="23" rx="5" ry="10" fill="#fff" opacity=".13" transform="rotate(-20 19 23)"/></svg>';
-$$('.bean').forEach(b=>b.innerHTML=BEANSVG);
+$$('.bean').forEach((b,i)=>b.innerHTML=`<img src="img/bean${[2,5,3,7][i%4]}.webp" alt="">`);
 const beans=$$('.bean'),ab=$('#about'),glass=$('#glass'),badge=$('#badge svg');let lastY=scrollY,bv=0,brot=0;
 
 /* ---------- mood dial ---------- */
@@ -77,11 +85,23 @@ const dup=()=>{if(!ddn)return;ddn=false;const st=Math.PI/(MO.length-1);tgt=Math.
 $('#lbls').addEventListener('click',e=>{const l=e.target.closest('.lbl');if(l)tgt=Math.PI-(+l.dataset.i/(MO.length-1))*Math.PI});
 function dialFrame(){ang+=(tgt-ang)*.18;knob.setAttribute('transform',`translate(${CX+Math.cos(ang)*R},${CY-Math.sin(ang)*R})`);const p=1-ang/Math.PI;arc.setAttribute('stroke-dasharray',`${p*AL} 1000`);setMood(Math.round(p*(MO.length-1)))}
 
-/* ---------- menu ---------- */
-const MEN=D.menu.slice(0,8);$('#mgrid').innerHTML=MEN.map((m,i)=>ML.card(m,i)).join('');ML.wire($('#mgrid'));
-$('#cats').innerHTML=['All',...D.cats].map((c,i)=>`<button class="chip${i?'':' on'}">${c}</button>`).join('');
-$('#cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#cats .chip').forEach(x=>x.classList.toggle('on',x===b));const c=b.textContent;$$('#mgrid .mc').forEach((el,i)=>el.classList.toggle('hid',c!=='All'&&MEN[i].c!==c))};
-
+/* ---------- menu on a turning counter ---------- */
+const TT=D.menu.filter(m=>m.id!=='banana'),stage=$('#stage'),ttp=$('#ttp');
+stage.insertAdjacentHTML('beforeend',TT.map(m=>`<div class="it"><img src="${m.img}" alt="${m.n}" loading="lazy"></div>`).join(''));
+const its=[...stage.querySelectorAll('.it')],NT=TT.length,STEP=Math.PI*2/NT;let rot=0,rtar=0,rv=0,tdn=false,tlx=0,tmv=0,cur=-1,tsz=0,idle=0;
+function choose(i){if(i===cur)return;cur=i;const m=TT[i];ttp.classList.add('chg');tsz=0;setTimeout(()=>{$('#tc').textContent=m.c;$('#tn').textContent=m.n;$('#td').textContent=m.d;
+ $('#to').innerHTML=m.sz.length>1?m.sz.map((z,k)=>`<button class="${k?'':'on'}">${z[0]}</button>`).join(''):'';$('#to').style.display=m.sz.length>1?'flex':'none';$('#tp').textContent=ML.money(m.sz[0][1]);ttp.classList.remove('chg')},220)}
+$('#to').onclick=e=>{const b=e.target.closest('button');if(!b)return;tsz=[...$('#to').children].indexOf(b);[...$('#to').children].forEach(x=>x.classList.toggle('on',x===b));$('#tp').textContent=ML.money(TT[cur].sz[tsz][1])};
+$('#ta').innerHTML=ML.roll('Add to order')+`<span class="ic">${ML.ARROW}</span>`;$('#ta').onclick=()=>ML.add(TT[cur],tsz,its[cur].querySelector('img'));
+stage.addEventListener('pointerdown',e=>{tdn=true;tlx=e.clientX;tmv=0;rv=0;stage.setPointerCapture(e.pointerId);stage.classList.add('drag')});
+stage.addEventListener('pointermove',e=>{if(!tdn)return;const dx=e.clientX-tlx;tlx=e.clientX;tmv+=Math.abs(dx);rot+=dx*.006;rtar=rot;rv=dx*.006});
+const tup=e=>{if(!tdn)return;tdn=false;stage.classList.remove('drag');rtar=Math.round((rot+rv*8)/STEP)*STEP;idle=performance.now()};stage.addEventListener('pointerup',tup);stage.addEventListener('pointercancel',tup);
+its.forEach((it,i)=>it.addEventListener('click',()=>{if(tmv>6)return;let d=(-i*STEP)-rtar;d=Math.atan2(Math.sin(d),Math.cos(d));rtar+=d;idle=performance.now()}));
+$('#tl').onclick=()=>{rtar=Math.round(rtar/STEP)*STEP+STEP;idle=performance.now()};$('#tr').onclick=()=>{rtar=Math.round(rtar/STEP)*STEP-STEP;idle=performance.now()};
+function ttFrame(now){if(!tdn){if(now-idle>5000&&!RM){rtar-=STEP;idle=now}rot+=(rtar-rot)*.08}
+ const R=Math.min(stage.clientWidth*.42,470);let best=0,bz=-9;
+ its.forEach((it,i)=>{const a=i*STEP+rot,x=Math.sin(a)*R,z=Math.cos(a),y=-(1-z)*44,s=.5+.5*(z+1)/2;it.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;it.style.zIndex=Math.round(z*100)+100;it.style.filter=`brightness(${(.75+.25*(z+1)/2).toFixed(2)}) blur(${((1-z)*1.2).toFixed(2)}px)`;if(z>bz){bz=z;best=i}});
+ choose(best)}
 /* ---------- stamped words ---------- */
 new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();$$('.wd').forEach((w,i)=>setTimeout(()=>w.classList.add('in'),i*320))},{rootMargin:'0px 0px -20% 0px'}).observe($('#words'));
 
@@ -100,7 +120,7 @@ holes.onclick=e=>{const h=e.target.closest('.hole');if(!h)return;const n=hs.filt
   h.classList.add('p');$('#pmsg').textContent='Your next cup is on us. Show this at the counter.';confetti(h);return}
  const next=hs[n];if(n<9){next.classList.add('p');$('#pmsg').textContent=n+1<9?`${n+1} of 9 stamps`:'Card full. Tap FREE!'}};
 function confetti(from){const p=$('.punch'),r=p.getBoundingClientRect(),f=from.getBoundingClientRect();
- for(let i=0;i<26;i++){const c=document.createElement('span');c.className='conf';c.innerHTML=ML.BEAN;p.appendChild(c);let x=f.left-r.left+f.width/2,y=f.top-r.top+f.height/2,vx=(Math.random()-.5)*14,vy=-8-Math.random()*10,rot=Math.random()*360,vr=(Math.random()-.5)*30,t=0;
+ for(let i=0;i<26;i++){const c=document.createElement('span');c.className='conf';c.innerHTML=`<img src="img/bean${i%8+1}.webp" alt="" style="width:100%">`;p.appendChild(c);let x=f.left-r.left+f.width/2,y=f.top-r.top+f.height/2,vx=(Math.random()-.5)*14,vy=-8-Math.random()*10,rot=Math.random()*360,vr=(Math.random()-.5)*30,t=0;
   (function fr(){t++;vy+=.55;x+=vx;y+=vy;rot+=vr;c.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;c.style.opacity=Math.max(0,1-t/90);if(t<90)requestAnimationFrame(fr);else c.remove()})()}}
 
 /* ---------- receipt printer ---------- */
@@ -123,7 +143,7 @@ ML.reveal();
 /* ---------- one loop ---------- */
 const fill=$('#fill'),fh=$('#fill .hd');
 function loop(){requestAnimationFrame(loop);
- stir();dialFrame();
+ stir();dialFrame();ttFrame(performance.now());
  const vh=innerHeight,y=scrollY,dy=y-lastY;lastY=y;bv+=(dy-bv)*.1;
  {const r=ab.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=(vh-r.top)/(vh+r.height);beans.forEach(b=>{const k=+b.dataset.p;b.style.transform=`translateY(${(p-.5)*k*320}px) rotate(${p*k*180}deg)`});
    glass.style.transform=`translateY(${(.5-p)*(innerWidth<640?50:160)}px) rotate(${(p-.5)*-10}deg)`;brot+=1+Math.abs(bv)*.6;badge.style.transform=`rotate(${brot*.4}deg)`}}
