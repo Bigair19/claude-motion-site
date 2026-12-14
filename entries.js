@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "marlow-template",
+    "title": "Marlow · Designer portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Portfolio"
+    ],
+    "format": "Website · 9 pages",
+    "video": "media/marlow-template.mp4",
+    "poster": "media/marlow-template.jpg",
+    "card": "media/cards/marlow-template-hd.mp4",
+    "card_poster": "media/cards/marlow-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A bold maroon-and-gold portfolio for a web designer. A glowing ribbon drifts behind a stretchy wordmark, a fanned deck of phone screens spreads as you hover or drag, and each case study scrolls its full website inside a browser window as you move down the page.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Light-ribbon hero with a wordmark that stretches near the cursor and a draggable deck of project phones",
+        "Crossing marquee bands that speed up with your scroll, and an About statement that fills in word by word",
+        "Stacked case studies where each site scrolls inside a browser frame, plus rolling-letter services that expand",
+        "Drag-to-throw testimonials, a magnetic Start a project button, scroll-through case pages and a project brief form"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change your name, projects, services and quotes in assets/data.js",
+        "Replace the screenshots and portraits in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/marlow/index.html"
+  },
+  {
     "id": "tessel-template",
     "title": "Tessel Advisory · Consulting firm, light",
     "kind": "template",
