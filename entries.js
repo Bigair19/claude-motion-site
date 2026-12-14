@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "tutti-template",
+    "title": "TUTTI · Playful nail studio website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Beauty"
+    ],
+    "format": "Website template · 1 page + 404",
+    "video": "media/tutti-template.mp4",
+    "poster": "media/tutti-template.jpg",
+    "card": "media/cards/tutti-template-hd.mp4",
+    "card_poster": "media/cards/tutti-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-15",
+    "summary": "A loud, playful nail studio site where the hero is a hand you can paint: pick a shade, art and nail shape, tap the nails, shuffle, change skin tone, then book that exact set. Every nail is drawn in code, plus a shade bar, a draggable sets carousel, a scroll-built nail and draggable stickers.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Paint-the-hand hero: 12 shades, 8 art styles, 4 morphing shapes, shuffle and skin tones",
+        "All nail art drawn live in SVG, so there are no photos to replace or load",
+        "Shade bar with a wobbling bottle, a draggable sets carousel and a scroll-built nail in four steps",
+        "Menu accordion with prices, FAQ, booking form prefilled with the painted set, draggable stickers"
+      ],
+      "steps": [
+        "Open data.js and replace the studio name, city, shades, menu prices and copy",
+        "Add or change shades and sets in data.js; the nails redraw themselves",
+        "Adjust the palette in the :root block of site.css",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/tutti/index.html"
+  },
+  {
     "id": "korva-template",
     "title": "Korva® Studio · Conversion-first agency website template",
     "kind": "template",
