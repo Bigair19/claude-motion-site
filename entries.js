@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "molara-template",
+    "title": "Molara · Digital-first dental studio website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Health"
+    ],
+    "format": "Website template · 6 pages",
+    "video": "media/molara-template.mp4",
+    "poster": "media/molara-template.jpg",
+    "card": "media/cards/molara-template-hd.mp4",
+    "card_poster": "media/cards/molara-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A bright, sky-blue dental studio site built around a real-time 3D tooth rendered in the browser: rotate it, switch it to x-ray to see the pulp and canals, or watch a live scan sweep build its mesh. Includes a whitening shade simulator, a visit planner and live opening hours.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Real-time WebGL molar with enamel, x-ray and live-scan modes, drag to rotate, no libraries",
+        "Technology section where the 3D stage switches mode as you scroll, with live readouts",
+        "Whitening shade simulator on the 3D tooth, plus a visit planner that totals time and estimate",
+        "Live open or closed status from the clinic’s time zone, membership pricing toggle, filters and callback form"
+      ],
+      "steps": [
+        "Open data.js and replace the clinic name, city, hours, prices and copy",
+        "Swap the team and review photos in assets/img, keeping the same file names",
+        "Adjust the sky and accent colours in the :root block of site.css",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/molara/index.html"
+  },
+  {
     "id": "merrow-template",
     "title": "Merrow · Growth marketing studio website template",
     "kind": "template",
