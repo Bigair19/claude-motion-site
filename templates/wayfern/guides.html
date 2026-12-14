@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guides · Wayfern</title>
+<meta name="description" content="Meet the local guides who lead every Wayfern journey.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.gr{display:grid;grid-template-columns:420px 1fr;gap:60px;align-items:center;padding:60px 0;border-top:1px solid var(--li);scroll-margin-top:90px}
+.gr:nth-child(even){grid-template-columns:1fr 420px}.gr:nth-child(even) .ph{order:2}
+.ph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:.86}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
+.gr:hover .ph img{transform:scale(1.04)}
+.ph .tag{position:absolute;left:14px;top:14px;padding:8px 12px;border-radius:99px;color:#fff;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase}
+.gr h2{margin-top:16px}
+.gr blockquote{font:300 clamp(26px,2.4vw,34px)/1.2 var(--d);letter-spacing:-.02em;margin-top:26px;max-width:620px}
+.gr p{color:var(--mu);margin-top:18px;max-width:560px;font-size:16px}
+.gr .kv{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+.gr .kv b{display:block;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:6px;font-weight:500}
+.gr .kv a{text-decoration:underline;text-underline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps div{background:#fff;border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.steps b{font:500 12px var(--m);color:var(--mo);letter-spacing:.08em}
+.steps h3{font:400 22px/1.15 var(--d);letter-spacing:-.02em}
+.steps p{color:var(--mu);font-size:14px;margin-top:8px}
+@media (max-width:1000px){.gr,.gr:nth-child(even){grid-template-columns:1fr}.gr:nth-child(even) .ph{order:0}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="guides" class="light">
+<main>
+<section class="phead wrap"><span class="lab">Our guides</span><h1 class="h1" data-split>The people who know the way.</h1><p class="lead rv">Every Wayfern journey is led by a certified guide who lives where you are walking. They are the reason our travellers come back.</p></section>
+<section class="wrap" id="gl"></section>
+<section class="sec wrap"><div class="shd"><div><span class="lab">How we choose</span><h2 class="h2" data-split>Four steps before anyone leads a group.</h2></div></div>
+ <div class="steps"><div class="rv"><b>01</b><div><h3>Born or based locally</h3><p>They live where they guide, and know the people as well as the paths.</p></div></div><div class="rv d1"><b>02</b><div><h3>Certified leaders</h3><p>Mountain leader and first-aid training, renewed every season.</p></div></div><div class="rv d2"><b>03</b><div><h3>A trial season</h3><p>They walk every route with our team before their first group.</p></div></div><div class="rv d3"><b>04</b><div><h3>Traveller-reviewed</h3><p>Every trip ends with honest feedback that shapes the next one.</p></div></div></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const G={erik:['lofoten-light','faroe-cliffs'],aiko:['kumano-kodo','atlas-valleys'],mateo:['patagonia-w','dolomites-huts']};
+document.getElementById('gl').innerHTML=WF.guides.map(g=>`<article class="gr rv" id="${g.id}"><div class="ph"><img src="${g.img}" alt="${g.name}" loading="lazy"><span class="tag glass">${g.where}</span></div><div><span class="lab">${g.years} years guiding</span><h2 class="h2">${g.name}</h2><blockquote>“${g.note}”</blockquote><p>${g.bio}</p><div class="kv"><div><b>Languages</b>${g.langs}</div><div><b>Leads</b>${G[g.id].map(id=>{const t=WF.tours.find(x=>x.id===id);return `<a href="tour.html?id=${id}">${t.name}</a>`}).join(', ')}</div></div></div></article>`).join('');
+WF.reveal();})();
+</script>
+</body>
+</html>

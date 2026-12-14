@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tours · Wayfern</title>
+<meta name="description" content="Every Wayfern small-group journey, with dates, group sizes and prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sort{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu)}
+.sort select{height:40px;border-radius:99px;border:1px solid var(--li);background:#fff;padding:0 14px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tgrid .tc{transition:opacity .5s,transform .6s var(--e)}
+.tgrid .tc.hid{display:none}
+.empty{display:none;padding:60px 0;color:var(--mu)}
+.compare{margin-top:110px}
+.ct{width:100%;border-collapse:collapse;background:#fff;border-radius:22px;overflow:hidden;font-size:14px}
+.ct th,.ct td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--li)}
+.ct th{font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.ct tr:last-child td{border-bottom:0}
+.ct td:first-child{font:400 18px var(--d);letter-spacing:-.01em}
+.ct svg{width:120px;height:28px}
+.ctw{overflow-x:auto}
+@media (max-width:1000px){.tgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}.ct{min-width:720px}}
+</style>
+</head>
+<body data-page="tours" class="light">
+<main>
+<section class="phead wrap"><span class="lab">All tours</span><h1 class="h1" data-split>Six journeys. Small groups. Big views.</h1><p class="lead rv">Every route is walked by our team before it is offered, led by local guides and capped at twelve travellers.</p></section>
+<section class="wrap" style="padding-bottom:130px">
+  <div class="bar"><div class="chips" id="flt"></div><label class="sort">Sort by <select id="srt"><option value="date">Next departure</option><option value="price">Price</option><option value="days">Length</option></select></label></div>
+  <div class="tgrid" id="tg"></div><p class="empty" id="em">No tours match that filter yet.</p>
+  <div class="compare"><div class="shd"><div><span class="lab">At a glance</span><h2 class="h2" data-split>Compare the journeys.</h2></div></div>
+   <div class="ctw"><table class="ct" id="ct"></table></div></div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const T=WF.tours,$=s=>document.querySelector(s);
+const RG={norway:'Europe',faroe:'Europe',italy:'Europe',japan:'Asia',chile:'Americas',morocco:'Africa'};
+const F=['All','Europe','Asia','Americas','Africa','Easy–Moderate','Challenging'];let f='All';
+$('#flt').innerHTML=F.map(x=>`<button class="chip${x==='All'?' on':''}">${x}</button>`).join('');
+function draw(){const k=$('#srt').value;const L=T.slice().sort((a,b)=>k==='date'?(a.date<b.date?-1:1):a[k]-b[k]);
+ $('#tg').innerHTML=L.map((t,i)=>WF.card(t,i)).join('');
+ const ok=t=>f==='All'||RG[t.dest]===f||t.diff===f;let n=0;
+ [...$('#tg').children].forEach((c,i)=>{const s=ok(L[i]);c.classList.toggle('hid',!s);if(s)n++});
+ $('#em').style.display=n?'none':'block';WF.reveal();WF.tilt()}
+$('#flt').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;f=b.textContent;[...$('#flt').children].forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('#srt').onchange=draw;draw();
+$('#ct').innerHTML=`<tr><th>Journey</th><th>Country</th><th>Days</th><th>Group</th><th>Level</th><th>Profile</th><th>Next date</th><th>From</th></tr>`+T.map(t=>{const p=WF.prof(t.prof,120,28);return `<tr><td><a href="tour.html?id=${t.id}">${t.name}</a></td><td>${t.country}</td><td>${t.days}</td><td>${t.group}</td><td>${t.diff}</td><td><svg viewBox="0 0 120 28"><path d="${p.area}" fill="rgba(95,127,88,.18)"/><path d="${p.line}" fill="none" stroke="#5F7F58" stroke-width="1.4"/></svg></td><td>${WF.fmtShort(t.date)}</td><td>${WF.money(t.price)}</td></tr>`}).join('');
+})();
+</script>
+</body>
+</html>

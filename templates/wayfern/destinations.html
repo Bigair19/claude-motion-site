@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Destinations · Wayfern</title>
+<meta name="description" content="Where Wayfern travels, and the best months to go.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cal{margin-top:110px;background:#fff;border-radius:26px;padding:30px;overflow-x:auto}
+.cal table{width:100%;border-collapse:separate;border-spacing:4px;min-width:760px}
+.cal th{font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:500;padding:6px}
+.cal td{height:42px;border-radius:10px;background:var(--pa);transition:background .4s,transform .4s var(--e)}
+.cal td.y{background:var(--sa)}
+.cal td.y.cm{background:var(--mo)}
+.cal td.cm{outline:1.5px solid var(--ink);outline-offset:1px}
+.cal td:first-child{background:none;font:400 18px var(--d);letter-spacing:-.01em;padding-right:20px;white-space:nowrap}
+.cal td:first-child a:hover{color:var(--mo)}
+.cal tr:hover td.y{transform:scaleY(1.12)}
+.lg{display:flex;gap:20px;margin-top:16px;font-size:13px;color:var(--mu)}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;background:var(--sa)}
+</style>
+</head>
+<body data-page="dest" class="light">
+<main>
+<section class="phead wrap"><span class="lab">Destinations</span><h1 class="h1" data-split>Six places we know by heart.</h1><p class="lead rv">Pick a month and we will light up the destinations at their best. Every card shows the local time right now.</p></section>
+<section class="wrap" style="padding-bottom:130px">
+  <div class="mon" id="mon" data-noscroll></div>
+  <div class="dgrid" id="dg"></div>
+  <div class="cal rv"><span class="lab">Season calendar</span><table id="cal" style="margin-top:18px"></table><div class="lg"><span><i></i>Best months to go</span><span><i style="background:none;outline:1.5px solid var(--ink)"></i>Month selected</span></div></div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),D=WF.dests;
+$('#dg').innerHTML=D.map((d,i)=>WF.dcard(d,i)).join('');WF.clocks();
+$('#cal').innerHTML=`<tr><th></th>${WF.MN.map(m=>`<th>${m}</th>`).join('')}</tr>`+D.map(d=>`<tr><td><a href="destination.html?id=${d.id}">${d.name}</a></td>${WF.MN.map((m,k)=>`<td class="${d.season.includes(k+1)?'y':''}" data-m="${k+1}"></td>`).join('')}</tr>`).join('');
+WF.months($('#mon'),m=>document.querySelectorAll('#cal td[data-m]').forEach(td=>td.classList.toggle('cm',+td.dataset.m===m)));
+document.querySelectorAll('#cal td[data-m]').forEach(td=>td.style.cursor='pointer');
+WF.reveal();
+})();
+</script>
+</body>
+</html>

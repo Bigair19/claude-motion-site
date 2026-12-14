@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "wayfern-template",
+    "title": "Wayfern · Multi-page travel & tours site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Travel",
+      "Multi-page",
+      "Interactive"
+    ],
+    "format": "11-page travel company website · desktop & mobile",
+    "video": "media/wayfern-template.mp4",
+    "poster": "media/wayfern-template.jpg",
+    "card": "media/cards/wayfern-template-hd.mp4",
+    "card_poster": "media/cards/wayfern-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A calm, premium website for a small-group travel company. The full-screen hero cycles through six destinations, each one dissolving into the next along glowing topographic contour lines, while a liquid-glass card shows the next departure with its date, seats left and an elevation profile that a little walker climbs. A route line runs through the stats, the tours sit in a draggable rail of glass cards that tilt and get a passport stamp on hover, and a compass in the photo turns to follow your cursor. A five-day journey draws its own trail as you scroll while the photo beside it opens day by day, departures look like boarding passes with real seat maps, and a month picker lights up the destinations in season with their live local time. It closes with guides, a review marquee and a slowly turning dotted globe with routes between every destination. Behind it sit real pages: tours with filters and a comparison table, a full tour page with a scrub-able elevation chart and day-by-day itinerary, destinations with a season calendar, a destination page with a season wheel and live clock, guides, a journal with articles, about, a trip planner with a live estimate, and a 404.",
+    "preview_label": "Brand, tours, guides, copy and every image are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "11 pages driven by one editable data file",
+        "Hero that dissolves between destinations along contour lines",
+        "Liquid-glass next-departure card with a live elevation profile",
+        "Scroll-drawn trail itinerary, boarding-pass departures and a cursor compass",
+        "Month picker that lights up destinations in season, with live local times",
+        "Trip planner with a live estimate, tour pages with elevation charts, Inter, Geist and Geist Mono, responsive"
+      ],
+      "steps": [
+        "Swap the name, logo and contact details",
+        "Edit tours, destinations, guides, reviews and articles in data.js",
+        "Replace the images",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/wayfern/index.html"
+  },
+  {
     "id": "liquid-glass-saas-edit",
     "title": "Liquid Glass SaaS Edit",
     "kind": "skill",
@@ -100,12 +139,12 @@ window.ENTRIES = [
     "card_poster": "media/cards/kazoo-template-v3-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-13",
-    "summary": "A clean, playful website for a creative studio. A giant wordmark bounces in letter by letter and its two o’s watch the visitor’s cursor, above a drifting row of arched artworks that speeds up when you scroll. The intro lights up word by word, latest projects sit in a big two-column grid, pastel service cards scatter their pixel icons on hover, and a living red-and-pink liquid pattern plays where a showreel would go. Numbers count up, testimonial cards stack and shrink as you scroll, and the FAQ, studio notes and a newsletter footer with a huge rising wordmark close the page. Behind it sit real pages: works with category filters and a grid or list view, a case study for every project, about with values and team, a journal with full articles, a contact page with service and budget chips, and a 404.",
+    "summary": "A clean, playful website for a creative studio. A giant wordmark bounces in letter by letter above a drifting row of arched artworks that slides on its own and speeds up when you scroll. The intro lights up word by word, latest projects sit in a wide three-column grid, pastel service cards scatter their pixel icons on hover, and a living red-and-pink liquid pattern plays where a showreel would go. Numbers count up, testimonial cards stack and shrink as you scroll, and the FAQ, studio notes and a newsletter footer with a huge rising wordmark close the page. Behind it sit real pages: works with category filters and a grid or list view, a case study for every project, about with values and team, a journal with full articles, a contact page with service and budget chips, and a 404.",
     "preview_label": "Brand, projects, people, copy and every image are original. All pages share one data file.",
     "skill": {
       "features": [
         "8 pages driven by one editable data file",
-        "Wordmark that bounces in and watches the cursor",
+        "Giant wordmark that bounces in letter by letter",
         "Arched artwork carousel that reacts to scroll",
         "Pixel-icon service cards and a generative liquid showreel",
         "Stacking testimonials, count-up stats, FAQ and blur-in headings",

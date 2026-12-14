@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan your trip · Wayfern</title>
+<meta name="description" content="Tell us where and when, and we will shape a small-group journey around you.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pl{display:grid;grid-template-columns:1fr 400px;gap:50px;align-items:start;padding-bottom:130px}
+.st{padding:34px 0;border-top:1px solid var(--li)}
+.st h2{display:flex;gap:16px;align-items:baseline;font:400 28px/1.15 var(--d);letter-spacing:-.02em}
+.st h2 b{font:500 12px var(--m);color:var(--mo);letter-spacing:.08em}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.pk{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1.3;color:#fff;text-align:left;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s,transform .4s var(--e)}
+.pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e),filter .4s}
+.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,12,.7),transparent 60%)}
+.pk span{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;font:400 17px/1.15 var(--d)}
+.pk small{display:block;font:500 10px var(--m);letter-spacing:.06em;color:rgba(255,255,255,.75);margin-top:4px;text-transform:uppercase}
+.pk:hover img{transform:scale(1.06)}
+.pk.on{outline-color:var(--ink)}
+.pk.on::before{content:"✓";position:absolute;right:10px;top:10px;z-index:3;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:13px}
+.pk.custom{background:var(--mi);color:var(--ink);display:grid;place-items:center;text-align:center}.pk.custom::after{display:none}.pk.custom span{position:static;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stp{display:flex;align-items:center;gap:18px;margin-top:20px}
+.stp button{width:46px;height:46px;border-radius:50%;border:1px solid var(--li);font-size:20px;transition:background .3s}.stp button:hover{background:#fff}
+.stp b{font:300 46px/1 var(--d);min-width:60px;text-align:center}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.f label{display:block;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.f input,.f textarea,.f select{display:block;width:100%;margin-top:8px;height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--li);background:#fff;font-size:15px;outline:0;transition:border-color .3s}
+.f input:focus,.f textarea:focus{border-color:var(--mo)}
+.f textarea{height:110px;padding:14px 16px;resize:vertical}
+.f .full{grid-column:1/-1}
+.sum{position:sticky;top:100px;border-radius:28px;overflow:hidden;background:var(--fo);color:var(--pa)}
+.sum .im{position:relative;height:200px}
+.sum .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.sum .im .gl{position:absolute;left:14px;bottom:14px;padding:8px 12px;border-radius:99px;font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase}
+.sum .bd{padding:24px}
+.sum h3{font:300 30px/1.1 var(--d);letter-spacing:-.02em}
+.sum .ln{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(243,246,239,.12);font-size:14px}
+.sum .ln span:first-child{color:rgba(243,246,239,.6)}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.sum .tot b{font:300 40px/1 var(--d);letter-spacing:-.03em}
+.sum .note{font-size:12px;color:rgba(243,246,239,.5);margin-top:6px}
+.sum .btn{width:100%;justify-content:center;margin-top:20px;background:var(--sa)}
+.done{display:none;text-align:center;padding:120px 0 160px}
+.done svg{width:90px;height:90px}
+.done svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:dr 1s .3s var(--e) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.sent .pl{display:none}.sent .done{display:block}
+@media (max-width:1000px){.pl{grid-template-columns:1fr}.sum{position:relative;top:0}}
+@media (max-width:640px){.pick{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="plan" class="light">
+<main class="wrap">
+<section class="phead"><span class="lab">Plan your trip</span><h1 class="h1" data-split>Tell us where. We will do the rest.</h1><p class="lead rv">A few quick choices and a member of our team will reply within one working day with dates, availability and ideas.</p></section>
+<form class="pl" id="pf">
+ <div>
+  <div class="st"><h2><b>01</b>Where would you like to go?</h2><div class="pick" id="pick"></div></div>
+  <div class="st"><h2><b>02</b>When suits you?</h2><div class="row chips" id="mo"></div></div>
+  <div class="st"><h2><b>03</b>How many travellers?</h2><div class="stp"><button type="button" id="mi" aria-label="Fewer">−</button><b id="n">2</b><button type="button" id="pl" aria-label="More">+</button><span style="color:var(--mu);font-size:14px" id="nl">travellers</span></div>
+   <div class="row chips" id="rm"><button type="button" class="chip on">Shared room</button><button type="button" class="chip">Private room</button></div></div>
+  <div class="st"><h2><b>04</b>Your details</h2><div class="f"><label>Name<input required name="name" autocomplete="name"></label><label>Email<input required type="email" name="email" autocomplete="email"></label><label class="full">Anything we should know?<textarea name="notes" placeholder="Fitness level, dietary needs, special occasions…"></textarea></label></div></div>
+ </div>
+ <aside class="sum"><div class="im"><img id="si" alt=""><span class="gl glass" id="sg"></span></div><div class="bd"><span class="lab lt">Your journey</span><h3 id="sn" style="margin-top:12px"></h3>
+  <div style="margin-top:16px"><div class="ln"><span>When</span><span id="sw"></span></div><div class="ln"><span>Travellers</span><span id="st"></span></div><div class="ln"><span>Room</span><span id="sr"></span></div><div class="ln"><span>Length</span><span id="sl"></span></div></div>
+  <div class="tot"><span style="font-size:14px;color:rgba(243,246,239,.6)">Estimate</span><b id="sp"></b></div><div class="note">Estimate only. Final price confirmed by our team. No payment today.</div>
+  <button class="btn" type="submit"><span class="ar"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span>Send my request</button></div></aside>
+</form>
+<section class="done" id="done"><svg viewBox="0 0 90 90" fill="none"><circle cx="45" cy="45" r="43" stroke="var(--sa)" stroke-width="2"/><path d="M28 46l11 11 23-24" stroke="var(--mo)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 class="h2" style="margin-top:26px">Request received.</h2><p class="lead" style="margin:16px auto 0;text-align:center" id="dm"></p><a class="lnk" href="tours.html" style="margin-top:30px">Keep exploring</a></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),T=WF.tours;let sel=WF.q('tour')||T[0].id,mon='Flexible',n=2,room='Shared room';
+$('#pick').innerHTML=T.map(t=>`<button type="button" class="pk" data-id="${t.id}"><img src="${t.img}" alt="" loading="lazy"><span>${t.name}<small>${t.country} · ${t.days} days</small></span></button>`).join('')+`<button type="button" class="pk custom" data-id="custom"><span>Something custom<small style="color:var(--mu)">Private or tailor-made</small></span></button>`;
+$('#mo').innerHTML=['Flexible',...WF.MN].map((m,i)=>`<button type="button" class="chip${i===0?' on':''}">${m}</button>`).join('');
+const one=(box,b)=>[...box.children].forEach(x=>x.classList.toggle('on',x===b));
+$('#pick').onclick=e=>{const b=e.target.closest('.pk');if(!b)return;sel=b.dataset.id;draw()};
+$('#mo').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mon=b.textContent;one($('#mo'),b);draw()};
+$('#rm').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;room=b.textContent;one($('#rm'),b);draw()};
+$('#mi').onclick=()=>{n=Math.max(1,n-1);draw()};$('#pl').onclick=()=>{n=Math.min(12,n+1);draw()};
+function draw(){const t=T.find(x=>x.id===sel);[...$('#pick').children].forEach(x=>x.classList.toggle('on',x.dataset.id===sel));
+ $('#n').textContent=n;$('#nl').textContent=n===1?'traveller':'travellers';
+ const im=$('#si'),src=t?t.img:'img/g4.webp';if(!im.src.endsWith(src)){im.style.opacity=0;setTimeout(()=>{im.src=src;im.style.opacity=1},250)}
+ $('#sg').textContent=t?t.country:'Tailor-made';$('#sn').textContent=t?t.name:'A custom journey';
+ $('#sw').textContent=mon==='Flexible'?(t?'Next: '+WF.fmtShort(t.date):'Flexible'):mon;$('#st').textContent=n;$('#sr').textContent=room;$('#sl').textContent=t?t.days+' days':'Your choice';
+ $('#sp').textContent=t?WF.money(Math.round(t.price*n*(room==='Private room'?1.18:1))):'On request'}
+draw();
+$('#pf').onsubmit=e=>{e.preventDefault();const nm=e.target.name.value.split(' ')[0];$('#dm').textContent=`Thanks ${nm}. We will reply within one working day with dates and availability.`;document.body.classList.add('sent');scrollTo({top:0})};
+WF.reveal();})();
+</script>
+</body>
+</html>

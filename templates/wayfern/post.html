@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal · Wayfern</title>
+<meta name="description" content="A story from the Wayfern journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--mo);z-index:90;width:0}
+.ah{padding-top:170px;max-width:900px;margin:0 auto}
+.meta{display:flex;gap:14px;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.ah h1{margin-top:20px}
+.ai{margin-top:60px;border-radius:28px;overflow:hidden;aspect-ratio:2}
+.ai img{width:100%;height:100%;object-fit:cover}
+.body{max-width:680px;margin:70px auto 0;font-size:18px;line-height:1.7;color:#2a332b}
+.body p+p{margin-top:24px}
+.body h2{font:300 34px/1.15 var(--d);letter-spacing:-.025em;margin:50px 0 18px;color:var(--ink)}
+.body blockquote{font:300 30px/1.25 var(--d);letter-spacing:-.02em;color:var(--ink);border-left:2px solid var(--sa);padding-left:26px;margin:44px 0}
+.nx{max-width:680px;margin:80px auto 130px;display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--li)}
+</style>
+</head>
+<body data-page="journal" class="light">
+<div class="prog" id="prog"></div>
+<main class="wrap">
+<article><header class="ah"><div class="meta" id="pm"></div><h1 class="h1" id="pt" style="font-size:clamp(40px,5vw,72px)"></h1></header>
+<div class="ai rv"><img id="pi" alt=""></div><div class="body" id="pb"></div></article>
+<div class="nx"><a class="lnk" href="journal.html">All stories</a><a class="lnk" id="pn"></a></div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),P=WF.posts,i=Math.max(0,P.findIndex(x=>x.id===WF.q('id'))),p=P[i],n=P[(i+1)%P.length];
+const B={
+'pack-light':['Nine days, one bag that fits under a plane seat. It sounds like a dare, but it is how most of our guides travel, and once you try it you rarely go back.','<h2>Layers, not outfits</h2>','Pack for the weather, not the photos. A base layer you can wash in a sink, a warm mid layer and a proper waterproof cover almost every trail we walk. Two of each base layer is plenty.','<blockquote>Every extra kilo is a kilo you carry up every hill.</blockquote>','<h2>The three things guides never leave behind</h2>','A small first-aid kit with blister plasters, a headtorch, and a dry bag for anything that cannot get wet. Everything else can be bought, borrowed or skipped.','Your luggage moves between our stays, so your daypack only holds what you need on the trail. Keep it light and the walking gets easier every day.'],
+'slow-mornings':['We start later than most groups. Not because we are lazy, but because the trail is quieter, the light is softer and everyone walks better after a proper breakfast.','<h2>Room for the unplanned</h2>','A slow morning leaves space for the conversation with the guesthouse owner, the swim you did not expect, the extra coffee in the village square.','<blockquote>The best moment of the trip is rarely on the itinerary.</blockquote>','By the afternoon, the day-trippers have gone and the paths belong to us again. It is a small change that shapes the whole journey.'],
+'coast-paths':['Some trails end at a viewpoint. These ones end at the sea, with nothing between you and the horizon but wind and the odd seabird.','<h2>Why coasts feel different</h2>','Coastal paths are rarely the highest or the hardest, but they change constantly: cliffs, coves, villages, beaches. No two hours look the same.','<blockquote>Walk far enough along a coast and you start to hear yourself think.</blockquote>','From the waterfall cliffs of the Faroes to the quiet bays of Lofoten, these are the routes our guides return to on their days off.']};
+document.title=p.t+' · Wayfern';$('#pm').innerHTML=`<span>${p.c}</span><span>${p.d}</span><span>4 min read</span>`;$('#pt').textContent=p.t;WF.split($('#pt'));requestAnimationFrame(()=>$('#pt').classList.add('in'));
+$('#pi').src=p.img;$('#pb').innerHTML=B[p.id].map(x=>x.startsWith('<')?x:`<p>${x}</p>`).join('');
+$('#pn').href='post.html?id='+n.id;$('#pn').textContent='Next: '+n.t.split(' ').slice(0,5).join(' ')+'…';
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(scrollY/h*100)+'%'},{passive:true});
+WF.reveal();})();
+</script>
+</body>
+</html>

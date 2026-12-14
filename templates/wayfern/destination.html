@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Destination · Wayfern</title>
+<meta name="description" content="When to go, what to expect and the journeys Wayfern runs there.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.dh{position:relative;height:88vh;min-height:600px;color:#fff;overflow:hidden;background:var(--fo)}
+.dh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s var(--e)}
+.dh.in img{transform:none}
+.dh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,22,13,.7),transparent 60%)}
+.dh .din{position:absolute;left:var(--px);right:var(--px);bottom:56px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.dh .lab{color:#fff}.dh .lab::before{background:var(--sa)}
+.dh h1{font:300 clamp(70px,12vw,190px)/.9 var(--d);letter-spacing:-.05em;margin-top:14px}
+.dh .now{padding:18px 22px;border-radius:20px;min-width:240px}
+.dh .now b{display:block;font:300 40px/1 var(--d);letter-spacing:-.02em;margin-top:8px}
+.dh .now span{font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.wheel{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.wheel svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.wheel .big{font:300 clamp(28px,2.8vw,40px)/1.18 var(--d);letter-spacing:-.025em;margin-top:20px}
+.wheel p{color:var(--mu);margin-top:18px;max-width:480px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.other{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.other a{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:.9;color:#fff}
+.other img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.other a:hover img{transform:scale(1.06)}
+.other span{position:absolute;left:12px;bottom:12px;padding:8px 12px;border-radius:99px;font-size:14px}
+@media (max-width:1000px){.wheel{grid-template-columns:1fr}.more{grid-template-columns:1fr 1fr}.other{grid-template-columns:repeat(3,1fr)}.dh .din{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){.more{grid-template-columns:1fr}.other{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-page="dest">
+<main>
+<section class="dh" id="dh"><img id="di" alt=""><div class="din"><div><span class="lab" id="dl">Destination</span><h1 id="dn"></h1></div><div class="now glass"><span>Local time</span><b id="dt"></b><span id="ds"></span></div></div></section>
+<section class="sec wrap"><div class="wheel"><div><span class="lab">When to go</span><p class="big rv" id="dw"></p><p class="rv" id="dx"></p><a class="lnk rv" href="destinations.html" style="margin-top:28px">Compare all seasons</a></div><svg id="ring" viewBox="0 0 400 400" class="rv d1" aria-label="Season wheel"></svg></div></section>
+<section class="sec wrap" style="padding-top:0"><div class="shd"><div><span class="lab">Journeys here</span><h2 class="h2" data-split>Walk it with us.</h2></div><a class="lnk" href="tours.html">All tours</a></div><div class="more" id="tr"></div></section>
+<section class="sec wrap" style="padding-top:0"><div class="shd"><div><span class="lab">Keep exploring</span></div></div><div class="other" id="ot"></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),D=WF.dests,d=D.find(x=>x.id===WF.q('id'))||D[0];
+document.title=d.name+' · Wayfern';$('#di').src=d.img;$('#di').alt=d.name;$('#dn').textContent=d.name;$('#dl').textContent=`${Math.abs(d.lat).toFixed(1)}°${d.lat>=0?'N':'S'} · ${Math.abs(d.lon).toFixed(1)}°${d.lon>=0?'E':'W'}`;
+requestAnimationFrame(()=>$('#dh').classList.add('in'));
+const tick=()=>{$('#dt').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:d.tz,hour:'2-digit',minute:'2-digit',second:'2-digit'});$('#ds').textContent=new Date().toLocaleDateString('en-GB',{timeZone:d.tz,weekday:'long',day:'numeric',month:'long'})};tick();setInterval(tick,1000);
+const m=new Date().getMonth()+1,on=d.season.includes(m),names=d.season.map(k=>WF.MN[k-1]);
+$('#dw').textContent=`${d.line} Best between ${names[0]} and ${names[names.length-1]}.`;
+$('#dx').textContent=on?`Good news: right now is one of the best months to visit ${d.name}.`:`It is not peak season right now, so look ahead to ${names[0]} for the best conditions on the trail.`;
+/* season wheel: twelve months around a circle, the best ones filled, this month marked */
+const R=150,c=200;let s='';
+for(let k=0;k<12;k++){const a0=(k/12)*Math.PI*2-Math.PI/2+.02,a1=((k+1)/12)*Math.PI*2-Math.PI/2-.02;const p=(r,a)=>[c+Math.cos(a)*r,c+Math.sin(a)*r];const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(R-46,a1),[x3,y3]=p(R-46,a0);
+ const y=d.season.includes(k+1);s+=`<path d="M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} L${x2},${y2} A${R-46},${R-46} 0 0 0 ${x3},${y3}Z" fill="${y?'#A8BE9C':'#fff'}" stroke="${k+1===m?'#111A12':'none'}" stroke-width="2"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="${k*.06}s" fill="freeze"/></path>`;
+ const [lx,ly]=p(R+24,(a0+a1)/2);s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="Geist Mono, monospace" font-size="11" fill="${k+1===m?'#111A12':'#667063'}">${WF.MN[k].toUpperCase()}</text>`}
+s+=`<text x="200" y="192" text-anchor="middle" font-family="Inter" font-weight="300" font-size="40" fill="#111A12">${d.season.length}</text><text x="200" y="222" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="#667063">BEST MONTHS</text>`;
+$('#ring').innerHTML=s;
+const tt=WF.tours.filter(t=>t.dest===d.id);$('#tr').innerHTML=(tt.length?tt:WF.tours.slice(0,3)).map((t,i)=>WF.card(t,i)).join('');
+$('#ot').innerHTML=D.filter(x=>x.id!==d.id).map(x=>`<a href="destination.html?id=${x.id}" class="rv"><img src="${x.img}" alt="${x.name}" loading="lazy"><span class="glass">${x.name}</span></a>`).join('');
+WF.reveal();WF.tilt();
+})();
+</script>
+</body>
+</html>

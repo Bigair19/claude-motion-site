@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tour · Wayfern</title>
+<meta name="description" content="Day-by-day itinerary, dates and prices for a Wayfern small-group journey.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.th{position:relative;height:92vh;min-height:620px;color:#fff;overflow:hidden;background:var(--fo)}
+.th img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,22,13,.75),rgba(10,22,13,.05) 55%,rgba(10,22,13,.35))}
+.th .tin{position:absolute;left:var(--px);right:var(--px);bottom:140px;z-index:2}
+.th .lab{color:#fff}.th .lab::before{background:var(--sa)}
+.th h1{margin-top:20px;max-width:900px}
+.th p{margin-top:18px;font-size:18px;max-width:520px;color:rgba(255,255,255,.8)}
+.facts{position:absolute;left:var(--px);right:var(--px);bottom:28px;z-index:2;display:grid;grid-template-columns:repeat(5,1fr) auto;align-items:center;padding:8px 8px 8px 26px;border-radius:24px}
+.facts div{font-size:14px}.facts b{display:block;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px}
+.ov{display:grid;grid-template-columns:1fr 400px;gap:70px;align-items:start}
+.ov .big{font:300 clamp(28px,2.8vw,40px)/1.18 var(--d);letter-spacing:-.025em}
+.chart{position:relative;margin-top:60px;background:#fff;border-radius:24px;padding:26px 26px 18px}
+.chart svg{width:100%;height:220px;display:block;overflow:visible}
+.chart .hd{display:flex;justify-content:space-between;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
+.chart .tip{position:absolute;top:60px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--pa);font:500 12px var(--m);letter-spacing:.04em;pointer-events:none;transform:translateX(-50%);opacity:0;transition:opacity .2s;white-space:nowrap}
+.chart .dl{display:flex;justify-content:space-between;font:500 11px var(--m);color:var(--mu);margin-top:8px}
+.book{position:sticky;top:100px;padding:28px;border-radius:26px;background:var(--fo);color:var(--pa)}
+.book .p{font:300 46px/1 var(--d);letter-spacing:-.03em;margin-top:10px}.book .p small{font:400 14px var(--t);color:rgba(243,246,239,.6);letter-spacing:0}
+.book .row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(243,246,239,.12);font-size:14px}
+.book .row span:first-child{color:rgba(243,246,239,.6)}
+.book .btn{width:100%;justify-content:center;margin-top:22px;background:var(--sa)}
+.book .seats{display:flex;gap:4px;margin-top:18px}.book .seats i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15)}.book .seats i.on{background:var(--sa)}
+.book .note{font-size:13px;color:rgba(243,246,239,.55);margin-top:10px}
+.iti{margin-top:20px}
+.dy{border-top:1px solid var(--li)}
+.dy button{width:100%;display:grid;grid-template-columns:110px 1fr 30px;align-items:center;gap:16px;padding:26px 0;text-align:left}
+.dy .n{font:500 12px var(--m);letter-spacing:.08em;color:var(--mo)}
+.dy h3{font:400 26px/1.15 var(--d);letter-spacing:-.02em}
+.dy .pl{width:30px;height:30px;border-radius:50%;border:1px solid var(--li);display:grid;place-items:center;transition:transform .5s var(--e),background .3s}
+.dy.open .pl{transform:rotate(45deg);background:#fff}
+.dy .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e)}
+.dy.open .a{grid-template-rows:1fr}
+.dy .a>div{overflow:hidden}.dy .a p{padding:0 0 28px 126px;color:var(--mu);font-size:16px;max-width:680px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inc div{background:#fff;border-radius:24px;padding:30px}
+.inc h3{font:400 24px var(--d);letter-spacing:-.02em;margin-bottom:16px}
+.inc li{list-style:none;padding:10px 0;border-top:1px solid var(--li);display:flex;gap:12px;font-size:15px}
+.inc li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--mo)}
+.inc .no li::before{background:#d9dcd5}
+.gcard{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center;background:#fff;border-radius:26px;padding:16px 40px 16px 16px}
+.gcard img{width:100%;aspect-ratio:.9;object-fit:cover;border-radius:18px}
+.gcard blockquote{font:300 28px/1.2 var(--d);letter-spacing:-.02em;margin-top:16px}
+.gcard p{color:var(--mu);margin-top:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:1000px){.facts{grid-template-columns:1fr 1fr 1fr;gap:14px;padding:18px}.facts .btn{grid-column:1/-1;justify-content:center}.th .tin{bottom:250px}.ov{grid-template-columns:1fr}.book{position:relative;top:0}.more{grid-template-columns:1fr 1fr}.gcard{grid-template-columns:1fr;padding:16px}}
+@media (max-width:640px){.facts{grid-template-columns:1fr 1fr}.th .tin{bottom:300px}.dy button{grid-template-columns:70px 1fr 30px}.dy .a p{padding-left:0}.inc,.more{grid-template-columns:1fr}.chart svg{height:160px}}
+</style>
+</head>
+<body data-page="tours">
+<main>
+<section class="th"><img id="hi" alt=""><div class="tin"><span class="lab" id="tl"></span><h1 class="h1" id="tn"></h1><p id="tb"></p></div>
+  <div class="facts glass" id="facts"></div></section>
+<section class="sec wrap">
+  <div class="ov"><div><span class="lab">Overview</span><p class="big rv" id="big" style="margin-top:20px"></p>
+    <div class="chart rv" id="chart"><div class="hd"><span>Elevation profile</span><span id="mx"></span></div><svg id="cs" viewBox="0 0 1000 220" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5F7F58" stop-opacity=".35"/><stop offset="1" stop-color="#5F7F58" stop-opacity="0"/></linearGradient></defs><path id="ca" fill="url(#cg)"/><path id="cl" fill="none" stroke="#13261A" stroke-width="2" vector-effect="non-scaling-stroke"/><line id="cx" y1="0" y2="220" stroke="#5F7F58" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" opacity="0"/></svg><span class="tip" id="tip"></span><div class="dl" id="dl"></div></div>
+    <div style="margin-top:90px"><span class="lab">Day by day</span><h2 class="h2" style="margin-top:18px" data-split>The itinerary.</h2><div class="iti" id="iti"></div></div>
+  </div>
+  <aside class="book" id="book"></aside></div>
+</section>
+<section class="sec wrap" style="padding-top:0"><div class="inc"><div class="rv"><h3>Included</h3><ul><li>All nights in family-run guesthouses, inns or mountain huts</li><li>Breakfasts and most dinners, plus trail picnics</li><li>A certified local guide for the whole journey</li><li>Luggage transfers between stays</li><li>Ground transport from the meeting point</li></ul></div><div class="rv d1 no"><h3>Not included</h3><ul><li>Flights to the meeting point</li><li>Travel insurance (required)</li><li>A few lunches and drinks</li><li>Optional activities on free afternoons</li></ul></div></div></section>
+<section class="sec wrap" style="padding-top:0"><div class="shd"><div><span class="lab">Departures</span><h2 class="h2" data-split>Choose your date.</h2></div></div><div class="tix" id="tix"></div></section>
+<section class="sec wrap" style="padding-top:0"><div class="shd"><div><span class="lab">Your guide</span></div></div><div class="gcard rv" id="gc"></div></section>
+<section class="sec wrap" style="padding-top:0"><div class="shd"><div><span class="lab">More journeys</span><h2 class="h2" data-split>You might also love.</h2></div><a class="lnk" href="tours.html">All tours</a></div><div class="more" id="more"></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),T=WF.tours,t=T.find(x=>x.id===WF.q('id'))||T[0];
+document.title=t.name+' · Wayfern';
+const G={norway:'erik',faroe:'erik',japan:'aiko',chile:'mateo',italy:'mateo',morocco:'aiko'},g=WF.guides.find(x=>x.id===G[t.dest]);
+$('#hi').src=t.img;$('#hi').alt=t.name;$('#tl').textContent=t.country+' · '+t.code;$('#tn').textContent=t.name;$('#tb').textContent=t.blurb;WF.split($('#tn'));requestAnimationFrame(()=>$('#tn').classList.add('in'));
+$('#facts').innerHTML=`<div><b>Duration</b>${t.days} days</div><div><b>Group</b>${t.group} people</div><div><b>Level</b>${t.diff}</div><div><b>Next date</b>${WF.fmtShort(t.date)}</div><div><b>From</b>${WF.money(t.price)}</div><a class="btn" href="plan.html?tour=${t.id}">${WF.AR}Reserve a place</a>`;
+$('#big').textContent=`${t.blurb} Over ${t.days} days we walk at an easy rhythm, sleep in places with character and leave time every afternoon to explore, rest or simply sit and look.`;
+/* elevation chart you can scrub */
+const P=t.prof,mxv=Math.max(...P),pr=WF.prof(P,1000,220);$('#cl').setAttribute('d',pr.line);$('#ca').setAttribute('d',pr.area);
+const scale=2.4;$('#mx').textContent='Highest point '+Math.round(mxv*scale).toLocaleString('en-US')+' m';
+$('#dl').innerHTML=Array.from({length:t.days},(_,i)=>`<span>D${String(i+1).padStart(2,'0')}</span>`).join('');
+const cs=$('#cs'),tip=$('#tip'),cxl=$('#cx');
+cs.addEventListener('pointermove',e=>{const r=cs.getBoundingClientRect(),u=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),f=u*(P.length-1),i=Math.floor(f),v=P[i]+(P[Math.min(i+1,P.length-1)]-P[i])*(f-i);
+ cxl.setAttribute('x1',u*1000);cxl.setAttribute('x2',u*1000);cxl.setAttribute('opacity',1);tip.style.opacity=1;tip.style.left=(e.clientX-r.left+26)+'px';tip.textContent=`Day ${Math.min(t.days,Math.floor(u*t.days)+1)} · ${Math.round(v*scale).toLocaleString('en-US')} m`});
+cs.addEventListener('pointerleave',()=>{tip.style.opacity=0;cxl.setAttribute('opacity',0)});
+/* itinerary: the five stand-out days, plus the travel days in between */
+const DD=t.days_.slice();while(DD.length<t.days)DD.splice(DD.length-1,0,['Free day or optional walk','Rest, explore the village or join an optional shorter hike with your guide.']);
+$('#iti').innerHTML=DD.map((d,i)=>`<div class="dy${i===0?' open':''}"><button aria-expanded="${i===0}"><span class="n">DAY ${String(i+1).padStart(2,'0')}</span><h3>${d[0]}</h3><span class="pl">+</span></button><div class="a"><div><p>${d[1]}</p></div></div></div>`).join('');
+$('#iti').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.parentElement,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+$('#book').innerHTML=`<span class="lab">Next departure</span><div class="p">${WF.money(t.price)} <small>per person</small></div><div class="seats">${Array.from({length:t.seats},(_,k)=>`<i class="${k<t.taken?'on':''}"></i>`).join('')}</div><div class="note">${t.taken} of ${t.seats} places reserved</div>
+<div style="margin-top:14px"><div class="row"><span>Date</span><span>${WF.fmt(t.date)}</span></div><div class="row"><span>Length</span><span>${t.days} days</span></div><div class="row"><span>Group</span><span>${t.group} people</span></div><div class="row"><span>Guide</span><span>${g.name}</span></div></div>
+<a class="btn" href="plan.html?tour=${t.id}">${WF.AR}Reserve a place</a><div class="note">No payment today. We confirm by email first.</div>`;
+const add=(d,m)=>{const x=new Date(d+'T12:00:00');x.setMonth(x.getMonth()+m);return x.toISOString().slice(0,10)};
+$('#tix').innerHTML=[t.date,add(t.date,1),add(t.date,2)].map((d,i)=>WF.ticket(t,i,d)).join('');
+$('#gc').innerHTML=`<img src="${g.img}" alt="${g.name}" loading="lazy"><div><span class="lab">${g.where} · ${g.years} years guiding</span><h2 class="h2" style="margin-top:14px">${g.name}</h2><blockquote>“${g.note}”</blockquote><p>${g.bio}</p><p style="font-size:14px">${g.langs}</p></div>`;
+$('#more').innerHTML=T.filter(x=>x.id!==t.id).slice(0,3).map((x,i)=>WF.card(x,i)).join('');
+WF.reveal();WF.tilt();
+const hi=$('#hi');addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)hi.style.transform=`translateY(${y*.25}px)`},{passive:true});
+})();
+</script>
+</body>
+</html>
