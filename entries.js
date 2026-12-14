@@ -18,18 +18,18 @@ window.ENTRIES = [
     "card_poster": "media/cards/tutti-template-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-15",
-    "summary": "A loud, playful nail studio site where the hero is a hand you can paint: pick a shade, art and nail shape, tap the nails, shuffle, change skin tone, then book that exact set. Every nail is drawn in code, plus a shade bar, a draggable sets carousel, a scroll-built nail and draggable stickers.",
+    "summary": "A loud, playful nail studio site with real nail photography: a giant headline over a photo pill that opens up as you scroll, a shade bar, stacking set cards, a menu whose photos follow your cursor, a four-step ritual revealed inside an arch, a paint-the-hand set builder and a scrolling photo feed.",
     "preview_label": "Open live preview",
     "skill": {
       "features": [
-        "Paint-the-hand hero: 12 shades, 8 art styles, 4 morphing shapes, shuffle and skin tones",
-        "All nail art drawn live in SVG, so there are no photos to replace or load",
-        "Shade bar with a wobbling bottle, a draggable sets carousel and a scroll-built nail in four steps",
-        "Menu accordion with prices, FAQ, booking form prefilled with the painted set, draggable stickers"
+        "Photo pill hero that unrolls on scroll, with a rotating Book a set badge that follows the cursor",
+        "Five stacking set cards with photos, a menu with cursor-follow photos and a nail trail on GLOSSY",
+        "How a set is made: four photos revealed one by one inside an arch as you scroll",
+        "Paint-the-hand set builder (12 shades, 8 art styles, 4 shapes) that fills the booking form"
       ],
       "steps": [
-        "Open data.js and replace the studio name, city, shades, menu prices and copy",
-        "Add or change shades and sets in data.js; the nails redraw themselves",
+        "Open data.js and replace the studio name, city, menu prices and copy",
+        "Swap the photos in assets/img for your own (same file names)",
         "Adjust the palette in the :root block of site.css",
         "Publish the folder to any static host"
       ],

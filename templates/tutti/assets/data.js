@@ -1,4 +1,5 @@
-/* TUTTI nail club — all site content lives here. Edit text, shades, prices and hours in this one file. */
+/* TUTTI nail club — all site content lives here. Edit text, shades, prices, hours and photos in this one file.
+   Photos sit in assets/img. Swap a file (same name) or change the path here. */
 window.SITE = {
   brand: "TUTTI",
   city: "Melbourne",
@@ -9,9 +10,9 @@ window.SITE = {
   hours: "Tue–Sun · 10am–8pm",
   est: 2026,
   tagline: "Gel, art & builder sets in Fitzroy.",
-  nav: [["About", "#about"], ["Shades", "#shades"], ["Menu", "#menu"], ["Gallery", "#gallery"], ["FAQ", "#faq"]],
+  nav: [["About", "#about"], ["Sets", "#sets"], ["Menu", "#menu"], ["Build a set", "#build"], ["FAQ", "#faq"]],
 
-  hero: { top: "TINY ART,", big: "LOUD HANDS." },
+  hero: { top: "TINY ART,", big: "LOUD HANDS.", photo: "assets/img/pill.webp", blob: "assets/img/blob.webp", alt: "Hands holding a cup, each nail a different glossy colour" },
   stickers: ["GEL ART", "CHROME", "FRENCH", "BUILDER", "CAT-EYE", "DOTS"],
 
   shades: [
@@ -34,40 +35,36 @@ window.SITE = {
   about: "This studio runs on one rule: never rush a set. A chat, a cuticle ritual and a cold drink, every single visit.",
 
   sets: [
-    { n: "Hand-painted", tag: ["Art", "Most booked"], d: "Two hours, one brush, zero stickers. Every line drawn at the table.", bg: "#FFCCF3", nails: [["Almond", 0, "Swirl", 2], ["Almond", 1, "Dots", 0], ["Almond", 2, "Stars", 0], ["Almond", 0, "Swirl", 9], ["Almond", 6, "Dots", 4]] },
-    { n: "Checker gel", tag: ["Gel", "Graphic"], d: "Graphic, glossy and a little bit loud. Our most-shared set.", bg: "#CFE685", nails: [["Square", 7, "Checker", 4], ["Square", 4, "Checker", 7], ["Square", 7, "Checker", 4], ["Square", 4, "Checker", 7], ["Square", 7, "Checker", 4]] },
-    { n: "Lime french", tag: ["French", "Signature"], d: "A modern french tip in our signature soft-neon lime.", bg: "#F5EFE9", nails: [["Almond", 4, "French", 2], ["Almond", 4, "French", 2], ["Almond", 4, "French", 2], ["Almond", 4, "French", 2], ["Almond", 4, "French", 2]] },
-    { n: "Chrome detail", tag: ["Chrome", "Builder"], d: "Mirror chrome over builder gel for a finish that lasts.", bg: "#FF8769", nails: [["Coffin", 6, "Chrome", 4], ["Coffin", 8, "Chrome", 4], ["Coffin", 1, "Chrome", 4], ["Coffin", 9, "Chrome", 4], ["Coffin", 10, "Chrome", 4]] },
-    { n: "Milk & glaze", tag: ["Nude", "Care"], d: "The quiet classic: milky base, glass-like top coat.", bg: "#B79CFF", nails: [["Round", 4, "Solid", 4], ["Round", 4, "Solid", 4], ["Round", 4, "Cat-eye", 0], ["Round", 4, "Solid", 4], ["Round", 4, "Solid", 4]] },
-    { n: "Cherry pop", tag: ["Gel", "Seasonal"], d: "Glossy cherry with tiny hand-painted hearts, for summer.", bg: "#7CC6FF", nails: [["Almond", 5, "Solid", 5], ["Almond", 4, "Dots", 5], ["Almond", 5, "Solid", 5], ["Almond", 4, "Dots", 5], ["Almond", 5, "Solid", 5]] }
+    { n: "Hand-painted", tag: ["Art", "Most booked"], d: "Two hours, one brush, zero stickers. Every line drawn at the table.", bg: "#FFCCF3", img: "assets/img/s1.webp", alt: "Almond nails with neon brush strokes and a hand-drawn line portrait" },
+    { n: "Marble french", tag: ["French", "Signature"], d: "A milky base with an emerald marble tip that swirls a little differently on every nail.", bg: "#FF8769", img: "assets/img/s2.webp", alt: "Long almond nails with green and white marble french tips over red roses" },
+    { n: "Retro swirl", tag: ["Gel", "Graphic"], d: "Sky-blue and tangerine waves, glossy and a little bit loud. Our most-shared set.", bg: "#540C2F", img: "assets/img/s3.webp", alt: "Short nails painted with blue and orange abstract waves" },
+    { n: "Chrome detail", tag: ["Chrome", "Builder"], d: "Mirror chrome and fine line work over builder gel, for a finish that lasts.", bg: "#CFE685", img: "assets/img/s4.webp", alt: "Long stiletto nails with metallic chrome and line art on white satin" },
+    { n: "Rainbow tips", tag: ["Art", "Fun"], d: "Ten nails, ten tiny paintings. Bring a colour story and we will draw it out.", bg: "#BFD3FF", img: "assets/img/s5.webp", alt: "Short nails with colourful striped tips on a black jumper" }
   ],
 
   promise: ["What do people feel", "when they look down", "at their hands?", "We want the answer", "to be:"],
 
   menu: [
-    { c: "Gel", items: [["Classic gel", "60 min", 55], ["Gel french", "75 min", 65], ["Removal + redo", "90 min", 70]] },
-    { c: "Art", items: [["Hand-painted", "90–120 min", 110], ["Chrome set", "75 min", 85], ["Cat-eye", "75 min", 80]] },
-    { c: "Builder", items: [["Overlay", "90 min", 90], ["Extensions", "120 min", 125], ["Infill", "75 min", 75]] },
-    { c: "Care", items: [["TUTTI manicure", "45 min", 45], ["Bite-free plan", "4 visits", 180], ["Pedicure", "60 min", 70]] }
+    { c: "Gel", img: "assets/img/m1.webp", items: [["Classic gel", "60 min", 55], ["Gel french", "75 min", 65], ["Removal + redo", "90 min", 70]] },
+    { c: "Art", img: "assets/img/m2.webp", items: [["Hand-painted", "90–120 min", 110], ["Chrome set", "75 min", 85], ["Cat-eye", "75 min", 80]] },
+    { c: "Builder", img: "assets/img/m3.webp", items: [["Overlay", "90 min", 90], ["Extensions", "120 min", 125], ["Infill", "75 min", 75]] },
+    { c: "Care", img: "assets/img/m4.webp", items: [["TUTTI manicure", "45 min", 45], ["Bite-free plan", "4 visits", 180], ["Pedicure", "60 min", 70]] }
   ],
   menuNote: "Every service includes cuticle care, shaping, a hand massage and a double-cured top coat. Prices in AUD.",
 
   steps: [
-    { t: "Prep.", d: "Shaping, cuticle work and a warm soak. The part nobody sees and everybody feels." },
-    { t: "Colour.", d: "Thin, even coats, cured between each. That’s how a set lasts four weeks." },
-    { t: "Art.", d: "French tips, stars, dots, whatever you brought on your phone. Painted by hand." },
-    { t: "Seal.", d: "A double-cured top coat that locks everything in and makes it shine." }
+    { t: "Prep.", d: "Shaping, cuticle work and a warm soak. The part nobody sees and everybody feels.", img: "assets/img/r1.webp", chip: "Base coat" },
+    { t: "Colour.", d: "Thin, even coats, cured between each. That’s how a set lasts.", img: "assets/img/r2.webp", chip: "Colour coat" },
+    { t: "Art.", d: "French tips, swirls, line work, whatever you brought on your phone. Painted by hand.", img: "assets/img/r3.webp", chip: "Brush work" },
+    { t: "Seal.", d: "A double-cured top coat that locks everything in and makes it shine.", img: "assets/img/r4.webp", chip: "Top coat, sealed" }
   ],
 
-  gallery: [
-    { n: "Painted by hand, start to finish.", tag: "Hand-painted", s: ["Almond", 1, "Swirl", 9], bg: "#FFCCF3" },
-    { n: "Lime french, most booked.", tag: "French", s: ["Almond", 4, "French", 2], bg: "#540C2F" },
-    { n: "Checkerboard, but glossy.", tag: "Checker", s: ["Square", 7, "Checker", 4], bg: "#CFE685" },
-    { n: "Tiny stars, big night.", tag: "Art", s: ["Coffin", 0, "Stars", 9], bg: "#FF8769" },
-    { n: "Bring your inspo, we’ll match it.", tag: "Custom", s: ["Round", 6, "Dots", 4], bg: "#F5EFE9" },
-    { n: "Mirror, mirror.", tag: "Chrome", s: ["Coffin", 8, "Chrome", 4], bg: "#141414" },
-    { n: "Milk & glaze, the classic.", tag: "Nude", s: ["Round", 4, "Cat-eye", 0], bg: "#B79CFF" },
-    { n: "Butter dots, all summer.", tag: "Dots", s: ["Square", 9, "Dots", 7], bg: "#7CC6FF" }
+  journal: [
+    { t: "Painted by hand, start to finish.", tag: "Hand-painted", img: "assets/img/j1.webp", c: "#FFCCF3" },
+    { t: "Pink on pink, but make it graphic.", tag: "Gel", img: "assets/img/j2.webp", c: "#FF8769" },
+    { t: "Ten colours, one hand.", tag: "Art", img: "assets/img/j3.webp", c: "#CFE685" },
+    { t: "Cherry red never really left.", tag: "Classic", img: "assets/img/j4.webp", c: "#BFD3FF" },
+    { t: "Our shade wall, by the dozen.", tag: "Shades", img: "assets/img/j5.webp", c: "#FFE58A" }
   ],
 
   faq: [
@@ -78,6 +75,10 @@ window.SITE = {
     ["What if I need to cancel?", "Free changes up to 24 hours before. After that we may keep your deposit."],
     ["Do you do pedicures?", "Yes, with the same care and the same shades as our manicures."]
   ],
+
+  studio: { img: "assets/img/studio.webp", alt: "Pink table with a round mirror, a monstera leaf and bottles of red polish", t: "Come sit at our table.", d: "Four chairs, good light, cold drinks and a playlist you will ask about." },
+
+  feed: ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"].map(k => "assets/img/" + k + ".webp"),
 
   offer: "15% off your first set"
 };

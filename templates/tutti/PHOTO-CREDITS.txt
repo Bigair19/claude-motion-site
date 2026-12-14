@@ -1,0 +1,33 @@
+Photos in assets/img are from Unsplash (unsplash.com) and are free to use under the Unsplash License.
+Swap them for your own studio photos before launch. Credits:
+blob.webp  ola szkolda  https://unsplash.com/photos/__lJO-tRhuo
+pill.webp  Raphael Renter  https://unsplash.com/photos/E2sYKNi9K08
+s1.webp  Margarita Yutsaytis  https://unsplash.com/photos/qs1XNUcNQJM
+s2.webp  Stefan Vibes  https://unsplash.com/photos/uPkUaF2NhbQ
+s3.webp  Kambria Trout  https://unsplash.com/photos/8XgdwxIJQAQ
+s4.webp  de Aura  https://unsplash.com/photos/4aEkXAhkAVQ
+s5.webp  Budka Damdinsuren  https://unsplash.com/photos/jRXxNpA6d_k
+m1.webp  DESIGNECOLOGIST  https://unsplash.com/photos/r-Ej0NQmFlQ
+m2.webp  Margarita Yutsaytis  https://unsplash.com/photos/v3-AHQ63Wws
+m3.webp  Stefan Vibes  https://unsplash.com/photos/RKhGqn32wqc
+m4.webp  Caroline Badran  https://unsplash.com/photos/OIEU0eopPT4
+r1.webp  Jona Novak  https://unsplash.com/photos/GWB-DSNc1YI
+r2.webp  rashid khreiss  https://unsplash.com/photos/pVw3XzhdKJg
+r3.webp  Ondrej Supitar  https://unsplash.com/photos/GnLWFC4B9_M
+r4.webp  Stefan Vibes  https://unsplash.com/photos/vpR1fDVzbD8
+j1.webp  ola szkolda  https://unsplash.com/photos/H1lxLRTA89E
+j2.webp  Ashley Piszek  https://unsplash.com/photos/d7_hR_nkzkI
+j3.webp  Yara Kinds  https://unsplash.com/photos/r80zs6pva4k
+j4.webp  Maria Lupan  https://unsplash.com/photos/04GwJK2YU_c
+j5.webp  Maria Lupan  https://unsplash.com/photos/jzC0pvbXdN8
+studio.webp  Aleksandra Tanasienko  https://unsplash.com/photos/CtEW_ujb-os
+g1.webp  Elena Kloppenburg  https://unsplash.com/photos/oOJjR7vSmOA
+g2.webp  Stefan Vibes  https://unsplash.com/photos/sYavrjO-KlQ
+g3.webp  Lisa Boyd-Physic  https://unsplash.com/photos/POilz2EWa5g
+g4.webp  Calugar Ana Maria  https://unsplash.com/photos/gnLanqkBUTY
+g5.webp  allison christine  https://unsplash.com/photos/0gTyPRZXnho
+g6.webp  de Aura  https://unsplash.com/photos/NtDhTLXEonc
+g7.webp  de Aura  https://unsplash.com/photos/p4vthnb-INw
+g8.webp  de Aura  https://unsplash.com/photos/HRwLr82-Sf4
+g9.webp  Tiko Giorgadze  https://unsplash.com/photos/_RhLAHDzy1I
+g10.webp  Divaris Shirichena  https://unsplash.com/photos/_Q-m9r9OPC0
