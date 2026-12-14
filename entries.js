@@ -29,7 +29,7 @@ window.ENTRIES = [
       ],
       "steps": [
         "Open data.js and replace the brand, city, contact details and copy",
-        "Swap images in assets/img (same names), keeping the thumbnails if you change rooms",
+        "Swap images in assets/img, keeping the same file names",
         "Adjust the palette in the :root block of site.css",
         "Publish the folder to any static host"
       ],
