@@ -2,7 +2,6 @@
 const S=window.SITE,$=(q,c=document)=>c.querySelector(q),$$=(q,c=document)=>[...c.querySelectorAll(q)];
 const page=document.body.dataset.page||'home';const IMG=n=>`assets/img/${n}.webp`;
 const AR='<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg>';
-const COR='<div class="corners"><i></i><i></i><i></i><i></i></div>';
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const toM=s=>{const[a,b]=s.split(':');return a*60+ +b},hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const words=(t,cls='')=>t.split(' ').map(w=>`<span class="w ${cls}"><span>${w}</span></span>`).join(' ');
@@ -35,7 +34,7 @@ const ICON={
 };
 
 const R={};
-R.hero=()=>`<section class="hero" id="hero"><div class="ph" id="hph"><img src="${IMG('hero')}" alt="A woman with her eyes closed, calm and smiling softly" fetchpriority="high"></div><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div>${COR}
+R.hero=()=>`<section class="hero" id="hero"><div class="ph" id="hph"><img src="${IMG('hero')}" alt="A woman with her eyes closed, calm and smiling softly" fetchpriority="high"></div><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="slotz lg dk"><small>Next free times</small>${free3().map(o=>`<a href="#book">${o.d}<b>${hm(o.m)}</b></a>`).join('')}</div>
 <div class="orbw" id="orbw"><span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span><button class="orb lg" id="orb" aria-label="Breathe with us"><span class="ol" id="ol">Breathe in</span><span class="oc num" id="oc">4</span></button><span class="otag lg dk" id="otag">Nervous? Breathe with us · tap the circle</span></div>
 <div class="htitle wrap"><small>${words('Gentle dentistry · '+S.city)}</small><h1>${words('Calm dentistry,')}<span class="ser">${words('for every smile.')}</span></h1></div>
@@ -53,7 +52,7 @@ R.svc=(lab=true)=>`<section class="sec dark svc"><div class="bg" style="backgrou
 
 R.book=()=>`<section class="sec white" id="booksec"><div class="wrap"><div class="lab">Book online<span>02</span></div><div class="bk"><div><h2 class="h2 rv">Pick a time. <span class="ser">We do the rest.</span></h2><p class="lead rv">Real availability for the next seven days. Choose a treatment and a time, and we hold it while you confirm.</p>
 <ul class="rv"><li>No account needed</li><li>Free changes up to 24 hours before</li><li>A reminder by text the day before</li></ul></div>
-<div class="bstage rv"><img src="${IMG('room')}" alt="" loading="lazy">${COR}<div class="book lg lt" id="book"><div class="bh"><h3>Book a visit</h3><span><i></i>${open?'Front desk online':'Booking open 24/7'}</span></div>
+<div class="bstage rv"><img src="${IMG('room')}" alt="" loading="lazy"><div class="book lg lt" id="book"><div class="bh"><h3>Book a visit</h3><span><i></i>${open?'Front desk online':'Booking open 24/7'}</span></div>
 <div class="blab">Treatment</div><div class="chips" id="svc">${S.hero.services.map((x,i)=>`<button class="chp ${i?'':'on'}" data-i="${i}">${x.k}</button>`).join('')}</div>
 <div class="blab"><span id="mon"></span><span>Next 7 days</span></div><div class="days" id="days"></div>
 <div class="blab"><span>Times</span><span id="cnt"></span></div><div class="slots" id="slots"></div><div class="sum" id="sum"></div><a class="hold" id="hold" href="contact.html">Hold this time<i>${AR}</i></a></div></div></div></div></section>`;
@@ -67,12 +66,12 @@ R.why=()=>`<section class="sec why"><div class="wrap"><h2 class="h2 rv">Why pati
 <div class="bx w2 chat rv" id="chat"><div class="m a">Hi! I’m really nervous about dentists. Is that a problem?</div><div class="m b">Not at all. Tell us when you book and we’ll plan extra time and a quiet hour 🌿</div><div class="m a">That helps a lot, thank you.</div></div></div></div></section>`;
 
 R.team=()=>`<section class="sec white" id="team"><div class="wrap"><div class="lab">Our team<span>03</span></div><h2 class="h2 rv" style="margin-bottom:60px">Friendly faces, <span class="ser">steady hands.</span></h2>
-<div class="pgrid">${S.team.map(t=>`<div class="pc rv"><div class="im"><img src="${IMG(t.img)}" alt="${t.n}" loading="lazy">${COR}</div><div class="cap"><h3>${t.n}</h3></div><small>${t.r}</small></div>`).join('')}</div></div></section>`;
+<div class="pgrid">${S.team.map(t=>`<div class="pc rv"><div class="im"><img src="${IMG(t.img)}" alt="${t.n}" loading="lazy"></div><div class="cap"><h3>${t.n}</h3></div><small>${t.r}</small></div>`).join('')}</div></div></section>`;
 
 R.stories=()=>`<section class="sec"><div class="wrap"><div class="lab">Patient stories<span>04</span></div><div class="tgrid"><div class="side"><p>What patients say after their visit. Real visits, real words.</p><div class="arrows"><button id="tp" aria-label="Previous">←</button><button id="tn" aria-label="Next">→</button></div></div>
 <div class="tq" id="tq">${S.reviews.map((r,i)=>`<div class="it ${i?'':'on'}"><blockquote>${r.q.split(' ').map((w,j)=>`<span class="x" style="transition-delay:${j*.025}s">${w}</span>`).join(' ')}</blockquote><div class="by"><img src="${IMG(r.img)}" alt=""><div><span class="st">★★★★★</span><br><b>${r.n}</b></div></div></div>`).join('')}</div></div></div></section>`;
 
-R.banner=()=>`<section class="banner"><div class="bg" data-par2><img src="${IMG('calm')}" alt="" loading="lazy"></div><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div>${COR}<div class="wrap"><h2 class="rv">Dentistry that feels like <span class="ser">a deep breath.</span></h2>
+R.banner=()=>`<section class="banner"><div class="bg" data-par2><img src="${IMG('calm')}" alt="" loading="lazy"></div><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="wrap"><h2 class="rv">Dentistry that feels like <span class="ser">a deep breath.</span></h2>
 <div class="row rv"><p>Quiet rooms, natural light, clear prices and people who take the time to explain. That is the whole idea.</p><a class="pillbtn lg dk" href="#book">Book your visit ${AR}</a></div></div></section>`;
 
 R.prices=()=>`<section class="sec white" id="prices"><div class="wrap"><div class="lab">Prices<span>05</span></div><div class="pgrid2"><div><h2 class="h2 rv">Know the price <span class="ser">before you sit.</span></h2><p class="note rv" style="font-size:14px;max-width:360px;margin-top:22px">Every treatment is quoted in writing first. These are our standard prices.</p><p class="note">${S.treatNote}</p></div>
@@ -81,7 +80,7 @@ R.prices=()=>`<section class="sec white" id="prices"><div class="wrap"><div clas
 R.faq=()=>`<section class="sec" id="faq"><div class="wrap"><div class="lab">FAQ<span>06</span></div><div class="fq"><div><h2 class="h2 rv">Questions, <span class="ser">answered.</span></h2><div class="ask rv"><b>Didn’t find your answer?</b><p>Send us a message and we’ll reply within one working day.</p><a class="ulink" href="contact.html">Ask us a question ${AR}</a></div></div>
 <div class="acc">${S.faq.map(([q,a],i)=>`<div class="it ${i?'':'open'}"><button class="q">${q}<span class="pm"></span></button><div class="a"><div><p>${a}</p></div></div></div>`).join('')}</div></div></div></section>`;
 
-R.phero=(img,h1,ser,p)=>`<section class="phero"><div class="ph"><img src="${IMG(img)}" alt=""></div><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div>${COR}<div class="wrap"><h1 class="rv">${h1}<span class="ser">${ser}</span></h1><p class="rv">${p}</p></div></section>`;
+R.phero=(img,h1,ser,p)=>`<section class="phero"><div class="ph"><img src="${IMG(img)}" alt=""></div><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="wrap"><h1 class="rv">${h1}<span class="ser">${ser}</span></h1><p class="rv">${p}</p></div></section>`;
 R.tlist=()=>`<section class="sec"><div class="wrap tl"><div class="lab">All treatments<span>${String(S.treatments.length).padStart(2,'0')}</span></div>${S.treatments.map((t,i)=>`<div class="tr rv"><small>0${i+1}</small><h3>${t.t}</h3><p>${t.d}</p><span>${t.min} · ${t.p}</span></div>`).join('')}<p class="note">${S.treatNote}</p></div></section>`;
 R.story=()=>`<section class="sec"><div class="wrap story"><div class="im rv"><img src="${IMG('d1')}" alt=""></div><div><div class="lab" style="margin-bottom:40px">Our story<span>01</span></div><h2 class="h2 rv">A calmer kind <span class="ser">of dental studio.</span></h2><p class="rv">We opened ${S.brand} because a dental visit should feel like a calm appointment, not an ordeal.</p><p class="rv">Small rooms, natural light, clear prices and people who take the time to explain. We try to get it right every single day.</p></div></div></section>`;
 R.contact=()=>{const q=new URLSearchParams(location.search);const pre=q.get('svc')?`I’d like to hold a ${q.get('svc').toLowerCase()} on ${q.get('d')} at ${q.get('t')}.`:'';
