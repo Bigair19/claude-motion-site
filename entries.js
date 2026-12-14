@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "oriva-template",
+    "title": "Oriva · Multi-page coastal real estate site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Real Estate",
+      "Multi-page",
+      "Interactive"
+    ],
+    "format": "8-page coastal luxury real estate website · desktop & mobile",
+    "video": "media/oriva-template.mp4",
+    "poster": "media/oriva-template.jpg",
+    "card": "media/cards/oriva-template-hd.mp4",
+    "card_poster": "media/cards/oriva-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A warm, sunlit website for an agency selling homes by the Mediterranean and the Atlantic, set in Geist and Inter on soft off-white with taupe buttons. It opens with dark wooden shutters that turn open slat by slat onto a clifftop villa in Mallorca. The hero headline blurs into place in two weights, and a liquid-glass search bar filters the homes live as you choose a coast, budget and bedrooms, showing matching homes before you even press search. Featured homes sit in a rail you can drag with momentum and a gentle tilt. In the philosophy line a wave of weight runs through the words as you scroll, from thin to bold and back. A swipe stack lets you build a shortlist in seconds: swipe right to save, left to pass, and every saved home lives behind a heart in the header with its own slide-out list on every page. Home of the week has a gallery with progress bars and a live countdown to next Monday's pick, the trust section counts up on dark charcoal, an interior photo has pulsing hotspots that explain its materials, a sunset terrace opens from a framed card to full width as you scroll, and a dotted map of the coasts shows each home on hover. Behind it sit real pages: properties with filters, sorting, a saved-only switch and a map view, a property page with a photo grid and lightbox and a two-week tour calendar, client stories with a step-by-step timeline from first call to keys, about, contact that carries your saved homes into the message, and a 404 with a moving sea.",
+    "preview_label": "Brand, homes, copy and every photo are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "8 pages driven by one editable data file",
+        "Shutter loader and a live search that filters homes as you choose",
+        "Swipe-to-shortlist stack and saved homes on every page",
+        "Weight-wave headline, hotspot interior and a scroll-opening terrace",
+        "Dotted coast map, home-of-the-week countdown and a tour calendar",
+        "Geist and Inter, responsive"
+      ],
+      "steps": [
+        "Swap the name, logo and contact details",
+        "Edit homes, stories, FAQ and figures in data.js",
+        "Replace the photos",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/oriva/index.html"
+  },
+  {
     "id": "solenne-template",
     "title": "Solenne · Multi-page luxury real estate site",
     "kind": "template",

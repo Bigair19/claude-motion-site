@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Properties · Oriva</title>
+<meta name="description" content="Coastal homes for sale.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="properties">
+<section class="phd wrap"><div class="eyebrow rv">Properties</div><h1 class="rv d1">Homes by <span class="l">the water.</span></h1><p class="lead rv d2">Filter by coast, budget and bedrooms, switch to the map, or show only the homes you saved.</p></section>
+<section class="wrap" style="padding-bottom:110px"><div class="bar rv"><div class="chips" id="fc"></div><select id="fb" aria-label="Budget"><option value="99e9">Any budget</option><option value="8000000">Up to €8M</option><option value="12000000">Up to €12M</option><option value="20000000">Up to €20M</option></select><select id="fn" aria-label="Bedrooms"><option value="0">Any bedrooms</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select><select id="fs" aria-label="Sort"><option value="f">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select><label class="sv"><input type="checkbox" id="fsv"> Saved only</label><div class="seg" id="vw"><button class="on" data-v="g">Grid</button><button data-v="m">Map</button></div></div>
+<p class="cnt" id="cnt"></p><div class="grid" id="grid"></div><div class="pmap" id="pmap" hidden></div><p class="none" id="none" hidden>No homes match yet. <a href="contact.html">Ask us about off-market homes</a>.</p></section>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oriva · Homes by the sea</title>
+<meta name="description" content="Coastal homes in Mallorca, Ibiza, the Riviera, Comporta and the Greek islands.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="img/v1.webp">
+<style>
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:680px;color:#fff;overflow:hidden;border-radius:0 0 28px 28px}
+.hero .bg{position:absolute;inset:-4% 0 0;background:url(img/v1.webp) center 55%/cover;transform:scale(1.12);transition:transform 2.6s var(--e);will-change:transform}
+.ready .hero .bg{transform:scale(1)}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,30,.45),rgba(20,24,30,.05) 40%,rgba(10,10,10,.45))}
+.hero .c{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:20vh;text-align:center}
+.hero h1{font-size:clamp(46px,6vw,86px);letter-spacing:-.055em;line-height:1}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(10px);transition:all 1.2s var(--e)}
+.ready .hero h1 .w{opacity:1;transform:none;filter:none}
+.hero .sub{opacity:.9;margin:18px 0 34px;font-size:17px}
+/* search */
+.srch{display:flex;align-items:stretch;gap:4px;padding:6px;border-radius:18px;background:rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,0,0,.2);position:relative;opacity:0;transform:translateY(20px);transition:all 1.2s var(--e) .5s}
+.ready .srch{opacity:1;transform:none}
+.srch label{display:flex;flex-direction:column;align-items:flex-start;padding:8px 18px;border-radius:12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.95;transition:background .3s;min-width:150px;text-align:left}
+.srch label:hover{background:rgba(255,255,255,.12)}
+.srch select{appearance:none;-webkit-appearance:none;background:none;border:0;color:#fff;font-size:15px;text-transform:none;letter-spacing:0;padding:2px 0;outline:0;cursor:pointer;font-family:var(--f)}
+.srch select option{color:#111}
+.srch .sep{width:1px;background:rgba(255,255,255,.25);margin:10px 0}
+.srch .btn{height:auto;border-radius:12px;padding:0 22px}
+.res{position:absolute;left:0;right:0;top:calc(100% + 10px);border-radius:18px;background:rgba(248,247,244,.96);backdrop-filter:blur(14px);color:var(--ink);padding:10px;display:grid;gap:6px;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.25);opacity:0;transform:translateY(-8px);pointer-events:none;transition:all .5s var(--e);max-height:330px;overflow:auto}
+.srch:focus-within .res,.srch.open .res{opacity:1;transform:none;pointer-events:auto}
+.res .hd{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:6px 8px}
+.res a{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:6px;border-radius:12px;transition:background .3s}
+.res a:hover{background:#fff}
+.res img{width:70px;height:50px;border-radius:8px;object-fit:cover}
+.res b{font-family:var(--h);font-weight:500;display:block}
+.res small{color:var(--mut)}
+.hero .meta{position:absolute;left:32px;right:32px;bottom:28px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;font-size:13px}
+.hero .meta .tag{display:flex;gap:10px;align-items:center;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+.hero .meta .tag img{width:44px;height:44px;border-radius:9px;object-fit:cover}
+.hero .meta b{font-family:var(--h);font-weight:500;font-size:15px;display:block}
+.scue{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.85}
+.scue i{width:22px;height:34px;border:1.5px solid #fff;border-radius:12px;position:relative}
+.scue i::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:sw 1.8s var(--e) infinite}
+@keyframes sw{to{transform:translateY(12px);opacity:0}}
+/* ---------- featured carousel ---------- */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 4px;cursor:grab;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail .card{flex:0 0 calc((100% - 32px)/3.2);scroll-snap-align:start}
+.rail .card .ph{transform:perspective(900px) rotateY(var(--ry,0deg));transition:transform .8s var(--e)}
+.rctl{display:flex;align-items:center;gap:20px;margin-top:28px}
+.rbar{flex:1;height:2px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+.rbar b{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:2px}
+.rctl .ab{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,color .3s}
+.rctl .ab:hover{background:var(--ink);color:#fff}
+.rctl .ab:first-of-type svg{transform:scaleX(-1)}
+/* ---------- philosophy: weight wave ---------- */
+.philo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.wave{font-size:clamp(52px,7.4vw,112px);letter-spacing:-.06em;line-height:.95}
+.wave span{display:inline-block;font-weight:200;transition:font-weight .3s}
+.philo .num{font-size:13px;color:var(--mut);margin:30px 0 12px}
+.philo p.big{font-size:19px;line-height:1.6;color:#3b3833;max-width:520px}
+.philo .im{border-radius:22px;overflow:hidden;aspect-ratio:4/4.4;clip-path:inset(18% 18% 18% 18% round 22px);transition:clip-path 1.5s var(--e)}
+.philo .im.in{clip-path:inset(0 round 22px)}
+.philo .im img{width:100%;height:100%;object-fit:cover}
+/* ---------- swipe shortlist ---------- */
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.stack{position:relative;height:520px;max-width:420px;width:100%;justify-self:center;touch-action:none}
+.sc{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px rgba(40,30,20,.18);transition:transform .6s var(--e),opacity .6s;user-select:none;cursor:grab}
+.sc img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sc::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.65))}
+.sc .t{position:absolute;left:22px;right:22px;bottom:20px;color:#fff;z-index:2}
+.sc .t h3{font-size:28px}
+.sc .t small{opacity:.85}
+.sc .st{position:absolute;top:24px;z-index:3;font-family:var(--h);font-weight:600;font-size:22px;letter-spacing:.08em;padding:6px 14px;border:3px solid;border-radius:10px;opacity:0;transform:rotate(-12deg)}
+.sc .st.y{left:22px;color:#7FD39A;border-color:#7FD39A}.sc .st.n{right:22px;color:#fff;border-color:#fff;transform:rotate(12deg)}
+.swb{display:flex;gap:14px;margin-top:30px}
+.swb button{width:64px;height:64px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;transition:transform .4s var(--e),background .3s}
+.swb button:hover{transform:scale(1.08)}
+.swb .yes{background:var(--ink);color:#fff}
+.swb .yes svg{width:24px;height:24px}
+.swl{font-size:14px;color:var(--mut);margin-top:16px;min-height:22px}
+/* ---------- property of the week ---------- */
+.pw{display:grid;grid-template-columns:.8fr 1.4fr;gap:20px;align-items:stretch}
+.pwc{background:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--line)}
+.pwc h3{font-size:34px}
+.pwc .pr{font-family:var(--h);font-size:30px;letter-spacing:-.04em}
+.pwc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.pwc li{padding:12px;border-radius:12px;background:var(--bg)}
+.pwc li b{display:block;font-family:var(--h);font-weight:500;font-size:18px}
+.cd{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut)}
+.cd b{font-family:var(--h);font-weight:500;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--bg);padding:4px 8px;border-radius:8px}
+.pwg{position:relative;border-radius:22px;overflow:hidden;min-height:520px}
+.pwg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s var(--e),transform 6s linear}
+.pwg img.on{opacity:1;transform:scale(1)}
+.pwg .nv{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;z-index:2}
+.pwg .nv button{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);color:#fff;display:grid;place-items:center}
+.pwg .dots{position:absolute;left:18px;bottom:30px;display:flex;gap:6px;z-index:2}
+.pwg .dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
+.pwg .dots i.on::after{content:'';position:absolute;inset:0;background:#fff;animation:pg 5s linear forwards}
+@keyframes pg{from{transform:translateX(-100%)}}
+/* ---------- dark trust ---------- */
+.dark{background:var(--dk);color:#fff;border-radius:28px;margin:0 12px;padding:110px 0}
+.dark .lead{color:rgba(255,255,255,.65)}
+.tg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:50px}
+.tc{border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:380px}
+.tc.im{padding:0;background:#fff;color:var(--ink)}
+.tc.im img{height:240px;width:100%;object-fit:cover}
+.tc.im div{padding:22px}
+.tc .n{font-family:var(--h);font-weight:500;font-size:clamp(64px,7vw,104px);letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
+.tc h3{margin-bottom:8px}
+.tc p{color:rgba(255,255,255,.62);font-size:15px}
+.tc.im p{color:var(--mut)}
+/* ---------- hotspots ---------- */
+.hs{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8.6}
+.hs img{width:100%;height:100%;object-fit:cover}
+.hp{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;z-index:2;font-size:16px;transition:transform .4s var(--e)}
+.hp::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);animation:pulse 2.4s var(--e) infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.hp:hover,.hp.on{transform:scale(1.15)}
+.hp.on{background:var(--ink);color:#fff}
+.tip{position:absolute;z-index:3;width:230px;padding:14px 16px;border-radius:14px;background:rgba(248,247,244,.96);backdrop-filter:blur(10px);box-shadow:0 20px 40px rgba(0,0,0,.2);opacity:0;transform:translateY(8px);pointer-events:none;transition:all .4s var(--e)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--h);font-weight:500;display:block;margin-bottom:2px}
+.tip span{font-size:14px;color:var(--mut)}
+/* ---------- more than a home: scroll-expanding image ---------- */
+.mth{height:180vh;position:relative}
+.mth .st{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mth .box{position:relative;width:100%;height:100%;will-change:clip-path}
+.mth img{width:100%;height:100%;object-fit:cover}.mth .box::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,8,6,.6))}
+.mth .t{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;z-index:2;padding:0 24px}
+.mth .t h2{font-size:clamp(44px,6vw,92px);text-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mth .t p{max-width:540px;margin:16px auto 26px;opacity:.9}
+/* ---------- map ---------- */
+.map{position:relative;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map .dot{fill:#D8D2C8}
+.pin{cursor:pointer}
+.pin circle.c{fill:var(--ink);transition:r .4s var(--e)}
+.pin circle.r{fill:none;stroke:var(--t2);stroke-width:1.5;animation:pr 2.6s var(--e) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pr{from{transform:scale(.5);opacity:1}to{transform:scale(2.4);opacity:0}}
+.pin text{font-size:12px;font-family:var(--h);font-weight:500;fill:var(--ink)}
+.mcard{position:absolute;width:260px;border-radius:16px;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.18);overflow:hidden;opacity:0;transform:translateY(10px) scale(.97);pointer-events:none;transition:all .45s var(--e);z-index:3}
+.mcard.on{opacity:1;transform:none;pointer-events:auto}
+.mcard img{width:100%;height:150px;object-fit:cover}
+.mcard div{padding:12px 14px}
+.mcard b{font-family:var(--h);font-weight:500;font-size:18px;display:block}
+.mcard small{color:var(--mut)}
+/* ---------- stories ---------- */
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stc{display:grid;grid-template-rows:auto 1fr;border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .7s var(--e),box-shadow .7s}
+.stc:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(40,30,20,.1)}
+.stc .ph{height:240px;overflow:hidden;position:relative}
+.stc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--e)}
+.stc:hover .ph img{transform:scale(1.06)}
+.stc .days{position:absolute;right:14px;top:14px;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.9);font-size:13px;font-weight:500}
+.stc .b{padding:22px;display:flex;flex-direction:column;gap:14px}
+.stc q{font-size:16px;line-height:1.55;color:#3b3833;quotes:'“' '”'}
+.stc .who{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:auto}
+.stc .who b{font-family:var(--h);font-weight:500;font-size:16px;display:block}
+.stars{color:#B99A6B;letter-spacing:2px}
+/* ---------- faq ---------- */
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.qa{border-radius:14px;background:#fff;border:1px solid var(--line);margin-bottom:8px;overflow:hidden}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;text-align:left;font-size:16px;font-weight:500}
+.qa button i{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;transition:transform .5s var(--e);flex:none}
+.qa.on button i{transform:rotate(45deg)}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e)}
+.qa.on .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden}
+.qa p{padding:0 20px 18px;color:var(--mut)}
+/* ---------- cta ---------- */
+.cta{position:relative;border-radius:26px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;color:#fff}
+.cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.6),transparent 70%)}
+.cta .t{position:relative;z-index:2;padding:50px;max-width:620px}
+.cta .t p{opacity:.88;margin:16px 0 26px}
+@media (max-width:980px){
+ .philo,.sw,.pw,.fq{grid-template-columns:1fr;gap:36px}
+ .rail .card{flex-basis:calc((100% - 16px)/1.6)}
+ .tg{grid-template-columns:1fr 1fr}.tg .im{grid-column:1/-1}
+ .stg{grid-template-columns:1fr}
+ .hs{aspect-ratio:4/3.4}
+}
+@media (max-width:640px){
+ .hero .c{padding-top:16vh}
+ .srch{flex-direction:column;width:calc(100% - 32px);gap:0}
+ .srch label{min-width:0;padding:10px 14px}.srch .sep{width:auto;height:1px;margin:0 10px}
+ .srch .btn{height:48px;margin-top:6px}
+ .hero .meta{left:16px;right:16px;bottom:18px}.hero .meta .tag{display:none}
+ .rail .card{flex-basis:82%}
+ .stack{height:440px}
+ .tg{grid-template-columns:1fr}.tc{min-height:260px}
+ .pwg{min-height:360px}
+ .dark{margin:0 8px;padding:80px 0}
+ .cta .t{padding:28px}
+ .hp{width:26px;height:26px;margin:-13px 0 0 -13px}.tip{width:190px}
+}
+</style>
+</head>
+<body data-page="home" data-hdr="lt">
+
+<section class="hero" id="hero">
+ <div class="bg" id="hbg"></div><div class="sh"></div>
+ <div class="c">
+  <h1 id="h1"><span class="w">Find</span> <span class="w">a</span> <span class="w l">coast</span><br><span class="w l">you’ll</span> <span class="w">never</span> <span class="w">leave.</span></h1>
+  <p class="sub">Homes by the Mediterranean and the Atlantic, chosen for their light, their land and the water.</p>
+  <form class="srch" id="srch" role="search"><label>Coast<select id="sl"><option value="">Anywhere</option></select></label><span class="sep"></span><label>Budget<select id="sb"><option value="99e9">Any budget</option><option value="8000000">Up to €8M</option><option value="12000000">Up to €12M</option><option value="20000000">Up to €20M</option></select></label><span class="sep"></span><label>Bedrooms<select id="sbd"><option value="0">Any</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></label><button class="btn" type="submit">Search</button>
+   <div class="res" id="res"></div></form>
+ </div>
+ <div class="meta"><a class="tag" href="property.html?id=villa-serra"><img src="img/v1.webp" alt=""><div><b>Villa Serra</b>Deià, Mallorca</div></a><div class="scue"><i></i>Scroll</div><span>Mediterranean · Atlantic</span></div>
+</section>
+
+<section class="sec wrap">
+ <div class="shead"><div><h2 class="rv">Featured <span class="l">homes</span></h2><p class="lead rv d1">A small collection of houses by the water, each one visited and photographed by our team.</p></div><a class="btn rv" href="properties.html">View all</a></div>
+ <div class="rail" id="rail"></div>
+ <div class="rctl"><button class="ab" id="rl" aria-label="Previous"></button><div class="rbar"><b id="rb"></b></div><button class="ab" id="rr" aria-label="Next"></button></div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+ <div class="philo">
+  <div><h2 class="wave" id="wave">Built around exceptional living.</h2><div class="num">01 — Our philosophy</div><p class="big rv">A beautiful house deserves more than a listing. We choose each home for its design, its setting and the life it makes possible, then present it with the same care it was built with.</p></div>
+  <div class="im" id="pim"><img src="img/in1.webp" alt="Living room opening onto a terrace above the sea" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+ <div class="sw">
+  <div><h2 class="rv">A shortlist in <span class="l">ten seconds.</span></h2><p class="lead rv d1">Swipe right to save a home, left to pass. Your saved homes stay in the heart at the top of every page.</p>
+   <div class="swb rv d2"><button id="no" aria-label="Pass">✕</button><button class="yes" id="yes" aria-label="Save"></button><button id="undo" aria-label="Start again">↺</button></div><p class="swl" id="swl"></p></div>
+  <div class="stack" id="stack"></div>
+ </div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+ <div class="shead"><div><h2 class="rv">Home of <span class="l">the week</span></h2><p class="lead rv d1">One house, chosen every Monday for its architecture, its setting and its story.</p></div><div class="cd rv" id="cd"></div></div>
+ <div class="pw"><div class="pwc rv" id="pwc"></div><div class="pwg rv d1" id="pwg"></div></div>
+</section>
+
+<section class="dark">
+ <div class="wrap"><h2 class="rv">Trusted <span class="l">guidance</span></h2><p class="lead rv d1">One advisor stays with you from the first call to the keys, with clear advice and nothing hidden.</p>
+  <div class="tg"><div class="tc im rv"><img src="img/adv.webp" alt="An Oriva advisor showing a couple around a villa" loading="lazy"><div><h3>Personal from the first call</h3><p>We listen first, then show you fewer, better homes.</p></div></div>
+   <div class="tc rv d1"><div class="n" data-n="140+">140+</div><div><h3>Coastal homes</h3><p>Represented across five countries, many of them off-market.</p></div></div>
+   <div class="tc rv d2"><div class="n" data-n="€2.6B">€2.6B</div><div><h3>Transactions closed</h3><p>With discretion, and with the same advisor from start to finish.</p></div></div></div></div>
+</section>
+
+<section class="sec wrap">
+ <div class="shead"><div><h2 class="rv">Thoughtfully <span class="l">designed</span></h2><p class="lead rv d1">Tap the points to see the details our buyers ask about most.</p></div></div>
+ <div class="hs rv" id="hs"><img src="img/in2.webp" alt="Open living room with travertine floors and oak ceiling" loading="lazy"><div class="tip" id="tip"></div></div>
+</section>
+
+<section class="mth" id="mth"><div class="st"><div class="box" id="mbox"><img src="img/tr.webp" alt="Covered terrace above the sea at sunset" loading="lazy"><div class="t"><h2>More than <span class="l">just a home.</span></h2><p>Where architecture, nature and ordinary days come together, with the sea in every window.</p><a class="btn" href="properties.html">Explore the collection</a></div></div></div></section>
+
+<section class="sec wrap">
+ <div class="shead"><div><h2 class="rv">Where <span class="l">we work</span></h2><p class="lead rv d1">From the Atlantic to the Aegean. Hover a pin to see the home.</p></div><a class="btn rv" href="properties.html">Browse on the map</a></div>
+ <div class="map rv" id="map"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:30px">
+ <div class="shead"><div><h2 class="rv">What our <span class="l">clients say</span></h2><p class="lead rv d1">Buyers and sellers who trusted us with a house by the sea.</p></div><a class="btn rv" href="stories.html">All stories</a></div>
+ <div class="stg" id="stg"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:30px">
+ <div class="fq"><div><h2 class="rv">Any questions <span class="l">left?</span></h2><p class="lead rv d1">The things buyers ask most. Anything else, an advisor is a message away.</p></div><div id="faq" class="rv d1"></div></div>
+</section>
+
+<section class="wrap" style="padding-bottom:40px">
+ <div class="cta rv"><img src="img/v3.webp" alt="" loading="lazy"><div class="t"><h2>Find your <span class="l">perfect place.</span></h2><p>A clifftop retreat, a house on the water or a quiet island home. Tell us how you want to live.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="properties.html">Explore homes</a><a class="btn gh" href="contact.html?tour=1">Book a tour</a></div></div></div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
