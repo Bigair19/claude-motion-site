@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "merrow-template",
+    "title": "Merrow · Growth marketing studio website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Agency"
+    ],
+    "format": "Website template · 8 pages",
+    "video": "media/merrow-template.mp4",
+    "poster": "media/merrow-template.jpg",
+    "card": "media/cards/merrow-template-hd.mp4",
+    "card_poster": "media/cards/merrow-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "An editorial agency site in warm parchment and terracotta: a classical marble hero with live measurement callouts, a scroll-lit manifesto, a pinned horizontal case-study reel, rolling price counters and a depth gauge that tracks the whole page.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Marble hero with drawn annotation lines, live figures and a rotating seal",
+        "Scroll-lit manifesto, cursor image peek on services and a pinned horizontal work reel",
+        "Pricing toggle with rolling digits, word-by-word testimonials and a scroll-filled process line",
+        "Eight pages (home, about, services, work, journal, article, contact, 404), all text in one data file"
+      ],
+      "steps": [
+        "Open data.js and replace the brand, city, contact details and copy",
+        "Swap images in assets/img (same names), keeping the thumbnails if you change rooms",
+        "Adjust the palette in the :root block of site.css",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/merrow/index.html"
+  },
+  {
     "id": "lind-template",
     "title": "Sasha Lind · Film editor portfolio",
     "kind": "template",
