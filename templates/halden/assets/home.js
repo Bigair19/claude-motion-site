@@ -17,9 +17,9 @@ const info=f=>{const us=U.filter(u=>u.floor===f),av=us.filter(u=>u.status==='Ava
 const pick=f=>{$$('#fl .b').forEach(b=>b.classList.toggle('on',+b.dataset.f===f));$$('#scale span').forEach(s=>s.classList.toggle('on',+s.dataset.f===f));
  const {us,av}=info(f),types=[...new Set(us.map(u=>D.type(u.type).name))];
  fc.innerHTML=f<3?`<div class="fn">${String(f).padStart(2,'0')}<small>Floor</small></div><div class="row"><span>Lobby, wellness and gardens</span></div>`:`<div class="fn">${String(f).padStart(2,'0')}<small>Floor</small></div>
- <div class="row"><span>Residences</span><span>${types.join(', ')||'—'}</span></div><div class="row"><span>Available</span><span>${av.length} of ${us.length}</span></div>
- <div class="row"><span>From</span><span>${av.length?D.short(Math.min(...av.map(u=>u.price))):'Sold out'}</span></div><div class="row"><span>View</span><span>${us[0]?us[0].view:'Garden'}</span></div><div class="hint">${av.length?'Click to see these homes':'Join the list for resales'}</div>`;
- const b=$(`#fl .b[data-f="${f}"]`).getBoundingClientRect(),r=hero.getBoundingClientRect();const right=b.right-r.left+24;fc.style.left=(right+270>r.width?b.left-r.left-294:right)+'px';fc.style.top=clamp(b.top-r.top-70,70,r.height-260)+'px';fc.classList.add('on')};
+ <div class="row"><span>Residences</span><span>${(hero.offsetWidth<820?types.map(t=>t.replace(' Bedroom','-bed').replace('Sky ','')):types).join(', ')||'—'}</span></div><div class="row"><span>Available</span><span>${av.length} of ${us.length}</span></div>
+ <div class="row"><span>From</span><span>${av.length?D.short(Math.min(...av.map(u=>u.price))):'Sold out'}</span></div><div class="row"><span>View</span><span>${us[0]?us[0].view:'Garden'}</span></div><div class="hint">${av.length?(matchMedia('(pointer:fine)').matches?'Click':'Tap the floor again')+' to see these homes':'Join the list for resales'}</div>`;
+ const b=$(`#fl .b[data-f="${f}"]`).getBoundingClientRect(),r=hero.getBoundingClientRect();const dk=r.width<820;fc.classList.toggle('dock',dk);if(dk){fc.style.left='';fc.style.top='';fc.classList.add('on');return}const right=b.right-r.left+24;fc.style.left=(right+270>r.width?b.left-r.left-294:right)+'px';fc.style.top=clamp(b.top-r.top-70,70,r.height-260)+'px';fc.classList.add('on')};
 let user=0,auto=F;
 fl.addEventListener('pointerover',e=>{const b=e.target.closest('.b');if(b){user=performance.now();pick(+b.dataset.f)}});
 fl.addEventListener('pointerleave',()=>{user=performance.now()-4000});
