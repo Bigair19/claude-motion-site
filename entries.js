@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "tessel-template",
+    "title": "Tessel Advisory · Consulting firm, light",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Business"
+    ],
+    "format": "Website · 12 pages",
+    "video": "media/tessel-template.mp4",
+    "poster": "media/tessel-template.jpg",
+    "card": "media/cards/tessel-template-hd.mp4",
+    "card_poster": "media/cards/tessel-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A clean black-and-white site for a strategy consulting firm. The hero is a year-long results chart you drag across, a symptom picker highlights the right service, case studies slide sideways as you scroll, and a week calendar fills in as you move through the process.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero results chart you drag across, with live uplift and project phases",
+        "Symptom picker that highlights matching services, with a hover card of deliverables",
+        "Sideways-scrolling case studies with drawn trend lines, a filling week calendar and a headcount slider that prices every plan",
+        "Swipeable testimonial stack, expanding partner portraits and a 'what are you deciding' box that suggests a service as you type"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change services, cases, prices and team in assets/data.js",
+        "Replace the images in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/tessel/index.html"
+  },
+  {
     "id": "vale-template",
     "title": "Vale Partners · Consulting firm",
     "kind": "template",

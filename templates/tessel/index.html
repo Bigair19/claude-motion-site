@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tessel Advisory · Strategy and operations advice</title>
+<meta name="description" content="Tessel Advisory helps growing companies pick the right bets, set the right prices and run with fewer bottlenecks. Fixed fees and a partner in every meeting.">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/isans500.woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-page="home">
+<main>
+<!-- HERO -->
+<section class="hero">
+ <div class="wrap hc">
+  <span class="pill rv"><i></i><span id="slots"></span></span>
+  <h1 class="h1" data-split>Clear decisions for companies that grew faster than their plan</h1>
+  <p class="lead rv">We help founders and leadership teams pick the right bets, set the right prices and run with fewer bottlenecks. A partner leads every project, start to finish.</p>
+  <div class="cta2 rv"><a class="btn" href="contact.html">Book a call <span class="ar">→</span></a><a class="btn ol" href="work.html">See our work</a></div>
+ </div>
+ <div class="eng rv" id="eng" aria-label="Drag through a typical engagement">
+  <div class="eng-k" id="engk"><b class="num" id="engv">+0%</b><span id="engw">Week 0</span></div>
+  <div class="ebars" id="bars"></div>
+  <div class="eng-p" id="engp"></div>
+  <div class="eng-hint">Drag across the year</div>
+ </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="cl">
+ <p class="mut">Leadership teams we have worked with</p>
+ <div class="mq"><div class="mqt" id="mqt"></div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec wrap" id="services">
+ <div class="sh"><div><span class="eyb">Services</span><h2 class="h2" data-split>Six problems we are good at solving</h2><p class="lead">Start with what feels wrong. We will show you where we would begin.</p></div><a class="btn ol" href="services.html">All services <span class="ar">→</span></a></div>
+ <div class="sym" id="sym" role="group" aria-label="Pick a symptom"></div>
+ <div class="svl" id="svl"></div>
+ <div class="svp" id="svp" aria-hidden="true"></div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+ <div class="wpin">
+  <div class="wrap sh"><div><span class="eyb">Selected work</span><h2 class="h2" data-split>What changed after we left</h2></div><a class="btn ol" href="work.html">All case studies <span class="ar">→</span></a></div>
+  <div class="wtrack" id="wtrack"></div>
+  <div class="wrap wprog"><i id="wpi"></i></div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc grey" id="process">
+ <div class="ppin">
+  <div class="wrap pg">
+   <div><span class="eyb">How it runs</span><h2 class="h2" data-split>Twenty-two weeks, one clear answer</h2><p class="lead" style="margin-top:14px">Nine weeks of work, then thirteen weeks of a partner checking that the plan actually sticks.</p>
+    <div class="pnow"><span class="mut">Now</span><b id="pnw">Week 1</b><span id="pnn">Listen</span></div></div>
+   <div class="cal" id="cal"></div>
+  </div>
+  <div class="wrap phs" id="phs"></div>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec grey" id="pricing" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh"><div><span class="eyb">Pricing</span><h2 class="h2" data-split>Fixed fees, sized to your company</h2><p class="lead">Slide to your headcount. The fee you see is the fee you pay.</p></div></div>
+  <div class="ppl"><label for="ppl">Your company size</label><div class="rng"><input type="range" id="ppl" min="0" max="100" value="45" aria-label="Number of people"><div class="rt" id="rt"></div></div><b class="num" id="pplv">200 people</b></div>
+  <div class="pl" id="pl"></div>
+  <p class="mut" style="margin-top:18px;font-size:15px">Prices exclude VAT. The Diagnostic fee comes off a Project if you go ahead.</p>
+ </div>
+</section>
+
+<!-- WORDS -->
+<section class="sec wrap" id="words">
+ <div class="wg2">
+  <div><span class="eyb">Clients</span><h2 class="h2" data-split>In their own words</h2><p class="lead" style="margin-top:14px">Drag the top card away, or use the arrow.</p><div class="wctl"><button class="btn ol" id="tnext" aria-label="Next quote">Next <span class="ar">→</span></button><span class="mut num" id="tcnt"></span></div></div>
+  <div class="stack" id="stack"></div>
+ </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec wrap" id="team" style="padding-top:0">
+ <div class="sh"><div><span class="eyb">Partners</span><h2 class="h2" data-split>The people who lead your project</h2></div><a class="btn ol" href="about.html">About us <span class="ar">→</span></a></div>
+ <div class="acc" id="acc"></div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="sec wrap" id="insights" style="padding-top:0">
+ <div class="sh"><div><span class="eyb">Insights</span><h2 class="h2" data-split>Short notes from client work</h2></div><a class="btn ol" href="insights.html">All insights <span class="ar">→</span></a></div>
+ <div class="ig3" id="ig3"></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec wrap fq" id="faq" style="padding-top:0">
+ <div><span class="eyb">FAQ</span><h2 class="h2" data-split>Questions before we start</h2><p class="lead" style="margin-top:14px">Anything else, ask a partner directly.</p></div>
+ <div id="fqs"></div>
+</section>
+
+<!-- CTA -->
+<section class="ask navy" id="ask">
+ <div class="wrap">
+  <span class="eyb" id="clk"></span>
+  <h2 class="h1" data-split>What are you deciding?</h2>
+  <form class="askf" id="askf"><textarea id="askt" rows="2" placeholder="For example: our margins keep shrinking and sales want more discount"></textarea><div class="askr"><div class="sug" id="sug"><span class="mut">We would start with</span> <b id="sugn">a quick call</b></div><button class="btn wh">Send to a partner <span class="ar">→</span></button></div></form>
+ </div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
