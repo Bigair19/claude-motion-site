@@ -6,9 +6,9 @@ const g=gcv.getContext('2d');const drawGrid=()=>{const r=subj.getBoundingClientR
 let tx=innerWidth*.5,ty=innerHeight*.4,cx=tx,cy=ty,user=false,lastMove=0;
 if(fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;user=true;lastMove=performance.now()});hero.addEventListener('pointerleave',()=>{user=false})}
 hero.addEventListener('touchmove',e=>{const r=hero.getBoundingClientRect(),t=e.touches[0];tx=t.clientX-r.left;ty=t.clientY-r.top;user=true;lastMove=performance.now()},{passive:true});
-const zones=[[.5,.17,'forehead'],[.36,.3,'left cheek'],[.64,.3,'right cheek'],[.5,.36,'nose'],[.5,.45,'chin'],[.5,.55,'neck']];
+const zones=[[.5,.08,'forehead'],[.38,.17,'left cheek'],[.66,.15,'right cheek'],[.58,.16,'nose'],[.58,.25,'chin'],[.48,.33,'neck'],[.66,.34,'hand']];
 const rh=$('#rh'),rb=$('#rb'),rt=$('#rt'),zone=$('#zone');let vh=72,vb=.86,vt=31.8;
-(function lp(t){if(!user||t-lastMove>4000){const r=subj.getBoundingClientRect(),hr=hero.getBoundingClientRect(),a=t/2600;tx=r.left-hr.left+r.width*(.5+.16*Math.sin(a));ty=r.top-hr.top+r.height*(.3+.08*Math.sin(a*1.7))}
+(function lp(t){if(!user||t-lastMove>4000){const r=subj.getBoundingClientRect(),hr=hero.getBoundingClientRect(),a=t/2600;tx=r.left-hr.left+r.width*(.53+.14*Math.sin(a));ty=r.top-hr.top+r.height*(.19+.07*Math.sin(a*1.7))}
  cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;
  lens.style.left=cx+'px';lens.style.top=cy+'px';lens.classList.add('on');lens.classList.toggle('flip',cx>hero.offsetWidth*.62);
  const r=subj.getBoundingClientRect(),hr=hero.getBoundingClientRect(),lx=cx-(r.left-hr.left),ly=cy-(r.top-hr.top),rad=lens.offsetWidth/2;

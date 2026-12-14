@@ -2,7 +2,7 @@
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(180deg,#1E7F98 0%,#3FA2B7 45%,#8BCAD3 100%);color:#fff;user-select:none;-webkit-user-select:none}
 .hero .ttl{position:absolute;left:0;right:0;top:9vh;text-align:center;font-weight:600;font-size:min(38vw,54vh);letter-spacing:-.07em;line-height:.8;text-transform:uppercase;color:#fff;transform:translateY(30px);opacity:0;transition:transform 1.6s var(--e),opacity 1.2s}
 .ready .hero .ttl{transform:none;opacity:1}
-.subj{position:absolute;left:50%;bottom:0;height:84%;aspect-ratio:1523/2200;transform:translate(-50%,40px);opacity:0;transition:transform 1.6s .2s var(--e),opacity 1.2s .2s;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 99%);mask-image:linear-gradient(90deg,#000 86%,transparent 99%);filter:drop-shadow(0 30px 60px rgba(0,30,40,.25))}
+.subj{position:absolute;left:50%;bottom:0;height:88%;aspect-ratio:1403/2400;transform:translate(-50%,40px);opacity:0;transition:transform 1.6s .2s var(--e),opacity 1.2s .2s;filter:drop-shadow(0 30px 60px rgba(0,30,40,.25))}
 .ready .subj{transform:translate(-50%,0);opacity:1}
 .subj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
 .subj .scan{filter:grayscale(1) contrast(1.4) brightness(1.05) sepia(1) hue-rotate(150deg) saturate(4);clip-path:circle(0 at 50% 30%);mix-blend-mode:normal}
