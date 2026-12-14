@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "kessa-template",
+    "title": "Kessa · Studio portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Portfolio"
+    ],
+    "format": "Website · 6 pages",
+    "video": "media/kessa-template.mp4",
+    "poster": "media/kessa-template.jpg",
+    "card": "media/cards/kessa-template-hd.mp4",
+    "card_poster": "media/cards/kessa-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A warm, editorial portfolio for a brand and motion studio. The homepage is a 3D spiral of curved project panels you scroll, drag or click through, the playground is an endless wall of experiments you can drag in any direction, and every project page builds its own brand board.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "3D spiral carousel of curved project panels, driven by scroll, drag, keys or the project list",
+        "Endless drag-anywhere playground wall with momentum and a lightbox",
+        "Project pages with a brand board, phone mock, palette, business card and next-project reveal",
+        "About page with a statement that fills in as you scroll, counters and a client marquee, plus a brief form with a budget slider"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change projects, services and awards in assets/data.js",
+        "Swap the covers in img/ and the logo marks in assets/marks.js",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/kessa/index.html"
+  },
+  {
     "id": "marlow-template",
     "title": "Marlow · Designer portfolio",
     "kind": "template",
