@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support · Velde</title>
+<meta name="description" content="Questions about your order, refills or your skin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="support">
+<main>
+
+<section class="phd"><span class="lab">Support</span><h1 data-split>How can we help?</h1><p>Send us a note or pick a topic. A real person reads every message.</p></section>
+<section class="sg">
+ <div class="sinfo"><div class="sbox"><span>Status</span><div class="status" id="sst"></div><span style="margin-top:6px" id="stime"></span></div><div class="sbox"><span>Email</span><b>care@velde.co</b></div><div class="sbox"><span>Phone</span><b>+41 00 000 00 00</b></div><div class="sbox"><span>Studio</span><b>Seefeldstrasse 00, 8008 Zürich</b></div></div>
+ <div class="sform"><form id="sf"><h3 class="h3" style="margin-bottom:16px">What is it about?</h3><div class="topics" id="topics"></div><div class="sugg" id="sugg"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Name*</span><input required autocomplete="name"></label><label class="fld"><span>Email*</span><input type="email" required autocomplete="email"></label></div>
+  <label class="fld"><span>Order number (optional)</span><input placeholder="VD-0000"></label><label class="fld"><span>Message*</span><textarea required></textarea></label>
+  <button class="btn" type="submit" style="width:100%">Send message</button><p class="lab m" style="margin-top:10px">We aim to reply within 24 hours.</p></form>
+  <div class="ok" id="ok"><div class="tk">✓</div><h3 class="h3">Message received.</h3><p class="p" style="margin:8px auto 0">Thank you. We will reply to your email within a day.</p></div></div>
+</section>
+<section class="sq"><div><h2 class="h2" data-split>Common questions.</h2></div><div id="sqa"></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

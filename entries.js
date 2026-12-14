@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "velde-template",
+    "title": "Velde · Single-product skincare store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "E-commerce"
+    ],
+    "format": "Website · 6 pages",
+    "video": "media/velde-template.mp4",
+    "poster": "media/velde-template.jpg",
+    "card": "media/cards/velde-template-hd.mp4",
+    "card_poster": "media/cards/velde-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A one-product store for a skincare brand. The jar travels from the hero into the next section as you scroll, visitors can smear the cream on a texture panel, hold a ten-second press timer, explore a formula ring, and check out from a sliding bag.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero jar that flies into the product section on scroll, with orbiting glass labels",
+        "Drag-to-spread texture panel and a pinned three-step ritual with a hold timer",
+        "Interactive ingredient ring, scroll-filled statements and two-way review marquee",
+        "Size and subscription picker, add-to-bag animation and a working bag drawer"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change product, prices, ingredients and reviews in assets/data.js",
+        "Replace the images in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/velde/index.html"
+  },
+  {
     "id": "ondra-template",
     "title": "ondra® · Multi-page design studio site",
     "kind": "template",
