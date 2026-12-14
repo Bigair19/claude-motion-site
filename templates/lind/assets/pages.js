@@ -7,7 +7,7 @@ if(P=='about'){
  $('#stats').innerHTML=D.stats.map(s=>`<div><b class="num" data-to="${s[0]}">0</b><span>${s[1]}</span></div>`).join('');
  $$('#stats b').forEach((b,i)=>{const to=+b.dataset.to,t0=performance.now()+400+i*150;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1400));b.textContent=Math.round(to*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
  const r=D.clients.map(c=>`<span>${c}</span>`).join('');$('#mq').innerHTML=r+r;
- const tc=$('#tcp'),t0=performance.now(),pad=n=>String(Math.floor(n)).padStart(2,'0');setInterval(()=>{const s=(performance.now()-t0)/1000;tc.textContent=`00:${pad(s/60)}:${pad(s%60)}:${pad((s*24)%24)}`},42);
+ const tc=$('#tcp'),t0=performance.now(),pad=n=>String(Math.floor(n)).padStart(2,'0');let lt='';setInterval(()=>{const s=(performance.now()-t0)/1000;const v=`00:${pad(s/60)}:${pad(s%60)}:${pad((s*24)%24)}`;if(v!==lt){lt=v;tc.textContent=v}},42);
 }
 if(P=='contact'){
  $$('#chips button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
