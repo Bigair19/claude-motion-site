@@ -87,7 +87,7 @@
 .vd b{display:block;font:900 44px/1 var(--h);text-transform:uppercase;color:var(--hn)}
 .vd span{display:block;margin-top:8px;color:rgba(243,239,234,.75)}
 .perfect .vd b{color:#9fd27c}
-.pull{position:relative;width:100%;margin-top:24px;height:110px;border-radius:99px;background:var(--hn);color:var(--rs);font:900 40px/1 var(--h);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:18px;user-select:none;touch-action:none;transition:transform .2s,background .3s;overflow:hidden}
+.pull{-webkit-touch-callout:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;position:relative;width:100%;margin-top:24px;height:110px;border-radius:99px;background:var(--hn);color:var(--rs);font:900 40px/1 var(--h);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:18px;user-select:none;touch-action:none;transition:transform .2s,background .3s;overflow:hidden}
 .pull::before{content:"";position:absolute;inset:0;background:var(--ca);transform:scaleX(0);transform-origin:0 50%}
 .pull.on{transform:scale(.97)}.pull.on::before{animation:fillb 9s linear forwards}
 @keyframes fillb{to{transform:scaleX(1)}}
@@ -250,6 +250,29 @@
  .stack{height:460px}.pol{width:260px}.tick .tr{font-size:32px}
  .combo img{width:200px;right:-40px;bottom:-40px}.combo,.punch{padding:28px}.holes{gap:8px}
  .end{margin:0 16px 100px;padding:80px 22px}
+}
+
+@media (max-width:760px){
+ /* pull a shot: photo and controls fit on one phone screen */
+ #shot{padding-top:80px}
+ .shot{gap:10px}
+ .shotph{width:auto;height:min(50vh,440px);max-height:none;aspect-ratio:1400/1871;justify-self:center;border-radius:28px}
+ .shotui{padding:20px 20px 18px;border-radius:28px}
+ .vd{margin-top:12px!important;min-height:58px!important}
+ .shotui .lab{display:none}
+ .dialw{margin-top:0;gap:14px}.gauge{width:84px;height:84px}.gauge text{display:none}#gnd{height:32px;margin-top:-32px;width:3px}.gauge::after{width:12px;height:12px;margin:-6px}
+ .tm b{font-size:52px}.tm small{font-size:14px}
+ .vd{margin-top:0;min-height:0}.vd b{font-size:26px}.vd span{font-size:15px;margin-top:4px}
+ .pull{height:72px;font-size:28px;margin-top:14px}
+ .hint2{display:none}
+ /* spin the counter: the counter first, details in a compact card under it */
+ .tt{gap:6px}.stage{order:-1;height:300px;touch-action:pan-y}
+ .stage .it{width:200px;margin-left:-100px;height:220px;bottom:70px}.stage .table{height:120px;bottom:30px;left:2%;right:2%}
+ .ttp{background:var(--sd);border-radius:28px;padding:22px}
+ .ttp h3{font-size:44px;min-height:0}.ttp p{min-height:0;font-size:17px;margin-top:8px}
+ .ttp .opt{margin-top:14px}.ttp .opt button{height:40px;padding:0 16px;font-size:16px}
+ .ttp .ft{margin-top:14px;gap:12px}.ttp .pr{font-size:44px}.ttp .ft .btn{height:48px;font-size:18px}
+ .ttp .nav{position:absolute;right:22px;top:22px;margin:0}.ttp{position:relative}.ttp .nav button{width:44px;height:44px}
 }
 </style>
 </head>

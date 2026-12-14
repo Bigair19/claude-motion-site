@@ -14,7 +14,7 @@ ML.shot=root=>{
  function start(e){if(e){e.preventDefault()}if(done)reset();on=true;btn.classList.add('on');root.classList.add('brewing');if(!rafOn){rafOn=true;lastT=performance.now();requestAnimationFrame(loop)}}
  function stop(){if(!on)return;on=false;btn.classList.remove('on');root.classList.remove('brewing');if(t>.1){done=true;const v=judge(t);verdict.innerHTML=`<b>${v[1]}</b><span>${v[2]}</span>`;root.classList.toggle('perfect',v[1]==='Perfect shot');btn.querySelector('span').textContent='Pull another'}}
  function reset(){t=0;lvl=0;done=false;drips=[];root.classList.remove('perfect');verdict.innerHTML='<b>Ready when you are</b><span>Hold the button to start the pump.</span>';btn.querySelector('span').textContent='Hold to brew'}
- btn.addEventListener('pointerdown',start);addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);
+ btn.addEventListener('pointerdown',start);btn.addEventListener('contextmenu',e=>e.preventDefault());addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);
  btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
  /* one stream: a wobbling ribbon that thins at the top and darkens to tiger-striped crema near the cup */
  function stream(x0,y0,x1,y1,w,ph2){const n=26;cx.beginPath();for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u*u+Math.sin(u*9+ph2)*1.2*u,y=y0+(y1-y0)*u;i?cx.lineTo(x-w*(.62-u*.22),y):cx.moveTo(x-w*.62,y)}

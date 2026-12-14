@@ -86,7 +86,7 @@ $('#lbls').addEventListener('click',e=>{const l=e.target.closest('.lbl');if(l)tg
 function dialFrame(){ang+=(tgt-ang)*.18;knob.setAttribute('transform',`translate(${CX+Math.cos(ang)*R},${CY-Math.sin(ang)*R})`);const p=1-ang/Math.PI;arc.setAttribute('stroke-dasharray',`${p*AL} 1000`);setMood(Math.round(p*(MO.length-1)))}
 
 /* ---------- menu on a turning counter ---------- */
-const TT=D.menu.filter(m=>m.id!=='banana'),stage=$('#stage'),ttp=$('#ttp');
+const TT=['americano','croissant','iced-latte','oat-latte','cinnamon','matcha','cappuccino','banana','cold-brew','flat-white','cocoa'].map(id=>D.menu.find(m=>m.id===id)).filter(Boolean),stage=$('#stage'),ttp=$('#ttp');
 stage.insertAdjacentHTML('beforeend',TT.map(m=>`<div class="it"><img src="${m.img}" alt="${m.n}" loading="lazy"></div>`).join(''));
 const its=[...stage.querySelectorAll('.it')],NT=TT.length,STEP=Math.PI*2/NT;let rot=0,rtar=0,rv=0,tdn=false,tlx=0,tmv=0,cur=-1,tsz=0,idle=0;
 function choose(i){if(i===cur)return;cur=i;const m=TT[i];ttp.classList.add('chg');tsz=0;setTimeout(()=>{$('#tc').textContent=m.c;$('#tn').textContent=m.n;$('#td').textContent=m.d;
@@ -99,8 +99,8 @@ const tup=e=>{if(!tdn)return;tdn=false;stage.classList.remove('drag');rtar=Math.
 its.forEach((it,i)=>it.addEventListener('click',()=>{if(tmv>6)return;let d=(-i*STEP)-rtar;d=Math.atan2(Math.sin(d),Math.cos(d));rtar+=d;idle=performance.now()}));
 $('#tl').onclick=()=>{rtar=Math.round(rtar/STEP)*STEP+STEP;idle=performance.now()};$('#tr').onclick=()=>{rtar=Math.round(rtar/STEP)*STEP-STEP;idle=performance.now()};
 function ttFrame(now){if(!tdn){if(now-idle>5000&&!RM){rtar-=STEP;idle=now}rot+=(rtar-rot)*.08}
- const R=Math.min(stage.clientWidth*.42,470);let best=0,bz=-9;
- its.forEach((it,i)=>{const a=i*STEP+rot,x=Math.sin(a)*R,z=Math.cos(a),y=-(1-z)*44,s=.5+.5*(z+1)/2;it.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;it.style.zIndex=Math.round(z*100)+100;it.style.filter=`brightness(${(.75+.25*(z+1)/2).toFixed(2)}) blur(${((1-z)*1.2).toFixed(2)}px)`;if(z>bz){bz=z;best=i}});
+ const M=innerWidth<760,R=Math.min(stage.clientWidth*(M?.5:.42),470);let best=0,bz=-9;
+ its.forEach((it,i)=>{const a=i*STEP+rot,x=Math.sin(a)*R,z=Math.cos(a),y=-(1-z)*(M?30:44),q=(z+1)/2,s=M?.25+.75*q**6:.5+.5*q;it.style.opacity=M?Math.max(0,Math.min(1,(z-.3)*2.6)).toFixed(2):'';it.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;it.style.zIndex=Math.round(z*100)+100;it.style.filter=`brightness(${(.75+.25*(z+1)/2).toFixed(2)}) blur(${((1-z)*1.2).toFixed(2)}px)`;if(z>bz){bz=z;best=i}});
  choose(best)}
 /* ---------- stamped words ---------- */
 new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();$$('.wd').forEach((w,i)=>setTimeout(()=>w.classList.add('in'),i*320))},{rootMargin:'0px 0px -20% 0px'}).observe($('#words'));
