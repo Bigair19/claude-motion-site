@@ -4,7 +4,7 @@ const page=document.body.dataset.page||'home';const IMG=n=>`assets/img/${n}.webp
 const AR='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4"/></svg>';
 const btn=(t,h,c='')=>`<a class="btn ${c}" href="${h}">${t}<span class="ar">${AR}${AR}</span></a>`;
 const MARK='<svg viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#111317"/><path d="M8 9.5c0-2 1.6-2.6 2.8-1.6.9.7 1.5.7 2.4 0 1.2-1 2.8-.4 2.8 1.6 0 2.4-.9 3.6-1.3 4.6-.4 1.4-.6 4.4-1.4 4.4s-.8-3-1.3-3-.5 3-1.3 3-1-3-1.4-4.4C8.9 13.1 8 11.9 8 9.5Z" fill="#fff"/></svg>';
-const head=(n,tag,h,p)=>`<div class="sh"><span class="tg"><b>${n}</b>${tag}</span><h2 class="lns">${h.split('|').map(x=>`<span class="ln"><span>${x}</span></span>`).join('')}</h2>${p?`<p class="rv">${p}</p>`:''}</div>`;
+const head=(n,tag,h,p)=>`<div class="sh"><span class="tg"><b>${n}</b>${tag}</span><h2 class="lns">${h.split('|').map((x,i)=>`<span class="ln${i?' sf':''}"><span>${x}</span></span>`).join('')}</h2>${p?`<p class="rv">${p}</p>`:''}</div>`;
 const eur=n=>'€'+n.toLocaleString('en-US');
 
 /* ---------- open status */
@@ -115,7 +115,7 @@ ${[...Array(9)].map((_,i)=>`<path d="M${i*150-40} 0 L${i*150+60} 300" stroke="#f
 R.cta=()=>`<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta rv"><div class="cl" style="left:-10%;bottom:-30%;width:50%"><img src="${IMG('cloud')}" alt=""></div><div class="cl" style="right:-12%;bottom:-36%;width:52%;transform:scaleX(-1)"><img src="${IMG('cloud')}" alt=""></div>
 <h2>Your smile,<br><em>in 3D</em> first.</h2><p>Book a first visit and leave with a scan, a clear plan and a written estimate.</p>${btn('Book your first visit','contact.html#book','w')}</div></div></section>`;
 
-R.phero=(tg,h,p)=>`<section class="wrap phero"><div class="tg rv">${tg}</div><h1 class="lns">${h.split('|').map(x=>`<span class="ln"><span>${x}</span></span>`).join('')}</h1>${p?`<p class="rv">${p}</p>`:''}</section>`;
+R.phero=(tg,h,p)=>`<section class="wrap phero"><div class="tg rv">${tg}</div><h1 class="lns">${h.split('|').map((x,i)=>`<span class="ln${i?' sf':''}"><span>${x}</span></span>`).join('')}</h1>${p?`<p class="rv">${p}</p>`:''}</section>`;
 R.tdetail=()=>{const id=new URLSearchParams(location.search).get('t');const t=S.treatments.find(x=>x.id===id)||S.treatments[0];document.title=t.t+' — '+S.brand;
  return R.phero('Treatments · '+t.t,t.t.replace(' & ','|& ').replace(/ (\S+)$/,' <em>$1</em>'),t.d)+`<section class="sec" style="padding-top:20px"><div class="wrap tdet"><div class="art tc in" style="background:var(--soft)">${SVG[t.svg]}</div>
 <div><div class="facts"><div><b>${t.min} min</b><span>typical appointment</span></div><div><b>from ${eur(t.from)}</b><span>written quote first</span></div></div><h3 style="font-size:24px;font-weight:500;letter-spacing:-.03em;margin-bottom:14px">How it works</h3><ol>${t.steps.map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join('')}</ol>${btn('Book a consultation','contact.html#book')}</div></div></section>

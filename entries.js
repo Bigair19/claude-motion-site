@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "calma-template",
+    "title": "Calma · Calm dental studio website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Health"
+    ],
+    "format": "Website template · 5 pages",
+    "video": "media/calma-template.mp4",
+    "poster": "media/calma-template.jpg",
+    "card": "media/cards/calma-template-hd.mp4",
+    "card_poster": "media/cards/calma-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A soft, human dental studio site for nervous patients: a full-bleed portrait hero with a liquid-glass breathing orb you can breathe along with, live next-free times, a real seven-day booking card, a bento of reasons, glass dock navigation and a giant name footer.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero breathing orb: liquid glass that guides a 4–2–6 breath, tap to breathe along",
+        "Seven-day booking card with treatments, live availability in the clinic’s time zone and a hold link",
+        "Elise-style layout: info header, glass dock nav, section labels, bento grid, photo cards",
+        "Live open or closed status, price tabs, rotating stories and a callback form"
+      ],
+      "steps": [
+        "Open data.js and replace the clinic name, city, hours, prices and copy",
+        "Swap the photos in assets/img, keeping the same file names",
+        "Adjust the mint accent in the :root block of site.css",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/calma/index.html"
+  },
+  {
     "id": "molara-template",
     "title": "Molara · Digital-first dental studio website template",
     "kind": "template",
