@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Akshar:wght@400;600;700\&family=Fira+Sans+Extra+Condensed:wght@900\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<title>Journal · Mollo</title>
+<meta name="description" content="Stories about coffee, roasting, brewing at home and café life.">
+<style>
+.ph .hd{font-size:clamp(90px,13vw,200px)}
+.ft{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;margin-bottom:90px}
+.ft .im{border-radius:36px;overflow:hidden;aspect-ratio:1.15}
+.ft img,.bc3 img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.ft:hover img,.bc3:hover img{transform:scale(1.05)}
+.mt{display:flex;gap:12px;font:700 18px var(--b);text-transform:uppercase;color:var(--ca)}
+.ft h2{margin-top:12px}.ft p{margin-top:14px;color:var(--mu)}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:140px}
+.bc3{display:block;background:var(--sd);border-radius:28px;overflow:hidden;transition:transform .6s var(--sp)}
+.bc3:hover{transform:rotate(-1deg) translateY(-6px)}
+.bc3 .im{aspect-ratio:1.2;overflow:hidden}.bc3 .bd{padding:22px}
+.bc3 h3{font:900 32px/.95 var(--h);text-transform:uppercase;margin-top:8px}.bc3 p{color:var(--mu);margin-top:10px;font-size:18px}
+@media (max-width:1000px){.ft{grid-template-columns:1fr}.bg{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.bg{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="blog">
+<main class="wrap">
+<section class="ph"><span class="lab rv">Journal</span><h1 class="hd tx rv">Coffee, stories<br>&amp; more</h1></section>
+<div id="fp"></div><div class="bg" id="bg"></div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const P=ML.posts,f=P[0];
+document.getElementById('fp').innerHTML=`<a class="ft rv" href="post.html?id=${f.id}"><div class="im"><img src="${f.img}" alt="" loading="lazy"></div><div><div class="mt"><span>${f.c}</span><span>${f.d}</span></div><h2 class="hm tx">${f.t}</h2><p>${f.x}</p><span class="lnk" style="margin-top:24px">Read the story</span></div></a>`;
+document.getElementById('bg').innerHTML=P.slice(1).map((p,i)=>`<a class="bc3 rv d${i}" href="post.html?id=${p.id}"><div class="im"><img src="${p.img}" alt="" loading="lazy"></div><div class="bd"><div class="mt"><span>${p.c}</span><span>${p.d}</span></div><h3 class="tx">${p.t}</h3><p>${p.x}</p></div></a>`).join('');
+ML.reveal()})();
+</script>
+</body>
+</html>

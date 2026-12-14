@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "mollo-template",
+    "title": "Mollo · Multi-page café & coffee shop site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Food & Drink",
+      "Multi-page",
+      "Interactive"
+    ],
+    "format": "6-page café website with ordering · desktop & mobile",
+    "video": "media/mollo-template.mp4",
+    "poster": "media/mollo-template.jpg",
+    "card": "media/cards/mollo-template-hd.mp4",
+    "card_poster": "media/cards/mollo-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A warm, playful website for a neighbourhood coffee shop, set in stamped, ink-textured headlines. The hero is a real cappuccino seen from above, and moving your cursor over it stirs the latte art like a spoon, with steam rising and stickers you can peel off and drag around the page. A tilted ticker leads into a caramel section where an iced latte, coffee beans and a spinning badge move with your scroll. A mood dial recommends a drink, menu cards switch sizes with the price counting and fly into a real order tray, and the words Fresh, Specialty and Warm thump down like rubber stamps. You can flick through a stack of café photos, watch a sentence fill with coffee as you scroll, punch a loyalty card until the free cup bursts into beans, and print reviews from a little receipt printer. Behind it sit real pages: a full menu with a build-your-own drink whose glass fills layer by layer, a journal with articles and a cup that fills as you read, a visit page with an illustrated map, live open-now status and weekly hours, and a 404 with a spilled cup. Orders can be placed for pickup at either café.",
+    "preview_label": "Brand, menu, copy and every photo are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "6 pages driven by one editable data file",
+        "Cappuccino hero you can stir with your cursor",
+        "Working order tray: sizes, quantities, pickup café and time",
+        "Build-your-own drink with a glass that fills layer by layer",
+        "Mood dial, draggable stickers, punch card and receipt-printer reviews",
+        "Live open-now status, illustrated map, Fira Sans Extra Condensed and Akshar, responsive"
+      ],
+      "steps": [
+        "Swap the name, logo and café details",
+        "Edit the menu, prices, reviews and articles in data.js",
+        "Replace the photos",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/mollo/index.html"
+  },
+  {
     "id": "wayfern-template",
     "title": "Wayfern · Multi-page travel & tours site",
     "kind": "template",

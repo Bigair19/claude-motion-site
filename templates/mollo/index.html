@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mollo · Slow coffee, warm bakes</title>
+<meta name="description" content="Mollo is a neighbourhood coffee shop roasting small lots and baking every morning. Order ahead, or come and stay a while.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Akshar:wght@400;600;700&family=Fira+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* hero: a cappuccino you can stir */
+.hero{position:relative;min-height:100vh;padding-top:120px;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px}
+.hero .t{position:relative;z-index:3}
+.hero .hd{font-size:clamp(96px,14.5vw,230px);line-height:.82}
+.hero .tag{font:900 clamp(58px,8.4vw,132px)/.9 var(--h);text-transform:uppercase;margin:-4px 0 0 -6px;padding:10px 30px 4px;box-shadow:0 18px 30px -14px rgba(126,65,36,.5)}
+.hero .story{margin-top:44px;max-width:430px}
+.hero .story p{margin-top:10px}
+.hero .ctas{display:flex;gap:18px;align-items:center;margin-top:30px}
+.cupw{position:relative;justify-self:center;width:min(660px,47vw);aspect-ratio:1158/1035}
+.cupw canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.cupw canvas:active{cursor:grabbing}
+.cupw .shd{position:absolute;inset:8% 8% 2% 12%;border-radius:50%;background:radial-gradient(closest-side,rgba(43,22,11,.28),transparent);filter:blur(24px);transform:translate(4%,6%)}
+.steam{position:absolute;left:30%;top:-18%;width:40%;height:50%;pointer-events:none;opacity:.55}
+.steam path{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;filter:blur(6px);stroke-dasharray:60 260;animation:steam 4.2s linear infinite}
+.steam path:nth-child(2){animation-delay:-1.4s}.steam path:nth-child(3){animation-delay:-2.8s}
+@keyframes steam{from{stroke-dashoffset:320;opacity:0}20%{opacity:1}to{stroke-dashoffset:0;opacity:0}}
+.hint{position:absolute;right:-2%;top:4%;display:flex;align-items:center;gap:6px;font:700 22px/1 var(--b);text-transform:uppercase;transform:rotate(8deg);color:var(--ca);pointer-events:none;transition:opacity .6s}
+.hint svg{width:70px;height:60px}
+.stirred .hint{opacity:0}
+/* draggable stickers */
+.stk{position:absolute;z-index:6;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(0 6px 6px rgba(43,22,11,.18));transition:filter .3s}
+.stk.drag{cursor:grabbing;filter:drop-shadow(0 22px 18px rgba(43,22,11,.28))}
+.stk>div{transition:transform .35s var(--sp)}
+.stk.drag>div{transform:scale(1.08)}
+.s1>div{padding:16px 22px 12px;border-radius:50%;background:#fff;border:3px solid var(--rs);font:900 34px/.82 var(--h);text-transform:uppercase;text-align:center;color:var(--rs)}
+.s2>div{width:118px;height:118px;border-radius:50%;background:var(--hn);color:var(--rs);display:grid;place-items:center;text-align:center;font:900 26px/.9 var(--h);text-transform:uppercase;border:3px dashed var(--rs);outline:6px solid var(--hn)}
+.s3>div{padding:12px 18px 9px;background:var(--rs);color:var(--cr);font:900 26px/1 var(--h);text-transform:uppercase;border-radius:10px}
+.stkhint{position:absolute;left:var(--px);bottom:26px;font-size:16px;color:var(--mu)}
+
+/* ticker */
+.tick{background:var(--br);color:var(--cr);padding:18px 0 14px;transform:rotate(-2deg);margin:40px -20px 0;overflow:hidden}
+.tick .tr{display:flex;width:max-content;animation:mq 30s linear infinite;font:900 44px/1 var(--h);text-transform:uppercase;gap:40px}
+.tick span{display:flex;align-items:center;gap:40px}
+.tick svg{width:30px;height:30px;color:var(--hn)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.ab{position:relative;background:var(--ca);color:var(--cr);margin-top:120px;padding:140px var(--px);overflow:hidden;border-radius:44px 44px 0 0}
+.ab .hd{text-align:center;position:relative;z-index:1}
+.ab .glass{position:relative;z-index:2;width:min(460px,70vw);margin:-40px auto 0;will-change:transform}
+.ab .glass img{width:100%;filter:drop-shadow(0 40px 40px rgba(43,22,11,.35))}
+.ab .row{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:end;margin-top:-40px;position:relative;z-index:3}
+.ab .row p{max-width:360px}
+.badge{width:170px;height:170px;position:relative;justify-self:end}
+.badge svg{width:100%;height:100%}
+.badge text{font:700 19px var(--b);letter-spacing:.12em;fill:var(--cr);text-transform:uppercase}
+.badge .c{position:absolute;inset:50px;border-radius:50%;background:var(--cr);display:grid;place-items:center;color:var(--br);transition:transform .6s var(--sp)}
+.badge:hover .c{transform:rotate(-45deg) scale(1.08)}
+.bean{position:absolute;z-index:1;width:90px;will-change:transform}
+.bean svg{width:100%;height:auto;filter:drop-shadow(0 16px 14px rgba(43,22,11,.35))}
+
+/* mood dial */
+.mood{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.dial{position:relative;width:min(520px,100%);aspect-ratio:2/1.25;margin:0 auto;touch-action:none;user-select:none}
+.dial svg{width:100%;height:100%;overflow:visible}
+.dial .lbl{font:900 30px var(--h);text-transform:uppercase;fill:var(--br);transition:fill .3s}
+.dial .lbl.on{fill:var(--ca)}
+.dial .knob{cursor:grab}
+.dial .knob:active{cursor:grabbing}
+.rec{position:relative;background:var(--sd);border-radius:32px;padding:30px;display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;min-height:300px}
+.rec img{height:240px;width:100%;object-fit:contain;filter:drop-shadow(0 24px 20px rgba(43,22,11,.22));transition:transform .6s var(--sp),opacity .3s}
+.rec.sw img{transform:scale(.6) rotate(-20deg);opacity:0}
+.rec h3{font:900 52px/.9 var(--h);text-transform:uppercase;margin-top:10px}
+.rec p{color:var(--mu);margin-top:10px;font-size:19px}
+.rec .pr{font:900 40px/1 var(--h);margin:16px 0 14px}
+
+/* menu */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mc.hid{display:none}
+
+/* stamps */
+.care{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:start}
+.words{display:grid;gap:4px}
+.wd{font:900 clamp(80px,10vw,150px)/.85 var(--h);text-transform:uppercase;transform:scale(1.6) rotate(-8deg);opacity:0;transition:transform .5s cubic-bezier(.5,0,.6,1.4),opacity .2s}
+.wd.in{transform:rotate(var(--r));opacity:1}
+.wd:nth-child(2){color:var(--ca);--r:3deg}.wd:nth-child(1){--r:-3deg}.wd:nth-child(3){color:var(--hn);--r:-1deg}
+.feats{display:grid;gap:16px}
+.ft2{display:grid;grid-template-columns:auto 1fr;gap:24px;padding:26px;border-radius:28px;background:var(--sd);transition:transform .6s var(--sp),background .4s}
+.ft2:hover{transform:rotate(-1deg) translateX(8px);background:#ecdcc6}
+.ft2 .n{width:72px;height:72px;border-radius:50%;background:var(--br);color:var(--cr);display:grid;place-items:center;font:900 30px/1 var(--h)}
+.ft2 h3{font:900 36px/.95 var(--h);text-transform:uppercase}
+.ft2 p{color:var(--mu);margin-top:8px;font-size:18px}
+.ft2 .k{display:inline-block;margin-top:12px;font:700 16px/1 var(--b);text-transform:uppercase;padding:7px 12px 5px;border:1.5px solid currentColor;border-radius:99px}
+
+/* place: a stack of photos you can flick through */
+.place{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.stack{position:relative;height:560px;cursor:pointer;user-select:none}
+.pol{position:absolute;left:50%;top:50%;width:340px;padding:14px 14px 56px;background:#fff;box-shadow:0 30px 50px -24px rgba(43,22,11,.45);transform:translate(-50%,-50%) rotate(var(--r));transition:transform .8s var(--sp),z-index 0s .3s}
+.pol img{width:100%;aspect-ratio:.9;object-fit:cover}
+.pol span{position:absolute;left:18px;bottom:16px;font:700 22px var(--b);color:var(--rs)}
+.pol.out{transform:translate(-160%,-60%) rotate(-30deg)}
+.stack .tip{position:absolute;right:0;bottom:0;font-size:16px;color:var(--mu)}
+
+/* liquid-fill sentence */
+.fill{padding:160px var(--px);text-align:center}
+.fill .hd{font-size:clamp(70px,9.5vw,150px);background:linear-gradient(0deg,var(--br) 0 var(--f,0%),rgba(126,65,36,.14) var(--f,0%) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fill p{margin:30px auto 0;max-width:600px;font:700 30px/1.15 var(--b);text-transform:uppercase;color:var(--ca)}
+
+/* offer: punch card */
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.combo{background:var(--br);color:var(--cr);border-radius:36px;padding:40px;position:relative;overflow:hidden}
+.combo .hm{margin-top:14px}
+.combo ol{list-style:none;margin:26px 0;display:grid;gap:10px;max-width:340px}
+.combo li{display:flex;justify-content:space-between;border-bottom:1.5px dashed rgba(243,239,234,.3);padding-bottom:10px}
+.combo .pz{display:flex;align-items:baseline;gap:14px;margin:6px 0 26px}
+.combo .pz s{font:900 34px var(--h);opacity:.55}
+.combo .pz b{font:900 76px/1 var(--h);color:var(--hn)}
+.combo img{position:absolute;right:-30px;bottom:-30px;width:300px;transform:rotate(-12deg)}
+.punch{background:var(--sd);border-radius:36px;padding:40px;position:relative;overflow:hidden}
+.card{margin-top:24px;background:var(--cr);border-radius:22px;padding:26px;box-shadow:0 20px 40px -26px rgba(43,22,11,.4);border:2px dashed rgba(126,65,36,.3)}
+.card .top{display:flex;justify-content:space-between;align-items:center;font:900 30px var(--h);text-transform:uppercase}
+.holes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.hole{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(126,65,36,.45);display:grid;place-items:center;color:var(--br);transition:transform .3s var(--sp),background .3s}
+.hole:hover{transform:scale(1.06)}
+.hole svg{width:56%;height:56%;transform:scale(0) rotate(-40deg);transition:transform .45s var(--sp)}
+.hole.p{background:var(--rs);border-style:solid;border-color:var(--rs);color:var(--hn)}
+.hole.p svg{transform:none}
+.hole.free{border-color:var(--ca);color:var(--ca);font:900 22px var(--h);text-transform:uppercase}
+.hole.free.p{background:var(--hn);color:var(--rs);border-color:var(--hn)}
+.punch .msg{margin-top:16px;font-size:18px;color:var(--mu);min-height:24px}
+.conf{position:absolute;width:22px;pointer-events:none;z-index:5}
+.conf svg{width:100%;color:var(--br)}
+
+/* receipts */
+.rcp{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.printer{position:relative;width:min(440px,100%);margin:0 auto}
+.slot{position:relative;z-index:3;height:70px;border-radius:22px 22px 14px 14px;background:var(--rs);box-shadow:inset 0 -10px 0 rgba(0,0,0,.25)}
+.slot::after{content:"";position:absolute;left:30px;right:30px;bottom:14px;height:6px;border-radius:3px;background:#000}
+.slot i{position:absolute;right:22px;top:20px;width:10px;height:10px;border-radius:50%;background:#8fbf6a;box-shadow:0 0 10px #8fbf6a}
+.paperw{position:relative;margin:-20px 36px 0;height:520px;overflow:hidden}
+.paper{position:absolute;left:0;right:0;top:0;background:#fffdf8;padding:40px 26px 34px;font:400 19px/1.35 var(--b);color:var(--rs);transform:translateY(-102%);box-shadow:0 20px 30px -20px rgba(43,22,11,.3);-webkit-mask:radial-gradient(10px at 50% 100%,#0000 98%,#000) 0 0/24px 100%;mask:radial-gradient(10px at 50% calc(100% + 2px),#0000 98%,#000) 50% 0/24px 100%}
+.paper .c{text-align:center;font:900 34px/1 var(--h);text-transform:uppercase}
+.paper .m{text-align:center;font-size:14px;color:rgba(43,22,11,.6);margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+.paper .ln{display:flex;justify-content:space-between;border-top:1.5px dashed rgba(43,22,11,.3);padding:12px 0;margin-top:14px;font-size:17px}
+.paper q{display:block;margin-top:6px;font-size:21px;line-height:1.3;quotes:none;min-height:110px}
+.paper .who{margin-top:14px;font-weight:700;text-transform:uppercase;font-size:17px}
+.paper .who span{display:block;font-weight:400;text-transform:none;color:rgba(43,22,11,.6)}
+.paper .bc{height:40px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--rs) 0 2px,transparent 2px 4px,var(--rs) 4px 7px,transparent 7px 9px,var(--rs) 9px 10px,transparent 10px 13px)}
+.rnav{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.rnav button{width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(126,65,36,.3);display:grid;place-items:center;transition:background .3s}
+.rnav button:hover{background:var(--sd)}
+
+/* journal */
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bc2{display:block;position:relative}
+.bc2 .im{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:.85}
+.bc2 img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.bc2:hover img{transform:scale(1.06)}
+.bc2 .ring{position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;border:9px solid rgba(126,65,36,.22);border-left-color:transparent;transform:scale(.4) rotate(-60deg);opacity:0;transition:transform .6s var(--sp),opacity .4s;pointer-events:none}
+.bc2:hover .ring{transform:none;opacity:1}
+.bc2 .mt{display:flex;gap:12px;margin-top:14px;font:700 17px var(--b);text-transform:uppercase;color:var(--ca)}
+.bc2 h3{font:900 30px/.95 var(--h);text-transform:uppercase;margin-top:8px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:70px}
+.qa{border-top:1.5px dashed rgba(126,65,36,.35)}
+.qa:last-child{border-bottom:1.5px dashed rgba(126,65,36,.35)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;font:700 24px/1.15 var(--b);text-transform:uppercase;letter-spacing:-.02em}
+.qa .pl{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sd);display:grid;place-items:center;transition:transform .5s var(--sp),background .3s}
+.qa.open .pl{transform:rotate(135deg);background:var(--hn)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e)}
+.qa.open .a{grid-template-rows:1fr}
+.qa .a>div{overflow:hidden}.qa .a p{padding:0 60px 24px 0;color:var(--mu)}
+
+/* closing */
+.end{position:relative;margin:0 var(--px) 140px;border-radius:40px;background:var(--hn);padding:110px 40px;text-align:center;overflow:hidden}
+.end .hd{color:var(--rs)}
+.end .spots{display:flex;justify-content:center;gap:30px;margin:26px 0 30px;flex-wrap:wrap;font-size:18px;color:var(--rs)}
+
+@media (max-width:1000px){
+ .hero{grid-template-columns:1fr;padding-top:110px}.cupw{width:min(560px,88vw)}.hint{right:4%}
+ .mood,.care,.place,.rcp,.faq,.offer{grid-template-columns:1fr}.mgrid,.bgrid{grid-template-columns:1fr 1fr}
+ .ab .row{grid-template-columns:1fr;text-align:center}.ab .row p{margin:0 auto}.badge{justify-self:center}
+}
+@media (max-width:640px){
+ .hero .hd{font-size:31vw}.hero .tag{font-size:17vw}.stkhint{display:none}
+ .hero .ctas{flex-wrap:wrap}.s3{display:none}.s1{left:auto!important;right:4%;top:54%!important}.s2{left:2%!important;top:auto!important;bottom:4%}.s1>div{font-size:26px}.s2>div{width:92px;height:92px;font-size:21px}
+ .ab .glass{margin-top:20px}.ab .row{margin-top:24px}
+ .mgrid,.bgrid{grid-template-columns:1fr}.rec{grid-template-columns:1fr;text-align:center}.rec img{height:200px}
+ .stack{height:460px}.pol{width:260px}.tick .tr{font-size:32px}
+ .combo img{width:200px;right:-40px;bottom:-40px}.combo,.punch{padding:28px}.holes{gap:8px}
+ .end{margin:0 16px 100px;padding:80px 22px}
+}
+</style>
+</head>
+<body data-page="home">
+<main>
+<section class="hero wrap" id="hero">
+  <div class="t">
+    <h1><span class="hd tx rv" style="display:block">Slow</span><span class="tag tx pop" style="display:inline-block;--r:-4deg">Poured</span></h1>
+    <div class="story rv d2"><span class="lab">Our story</span><p>Small-lot coffee roasted in Portland, pastries baked at 5 am, and two cafés made for slow mornings. Come in, stay a while.</p></div>
+    <div class="ctas rv d3"><a class="btn" href="menu.html"><span class="roll" aria-label="Order ahead"></span><span class="ic"></span></a><a class="lnk" href="#menu">See the menu</a></div>
+  </div>
+  <div class="cupw pop" id="cupw" style="--r:0deg"><div class="shd"></div>
+    <svg class="steam" viewBox="0 0 200 260" aria-hidden="true"><path d="M60 250 C30 200 90 170 60 120 S70 40 50 10"/><path d="M100 250 C70 200 130 170 100 120 S110 40 90 10"/><path d="M140 250 C110 200 170 170 140 120 S150 40 130 10"/></svg>
+    <canvas id="lat" aria-label="A cappuccino you can stir with your cursor"></canvas>
+    <div class="hint" aria-hidden="true">Stir me<svg viewBox="0 0 70 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M64 6C40 0 14 12 14 44"/><path d="M4 36l10 12 10-12"/></svg></div>
+  </div>
+  <div class="stk s1" style="left:calc(var(--px) + 30%);top:118px" data-r="-10"><div>Good<br>beans<br>only</div></div>
+  <div class="stk s2" style="left:46%;top:62%" data-r="12"><div>Oat<br>milk<br>ok!</div></div>
+  <div class="stk s3" style="right:calc(var(--px) + 2%);top:150px" data-r="6"><div>★ Baked at 5am</div></div>
+  <span class="stkhint">Psst, the stickers move.</span>
+</section>
+
+<div class="tick" aria-hidden="true"><div class="tr" id="tick"></div></div>
+
+<section class="ab" id="about">
+  <span class="bean" style="left:8%;top:22%" data-p=".5"></span><span class="bean" style="right:9%;top:16%;width:70px" data-p="-.4"></span><span class="bean" style="left:16%;bottom:16%;width:120px" data-p=".8"></span><span class="bean" style="right:15%;bottom:24%;width:60px" data-p="-.7"></span>
+  <h2 class="hd tx rv">More than coffee,<br>it’s a daily ritual</h2>
+  <div class="glass" id="glass"><img src="img/iced.webp" alt="Iced caramel latte" loading="lazy"></div>
+  <div class="row"><p class="rv">Every cup is roasted, weighed and poured with care, for the people who make us part of their mornings. Find your nearest café and stay as long as you like.</p><span></span>
+    <a class="badge" href="contact.html" id="badge" aria-label="Find a café"><svg viewBox="0 0 200 200"><defs><path id="cir" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#cir">Find a café • find a café • find a café •</textPath></text></svg><span class="c"><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13 13 3M5.5 3H13v7.5"/></svg></span></a></div>
+</section>
+
+<section class="sec wrap">
+  <div class="mood">
+    <div><span class="lab rv">Not sure what to order?</span><h2 class="hd tx rv" style="margin-top:12px">Turn the dial,<br>find your cup</h2>
+      <div class="dial rv d1" id="dial"><svg viewBox="0 0 520 320"><path d="M40 300 A220 220 0 0 1 480 300" fill="none" stroke="#E7DFD3" stroke-width="46" stroke-linecap="round"/><path id="arc" d="M40 300 A220 220 0 0 1 480 300" fill="none" stroke="#AC6D36" stroke-width="46" stroke-linecap="round" stroke-dasharray="0 1000"/><g id="lbls"></g><g class="knob" id="knob"><circle r="34" fill="#7E4124"/><circle r="12" fill="#F3EFEA"/></g><text x="260" y="290" text-anchor="middle" style="font:900 26px var(--h);fill:var(--ca);text-transform:uppercase">YOUR MOOD</text></svg></div></div>
+    <div class="rec rv d2" id="rec"></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="menu" style="padding-top:20px">
+  <div class="shd"><div><span class="lab rv">Our menu</span><h2 class="hd tx rv" style="margin-top:12px">Drinks for<br>every day</h2></div><div><div class="chips rv" id="cats"></div><div style="text-align:right;margin-top:18px"><a class="lnk" href="menu.html">View full menu</a></div></div></div>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+  <div class="care"><div><span class="lab rv">Made with care</span><div class="words" id="words" style="margin-top:20px"><span class="wd tx">Fresh</span><span class="wd tx">Specialty</span><span class="wd tx">Warm</span></div></div>
+   <div class="feats"><div class="ft2 rv"><span class="n">01</span><div><h3 class="tx">Freshness in every bite</h3><p>Croissants, buns and banana bread out of the oven by 6 am, every single day.</p><span class="k">Fresh every day</span></div></div>
+    <div class="ft2 rv d1"><span class="n">02</span><div><h3 class="tx">Brewed with intention</h3><p>Small lots, roasted lightly in-house and dialled in each morning before we open.</p><span class="k">Specialty coffee</span></div></div>
+    <div class="ft2 rv d2"><span class="n">03</span><div><h3 class="tx">More than a coffee stop</h3><p>Window seats, a long shared table and a team that remembers your order.</p><span class="k">Warm hospitality</span></div></div></div></div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+  <div class="place"><div><span class="lab rv">Our place</span><h2 class="hd tx rv" style="margin-top:12px">Where good<br>moments begin</h2><p class="lead rv d1" style="margin-top:22px">Two cafés, one long table, a lot of plants and the best light in the neighbourhood from 8 till 10.</p><a class="lnk rv d2" href="contact.html" style="margin-top:26px">Find us</a></div>
+   <div class="stack rv d1" id="stack" aria-label="Photos of the café. Click to see the next one."><span class="tip">Tap the photos ↻</span></div></div>
+</section>
+
+<section class="fill" id="fill"><h2 class="hd tx">Every cup<br>tells a story</h2><p>Of care, of craft, and of very good coffee.</p></section>
+
+<section class="sec wrap" style="padding-top:0">
+  <div class="offer">
+    <div class="combo rv"><span class="lab" style="color:var(--hn)">Special offer</span><h2 class="hm tx">Breakfast combo</h2><p style="max-width:320px;margin-top:10px">Any latte and any pastry, before 11 am on weekdays.</p>
+     <ol><li><span>1. Honey Oat Latte</span><span>$5.60</span></li><li><span>2. Almond Croissant</span><span>$4.50</span></li></ol>
+     <div class="pz"><s>$10.10</s><b>$8.50</b></div><a class="btn lt" href="menu.html"><span class="roll" aria-label="Get the deal"></span><span class="ic"></span></a><img src="img/m5.webp" alt="" loading="lazy"></div>
+    <div class="punch rv d1"><span class="lab">Loyalty card</span><h2 class="hm tx" style="margin-top:14px">Every 10th<br>cup is on us</h2>
+     <div class="card"><div class="top"><span class="tx">Mollo club</span><span style="font-size:20px;font-family:var(--b);font-weight:700">No. 0042</span></div><div class="holes" id="holes"></div></div><p class="msg" id="pmsg">Go on, tap to punch your card.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+  <div class="rcp"><div><span class="lab rv">Testimonials</span><h2 class="hd tx rv" style="margin-top:12px">Hear from<br>coffee lovers</h2><p class="lead rv d1" style="margin-top:22px">From first coffees to slow afternoons, here is why our regulars keep coming back. Every review comes with a receipt.</p></div>
+   <div class="rv d1"><div class="printer"><div class="slot"><i></i></div><div class="paperw"><div class="paper" id="paper"></div></div></div><div class="rnav"><button id="rpv" aria-label="Previous review"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button><button id="rnx" aria-label="Print the next review"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+  <div class="shd"><div><span class="lab rv">Journal</span><h2 class="hd tx rv" style="margin-top:12px">Coffee, stories<br>&amp; more</h2></div><a class="lnk rv" href="blog.html">View all</a></div>
+  <div class="bgrid" id="bgrid"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:40px">
+  <div class="faq"><div><span class="lab rv">FAQ</span><h2 class="hd tx rv" style="margin-top:12px">Good<br>questions</h2><p class="lead rv d1" style="margin-top:22px">Everything about our coffee, the menu, ordering ahead and visiting. Still curious? Ask us.</p><div class="rv d2" style="margin-top:26px"><a class="btn" href="contact.html"><span class="roll" aria-label="Contact us"></span><span class="ic"></span></a></div></div><div id="faq"></div></div>
+</section>
+
+<section class="end rv"><h2 class="hd tx">Come find your<br>new favourite coffee</h2><div class="spots" id="spots"></div><a class="btn" href="menu.html"><span class="roll" aria-label="Order ahead"></span><span class="ic"></span></a></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

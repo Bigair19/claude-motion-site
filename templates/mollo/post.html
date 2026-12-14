@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Akshar:wght@400;600;700\&family=Fira+Sans+Extra+Condensed:wght@900\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<title>Journal · Mollo</title>
+<meta name="description" content="A story from the Mollo journal.">
+<style>
+.cupbar{position:fixed;right:24px;bottom:24px;z-index:70;width:64px;height:76px}
+.cupbar svg{width:100%;height:100%}
+.ah{max-width:900px;margin:0 auto;padding-top:170px;text-align:center}
+.mt{display:flex;justify-content:center;gap:12px;font:700 18px var(--b);text-transform:uppercase;color:var(--ca)}
+.ah .hd{font-size:clamp(54px,7vw,100px);margin-top:16px}
+.ai{margin:60px auto 0;max-width:1100px;border-radius:40px;overflow:hidden;aspect-ratio:2}
+.ai img{width:100%;height:100%;object-fit:cover}
+.body{max-width:700px;margin:70px auto 0;font-size:21px;line-height:1.55;color:var(--rs)}
+.body p+p{margin-top:22px}
+.body h2{font:900 46px/.95 var(--h);text-transform:uppercase;margin:50px 0 16px;color:var(--br)}
+.body blockquote{font:900 40px/1 var(--h);text-transform:uppercase;color:var(--ca);margin:44px 0;padding:24px 0;border-top:1.5px dashed rgba(126,65,36,.35);border-bottom:1.5px dashed rgba(126,65,36,.35)}
+.nx{max-width:700px;margin:80px auto 140px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body data-page="blog">
+<div class="cupbar" aria-hidden="true"><svg viewBox="0 0 64 76"><defs><clipPath id="cc2"><path d="M6 10h44l-4 60H10z"/></clipPath></defs><g clip-path="url(#cc2)"><rect id="lvl" x="0" y="76" width="64" height="76" fill="#7E4124"/></g><path d="M6 10h44l-4 60H10z" fill="none" stroke="#7E4124" stroke-width="3" stroke-linejoin="round"/><path d="M50 22h4a8 8 0 0 1 0 16h-6" fill="none" stroke="#7E4124" stroke-width="3"/></svg></div>
+<main class="wrap">
+<article><header class="ah"><div class="mt" id="pm"></div><h1 class="hd tx" id="pt"></h1></header><div class="ai rv"><img id="pi" alt=""></div><div class="body" id="pb"></div></article>
+<div class="nx"><a class="lnk" href="blog.html">All stories</a><a class="lnk" id="pn"></a></div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const $=ML.$,P=ML.posts,i=Math.max(0,P.findIndex(x=>x.id===new URLSearchParams(location.search).get('id'))),p=P[i],n=P[(i+1)%P.length];
+const B={
+'cherry-to-cup':['Before a coffee bean is a bean, it is the seed of a small red fruit called a cherry. It grows on a shrub, ripens slowly, and is picked by hand on most of the farms we buy from.','<h2>Picked, sorted, dried</h2>','Only the ripe cherries make the cut. They are washed or dried in the sun, then the seed is separated from the fruit and rested for weeks before it is ready to travel.','<blockquote>Every cup is the end of a very long journey.</blockquote>','By the time a sack reaches our roaster, dozens of people have cared for it. Our job is to roast it gently enough that you can still taste where it came from.'],
+'roast-levels':['Roast is the single biggest dial we have. The same green bean can taste of berries, caramel or dark chocolate depending on how long and how hot we take it.','<h2>Lighter means brighter</h2>','Light roasts keep more of the bean\'s original character: fruit, flowers, acidity. Darker roasts trade that for body, sweetness and bitterness.','<blockquote>There is no wrong roast. Only the one you like.</blockquote>','We roast most of our coffee light to medium, and keep one darker blend for the people who want their morning coffee to taste like a hug.'],
+'pour-over':['A pour-over is the slowest way we know to make a cup of coffee, and the most rewarding. All you need is a dripper, a filter, a kettle and a little patience.','<h2>The recipe we use</h2>','Fifteen grams of medium-fine coffee, two hundred and fifty grams of water just off the boil. Wet the grounds, wait thirty seconds, then pour in slow spirals.','<blockquote>Three minutes. One calm spiral. Very good coffee.</blockquote>','Taste it, adjust the grind, and try again tomorrow. That is the whole secret.'],
+'third-place':['Home is the first place. Work is the second. The third place is somewhere in between, where you can be around people without needing anything from them.','<h2>Why it matters</h2>','Cafés, libraries, barbershops: places like these hold a neighbourhood together. They are where you bump into people, and where people get to know your name.','<blockquote>Come for the coffee. Stay because it feels like yours.</blockquote>','That is the café we try to be. Long table, good light and no rush to leave.']};
+document.title=p.t+' · Mollo';$('#pm').innerHTML=`<span>${p.c}</span><span>${p.d}</span><span>3 min read</span>`;$('#pt').textContent=p.t;$('#pi').src=p.img;
+$('#pb').innerHTML=B[p.id].map(x=>x.startsWith('<')?x:`<p>${x}</p>`).join('');$('#pn').href='post.html?id='+n.id;$('#pn').textContent='Next story';
+/* the cup in the corner fills as you read */
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight,p=Math.min(1,scrollY/h);$('#lvl').setAttribute('y',70-60*p)},{passive:true});
+ML.reveal()})();
+</script>
+</body>
+</html>
