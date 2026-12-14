@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Solenne</title>
+<meta name="description" content="Start a conversation with Solenne.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="contact">
+<section class="ph wrap"><div class="lab rv">Contact</div><h1 class="rv d1">Start a <em>conversation.</em></h1><p class="lead rv d2">Tell us how you want to live. We will come back within two working days with a short, considered selection.</p></section>
+<section class="wrap ct"><form class="cform rv" id="cf" novalidate><label class="field"><span>Your brief</span><textarea id="cbrief" name="b" required placeholder="A 3-bedroom apartment in Lisbon with a terrace, around $1.5M"></textarea></label>
+<div class="two"><label class="field"><span>Name</span><input required name="n" autocomplete="name"></label><label class="field"><span>Email</span><input required type="email" name="e" autocomplete="email"></label></div>
+<div class="field"><span>Preferred city</span><div class="chips" id="ccity"></div></div><div class="field"><span>I am</span><div class="chips" id="crole"><button type="button" class="on">Buying</button><button type="button">Selling</button><button type="button">A developer</button></div></div>
+<button class="btn">Send <i></i></button><p class="err" id="cerr"></p></form><aside class="offs" id="offs"></aside></section>
+<div class="modal" id="sent" hidden><div class="box sm"><div class="keys"><svg viewBox="0 0 120 60" width="120"><circle cx="22" cy="30" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M38 30h70M92 30v12M102 30v8" stroke="currentColor" stroke-width="3" fill="none"/></svg></div><h2>Thank <em>you.</em></h2><p class="mut">Your advisor will reply within two working days.</p><button class="btn" id="sentx">Close <i></i></button></div></div>
+<div style="height:120px"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

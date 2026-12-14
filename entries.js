@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "solenne-template",
+    "title": "Solenne · Multi-page luxury real estate site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Real Estate",
+      "Multi-page",
+      "Interactive"
+    ],
+    "format": "10-page luxury real estate & development website · desktop & mobile",
+    "video": "media/solenne-template.mp4",
+    "poster": "media/solenne-template.jpg",
+    "card": "media/cards/solenne-template-hd.mp4",
+    "card_poster": "media/cards/solenne-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A calm, premium website for a luxury residences and development house, set in Geist with Instrument Serif italics and a deep blue brand colour. It opens with a dawn loader: the name rises over a blue sky, a light line draws across the horizon and the sky folds away into the page. The hero is a light study of one travertine tower: drag the sun along its arc and the same building moves from morning to golden hour to night, with the windows lighting up one by one, or press Watch a day to play the whole day. The featured residence comes with a real floor plan: hover a room and its photo slides in with its size. Developments sit in a deep blue panel where little towers build themselves floor by floor up to their real progress, with a crane floor in gold. Principles change a stone-cut image as you scroll, city cards show the live local time with the sun at its real position over each city right now, stats count up in italic serif, and a brief builder turns a sentence you tap together into a conversation starter. Behind it sit real pages: properties with filters, sorting and a side-by-side compare of up to three homes, a property page with a wipe gallery, payment-plan calculator and a private viewing booker, developments with build timelines and payment plans, locations with live clocks, sunrise and sunset, a journal, about, contact with live office hours, and a 404.",
+    "preview_label": "Brand, homes, copy and every photo are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "10 pages driven by one editable data file",
+        "Light-study hero: drag the sun to see the same building from morning to night",
+        "Interactive floor plan, self-building development towers and a live sun over each city",
+        "Compare up to three homes side by side, payment-plan calculator and viewing booker",
+        "Tap-to-build brief that pre-fills the contact form",
+        "Geist and Instrument Serif, responsive"
+      ],
+      "steps": [
+        "Swap the name, logo and office details",
+        "Edit homes, developments, cities and articles in data.js",
+        "Replace the photos",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/solenne/index.html"
+  },
+  {
     "id": "iris-template",
     "title": "Iris · Multi-page photographer portfolio site",
     "kind": "template",

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Residence · Solenne</title>
+<meta name="description" content="A residence for sale.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="property">
+<section class="wrap pr-top"><a class="back rv" href="properties.html">← All properties</a><div class="pr-hd"><div><div class="lab rv" id="plab"></div><h1 class="rv d1" id="pname"></h1></div><div class="rv d2 pr-price"><span class="lab mut">Asking price</span><b id="pprice"></b></div></div>
+<div class="gal rv" id="gal"><div class="main" id="gmain"></div><div class="thumbs" id="gth"></div></div></section>
+<section class="wrap pr-body"><div><p class="big" id="psum"></p><div class="specs2" id="pspecs"></div>
+<div class="calc" id="calc"><h3>Payment plan</h3><p class="mut">Move the sliders to see an estimated monthly payment. Rates are examples; your lender sets the real one.</p>
+<label>Deposit <b id="cdv"></b><input type="range" id="cdep" min="10" max="60" value="30"></label><label>Term <b id="ctv"></b><input type="range" id="cterm" min="5" max="30" value="20"></label><label>Interest rate <b id="crv"></b><input type="range" id="crate" min="1" max="8" step=".1" value="4"></label>
+<div class="res"><div><span class="lab mut">Monthly</span><b id="cmo"></b></div><div><span class="lab mut">Deposit</span><b id="cdo"></b></div><div><span class="lab mut">Loan</span><b id="clo"></b></div></div></div></div>
+<aside class="book" id="book"><h3>Request a <em>private viewing</em></h3><div class="days" id="days"></div><div class="slots chips" id="slots"><button class="on">10:00</button><button>12:30</button><button>16:00</button><button>18:30</button></div><form id="vform"><input required placeholder="Your name" aria-label="Your name"><input required type="email" placeholder="Email" aria-label="Email"><button class="btn">Request viewing <i></i></button><p class="ok" id="vok"></p></form><div class="adv"><span class="mono" id="amono"></span><div><b id="aname"></b><small class="mut">Your advisor</small></div></div></aside></section>
+<section class="wrap sec"><h2 class="rv" style="margin-bottom:40px">More <em>homes</em></h2><div class="pgrid" id="more"></div></section>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

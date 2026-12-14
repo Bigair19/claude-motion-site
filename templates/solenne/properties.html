@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Properties · Solenne</title>
+<meta name="description" content="Residences and penthouses for sale.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="properties">
+<section class="ph wrap"><div class="lab rv">Properties</div><h1 class="rv d1">Residences, <em>selected.</em></h1><p class="lead rv d2">Every home here has been visited, measured and photographed by our team. Tick up to three to compare them side by side.</p></section>
+<section class="wrap"><div class="filt rv" id="filt"><div class="chips" id="fcity"></div><label class="fl">Bedrooms <select id="fbed"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label><label class="fl rngw">Up to <b id="fmaxv"></b><input type="range" id="fmax" min="800000" max="2200000" step="50000" value="2200000"></label><label class="fl">Sort <select id="fsort"><option value="new">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="size">Largest first</option></select></label></div>
+<p class="cnt" id="fcnt"></p><div class="pgrid" id="plist"></div><p class="none" id="fnone" hidden>No homes match those filters yet. Try a wider budget, or <a href="contact.html">ask us about off-market homes</a>.</p></section>
+<div class="cmpbar" id="cmpbar"><span id="cmptx"></span><button class="btn lt" id="cmpgo">Compare <i></i></button><button class="x" id="cmpx" aria-label="Clear">Clear</button></div>
+<div class="modal" id="cmp" hidden><div class="box"><div class="mh"><h2>Side by <em>side</em></h2><button class="x" id="cmpc">Close</button></div><div class="tbl" id="cmpt"></div></div></div>
+<div style="height:120px"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
