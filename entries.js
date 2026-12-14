@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "vale-template",
+    "title": "Vale Partners · Consulting firm",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Business"
+    ],
+    "format": "Website · 12 pages",
+    "video": "media/vale-template.mp4",
+    "poster": "media/vale-template.jpg",
+    "card": "media/cards/vale-template-hd.mp4",
+    "card_poster": "media/cards/vale-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A dark, sharp site for a strategy consulting firm. The hero is a decision board that sorts choices as you hover, a scope builder draws a live project timeline and fee, case studies stack as you scroll, and a week scrubber walks through how a project runs.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero decision board that sorts choices into an impact and effort grid",
+        "Scope builder with a live Gantt timeline and fixed-fee estimate",
+        "Stacked case studies, week-by-week process scrubber and rolling-digit pricing by company size",
+        "Service, case study, pricing, team, insights, careers and contact pages, with the contact form pre-filled from the service or plan"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change services, cases, prices and team in assets/data.js",
+        "Replace the images in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/vale/index.html"
+  },
+  {
     "id": "elun-template",
     "title": "ELUN · Clinical skincare store",
     "kind": "template",

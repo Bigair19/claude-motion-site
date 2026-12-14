@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vale Partners · Strategy and operations consulting</title>
+<meta name="description" content="Vale Partners helps growing companies decide where to grow, what to charge and how to run. Fixed fees and a partner in every meeting.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-page="home">
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+ <div class="hbg"><img src="img/hero.webp" alt="A small consulting team working late in a boardroom over the city"></div>
+ <div class="wrap hg">
+  <div class="hl">
+   <span class="tag rv"><i></i><span id="slots"></span></span>
+   <h1 class="h1" data-split>Strategy and operations for companies that have outgrown their playbook.</h1>
+   <p class="lead rv">We help founders and leadership teams decide where to grow, what to charge and how to run. Fixed fees, and a partner in every meeting.</p>
+   <div class="cta2 rv"><a class="btn" href="contact.html">Book a call <span class="ar">→</span></a><a class="btn gh" href="work.html">See our work</a></div>
+  </div>
+  <div class="board rv" id="board" aria-label="Interactive decision board">
+   <div class="bh"><span>Decision board</span><span class="num" id="bdone">0 of 8 decided</span></div>
+   <div class="mx" id="mx">
+    <span class="q q1">Do now</span><span class="q q2">Plan</span><span class="q q3">Quick wins</span><span class="q q4">Drop</span>
+    <span class="ax ay">Impact ↑</span><span class="ax axx">Effort →</span>
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <div id="dots"></div>
+    <div class="tip" id="tip"></div>
+   </div>
+   <div class="bf"><span class="mut">Hover a decision. We sort them with you in week one.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients">
+ <p class="wrap mut">Trusted by the leadership teams of 160+ companies</p>
+ <div class="mq"><div class="mqt" id="mqt"></div></div>
+</section>
+
+<!-- STATEMENT -->
+<section class="sec wrap stmt">
+ <p class="big" id="big">Vale is a team of twelve consultants in Copenhagen. Most of us ran companies before we advised them, so we know a slide deck is not a decision.</p>
+ <div class="cnt" id="cnt"></div>
+</section>
+
+<!-- SERVICES + SCOPE BUILDER -->
+<section class="sec wrap" id="services" style="padding-top:0">
+ <div class="sh"><div><h2 class="h2" data-split>Six ways we help growing companies</h2><p class="lead">Fixed-fee projects. Tick the ones you need and watch the plan build itself.</p></div><a class="btn gh" href="services.html">All services <span class="ar">→</span></a></div>
+ <div class="sv">
+  <div class="svl" id="svl"></div>
+  <aside class="scope" id="scope">
+   <div class="sch"><span>Your engagement</span><span class="num mut" id="scw">0 weeks</span></div>
+   <div class="gantt" id="gantt"><div class="gx num" id="gx"></div><div class="gb" id="gb"></div><p class="gempty mut" id="gempty">Pick one or more services to see a timeline.</p></div>
+   <div class="scf"><div><span class="mut" style="font-size:14px">Estimated fixed fee</span><b class="num" id="sct">€0</b></div><a class="btn" id="scgo" href="contact.html">Send this scope <span class="ar">→</span></a></div>
+  </aside>
+ </div>
+</section>
+
+<!-- WORK -->
+<section class="sec" id="work" style="padding-top:0">
+ <div class="wrap sh"><div><h2 class="h2" data-split>Recent work and what changed</h2><p class="lead">Recent projects, with the numbers our clients agreed to share.</p></div><a class="btn gh" href="work.html">All case studies <span class="ar">→</span></a></div>
+ <div class="stack wrap" id="stack"></div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec wrap" id="process" style="padding-top:40px">
+ <div class="sh"><div><h2 class="h2" data-split>How a project runs</h2><p class="lead">Nine weeks on average, a fixed fee and a partner in every meeting. Drag through the weeks.</p></div></div>
+ <div class="scrub" id="scrub"><div class="trk" id="trk"><div class="segs" id="segs"></div><div class="fill" id="sfill"></div><button class="knob" id="knob" aria-label="Drag through the weeks"><span class="num" id="kw">Week 1</span></button></div><div class="ticks num" id="ticks"></div></div>
+ <div class="phs" id="phs"></div>
+</section>
+
+<!-- PRICING -->
+<section class="sec light" id="pricing">
+ <div class="wrap">
+  <div class="sh"><div><h2 class="h2" data-split>Three ways to hire us</h2><p class="lead">Fixed fees, agreed in writing before we start.</p></div><div class="sz" id="sz"></div></div>
+  <div class="pl" id="pl"></div>
+  <p class="mut" style="margin-top:18px;font-size:15px">Prices exclude VAT. Start with a Diagnostic and its fee comes off your Project.</p>
+ </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="words">
+ <div class="wrap sh"><div><h2 class="h2" data-split>In our clients' words</h2><p class="lead">What changed after the work, with the number that proves it.</p></div><div class="arr"><button class="btn gh" id="tp" aria-label="Previous">←</button><button class="btn gh" id="tn" aria-label="Next">→</button></div></div>
+ <div class="tq" id="tq"><div class="tqt" id="tqt"></div></div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="sec wrap" id="insights" style="padding-top:0">
+ <div class="sh"><h2 class="h2" data-split>Insights from client work</h2><a class="btn gh" href="insights.html">All insights <span class="ar">→</span></a></div>
+ <div class="ins" id="ins"></div>
+ <div class="hov" id="hov"><img alt="" id="hovi"></div>
+</section>
+
+<!-- CTA -->
+<section class="cta white">
+ <div class="wrap">
+  <span class="tag"><i></i><span id="clk"></span></span>
+  <h2 class="h1" data-split>Talk to a partner, not a sales team</h2>
+  <p class="lead">Tell us what you are deciding. A partner replies within one working day, and the first call is free.</p>
+  <a class="btn dk" href="contact.html">Book a call <span class="ar">→</span></a>
+ </div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
