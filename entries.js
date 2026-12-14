@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "iris-template",
+    "title": "Iris · Multi-page photographer portfolio site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Multi-page",
+      "Interactive"
+    ],
+    "format": "8-page photographer portfolio website · desktop & mobile",
+    "video": "media/iris-template.mp4",
+    "poster": "media/iris-template.jpg",
+    "card": "media/cards/iris-template-hd.mp4",
+    "card_poster": "media/cards/iris-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A clean, white portfolio for a fashion, brand and portrait photographer, set in tight Inter. It opens on a camera iris whose blades spin open onto the page. The hero is a live viewfinder: a giant name sits behind a cut-out portrait under a blue sky, and your cursor is the focus point. Over the face the sky and name melt out of focus; over the sky the portrait blurs instead, while ISO, shutter speed and aperture readouts change as you move. Click anywhere and the shutter fires with a flash and a click, and a little print of exactly what you framed drops into your roll, counting down from 36 exposures. The philosophy line comes into focus word by word as you scroll, over a lens focus scale that turns from 0.45 m to infinity, while photos drift past. Service cards open their photo with an iris reveal. In the bento, prints fan out and shuffle, a lens tilts under your cursor, a RAW-versus-edited slider sweeps on its own, colour grades swap at a tap and a seven-day calendar counts down to delivery. Project cards lock focus on hover, reviews drift in two marquees and the footer prints fan out toward your cursor. Behind it sit real pages: a portfolio with filters and a darkroom contact sheet with grease-pencil picks and a zoom loupe, project pages with EXIF details and a gallery, a blog with a reading bar, an about page with a kit bag and scroll-drawn timeline, a booking form whose thank-you print develops like an instant photo, and a 404 that is literally out of focus.",
+    "preview_label": "Brand, copy and every photo are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "8 pages driven by one editable data file",
+        "Iris loader and a live-viewfinder hero: rack focus with your cursor, click to shoot",
+        "Words that come into focus over a turning lens focus scale",
+        "Before/after edit slider, colour-grade presets, shuffling prints and a tilting lens",
+        "Darkroom contact sheet with zoom loupe, project pages with EXIF and gallery",
+        "Booking form with a developing-print thank-you, Inter, responsive"
+      ],
+      "steps": [
+        "Swap the name, logo and contact details",
+        "Edit projects, services, reviews, posts and FAQ in data.js",
+        "Replace the photos",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/iris/index.html"
+  },
+  {
     "id": "mollo-template",
     "title": "Mollo · Multi-page café & coffee shop site",
     "kind": "template",

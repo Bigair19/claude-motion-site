@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio · Iris Novak</title>
+<meta name="description" content="Selected fashion, brand and portrait projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="portfolio">
+<section class="phead wrap"><span class="pill rv">Portfolio</span><h1 class="rv d1">Browse my work</h1><p class="lead rv d2" style="text-align:center">Each frame tells a story. Filter by kind of work, or open the contact sheet to see every frame at once.</p>
+<div class="tools rv d3"><div class="chips" id="cats"></div><div class="seg" id="view"><button class="on" data-v="cards">Projects</button><button data-v="sheet">Contact sheet</button><i></i></div></div></section>
+<section class="wrap" style="padding-bottom:120px"><div class="pgrid2" id="plist"></div><div class="sheet" id="sheet" hidden></div></section>
+<div class="loupe" id="loupe" hidden><button class="x" aria-label="Close">Close</button><button class="nv p" aria-label="Previous">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="nv n" aria-label="Next">→</button></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

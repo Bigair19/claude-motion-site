@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Iris Novak</title>
+<meta name="description" content="Book a shoot or ask a question.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="contact">
+<section class="phead wrap"><span class="pill rv">Contact</span><h1 class="rv d1">Let us make something</h1><p class="lead rv d2" style="text-align:center">Tell me a little about the project. You will get a reply and a clear quote within two working days.</p></section>
+<section class="wrap ct"><form class="cform rv" id="cform" novalidate>
+<div class="field"><span>What are we shooting?</span><div class="chips" id="ktype"><button type="button" class="on">Fashion &amp; Editorial</button><button type="button">Brand &amp; Commercial</button><button type="button">Portrait &amp; Studio</button><button type="button">Something else</button></div></div>
+<div class="two"><label class="field"><span>Your name</span><input required name="n" autocomplete="name"></label><label class="field"><span>Email</span><input required type="email" name="e" autocomplete="email"></label></div>
+<div class="two"><label class="field"><span>Company or brand</span><input name="c"></label><label class="field"><span>Ideal shoot date</span><input type="date" name="d"></label></div>
+<label class="field"><span>Shoot length <b id="hrs">Half day</b></span><input type="range" min="1" max="4" value="2" id="len" class="rng"></label>
+<label class="field"><span>Tell me about it</span><textarea name="m" required placeholder="What it is for, where it will be used, any references you love"></textarea></label>
+<button class="btn snd" type="submit">Send enquiry <span class="ar"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></button><p class="err" id="cerr"></p></form>
+<aside class="cinfo rv d1"><div class="card"><small>Email</small><a id="cmail"></a></div><div class="card"><small>Phone</small><span id="cphone"></span></div><div class="card"><small>Studio</small><span id="cstud"></span></div><div class="card lt"><small>Studio time now</small><b id="ctime"></b><span id="copen"></span></div></aside></section>
+<div class="sent" id="sent" hidden><div class="pr"><canvas id="sentc" width="600" height="420"></canvas><p>Thanks. Your enquiry is on its way.</p></div><button class="btn" id="sentx">Close</button></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
