@@ -9,11 +9,11 @@ const SH=document.createElement('canvas');SH.width=SH.height=64;{const g=SH.getC
 ML.beans=(host,opt={})=>{
  const cv=document.createElement('canvas');cv.className='beancv';cv.setAttribute('aria-hidden','true');host.appendChild(cv);
  const cx=cv.getContext('2d');let W=0,H=0,dpr=1;
- const mob=innerWidth<700,N=opt.count||(mob?26:52),S=mob?.78:1;
+ const mob=innerWidth<700,N=opt.count||(mob?22:40),S=mob?.78:1;
  const B=[];
  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px'};
  size();addEventListener('resize',size);
- const spawn=i=>{const len=(44+Math.random()*16)*S;return {x:W*(.12+Math.random()*.76),y:-60-i*22-Math.random()*80,vx:(Math.random()-.5)*120,vy:Math.random()*80,a:Math.random()*6.28,w:(Math.random()-.5)*6,r:len*.42,len,k:i%SPR.length,held:false}};
+ const spawn=i=>{const len=(56+Math.random()*22)*S;return {x:W*(.12+Math.random()*.76),y:-60-i*22-Math.random()*80,vx:(Math.random()-.5)*120,vy:Math.random()*80,a:Math.random()*6.28,w:(Math.random()-.5)*6,r:len*.42,len,k:i%SPR.length,held:false}};
  for(let i=0;i<N;i++)B.push(spawn(i));
  /* cursor: moving through the pile pushes beans, pressing on one picks it up */
  let mx=-999,my=-999,pvx=0,pvy=0,lt=0,grab=null;

@@ -10,7 +10,7 @@ $$('.btn .ic:empty').forEach(i=>i.innerHTML=ML.ARROW);
 /* ---------- hero: stir the foam of a real cappuccino ---------- */
 const cv=$('#lat'),wrap=$('#cupw');
 /* foam circle inside the photo, as fractions of the image */
-const FOAM={x:.537,y:.489,rx:.25,ry:.262,r:.25};
+const FOAM={x:.54,y:.519,rx:.29,ry:.28,r:.29};
 const img=new Image();img.src='img/hero.webp';
 const N=72;let gl=null,uvB,uvs,base,off,vel,pg,W=0,H=0,dpr=1,ready=false;
 function glInit(){gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true});if(!gl)return false;
@@ -68,7 +68,7 @@ const TK=['Roasted this week','Oat milk ok','Baked at 5 am','Order ahead','Slow 
 $('#tick').innerHTML=[...TK,...TK,...TK,...TK].map((t,i)=>`<span>${t}<img src="img/bean${i%8+1}.webp" alt="" style="width:26px;transform:rotate(${i*47%180}deg)"></span>`).join('');
 
 /* ---------- about: beans, glass and badge move with scroll ---------- */
-$$('.bean').forEach((b,i)=>b.innerHTML=`<img src="img/bean${[2,5,3,7][i%4]}.webp" alt="">`);
+$$('.bean').forEach((b,i)=>b.innerHTML=`<img src="img/${['bean2','bean5','beanblur','bean7'][i%4]}.webp" alt="">`);
 const beans=$$('.bean'),ab=$('#about'),glass=$('#glass'),badge=$('#badge svg');let lastY=scrollY,bv=0,brot=0;
 
 /* ---------- mood dial ---------- */
@@ -140,10 +140,14 @@ $('#faq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.
 $('#spots').innerHTML=D.spots.map(s=>{const st=ML.status(s);return `<span class="open${st[0]?'':' no'}"><i></i>${s.name.split('/ ')[1]} · ${st[1]}</span>`}).join('');
 ML.reveal();
 
+/* ---------- the splash behind the cup drifts with the cursor and the scroll ---------- */
+const spl=$('#splash');let smx=0,smy=0,stx=0,sty=0;addEventListener('pointermove',e=>{stx=e.clientX/innerWidth-.5;sty=e.clientY/innerHeight-.5},{passive:true});
+function splashFrame(now){if(scrollY>innerHeight*1.2)return;smx+=(stx-smx)*.05;smy+=(sty-smy)*.05;const t=now/1000;spl.style.transform=`translate(${(-smx*34).toFixed(1)}px,${(-smy*24+Math.sin(t*.8)*9+scrollY*.12).toFixed(1)}px) rotate(${(Math.sin(t*.5)*1.4+smx*3).toFixed(2)}deg)`}
+
 /* ---------- one loop ---------- */
 const fill=$('#fill'),fh=$('#fill .hd');
 function loop(){requestAnimationFrame(loop);
- stir();dialFrame();ttFrame(performance.now());
+ stir();dialFrame();ttFrame(performance.now());if(!RM)splashFrame(performance.now());
  const vh=innerHeight,y=scrollY,dy=y-lastY;lastY=y;bv+=(dy-bv)*.1;
  {const r=ab.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=(vh-r.top)/(vh+r.height);beans.forEach(b=>{const k=+b.dataset.p;b.style.transform=`translateY(${(p-.5)*k*320}px) rotate(${p*k*180}deg)`});
    glass.style.transform=`translateY(${(.5-p)*(innerWidth<640?50:160)}px) rotate(${(p-.5)*-10}deg)`;brot+=1+Math.abs(bv)*.6;badge.style.transform=`rotate(${brot*.4}deg)`}}
