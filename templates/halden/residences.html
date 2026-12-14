@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Residences · Halden One</title>
+<meta name="description" content="Availability and prices for every residence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="residences">
+<section class="phd wrap"><div class="lab rv">Residences</div><h1 class="rv d1">Every home, <em>every floor.</em></h1><p class="lead rv d2">The stacking plan shows the whole building at a glance. Filter it, then tap any home to open it.</p></section>
+<section class="wrap" style="padding-bottom:120px"><div class="filt rv"><div class="chips" id="ft"></div><label class="fl">Floors <b id="fv"></b><input type="range" id="ff" min="3" max="32" value="3"></label><label class="fl"><input type="checkbox" id="fa" checked> Available only</label><div class="legend"><span><i class="a"></i>Available</span><span><i class="r"></i>Reserved</span><span><i class="s"></i>Sold</span></div></div>
+<div class="stack" id="stack"></div><p class="cnt" id="cnt"></p><div class="ulist" id="ulist"></div></section>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

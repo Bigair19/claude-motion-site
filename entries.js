@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "halden-template",
+    "title": "Halden One",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Real estate"
+    ],
+    "format": "Website · 8 pages",
+    "video": "media/halden-template.mp4",
+    "poster": "media/halden-template.jpg",
+    "card": "media/cards/halden-template-hd.mp4",
+    "card_poster": "media/cards/halden-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A launch site for a single off-plan tower. Hover the building to see what is free on each floor, watch the drawing turn into the photo, slide up to see the view from your floor, and follow the build as it rises.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero tower you can hover floor by floor, with live availability",
+        "Blueprint-to-photo scroll reveal and a view-from-your-floor slider",
+        "Stacking plan with filters, unit pages with plan, view and payment schedule",
+        "Construction tracker, walking-time radar, register-interest form with budget slider"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Swap the tower, units and prices in assets/data.js",
+        "Replace the images in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/halden/index.html"
+  },
+  {
     "id": "oriva-template",
     "title": "Oriva · Multi-page coastal real estate site",
     "kind": "template",

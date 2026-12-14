@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halden One · A waterfront residence in 32 storeys</title>
+<meta name="description" content="One, two and three bedroom residences and sky penthouses on the bay. Completion Q4 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+/* ---------- hero: hover a floor of the tower ---------- */
+.hero{position:relative;margin:0 12px;border-radius:28px;overflow:hidden;height:calc(100svh - 110px);min-height:640px;color:#fff;isolation:isolate;background:#2A5BB8}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s var(--e)}
+.ready .hero>img{transform:none}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,50,.55),rgba(6,18,50,.05) 45%),linear-gradient(0deg,rgba(6,18,50,.5),transparent 35%);pointer-events:none}
+.hero svg.fl{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.fl .b{fill:transparent;stroke:transparent;cursor:pointer;transition:fill .35s,stroke .35s}
+.fl .b.on{fill:rgba(120,170,255,.38);stroke:rgba(255,255,255,.95);stroke-width:1.5}
+.fl .b.sold{cursor:default}
+.fl .scan{fill:url(#sg);opacity:0;transition:opacity .4s}
+.hero .tx{position:absolute;left:44px;bottom:56px;z-index:3;max-width:560px}
+.hero h1{font-size:clamp(50px,7vw,104px);letter-spacing:-.055em;line-height:.92}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--e)}
+.ready .hero h1 .ln span{transform:none}.ready .hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hero .tx p{font-size:18px;opacity:.9;margin:20px 0 26px;max-width:420px}
+.fcard{position:absolute;z-index:4;width:270px;padding:18px;border-radius:20px;background:rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,0,0,.2);pointer-events:none;opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .5s var(--e),top .45s var(--e)}
+.fcard.on{opacity:1;transform:none}
+.fcard .fn{font-family:var(--s);font-style:italic;font-size:54px;line-height:.9}
+.fcard .fn small{font-family:var(--f);font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-left:8px;opacity:.8}
+.fcard .row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-top:1px solid rgba(255,255,255,.22)}
+.fcard .row:first-of-type{margin-top:12px}
+.fcard .hint{font-size:12px;opacity:.75;margin-top:6px}
+.scale{position:absolute;right:26px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:2px;font-size:10px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-align:right}
+.scale span{opacity:.45;transition:opacity .3s,transform .4s var(--e)}
+.scale span.on{opacity:1;transform:translateX(-6px);font-weight:500}
+.htag{position:absolute;right:26px;top:22px;z-index:3;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.3)}
+.htag b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7CF3A2;margin-right:8px;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:60px 0 0;align-items:end}
+.intro p{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em;line-height:1.25}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:60px}
+.facts div{padding:24px 20px 0 0}
+.facts b{display:block;font-family:var(--s);font-style:italic;font-weight:400;font-size:clamp(48px,5vw,80px);line-height:1;letter-spacing:-.02em}
+.facts span{color:var(--mut);font-size:15px}
+/* ---------- sketch to reality ---------- */
+.s2r{height:260vh;position:relative}
+.s2r .st{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 12px}
+.s2r .box{position:relative;width:100%;height:calc(100vh - 24px);border-radius:28px;overflow:hidden}
+.s2r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s2r .bp{will-change:clip-path}
+.s2r .ln{position:absolute;top:0;bottom:0;width:2px;background:#fff;z-index:3;box-shadow:0 0 20px rgba(255,255,255,.8)}
+.s2r .ln b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:99px;background:#fff;color:var(--ink)}
+.s2r .cap{position:absolute;left:36px;top:32px;z-index:3;color:#fff;max-width:440px}
+.s2r .cap h2{font-size:clamp(40px,4.6vw,68px)}
+.s2r .cap p{opacity:.85;margin-top:12px}
+.s2r .yr{position:absolute;bottom:30px;z-index:3;color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.s2r .yr.l{left:36px}.s2r .yr.r{right:36px}
+/* ---------- view from your floor ---------- */
+.view{display:grid;grid-template-columns:.7fr 1.6fr;gap:40px;align-items:center}
+.vbox{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/9;background:#9BB7E0}
+.vbox img{position:absolute;left:0;width:100%;height:170%;object-fit:cover;will-change:transform;transition:transform .5s var(--e)}
+.vbox .glass{position:absolute;inset:0;border:14px solid rgba(255,255,255,.0);background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 35%);pointer-events:none}
+.vbox .rail{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.25));pointer-events:none}
+.vbox .flb{position:absolute;right:18px;top:18px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.88);font-size:13px}
+.vbox .flb b{font-family:var(--s);font-style:italic;font-size:30px;font-weight:400;margin-right:6px}
+.vctl h2{margin-bottom:16px}
+.vctl input{width:100%;margin:26px 0 6px}
+.vctl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.vctl .note{margin-top:22px;padding:16px 18px;border-radius:18px;background:var(--card);font-size:15px;min-height:76px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:linear-gradient(var(--b2),var(--b2)) 0/var(--v,0%) 100% no-repeat,rgba(14,14,12,.15);outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--b2);box-shadow:0 6px 16px rgba(23,63,166,.3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--b2)}
+/* ---------- residence types ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tc{display:block;border-radius:24px;overflow:hidden;background:var(--card);transition:transform .7s var(--e)}
+.tc:hover{transform:translateY(-6px)}
+.tc .ph{position:relative;aspect-ratio:4/4.4;overflow:hidden}
+.tc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--e),opacity .6s}
+.tc .ph svg{position:absolute;inset:0;width:100%;height:100%;background:#F4F2EE;opacity:0;transition:opacity .6s}
+.tc:hover .ph svg{opacity:1}.tc:hover .ph img{transform:scale(1.06)}
+.tc .ph svg path,.tc .ph svg rect{fill:none;stroke:var(--b2);stroke-width:1.4}
+.tc .ph svg .w{stroke:var(--ink);stroke-width:3}
+.tc .ph svg text{font-size:9px;fill:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.tc .bd{padding:18px 20px 20px}
+.tc h3{font-size:24px}
+.tc .m{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:6px}
+.tc .fr{margin-top:14px;font-size:15px}
+/* ---------- materials ---------- */
+.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;perspective:1200px}
+.mt{position:relative;aspect-ratio:1/1.25;cursor:pointer;transform-style:preserve-3d;transition:transform 1s var(--e)}
+.mt.fl2{transform:rotateY(180deg)}
+.mt>div{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.mt .fr2{background:var(--c1);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 40px rgba(0,0,0,.1);overflow:hidden}
+.mt .fr2::before{content:'';position:absolute;inset:0;background:var(--tex);opacity:.55;mix-blend-mode:multiply}
+.mt .fr2::after{content:'';position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.35),transparent 40%)}
+.mt .fr2 span{position:relative;z-index:1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+.mt .fr2 h3{position:relative;z-index:1;font-family:var(--s);font-style:italic;font-size:40px;color:var(--fg)}
+.mt .bk{background:var(--ink);color:#fff;transform:rotateY(180deg)}
+.mt .bk p{color:rgba(255,255,255,.75);font-size:15px}
+/* ---------- amenities: horizontal pinned scroll ---------- */
+.hz{position:relative}
+.hz .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz .trk{display:flex;gap:18px;padding-left:max(24px,calc((100vw - 1320px)/2));will-change:transform}
+.ap{flex:0 0 min(72vw,880px);height:min(66vh,560px);border-radius:28px;overflow:hidden;position:relative;color:#fff}
+.ap img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--e)}
+.ap.vis img{transform:scale(1)}
+.ap::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,35,.65),transparent 55%)}
+.ap .t{position:absolute;left:28px;bottom:26px;z-index:2;max-width:420px}
+.ap .t h3{font-size:40px;margin-bottom:6px}
+.ap .n{position:absolute;right:26px;top:20px;z-index:2;font-family:var(--s);font-style:italic;font-size:64px;opacity:.9}
+.hz .hd{padding:0 max(24px,calc((100vw - 1320px)/2));margin-bottom:30px;display:flex;justify-content:space-between;align-items:flex-end}
+/* ---------- construction ---------- */
+.con{margin:0 12px;border-radius:28px;background:linear-gradient(180deg,var(--b1),var(--b2));color:#fff;padding:110px 0}
+.con .lead{color:rgba(255,255,255,.72)}
+.cgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin-top:50px}
+.site{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.site img{width:100%;height:100%;object-fit:cover}
+.site .lv{position:absolute;left:16px;top:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:99px;background:rgba(5,12,35,.55);backdrop-filter:blur(8px)}
+.ring{display:flex;gap:26px;align-items:center;margin-bottom:34px}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.15)}.ring .fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset 2.4s var(--e)}
+.ring b{display:block;font-family:var(--s);font-style:italic;font-weight:400;font-size:64px;line-height:1}
+.stages{display:grid;gap:0}
+.sgi{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.15);opacity:.45;transition:opacity .6s}
+.sgi.done,.sgi.now{opacity:1}
+.sgi i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff}
+.sgi.done i{background:#fff}
+.sgi.now i{background:#7CF3A2;border-color:#7CF3A2;box-shadow:0 0 0 0 rgba(124,243,162,.6);animation:pl 2s infinite}
+@keyframes pl{to{box-shadow:0 0 0 12px rgba(124,243,162,0)}}
+.sgi span{font-size:13px;opacity:.75}
+/* ---------- neighbourhood ---------- */
+.nb{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:start}
+.walk{display:grid;gap:0}
+.wk{display:grid;grid-template-columns:1fr auto;gap:8px;padding:16px 0;border-top:1px solid var(--line);cursor:default}
+.wk .bar{grid-column:1/-1;height:3px;border-radius:2px;background:rgba(14,14,12,.08);overflow:hidden}
+.wk .bar b{display:block;height:100%;width:0;background:var(--b2);transition:width 1.6s var(--e)}
+.wk em{font-size:20px}
+.wk span{color:var(--mut);font-size:14px}
+.nimg{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3.4}
+.nimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--e),transform 1.6s var(--e)}
+.nimg img.on{opacity:1;transform:none}
+.nimg .cap{position:absolute;left:16px;bottom:16px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.9);font-size:14px;max-width:80%}
+/* ---------- journal / cta ---------- */
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.jc{display:block}
+.jc .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/3}
+.jc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--e)}
+.jc:hover .ph img{transform:scale(1.06)}
+.jc .m{display:flex;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 10px;color:var(--mut)}
+.jc .m b{color:var(--ink);font-weight:500}
+.jc h3{font-size:24px;line-height:1.15}
+.reg{text-align:center;padding:140px 0 120px}
+.reg h2{font-size:clamp(46px,6.4vw,96px);margin-bottom:34px}
+.reg .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.reg .chips button{height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);font-size:15px;transition:background .4s,color .4s}
+.reg .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.reg .live{font-size:15px;color:var(--mut);margin-bottom:26px;min-height:24px}
+.reg .live b{color:var(--ink);font-weight:500}
+@media (max-width:1000px){
+ .view,.cgrid,.nb{grid-template-columns:1fr;gap:30px}
+ .tgrid,.mats{grid-template-columns:1fr 1fr}.jgrid{grid-template-columns:1fr 1fr}
+ .intro{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
+ .scale{display:none}
+}
+@media (max-width:640px){
+ .hero{margin:0 8px;border-radius:22px;min-height:620px}
+ .hero>img{object-position:50% 50%}
+ .hero .tx{left:22px;right:22px;bottom:28px}.hero .shade{background:linear-gradient(0deg,rgba(6,18,50,.75),transparent 55%)}
+ .hero .tx p{font-size:16px;margin:14px 0 18px}
+ .fcard{width:220px;padding:14px}.fcard .fn{font-size:40px}
+ .htag{left:16px;right:auto;top:16px;font-size:10px}
+ .s2r .box{height:calc(100vh - 16px);border-radius:22px}.s2r .cap{left:20px;top:20px}
+ .tgrid,.mats,.jgrid{grid-template-columns:1fr}
+ .ap{flex-basis:84vw;height:58vh}.ap .t h3{font-size:30px}
+ .con{margin:0 8px;border-radius:22px;padding:80px 0}
+ .ring svg{width:110px;height:110px}.ring b{font-size:48px}
+}
+</style>
+</head>
+<body data-page="home">
+
+<section class="hero" id="hero">
+ <img src="img/hero.webp" alt="Halden One, a slender white tower with curved balconies on the bay" id="himg">
+ <div class="shade"></div>
+ <svg class="fl" id="fl" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Floors of the tower"></svg>
+ <div class="htag"><b></b><span id="avail"></span></div>
+ <div class="scale" id="scale" aria-hidden="true"></div>
+ <div class="fcard" id="fcard"></div>
+ <div class="tx"><h1><span class="ln"><span>Live above</span></span><span class="ln"><span>the <em>bay.</em></span></span></h1>
+  <p>Thirty-two storeys of residences on the water. Hover the tower to see what is available on every floor.</p>
+  <a class="btn lt" href="residences.html">Explore residences <i></i></a></div>
+</section>
+
+<section class="wrap intro">
+ <div class="lab rv mut">One building, sixty-seven homes, one view</div>
+ <p class="rv d1">Every residence faces the water, every floor has a curved balcony, and the last four floors belong to the sky penthouses.</p>
+</section>
+<section class="wrap"><div class="facts" id="facts"></div></section>
+
+<section class="s2r" id="s2r"><div class="st"><div class="box"><img src="img/hero.webp" alt="" loading="lazy"><img class="bp" id="bp" src="img/blueprint.webp" alt="The original drawing of the tower" loading="lazy"><span class="ln" id="sln"><b id="slb">Drawing · 2023</b></span>
+ <div class="cap"><h2>From first line <em>to the last balcony.</em></h2><p>Scroll to see the tower move from its first drawing to the building it will be.</p></div><span class="yr l">Drawing · 2023</span><span class="yr r">Completion · 2027</span></div></div></section>
+
+<section class="sec wrap">
+ <div class="view">
+  <div class="vctl"><h2 class="rv">The view from <em>your floor.</em></h2><p class="lead rv d1">Slide up the building. The higher you go, the more of the bay and the skyline opens up.</p>
+   <div class="rv d2"><input type="range" id="vf" min="3" max="32" value="12" aria-label="Floor"><div class="ends"><span>Floor 3</span><span>Floor 32</span></div><div class="note" id="vnote"></div></div></div>
+  <div class="vbox rv" id="vbox"><img src="img/pano.webp" alt="View across the bay from the tower" id="vimg"><div class="glass"></div><div class="rail"></div><div class="flb"><b id="vfl">12</b>floor</div></div>
+ </div>
+</section>
+
+<section class="sec wrap" style="padding-top:20px">
+ <div class="shead"><div><h2 class="rv">Residences, <em>four ways</em></h2><p class="lead rv d1">Hover a card to see its plan. Every home has at least one balcony on the water.</p></div><a class="btn rv" href="residences.html">See availability <i></i></a></div>
+ <div class="tgrid" id="tgrid"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:20px">
+ <div class="shead"><div><h2 class="rv">Chosen <em>by hand</em></h2><p class="lead rv d1">The four materials you will touch every day. Tap a sample to read about it.</p></div></div>
+ <div class="mats" id="mats"></div>
+</section>
+
+<section class="hz" id="hz"><div class="st"><div class="hd"><h2 class="rv">Life <em>in the building</em></h2><span class="lab mut">Scroll</span></div><div class="trk" id="trk"></div></div></section>
+
+<section class="con" id="con">
+ <div class="wrap"><div class="shead"><div><h2 class="rv">Rising, <em>floor by floor</em></h2><p class="lead rv d1">Where the building stands today. We update the site photo every week.</p></div><a class="btn lt rv" href="building.html">The building <i></i></a></div>
+  <div class="cgrid"><div class="site rv"><img src="img/site.webp" alt="The tower under construction with a crane" loading="lazy"><span class="lv">Site photo · updated weekly</span></div>
+   <div><div class="ring rv"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" id="rfg" cx="80" cy="80" r="70"/></svg><div><b><span id="tops">0</span>/32</b><span style="opacity:.75">floors topped out</span></div></div><div class="stages" id="stages"></div></div></div></div>
+</section>
+
+<section class="sec wrap">
+ <div class="nb"><div><h2 class="rv">Everything, <em>a short walk away.</em></h2><p class="lead rv d1" style="margin-bottom:30px">Hover a place to see it. Times are from the front door.</p><div class="walk" id="walk"></div></div><div class="nimg rv" id="nimg"><div class="cap" id="ncap"></div></div></div>
+</section>
+
+<section class="sec wrap" style="padding-top:20px">
+ <div class="shead"><div><h2 class="rv">From <em>the site</em></h2><p class="lead rv d1">Notes on the architecture, the build and the neighbourhood.</p></div><a class="btn rv" href="journal.html">Read the journal <i></i></a></div>
+ <div class="jgrid" id="jgrid"></div>
+</section>
+
+<section class="reg wrap" id="reg">
+ <h2 class="rv">Find your <em>floor.</em></h2>
+ <div class="chips rv d1" id="rch"></div>
+ <p class="live rv d1" id="rlive"></p>
+ <div class="rv d2" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" id="rgo" href="contact.html">Register interest <i></i></a><a class="btn ol" href="residences.html">Browse residences</a></div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register interest · Halden One</title>
+<meta name="description" content="Register your interest in Halden One.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="contact">
+<section class="phd wrap"><div class="lab rv">Register interest</div><h1 class="rv d1">Find <em>your floor.</em></h1><p class="lead rv d2">Tell us what you are looking for. We will send floor plans and current prices within one working day.</p></section>
+<section class="wrap ct"><form class="cform rv" id="cf" novalidate><div class="field"><span>Residence type</span><div class="chips" id="ctp"></div></div>
+<div class="two"><label class="field"><span>Name</span><input required name="n" autocomplete="name"></label><label class="field"><span>Email</span><input required type="email" name="e" autocomplete="email"></label></div>
+<label class="field"><span>Budget up to <b id="cbv"></b></span><input type="range" id="cb" min="600000" max="8000000" step="50000" value="1500000"></label>
+<div class="field"><span>Timing</span><div class="chips" id="ctm"><button type="button" class="on">This year</button><button type="button">Next year</button><button type="button">Just looking</button></div></div>
+<label class="field"><span>Message (optional)</span><textarea name="m"></textarea></label><button class="btn">Send <i></i></button><p class="err" id="cerr"></p><p class="match" id="cmatch"></p></form>
+<aside class="side rv d1"><div class="card"><small>Sales gallery</small><span id="caddr"></span></div><div class="card lt"><small>Miami, right now</small><b id="ctime"></b><span id="copen"></span></div><div class="card"><small>Email</small><a id="cmail"></a></div><div class="card"><small>Phone</small><span id="cphone"></span></div></aside></section>
+<div class="modal" id="sent" hidden><div class="box sm"><h2>Thank <em>you.</em></h2><p class="mut">Floor plans and prices are on their way.</p><button class="btn" id="sx">Close <i></i></button></div></div><div style="height:110px"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
