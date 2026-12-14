@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "ondra-template",
+    "title": "ondra® · Multi-page design studio site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Agency"
+    ],
+    "format": "Website · 8 pages",
+    "video": "media/ondra-template.mp4",
+    "poster": "media/ondra-template.jpg",
+    "card": "media/cards/ondra-template-hd.mp4",
+    "card_poster": "media/cards/ondra-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A site for a small web and brand studio. A giant wordmark that thickens under the cursor, a project list with a live browser preview, a page that builds itself as you scroll, a quote builder and a contact brief that fills in as you type.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero wordmark that reacts to the cursor, with a live 'recently shipped' card",
+        "Project list with a sticky browser preview and wipe transitions",
+        "Scroll-driven 'watch a site get built' sequence, swipeable review deck",
+        "Pricing toggle with rolling digits, add-on quote builder, live brief on the contact page"
+      ],
+      "steps": [
+        "Open the live preview",
+        "Change the studio, projects, team and prices in assets/data.js",
+        "Replace the images in img/",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/ondra/index.html"
+  },
+  {
     "id": "halden-template",
     "title": "Halden One",
     "kind": "template",
