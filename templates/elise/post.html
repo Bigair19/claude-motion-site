@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article · Elise Marchetti</title>
+<meta name="description" content="From the photographer’s diary.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ph{padding:170px 0 40px;text-align:center}
+.ph h1{font:500 clamp(40px,5vw,76px)/.98 var(--f);letter-spacing:-.065em;max-width:980px;margin:18px auto 0}
+.ph small{display:inline-block;padding:8px 14px;border-radius:99px;font:600 12px var(--g)}
+.cover{position:relative;margin:30px var(--pad) 70px;border-radius:14px;overflow:hidden;aspect-ratio:2.3}.cover img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.art{max-width:680px;margin:0 auto;padding:0 var(--pad) 110px}
+.art p{font:400 18px/1.7 var(--f);letter-spacing:-.01em;color:#2b2b2f;margin-bottom:22px}
+.art h2{font:500 30px/1.1 var(--f);letter-spacing:-.05em;margin:44px 0 14px}
+.art blockquote{margin:44px -30px;padding:30px;border-radius:18px;font:400 32px/1.2 var(--s);font-style:italic;letter-spacing:-.02em;background:#fff}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);z-index:70}
+.shut{position:fixed;right:24px;bottom:90px;z-index:60;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.shut svg{transition:transform .6s var(--e)}
+@media(max-width:900px){.art blockquote{margin:36px 0}.cover{aspect-ratio:1.4}.shut{display:none}}
+</style>
+</head>
+<body data-page="journal" data-light data-dock="always">
+<main>
+<div class="prog" id="prog"></div>
+<section class="ph"><div class="wrap"><small class="lg lt" id="pd"></small><h1 class="ln" id="pt"></h1></div></section>
+<div class="cover rv"><img id="pimg" alt=""></div><article class="art" id="art"></article>
+<a class="shut lg lt" href="journal.html" aria-label="Back to the diary" data-cur="Diary"><svg width="30" height="30" viewBox="0 0 40 40" id="ap"><g fill="none" stroke="var(--ink)" stroke-width="1.6"><circle cx="20" cy="20" r="17"/><path d="M20 3 L29 19 M37 20 L21 29 M20 37 L11 21 M3 20 L19 11 M32 8 L24 25 M8 32 L16 15"/></g></svg></a>
+</main>
+<script src="assets/data.js"></script>
+<script>(()=>{const id=new URLSearchParams(location.search).get('p'),p=EM.posts.find(x=>x.id===id)||EM.posts[0];window.EPo=p;document.title=p.title+' · Elise Marchetti';document.getElementById('pt').textContent=p.title;})();</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const AR=EAR;
+const p=EPo;$('#pd').textContent=`${p.date} · ${p.read} read`;$('#pimg').src=p.img;
+$('#art').innerHTML=p.body.map(([t,x])=>t==='h'?`<h2 class="rv">${x}</h2>`:t==='q'?`<blockquote class="rv">“${x}”</blockquote>`:`<p class="rv">${x}</p>`).join('')+`<p style="margin-top:50px"><a href="journal.html" class="ulink">Back to the diary ${AR}</a></p>`;
+ETICK(()=>{const a=$('#art').getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight*.5-a.top)/a.height));$('#prog').style.transform=`scaleX(${k})`;$('#ap').style.transform=`rotate(${k*360}deg)`;const c=$('.cover').getBoundingClientRect();if(c.bottom>0&&c.top<innerHeight)$('#pimg').style.transform=`translateY(${(-(1-(c.top+c.height)/(innerHeight+c.height))*14).toFixed(2)}%)`});
+EREVEAL();})();
+</script>
+</body>
+</html>

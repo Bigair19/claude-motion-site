@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elise Marchetti · Photographer in Copenhagen</title>
+<meta name="description" content="Elise Marchetti is a portrait, wedding and lifestyle photographer based in Copenhagen, keeping the moments that matter most.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- HERO: a live viewfinder ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:#fff;background:#8aa0b4;cursor:none;user-select:none;-webkit-user-select:none}
+.hero .ph{position:absolute;inset:-4%;will-change:transform}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .01s}
+.hero .ph img.on{opacity:1}
+.hero .ph img.rack{animation:rack 1.1s var(--e)}
+@keyframes rack{0%{filter:blur(14px) brightness(1.15);transform:scale(1.04)}100%{filter:none;transform:none}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 22%,transparent 55%,rgba(0,0,0,.42))}
+.hero .grid-l,.hero .corners{z-index:2}
+.htitle{position:absolute;left:0;right:0;bottom:7vh;z-index:4;text-align:center;pointer-events:none}
+.htitle small{display:block;font:600 clamp(20px,2.1vw,30px)/1 var(--f);letter-spacing:-.07em;margin-bottom:6px}
+.htitle h1{font:600 clamp(70px,11vw,170px)/.86 var(--f);letter-spacing:-.075em;display:block;white-space:nowrap}
+.htitle h1 .pill{display:inline-block;width:1.18em;height:.66em;border-radius:99px;margin:0 .02em;vertical-align:middle;border-width:.075em;border-style:solid;border-color:rgba(255,255,255,.92);background:rgba(255,255,255,.08);box-shadow:inset 0 0 18px rgba(255,255,255,.25),0 6px 20px rgba(0,0,0,.15)}
+.htitle .kept{display:block;font:400 clamp(60px,8.6vw,132px)/.9 var(--s);font-style:italic;color:var(--ac);letter-spacing:-.03em;margin-top:-.08em}
+.htitle .w>span{transition-duration:1.3s}
+.cross{position:absolute;left:0;top:0;z-index:6;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.cross::before,.cross b{content:"";position:absolute;background:#fff}
+.cross::before{width:14px;height:1.5px}.cross b{width:1.5px;height:14px}
+.afbox{position:absolute;left:0;top:0;z-index:5;width:150px;height:110px;margin:-55px 0 0 -75px;pointer-events:none;opacity:0;transition:opacity .3s,width .4s var(--e),height .4s var(--e),margin .4s var(--e)}
+.afbox i{position:absolute;width:16px;height:16px;border:2px solid #fff;transition:border-color .2s}
+.afbox i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.afbox i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.afbox i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.afbox i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.afbox.lock{width:110px;height:80px;margin:-40px 0 0 -55px}.afbox.lock i{border-color:#8CFFA6}
+.hud{position:absolute;z-index:5;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:99px;font:600 12px var(--g);letter-spacing:.02em;color:#fff;pointer-events:none}
+.hud.l{left:var(--pad);bottom:calc(7vh + 8px)}
+.hud.r{right:var(--pad);bottom:calc(7vh + 8px)}
+.rec{width:8px;height:8px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 10px #ff4d4d;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.batt{display:inline-block;width:22px;height:11px;border:1.5px solid #fff;border-radius:3px;position:relative}.batt::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#fff;border-radius:1px}
+.meter{display:flex;gap:3px;align-items:flex-end}.meter i{width:2px;height:8px;background:rgba(255,255,255,.5)}.meter i.c{height:12px;background:#fff}
+.roll{position:absolute;right:var(--pad);top:96px;z-index:5;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .5s}
+.roll.on{opacity:1}
+.roll img{width:64px;height:44px;object-fit:cover;border-radius:6px;animation:drop .7s var(--e)}
+@keyframes drop{from{transform:translate(-30vw,30vh) scale(4) rotate(-8deg);opacity:0}}
+.tip{position:absolute;left:50%;top:30%;z-index:5;transform:translateX(-50%);padding:9px 14px;border-radius:99px;font:600 12px var(--g);pointer-events:none;transition:opacity .6s}
+.iris{position:absolute;inset:0;z-index:8;pointer-events:none;display:grid;place-items:center;opacity:0}
+.iris svg{width:150vmax;height:150vmax}
+.iris.go{animation:iris .5s var(--e)}
+@keyframes iris{0%,100%{opacity:0}10%,80%{opacity:1}}
+.iris path{transform-origin:500px 500px;transition:transform .2s ease-in}
+.flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .45s ease-out}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+
+/* ---------- INTRO ---------- */
+.intro .who{font-size:13px;font-weight:600;margin-bottom:22px}.intro .who small{display:block;font-weight:500;color:var(--mu)}
+.intro .big{font:500 clamp(30px,3.6vw,52px)/1.04 var(--f);letter-spacing:-.06em}
+.intro .big .w{color:#c9c9cc;transition:color .35s}.intro .big .w.on{color:var(--ink)}
+.intro .q{display:inline-block;font:400 1.3em/0 var(--s);color:#c9c9cc;vertical-align:-.25em;margin-right:.1em}
+.igrid{display:grid;grid-template-columns:1.1fr 1.2fr .9fr;gap:30px;margin-top:70px;align-items:start}
+.igrid .t{font-size:14px;color:var(--mu);max-width:260px}
+.mini{display:flex;gap:12px;font-size:12px;max-width:320px}
+.mini img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.mini p{color:var(--mu);margin:6px 0}.mini b{font-weight:600}.stars{color:#E8B04B;letter-spacing:1px}
+.port{grid-column:1/3;position:relative;height:500px;border-radius:10px;overflow:hidden;background:#ddd}
+.port img{width:100%;height:115%;object-fit:cover;filter:grayscale(1);will-change:transform}
+.avcard{position:relative;border-radius:14px;padding:8px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);transform-style:preserve-3d;transition:transform .8s var(--e)}
+.avcard .im{position:relative;height:300px;border-radius:9px;overflow:hidden}.avcard .im img{width:100%;height:100%;object-fit:cover}
+.avcard .badge{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:7px;padding:7px 11px 7px 8px;border-radius:99px;font:600 11px var(--g);color:#fff}
+.avcard .badge i{width:8px;height:8px;border-radius:50%;background:#5BE38A;box-shadow:0 0 0 4px rgba(91,227,138,.25);animation:blink 2s ease-in-out infinite}
+.avcard .bd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:14px 6px 6px}
+.avcard h4{font-size:15px;letter-spacing:-.03em;font-weight:600}.avcard p{font-size:12px;color:var(--mu);margin-top:4px;max-width:200px}
+.avcard .go{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .4s var(--e)}
+.avcard:hover .go{transform:rotate(45deg)}
+
+/* ---------- SERVICES with magnifying glass lens ---------- */
+.svc{position:relative;overflow:hidden}
+.svc .bg{position:absolute;inset:0;background:#111 center/cover;filter:grayscale(1) brightness(.32);transition:background-image .6s;will-change:transform}
+.svc .bgs{position:absolute;inset:0}
+.svc .bgs div{position:absolute;inset:0;background:center/cover;filter:grayscale(1) brightness(.3);opacity:0;transition:opacity .8s var(--e)}
+.svc .bgs div.on{opacity:1}
+.svc .wrap{position:relative;z-index:2}
+.sgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.sgrid .h2{color:#fff}
+.sgrid .lt p{color:var(--mu2);margin:24px 0 0;max-width:280px}
+.cards{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid var(--lnd)}
+.cd{padding:18px 18px 30px;border-right:1px solid var(--lnd);border-bottom:1px solid var(--lnd);min-height:150px;position:relative;transition:background .4s}
+.cd:nth-child(1),.cd:nth-child(2){border-top:1px solid var(--lnd)}
+.cd:hover{background:rgba(255,255,255,.05)}
+.cd img{width:34px;height:34px;border-radius:6px;object-fit:cover;margin-bottom:20px;transition:transform .5s var(--e)}
+.cd:hover img{transform:scale(1.35) rotate(-4deg)}
+.cd .n{position:absolute;right:16px;top:16px;font-size:12px;color:var(--mu2)}
+.cd h3{font-size:15px;font-weight:600;letter-spacing:-.03em}.cd p{font-size:12.5px;color:var(--mu2);margin-top:4px;max-width:220px}
+.cd a{display:inline-flex;gap:6px;align-items:center;font-size:12px;margin-top:14px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s var(--e)}
+.cd:hover a{opacity:1;transform:none}
+.lens{position:absolute;left:0;top:0;z-index:3;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;pointer-events:none;overflow:hidden;opacity:0;transform:scale(.5);transition:opacity .4s,transform .5s var(--e)}
+.lens.on{opacity:1;transform:none}
+.lens .mag{position:absolute;inset:0;border-radius:50%;background:center/cover no-repeat;filter:grayscale(.2) brightness(.95) contrast(1.05)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 8px 18px rgba(255,255,255,.35),inset 0 -14px 30px rgba(0,0,0,.35),0 20px 40px rgba(0,0,0,.4)}
+.lens b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 11px var(--g);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* ---------- WHY ME bento ---------- */
+.why .head{text-align:center;margin-bottom:60px}
+.why .head p{color:var(--mu);max-width:470px;margin:22px auto 0;font-size:16px}
+.bento{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:250px;gap:14px;grid-template-areas:"a b b" "c d e" "c x f" "g x h"}
+.bx{position:relative;border-radius:14px;overflow:hidden;background:#fff}
+.bx>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
+.bx:hover>img{transform:scale(1.05)}
+.bx .ov{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;color:#fff;font:600 15px/1.25 var(--f);letter-spacing:-.03em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.bx.a{grid-area:a;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.bx.b{grid-area:b;background:#111}
+.bx.c{grid-area:c}.bx.d{grid-area:d}.bx.e{grid-area:e;padding:22px;background:#E4E4E7}
+.bx.x{grid-area:x;background:#141416;color:#fff}.bx.f{grid-area:f;padding:16px;background:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.bx.g{grid-area:g;padding:22px;display:flex;flex-direction:column;justify-content:space-between}.bx.h{grid-area:h}
+.num{font:500 clamp(44px,4.6vw,64px)/1 var(--f);letter-spacing:-.07em}.num sup{font-size:.4em;vertical-align:top}
+.bx .sm{font-size:12px;color:var(--mu);margin-top:6px;max-width:170px}
+.polas{position:absolute;right:20px;top:18px;width:200px;height:150px}
+.polas img{position:absolute;width:96px;height:116px;object-fit:cover;border:6px solid #fff;border-bottom-width:20px;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .7s var(--e)}
+.polas img:nth-child(1){left:0;top:20px;transform:rotate(-12deg)}.polas img:nth-child(2){left:52px;top:0;transform:rotate(3deg)}.polas img:nth-child(3){left:104px;top:22px;transform:rotate(14deg)}
+.bx.a:hover .polas img:nth-child(1){transform:rotate(-22deg) translate(-26px,6px)}.bx.a:hover .polas img:nth-child(3){transform:rotate(24deg) translate(26px,8px)}.bx.a:hover .polas img:nth-child(2){transform:translateY(-12px)}
+.strip{position:absolute;inset:0;display:flex;gap:4px;width:max-content;animation:mq 30s linear infinite}
+.strip img{height:100%;width:170px;object-fit:cover;filter:grayscale(.2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bx.b::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 60%)}
+.bx .ig{position:absolute;right:14px;top:14px;z-index:2;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.brk{position:absolute;inset:26% 24% 34% 26%;z-index:2;pointer-events:none}
+.brk i{position:absolute;width:18px;height:18px;border:2px solid #fff;transition:all .8s var(--e)}
+.brk i:nth-child(1){left:-14px;top:-14px;border-right:0;border-bottom:0}.brk i:nth-child(2){right:-14px;top:-14px;border-left:0;border-bottom:0}.brk i:nth-child(3){left:-14px;bottom:-14px;border-right:0;border-top:0}.brk i:nth-child(4){right:-14px;bottom:-14px;border-left:0;border-top:0}
+.bx.d.in .brk i:nth-child(1){left:0;top:0}.bx.d.in .brk i:nth-child(2){right:0;top:0}.bx.d.in .brk i:nth-child(3){left:0;bottom:0}.bx.d.in .brk i:nth-child(4){right:0;bottom:0}
+.bx.d.in .brk i{border-color:#8CFFA6;transition-delay:.4s}
+.dial{position:absolute;left:50%;top:46%;width:72%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.dial svg{width:100%;height:100%}
+.bx.x .lab2{position:absolute;left:20px;bottom:18px;font-size:13px;font-weight:600}.bx.x .lab2 small{display:block;color:var(--mu2);font-weight:500}
+.fv{position:absolute;right:16px;top:16px;font:600 12px var(--g);padding:6px 10px;border-radius:99px;color:#fff}
+.bub{max-width:88%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.3;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .5s var(--e),transform .6s var(--e)}
+.bub.in{opacity:1;transform:none}
+.bub.me{align-self:flex-start;background:#EFEFF1;border-bottom-left-radius:4px}
+.bub.her{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.typing{align-self:flex-end;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:var(--ink)}
+.typing i{width:6px;height:6px;border-radius:50%;background:#fff;animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{transform:translateY(-4px);opacity:.5}}
+.avs{display:flex}.avs img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-right:-10px}
+.bx.h .pillg{position:absolute;left:14px;top:14px;z-index:2;padding:8px 12px;border-radius:99px;color:#fff;font:600 12px var(--g)}
+
+/* ---------- PORTFOLIO ---------- */
+.ptop{display:grid;grid-template-columns:1.3fr 1fr .7fr;gap:30px;align-items:end;margin-bottom:56px}
+.ptop p{font-size:14px;color:var(--mu);max-width:300px}.ptop .st b{display:block;font-size:13px}.ptop .st span{font-size:12px;color:var(--mu)}
+
+/* ---------- TESTIMONIALS ---------- */
+.tgrid{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.tgrid .lt p{color:var(--mu);font-size:14px;max-width:240px}
+.tnav{display:flex;gap:8px;margin-top:150px}
+.tnav button{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.tnav svg.ring{position:absolute;inset:-3px;width:52px;height:52px;transform:rotate(-90deg)}
+.tq{position:relative;min-height:380px}
+.tq .qm{position:absolute;left:-64px;top:-4px;font:400 90px/1 var(--s);color:#c9c9cc}
+.tq h3{font:500 clamp(32px,3.6vw,52px)/1.02 var(--f);letter-spacing:-.065em}
+.tq h3 .w{color:#c4c4c8;transition:color .5s}.tq h3.lit .w{color:var(--ink)}
+.tq p{color:var(--mu);margin-top:22px;max-width:420px}
+.tq .by{display:flex;align-items:center;gap:12px;margin-top:40px;font-size:12px}.tq .by img{width:40px;height:40px;border-radius:10px;object-fit:cover}.tq .by span{color:var(--mu);display:block}
+
+/* ---------- EXPOSURE CTA ---------- */
+.exp{position:relative;min-height:115vh;color:#fff;overflow:hidden;display:flex;align-items:center}
+.exp>img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform,filter}
+.exp .grid-l,.exp .corners{z-index:2}
+.exp .wrap{position:relative;z-index:3;width:100%}
+.exp h2{font:500 clamp(40px,4.7vw,70px)/1 var(--f);letter-spacing:-.065em;max-width:700px}
+.exp h2 .ser{color:var(--ac)}
+.exp p{max-width:330px;margin:40px 0 30px auto;font-size:14px;color:rgba(255,255,255,.85)}
+.exp .bk{display:flex;justify-content:flex-end}
+.exp .bk a{padding:15px 22px;border-radius:99px;font-weight:600;font-size:14px;display:inline-flex;gap:10px;align-items:center}
+.ev{position:absolute;left:calc(var(--pad) + 6px);top:50%;z-index:4;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:12px 10px;border-radius:14px;font:600 11px var(--g)}
+.ev .sc{position:relative;display:flex;flex-direction:column;gap:9px;padding-left:12px}
+.ev .sc i{display:block;width:8px;height:1.5px;background:rgba(255,255,255,.6)}.ev .sc i.m{width:14px;background:#fff}
+.ev .pt{position:absolute;left:0;top:0;width:0;height:0;border-left:6px solid var(--ac);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:top .2s}
+
+/* ---------- FAQ ---------- */
+.fgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:60px}
+.ask{margin-top:40px;border-radius:16px;padding:22px;max-width:320px;background:#fff}
+.ask h4{font-size:18px;letter-spacing:-.04em}.ask p{font-size:13px;color:var(--mu);margin:6px 0 16px}
+
+/* ---------- JOURNAL ---------- */
+.jgrid{display:grid;grid-template-columns:.9fr 1fr 1fr;gap:16px;align-items:end}
+.jgrid .lt p{color:var(--mu);font-size:14px;max-width:240px;margin:18px 0 26px}
+.jc{position:relative;display:block;height:360px;border-radius:12px;overflow:hidden;color:#fff}
+.jc img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--e)}.jc:hover img{transform:scale(1.06)}
+.jc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent 55%)}
+.jc .t{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.jc .t small{display:inline-block;padding:5px 9px;border-radius:99px;font:600 11px var(--g);margin-bottom:10px}
+.jc .t h3{font-size:18px;line-height:1.2;letter-spacing:-.04em}
+
+@media (max-width:1000px){
+  .igrid{grid-template-columns:1fr 1fr}.port{grid-column:1/-1}.avcard{grid-column:1/-1;max-width:380px}
+  .sgrid,.tgrid,.fgrid{grid-template-columns:1fr;gap:40px}
+  .bento{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b b" "c d" "c e" "x f" "g h"}
+  .ptop{grid-template-columns:1fr}.jgrid{grid-template-columns:1fr 1fr}.jgrid .lt{grid-column:1/-1}
+  .tnav{margin-top:30px}.tq .qm{display:none}
+}
+@media (max-width:640px){
+  .htitle h1{font-size:12.4vw}.htitle .kept{font-size:15vw}.htitle small{font-size:20px}
+  .hud.l{bottom:auto;top:82px;left:var(--pad)}.hud.r{display:none}.roll{top:auto;bottom:24vh;flex-direction:row}
+  .igrid{grid-template-columns:1fr}.port{height:340px}
+  .cards{grid-template-columns:1fr}.cd:nth-child(2){border-top:0}
+  .bento{grid-template-columns:1fr;grid-auto-rows:240px;grid-template-areas:"a" "b" "c" "c" "d" "e" "x" "f" "g" "h"}
+  .jgrid{grid-template-columns:1fr}
+  .exp{min-height:100vh}.ev{display:none}
+}
+</style>
+</head>
+<body data-page="home">
+<main>
+<section class="hero" id="hero" aria-label="Viewfinder. Click to take a photo.">
+  <div class="ph" id="hph"><img src="img/hero1.webp" alt="Editorial portrait in an ivory organza dress" class="on"><img src="img/hero2.webp" alt="Portrait in golden light"><img src="img/hero3.webp" alt="Portrait in a red satin shirt"></div>
+  <div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="corners"><i></i><i></i><i></i><i></i></div>
+  <div class="htitle"><small class="ln">LIGHT &amp; MEMORY</small><h1 class="ln" aria-label="Your moment">Y<span class="pill lg" data-refract></span>UR MOMENT</h1><span class="kept ln">Kept.</span></div>
+  <div class="hud l lg dk" id="hudl"><span class="rec"></span><span id="exif">ISO 200</span><span class="meter"><i></i><i></i><i class="c"></i><i></i><i></i></span><span id="tc">00:00:00</span></div>
+  <div class="hud r lg dk"><span id="fr">01 / 36</span><span class="batt"></span></div>
+  <div class="roll lg dk" id="roll"></div>
+  <div class="tip lg dk" id="tip">Click to take a shot</div>
+  <div class="afbox" id="af"><i></i><i></i><i></i><i></i></div>
+  <div class="cross lg dk" id="cross"><b></b></div>
+  <div class="iris" id="iris"><svg viewBox="0 0 1000 1000" id="blades"></svg></div>
+  <div class="flash" id="flash"></div>
+</section>
+
+<section class="sec intro">
+  <div class="wrap">
+    <div class="who">ELISE MARCHETTI<small>Professional Photographer</small></div>
+    <p class="big" id="ibig"><span class="q">“</span>I don’t just take photos. I keep the raw emotions, the quiet in-between moments and the untold stories that make life so beautiful.</p>
+    <div class="igrid">
+      <p class="t rv">Whether you are celebrating love, family or a milestone of your own, I am here to help you keep it. Let’s tell your story through honest, timeless photography.</p>
+      <div class="mini rv d1"><img src="img/r1.webp" alt=""><div><span class="stars">★★★★★</span> 5.0<p>Working with Elise was wonderful. She turned our wedding into a gallery of memories we will look at forever.</p><b>Ingrid &amp; Jonas, newlyweds</b></div></div>
+      <a href="contact.html" class="avcard rv d2" id="avcard" data-cur="Book"><div class="im"><img src="img/hero1.webp" alt=""><span class="badge lg dk"><i></i>Available for work</span></div><div class="bd"><div><h4>Ready to keep your moments?</h4><p>Book your session today and let’s make something you will treasure.</p></div><span class="go"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <div class="port rv"><img src="img/s4.webp" alt="Black and white profile portrait" id="pimg"></div>
+      <div style="align-self:end"><a href="portfolio.html" class="ulink">Check out my work <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec svc dark" id="svc">
+  <div class="bgs" id="bgs"></div>
+  <div class="lens" id="lens"><div class="mag" id="mag"></div><b id="lensl"></b></div>
+  <div class="wrap sgrid">
+    <div class="lt"><h2 class="h2 ln">What I can offer</h2><p class="rv">A range of photography services, keeping the moments that matter most to you.</p><div style="margin-top:160px"><a href="portfolio.html" class="ulink">Check out my work <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="sec why">
+  <div class="wrap">
+    <div class="head"><h2 class="h2 ln">Why choose me as your <span class="ser">photographer?</span></h2><p class="rv">From gentle guidance to a stress-free day, I am here to keep your most precious moments with care and craft.</p></div>
+    <div class="bento">
+      <div class="bx a rv"><div class="polas"><img src="img/p2.webp" alt=""><img src="img/s5.webp" alt=""><img src="img/p4.webp" alt=""></div><div class="num"><span data-to="9659">0</span><sup>+</sup></div><p class="sm">Photos taken, each one telling a story of its own.</p></div>
+      <div class="bx b rv d1"><div class="strip"><img src="img/s1.webp" alt=""><img src="img/r2.webp" alt=""><img src="img/p5.webp" alt=""><img src="img/s4.webp" alt=""><img src="img/r3.webp" alt=""><img src="img/hero3.webp" alt=""><img src="img/s1.webp" alt=""><img src="img/r2.webp" alt=""><img src="img/p5.webp" alt=""><img src="img/s4.webp" alt=""><img src="img/r3.webp" alt=""><img src="img/hero3.webp" alt=""></div><div class="ov" style="max-width:420px">Enjoy a calm, well-organised shoot, so you can be present while I handle the rest.</div></div>
+      <a class="bx c rv" href="#" data-cur="Follow"><img src="img/bcam.webp" alt="Camera on a backpack" loading="lazy"><span class="ig lg dk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><div class="ov">Check my Instagram ↗</div></a>
+      <div class="bx d rv d1" id="bxd"><img src="img/bfield.webp" alt="Woman in a straw hat in a green field" loading="lazy"><div class="brk"><i></i><i></i><i></i><i></i></div><div class="ov">High-resolution photos that hold every detail and every feeling.</div></div>
+      <div class="bx e rv d2"><div class="num"><span data-to="30">0</span><sup>%</sup></div><p class="sm">of clients book another session within a year.</p></div>
+      <div class="bx x rv"><span class="fv lg dk" id="fv">f/2.8</span><div class="dial" id="dial"></div><div class="lab2">Taken with precision<small>Scroll to set the aperture</small></div></div>
+      <div class="bx f rv d1" id="chat"><div class="bub me">Hi! I’m so nervous, I never know what to do with my hands 😅</div><div class="typing" id="typing" style="opacity:0"><i></i><i></i><i></i></div><div class="bub her">Everyone feels that way at first! We’ll start with a walk and you’ll forget the camera is there.</div></div>
+      <div class="bx g rv d2"><div class="avs"><img src="img/r1.webp" alt=""><img src="img/r2.webp" alt=""><img src="img/r3.webp" alt=""></div><div><div class="num"><span data-to="100">0</span><sup>+</sup></div><p class="sm">Happy clients across Europe.</p></div></div>
+      <div class="bx h rv"><img src="img/bsun.webp" alt="Portrait in sunlight" loading="lazy"><span class="pillg lg dk">◷ Turnaround time</span><div class="ov">Edited photos delivered in 7 days or less.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="lab"><span>Portfolio</span><span>02</span></div>
+    <div class="ptop"><h2 class="h2 ln">See the magic <span class="ser">for yourself.</span></h2><p class="rv">A curated set of moments that have found their way into the hearts of my clients.</p><div class="st rv d1"><b>What’s my style?</b><span>Natural, emotional, quietly cinematic. I keep the real you.</span></div></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div style="margin-top:50px;text-align:center"><a href="portfolio.html" class="ulink">See all work <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="lab"><span>Testimonials</span><span>03</span></div>
+    <div class="tgrid">
+      <div class="lt"><p class="rv">What people say about working together. Real moments, real experiences, real words.</p><div class="tnav"><button id="tp" class="lg lt" aria-label="Previous review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="tn" class="lg lt" aria-label="Next review"><svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="151" stroke-dashoffset="151" id="tring"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="tq" id="tq"></div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="exp">
+  <img src="img/cta.webp" alt="Dancer in a field at sunset" id="eimg">
+  <div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="corners"><i></i><i></i><i></i><i></i></div>
+  <div class="ev lg dk" aria-hidden="true"><span>EV</span><div class="sc"><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><span class="pt" id="evp"></span></div><span id="evv">-2.0</span></div>
+  <div class="wrap"><h2 class="ln">Keeping moments that tell your story and bring <span class="ser">emotions to life</span></h2>
+    <p class="rv">My goal is to catch the real feeling behind every image: the laugh after a speech, the hand held a little too tight, the quiet look nobody else noticed.</p>
+    <div class="bk"><a href="contact.html" class="lg dk" data-refract>Book your session <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="lab"><span>FAQ</span><span>04</span></div>
+    <div class="fgrid"><div><h2 class="h2 ln">Questions, <span class="ser">answered.</span></h2><div class="ask rv"><h4>Didn’t find your answer?</h4><p>Send me a message and I will reply within a day.</p><a href="contact.html" class="ulink">Ask me a question <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div><div id="faq"></div></div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="lab"><span>Photographer’s diary</span><span>05</span></div>
+    <div class="jgrid" id="jgrid"><div class="lt"><h2 class="h2 ln">Notes from <span class="ser">behind the lens</span></h2><p class="rv">Tips, stories and the odd confession from a working photographer.</p><a href="journal.html" class="ulink">Read the diary <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+  </div>
+</section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{
+const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const COARSE=matchMedia('(pointer: coarse)').matches,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AR='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+/* ===== HERO VIEWFINDER ===== */
+const hero=$('#hero'),cross=$('#cross'),af=$('#af'),imgs=$$('#hph img'),roll=$('#roll'),tip=$('#tip');
+let hx=innerWidth/2,hy=innerHeight*.45,cx=hx,cy=hy,still=0,lastMove=performance.now(),shot=1,cur=0,busy=false;
+/* aperture blades */
+const bl=$('#blades');let bs='';for(let i=0;i<6;i++){bs+=`<path d="M500 500 L1500 ${500-600} L1500 ${500+200}Z" fill="#0b0b0c" transform="rotate(${i*60} 500 500)" data-a="${i*60}"/>`}bl.innerHTML=bs+'<circle cx="500" cy="500" r="1000" fill="none" stroke="#0b0b0c" stroke-width="900"/>';
+const blades=[...bl.querySelectorAll('path')];
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hx=e.clientX-r.left;hy=e.clientY-r.top;lastMove=performance.now();af.style.opacity=1;af.classList.remove('lock')});
+hero.addEventListener('pointerleave',()=>{af.style.opacity=0});
+function shoot(){if(busy)return;busy=true;tip.style.opacity=0;
+  const ir=$('#iris');ir.classList.remove('go');void ir.offsetWidth;ir.classList.add('go');
+  blades.forEach(p=>{p.style.transform=`rotate(${p.dataset.a}deg) translate(-430px,0)`});
+  setTimeout(()=>{blades.forEach(p=>p.style.transform=`rotate(${p.dataset.a}deg)`)},170);
+  setTimeout(()=>{const fl=$('#flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+    /* the frame you just took drops into the film roll */
+    const t=document.createElement('img');t.src=imgs[cur].src;t.alt='';roll.prepend(t);roll.classList.add('on');while(roll.children.length>4)roll.lastChild.remove();
+    imgs[cur].classList.remove('on');cur=(cur+1)%imgs.length;imgs[cur].classList.remove('rack');void imgs[cur].offsetWidth;imgs[cur].classList.add('on','rack');
+    shot=Math.min(36,shot+1);$('#fr').textContent=String(shot).padStart(2,'0')+' / 36';busy=false},200)}
+hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;shoot()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&hero.getBoundingClientRect().bottom>innerHeight*.6&&!e.target.closest('input,textarea')){e.preventDefault();shoot()}});
+const t0=performance.now();if(COARSE)tip.textContent='Tap to take a shot';
+const ISO=['ISO 100','ISO 200','ISO 400'],AP=['f/1.8','f/2.0','f/2.8'];
+
+/* ===== INTRO words light up ===== */
+const ib=$('#ibig');(function split(){const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))fr.appendChild(document.createTextNode(t));else{const s=document.createElement('span');s.className='w';s.textContent=t;fr.appendChild(s)}});c.replaceWith(fr)}});walk(ib)})();
+const iw=[...ib.querySelectorAll('.w')];
+const avc=$('#avcard');avc.addEventListener('pointermove',e=>{const r=avc.getBoundingClientRect();avc.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg)`});avc.addEventListener('pointerleave',()=>avc.style.transform='');
+
+/* ===== SERVICES + lens ===== */
+$('#cards').innerHTML=D.services.map((s,i)=>`<div class="cd rv d${i%2}" data-i="${i}"><span class="n">${s.n}</span><img src="${s.img}" alt=""><h3>${s.t}</h3><p>${s.d}</p><a href="portfolio.html">Check out my work ${AR}</a></div>`).join('');
+$('#bgs').innerHTML=D.services.map((s,i)=>`<div style="background-image:url(${s.img})" class="${i===3?'on':''}"></div>`).join('');
+const svc=$('#svc'),lens=$('#lens'),mag=$('#mag');let lx=0,ly=0,lt={x:0,y:0},cs=3;
+const setBg=i=>{cs=i;$$('#bgs div').forEach((d,k)=>d.classList.toggle('on',k===i));mag.style.backgroundImage=`url(${D.services[i].img})`;$('#lensl').textContent=D.services[i].t};setBg(3);
+$$('#cards .cd').forEach(c=>c.addEventListener('pointerenter',()=>setBg(+c.dataset.i)));
+if(!COARSE){svc.addEventListener('pointermove',e=>{const r=svc.getBoundingClientRect();lt={x:e.clientX-r.left,y:e.clientY-r.top};lens.classList.add('on')});svc.addEventListener('pointerleave',()=>lens.classList.remove('on'))}
+
+/* ===== WHY: dial + chat ===== */
+const dial=$('#dial');let ds='<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#1d1d20" stroke="#333" stroke-width="2"/><g id="dg">';
+const stops=['1.4','2','2.8','4','5.6','8','11','16'];
+for(let i=0;i<48;i++){const a=i*7.5,l=i%6===0?12:6;ds+=`<line x1="100" y1="10" x2="100" y2="${10+l}" stroke="${i%6===0?'#fff':'#666'}" stroke-width="${i%6===0?2:1}" transform="rotate(${a} 100 100)"/>`}
+stops.forEach((s,i)=>{ds+=`<text x="100" y="40" text-anchor="middle" fill="#cfcfd4" font-family="Geist,Inter" font-size="11" font-weight="600" transform="rotate(${i*45} 100 100)">${s}</text>`});
+ds+='</g><circle cx="100" cy="100" r="46" fill="#111113" stroke="#2a2a2e"/><circle cx="100" cy="100" r="30" fill="url(#gl)"/><defs><radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#5b6c8f"/><stop offset=".6" stop-color="#1a1f2e"/><stop offset="1" stop-color="#050608"/></radialGradient></defs><path d="M100 4 l6 10 h-12z" fill="var(--ac)"/></svg>';
+dial.innerHTML=ds;const dg=$('#dg');
+const chat=$('#chat'),bubs=[...chat.querySelectorAll('.bub')];
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();setTimeout(()=>bubs[0].classList.add('in'),300);setTimeout(()=>$('#typing').style.opacity=1,1100);setTimeout(()=>{$('#typing').style.display='none';bubs[1].classList.add('in')},2600)},{threshold:.6}).observe(chat);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#bxd').classList.add('in');o.disconnect()}},{threshold:.6}).observe($('#bxd'));
+
+/* ===== PORTFOLIO + JOURNAL ===== */
+$('#pgrid').innerHTML=D.projects.slice(0,4).map((p,i)=>ECARD(p,i)).join('');
+$('#jgrid').insertAdjacentHTML('beforeend',D.posts.map((p,i)=>`<a class="jc rv d${i+1}" href="post.html?p=${p.id}" data-cur="Read"><img src="${p.img}" alt="" loading="lazy"><div class="t"><small class="lg dk">${p.date}</small><h3>${p.title}</h3></div></a>`).join(''));
+EFAQ($('#faq'));
+
+/* ===== TESTIMONIALS ===== */
+let ti=0,tt=performance.now();
+function showT(i,dir){ti=(i+D.reviews.length)%D.reviews.length;const r=D.reviews[ti];const tq=$('#tq');
+  tq.innerHTML=`<span class="qm">“</span><h3 class="ln">${r.q}</h3><p class="rv">${r.s}</p><div class="by rv"><img src="${r.img}" alt="${r.n}"><div><span class="stars">★★★★★</span> 5.0<br><b>${r.n}</b><span>${r.r}</span></div></div>`;
+  EREVEAL();tt=performance.now();setTimeout(()=>{const h=tq.querySelector('h3');if(h)h.classList.add('lit')},700)}
+showT(0);$('#tn').onclick=()=>showT(ti+1);$('#tp').onclick=()=>showT(ti-1);
+EREVEAL();
+
+/* ===== LOOP ===== */
+const hph=$('#hph'),pimg=$('#pimg'),eimg=$('#eimg'),exp=$('#exp');
+ETICK(()=>{const now=performance.now(),vh=innerHeight,y=scrollY;
+  /* hero */
+  if(y<vh*1.1){cx+=(hx-cx)*.18;cy+=(hy-cy)*.18;cross.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;af.style.transform=`translate(${(hx).toFixed(1)}px,${(hy).toFixed(1)}px)`;
+    if(now-lastMove>450)af.classList.add('lock');
+    hph.style.transform=`translate3d(${((cx/innerWidth-.5)*-14).toFixed(1)}px,${(y*.25).toFixed(1)}px,0) scale(${1+y/vh*.08})`;
+    const s=Math.floor((now-t0)/1000);$('#tc').textContent=`00:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    $('#exif').textContent=`${ISO[Math.floor(cx/innerWidth*3)%3]} · ${AP[Math.floor(cy/innerHeight*3)%3]} · 1/250`}
+  /* intro words */
+  const ir=ib.getBoundingClientRect(),ip=Math.max(0,Math.min(1,(vh*.88-ir.top)/(vh*.6)));iw.forEach((w,i)=>w.classList.toggle('on',i/iw.length<ip));
+  const pr=pimg.parentElement.getBoundingClientRect();if(pr.top<vh&&pr.bottom>0)pimg.style.transform=`translateY(${(-(1-(pr.top+pr.height)/(vh+pr.height))*13).toFixed(2)}%)`;
+  /* lens */
+  lx+=(lt.x-lx)*.16;ly+=(lt.y-ly)*.16;lens.style.transform=lens.classList.contains('on')?`translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`:'';lens.style.left='0';lens.style.top='0';
+  if(lens.classList.contains('on')){const r=svc.getBoundingClientRect(),Z=2.2,S=Math.max(r.width,r.height),ox=(r.width-S)/2,oy=(r.height-S)/2;mag.style.backgroundSize=`${S*Z}px ${S*Z}px`;mag.style.backgroundPosition=`${(95-(lx-ox)*Z).toFixed(1)}px ${(95-(ly-oy)*Z).toFixed(1)}px`}
+  /* aperture dial turns with the scroll */
+  const dr=dial.getBoundingClientRect();if(dr.top<vh&&dr.bottom>0){const p=Math.max(0,Math.min(1,(vh-dr.top)/(vh+dr.height)));const a=-p*315;dg.setAttribute('transform',`rotate(${a.toFixed(1)} 100 100)`);$('#fv').textContent='f/'+stops[Math.min(7,Math.round(p*7))]}
+  /* exposure: the photo brightens from -2 EV to 0 as it scrolls in */
+  const er=exp.getBoundingClientRect();if(er.top<vh&&er.bottom>0){const p=Math.max(0,Math.min(1,(vh-er.top)/(vh*.95)));eimg.style.filter=`brightness(${(.25+p*.55).toFixed(3)}) contrast(${(1.25-p*.15).toFixed(3)})`;eimg.style.transform=`translateY(${((er.top/vh)*-6).toFixed(2)}%)`;$('#evv').textContent=((p-1)*2).toFixed(1).replace('-0.0','0.0');$('#evp').style.top=(p*96+2)+'px'}
+  /* testimonial auto-advance ring */
+  const k=(now-tt)/9000;$('#tring').style.strokeDashoffset=(151*(1-Math.min(1,k))).toFixed(1);if(k>=1&&!RM)showT(ti+1);
+});
+})();
+</script>
+</body>
+</html>

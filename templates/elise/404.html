@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Out of focus · Elise Marchetti</title>
+<meta name="description" content="This page is out of focus.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.nf{position:relative;min-height:100vh;min-height:100svh;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:none}
+.nf h1{font:600 clamp(150px,26vw,380px)/.8 var(--f);letter-spacing:-.08em;filter:blur(18px);transition:filter .2s}
+.nf p{margin:24px 0 30px;color:var(--mu2);max-width:360px}
+.nf a{padding:14px 20px;border-radius:99px;font-weight:600}
+.nf .ring2{position:absolute;left:0;top:0;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;border:1.5px solid rgba(255,255,255,.4)}
+</style>
+</head>
+<body data-page="">
+<main>
+<section class="nf" id="nf"><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="corners"><i></i><i></i><i></i><i></i></div><div class="ring2" id="r2"></div><h1 id="t4">404</h1><p>This page is out of focus. Move closer to sharpen it, then head back home.</p><a href="index.html" class="lg dk" data-refract>Back to the homepage</a></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const AR=EAR;
+const nf=$('#nf'),t=$('#t4'),r=$('#r2');nf.addEventListener('pointermove',e=>{r.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const b=t.getBoundingClientRect(),d=Math.hypot(e.clientX-(b.left+b.width/2),e.clientY-(b.top+b.height/2));t.style.filter=`blur(${Math.min(18,d/30).toFixed(1)}px)`});
+EREVEAL();})();
+</script>
+</body>
+</html>

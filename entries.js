@@ -44,6 +44,45 @@ window.ENTRIES = [
     "card_poster": "media/cards/liquid-glass-saas-edit-hd.jpg"
   },
   {
+    "id": "elise-template",
+    "title": "Elise · Multi-page photographer site",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Photography",
+      "Multi-page",
+      "Liquid glass"
+    ],
+    "format": "8-page photographer website · desktop & mobile",
+    "video": "media/elise-template.mp4",
+    "poster": "media/elise-template.jpg",
+    "card": "media/cards/elise-template-hd.mp4",
+    "card_poster": "media/cards/elise-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-14",
+    "summary": "A photographer’s website that behaves like a camera. The hero is a live viewfinder: grid lines, corner marks, a liquid-glass focus point that follows the cursor and locks on in green, live exposure readouts and a frame counter. Click and the shutter blades close, the flash fires, the next portrait racks into focus and the shot you took drops into a glass film roll. Headlines rise line by line, the intro lights up word by word, a glass magnifying lens floats over the services and shows each service’s photo, photos develop from negative to colour as they scroll in, an aperture dial turns as you scroll, a client chat types itself out, and the closing photo brightens from −2 EV as an exposure meter slides. Liquid glass runs through the floating dock, buttons, badges and forms. Behind it sit real pages: a portfolio with filters and a contact-sheet mode where you circle frames in red, a story page for every shoot with a lightbox, an about page, a diary with articles, a booking page with a live calendar, and an out-of-focus 404 you sharpen by moving closer.",
+    "preview_label": "Name, work, people, copy and every photo are original. All pages share one data file.",
+    "skill": {
+      "features": [
+        "Clickable camera viewfinder hero with shutter, flash and film roll",
+        "Real liquid glass: floating dock, focus point, badges, buttons, booking form",
+        "Glass magnifying lens over the services and photos that develop like film",
+        "Scroll-driven aperture dial, exposure meter, self-typing chat and stacking stats",
+        "Portfolio with filters and a contact-sheet mode, story pages with lightbox",
+        "Booking page with a live calendar, out-of-focus 404, Inter and Playfair Display, responsive"
+      ],
+      "steps": [
+        "Swap the name, contact details and socials",
+        "Edit shoots, services, reviews and diary posts in data.js",
+        "Replace the photos",
+        "Publish"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/elise/index.html"
+  },
+  {
     "id": "kazoo-template",
     "title": "Kazoo · Multi-page creative studio site",
     "kind": "template",

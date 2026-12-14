@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About me · Elise Marchetti</title>
+<meta name="description" content="Photographer based in Copenhagen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ah{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff;overflow:hidden}
+.ah .im{position:relative;overflow:hidden}.ah .im img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.ah .tx{padding:150px var(--pad) 60px 50px;display:flex;flex-direction:column;justify-content:flex-end}
+.ah h1{font:500 clamp(54px,6.6vw,104px)/.92 var(--f);letter-spacing:-.075em}
+.ah p{color:var(--mu2);max-width:420px;margin-top:26px;font-size:16px}
+.ah .sig{font:400 46px/1 var(--s);font-style:italic;color:var(--ac);margin-top:30px}
+.tl{position:relative;padding-left:40px;border-left:1px solid var(--ln)}
+.tl .it{position:relative;padding:0 0 46px}
+.tl .it::before{content:"";position:absolute;left:-46px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);transition:background .4s}
+.tl .it.in::before{background:var(--ink)}
+.tl b{font:600 13px var(--g);color:var(--mu)}.tl h3{font:500 28px/1.1 var(--f);letter-spacing:-.05em;margin:6px 0 8px}.tl p{color:var(--mu);max-width:520px}
+.gear{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gear .lg{border-radius:16px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.gear h4{font-size:18px;letter-spacing:-.04em}.gear p{font-size:13px;color:var(--mu2)}
+.gwrap{position:relative;border-radius:20px;overflow:hidden;padding:30px;background:url(img/bcam.webp) center/cover}
+.gwrap::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.gwrap>*{position:relative}
+@media(max-width:900px){.ah{grid-template-columns:1fr}.ah .im{height:60vh}.ah .tx{padding:40px var(--pad) 60px}.gear{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-page="about">
+<main>
+<section class="ah"><div class="im"><img src="img/me.webp" alt="Elise Marchetti with her camera" id="mimg"></div><div class="tx"><span style="font:600 13px var(--g);color:var(--mu2)">( About me )</span><h1 class="ln">Hello, I’m <span class="ser" style="font-weight:400;color:var(--ac)">Elise.</span></h1><p class="rv">I grew up between Turin and Copenhagen with a borrowed film camera and a habit of noticing the moment just after the posed one. Ten years later, that is still what I photograph: the laugh, the glance, the hand reaching out.</p><p class="rv d1">I work with couples, families, artists and small businesses who want photos that feel like them, not like a catalogue.</p><div class="sig rv d2">Elise M.</div></div></section>
+<section class="sec"><div class="wrap"><div class="lab"><span>My story</span><span>01</span></div><div class="tl" id="tl"></div></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="lab"><span>In my bag</span><span>02</span></div><div class="gwrap"><div class="gear"><div class="lg dk rv" data-refract><span style="font:600 12px var(--g);opacity:.7">01</span><div><h4>Two quiet bodies</h4><p>Silent shutters, so ceremonies stay ceremonies.</p></div></div><div class="lg dk rv d1" data-refract><span style="font:600 12px var(--g);opacity:.7">02</span><div><h4>35, 50 and 85</h4><p>Three primes for almost everything.</p></div></div><div class="lg dk rv d2" data-refract><span style="font:600 12px var(--g);opacity:.7">03</span><div><h4>One small light</h4><p>For dark venues and late dance floors.</p></div></div><div class="lg dk rv d3" data-refract><span style="font:600 12px var(--g);opacity:.7">04</span><div><h4>A film camera</h4><p>For a roll of surprises in every wedding.</p></div></div></div></div></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const AR=EAR;
+const T=[['2016','A borrowed camera','Started photographing friends’ weddings on weekends while studying design in Turin.'],['2019','Moving to Copenhagen','Opened a small studio in Nørrebro and began working with families and artists.'],['2022','Going full time','Left design work behind to photograph weddings and portraits across Europe.'],['2026','Today','Around forty weddings a year, plus portraits, families and small businesses.']];
+$('#tl').innerHTML=T.map(([y,h,p])=>`<div class="it rv"><b>${y}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+ETICK(()=>{if(scrollY<innerHeight*1.2)$('#mimg').style.transform=`translateY(${scrollY*.22}px) scale(1.06)`});
+EREVEAL();})();
+</script>
+</body>
+</html>

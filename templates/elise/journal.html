@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photographer’s diary · Elise Marchetti</title>
+<meta name="description" content="Tips, stories and notes from behind the lens.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.dh{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.dh .phead p{color:var(--mu2)}
+.dh .grid-l{opacity:.6}
+.jl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.jc{position:relative;display:block;height:520px;border-radius:12px;overflow:hidden;color:#fff}
+.jc img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}.jc:hover img{transform:scale(1.05)}
+.jc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%)}
+.jc .t{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}.jc small{display:inline-block;padding:6px 10px;border-radius:99px;font:600 11px var(--g);margin-bottom:12px}
+.jc h3{font:500 clamp(24px,2.4vw,34px)/1.08 var(--f);letter-spacing:-.05em}
+@media(max-width:900px){.jl{grid-template-columns:1fr}.jc{height:420px}}
+</style>
+</head>
+<body data-page="journal" data-dock="always">
+<main>
+<section class="dh"><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="wrap phead" style="position:relative"><h1 class="ln">Photographer’s <span class="ser" style="font-weight:400">diary</span></h1><p class="rv">Tips, stories and the odd confession from behind the lens.</p></div></section>
+<section class="sec" style="padding-top:60px"><div class="wrap jl" id="jl"></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const AR=EAR;
+$('#jl').innerHTML=D.posts.map((p,i)=>`<a class="jc rv d${i}" href="post.html?p=${p.id}" data-cur="Read"><img class="dev" src="${p.img}" alt=""><div class="t"><small class="lg dk">${p.date} · ${p.read}</small><h3>${p.title}</h3></div></a>`).join('');
+EREVEAL();})();
+</script>
+</body>
+</html>

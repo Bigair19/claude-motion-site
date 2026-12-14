@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio · Elise Marchetti</title>
+<meta name="description" content="Weddings, portraits, families, events and lifestyle work by Elise Marchetti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.dh{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.dh .phead p{color:var(--mu2)}
+.dh .grid-l{opacity:.6}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:5px;border-radius:99px}
+.chips button{position:relative;z-index:1;height:36px;padding:0 15px;border-radius:99px;font-size:13px;font-weight:600;transition:color .3s}
+.chips button.on{color:#fff}
+.chips .bl{position:absolute;top:5px;bottom:5px;left:5px;border-radius:99px;background:var(--ink);transition:left .5s var(--e),width .5s var(--e)}
+.mode{display:flex;gap:4px;padding:4px;border-radius:99px}
+.mode button{height:34px;padding:0 14px;border-radius:99px;font-size:12px;font-weight:600}.mode button.on{background:var(--ink);color:#fff}
+.pc.hid{display:none}
+/* contact sheet mode */
+.sheet .pgrid{grid-template-columns:repeat(3,1fr);gap:0;background:#151517;padding:26px 18px;border-radius:10px}
+.sheet .pc{padding:10px 8px 6px;position:relative}
+.sheet .pc .im{border-radius:2px;aspect-ratio:1.5}
+.sheet .pc .cap{color:#e7b34a;font:600 10px var(--g);padding:6px 2px 0}.sheet .pc .cap h3{font:600 10px var(--g);letter-spacing:.04em;text-transform:uppercase}.sheet .pc .cap small{color:#e7b34a}
+.sheet .pc::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,transparent 0 6px,#2a2a2e 6px 12px)}
+.sheet .pc.pick .im{outline:3px solid #ff4d4d;outline-offset:-3px;border-radius:40% 60% 45% 55%}
+.sheet .pc .dev{filter:none}
+.sheetnote{display:none;margin-top:12px;font-size:12px;color:var(--mu)}.sheet .sheetnote{display:block}
+@media(max-width:900px){.sheet .pgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-page="portfolio" data-dock="always">
+<main>
+<section class="dh"><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="wrap phead" style="position:relative"><h1 class="ln">Portfolio<span class="ser" style="font-weight:400;letter-spacing:-.04em">.</span></h1><p class="rv">Weddings, portraits, families and the in-between moments. Pick a category, or switch to the contact sheet to see the work the way I first do.</p></div></section>
+<section class="sec" style="padding-top:60px" id="wrap"><div class="wrap"><div class="bar"><div class="chips lg lt" id="chips"><span class="bl"></span></div><div class="mode lg lt"><button class="on" data-m="grid">Gallery</button><button data-m="sheet">Contact sheet</button></div></div><div class="pgrid" id="pgrid"></div><p class="sheetnote">Click a frame to circle it in red, like a contact sheet.</p></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const AR=EAR;
+const cats=['All',...new Set(D.projects.map(p=>p.cat))];
+const ch=$('#chips');ch.insertAdjacentHTML('beforeend',cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}</button>`).join(''));
+const bl=$('.bl',ch),mv=b=>{bl.style.left=b.offsetLeft+'px';bl.style.width=b.offsetWidth+'px'};setTimeout(()=>mv($('#chips button.on')),80);
+$('#pgrid').innerHTML=D.projects.map((p,i)=>ECARD(p,i)).join('');
+ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.classList.toggle('on',x===b));mv(b);const c=b.dataset.c;$$('#pgrid .pc').forEach((el,i)=>{const s=c==='All'||D.projects[i].cat===c;el.classList.toggle('hid',!s);if(s)el.animate([{opacity:0,transform:'translateY(18px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'none'}],{duration:700,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)'})})};
+$$('.mode button').forEach(b=>b.onclick=()=>{$$('.mode button').forEach(x=>x.classList.toggle('on',x===b));$('#wrap').classList.toggle('sheet',b.dataset.m==='sheet');$$('#pgrid .pc').forEach((el,i)=>el.querySelector('h3').dataset.t=el.querySelector('h3').dataset.t||el.querySelector('h3').textContent)});
+$('#pgrid').addEventListener('click',e=>{if(!$('#wrap').classList.contains('sheet'))return;const c=e.target.closest('.pc');if(!c)return;e.preventDefault();c.classList.toggle('pick')});
+EREVEAL();})();
+</script>
+</body>
+</html>

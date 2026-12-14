@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Elise Marchetti</title>
+<meta name="description" content="Book a photography session with Elise Marchetti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ch{position:relative;min-height:100vh;min-height:100svh;color:#fff;overflow:hidden;padding:150px 0 90px}
+.ch>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.ch .grid-l,.ch .corners{z-index:1}
+.ch .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start;max-width:1200px}
+.ch h1{font:500 clamp(52px,6.4vw,100px)/.92 var(--f);letter-spacing:-.075em}
+.ch .info{margin-top:40px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ch .info a,.ch .info span{padding:12px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.form{border-radius:22px;padding:28px;color:#fff}
+.form label.t{display:block;font:600 12px var(--g);opacity:.75;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.chips button{height:38px;padding:0 15px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);transition:background .3s,color .3s}
+.chips button.on{background:#fff;color:var(--ink)}
+.form input,.form textarea{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.3);background:none;padding:12px 0;outline:none;color:#fff;font-size:15px;margin-bottom:14px}
+.form input::placeholder,.form textarea::placeholder{color:rgba(255,255,255,.55)}
+.form textarea{min-height:80px;resize:vertical}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:22px}
+.cal span{font:600 10px var(--g);opacity:.6;text-align:center}
+.cal button{aspect-ratio:1;border-radius:8px;font:600 12px var(--g);background:rgba(255,255,255,.07);transition:background .3s,color .3s}
+.cal button:disabled{opacity:.25;text-decoration:line-through;cursor:not-allowed}
+.cal button.on{background:#fff;color:var(--ink)}
+.cal .mh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;margin-bottom:6px}
+.send{width:100%;height:52px;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;margin-top:8px;transition:transform .35s var(--e)}
+.send:hover{transform:translateY(-2px)}
+.sum{font-size:12px;opacity:.75;margin-top:12px;text-align:center;min-height:16px}
+@media(max-width:900px){.ch .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="contact">
+<main>
+<section class="ch"><img src="img/hero2.webp" alt=""><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="corners"><i></i><i></i><i></i><i></i></div>
+<div class="wrap"><div><span style="font:600 13px var(--g);opacity:.75">( Contact )</span><h1 class="ln">Let’s keep <span class="ser" style="font-weight:400;color:var(--ac)">your moment.</span></h1><div class="info"><a class="lg dk" data-refract href="tel:+4500000000">+45 00 00 00 00</a><a class="lg dk" data-refract href="mailto:hello@elise.example">hello@elise.example</a><span class="lg dk">Studio · Nørrebrogade 40, Copenhagen</span></div></div>
+<form class="form lg dk" data-refract data-thanks data-done="Request sent · talk soon"><label class="t">What are we photographing?</label><div class="chips" id="type"><button type="button" class="on">Wedding</button><button type="button">Portrait</button><button type="button">Family</button><button type="button">Headshots</button><button type="button">Event</button><button type="button">Lifestyle</button></div>
+<label class="t">Pick a date</label><div class="cal" id="cal"></div>
+<input required placeholder="Your name" aria-label="Your name" autocomplete="name"><input required type="email" placeholder="Email" aria-label="Email" autocomplete="email"><textarea placeholder="Tell me a little about the day" aria-label="Details"></textarea><button class="send" type="submit">Request my session</button><div class="sum" id="sum"></div></form></div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const AR=EAR;
+let mo=new Date();mo.setDate(1);let pick=null;const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function cal(){const y=mo.getFullYear(),m=mo.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),today=new Date();
+ let h=`<div class="mh"><button type="button" id="pm" aria-label="Previous month">‹</button>${MN[m]} ${y}<button type="button" id="nm" aria-label="Next month">›</button></div>`+['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(first);
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),past=dt<new Date(today.getFullYear(),today.getMonth(),today.getDate()),busy=(d*7+m)%6===0;h+=`<button type="button" data-d="${d}" ${past||busy?'disabled':''} class="${pick&&pick.getTime()===dt.getTime()?'on':''}">${d}</button>`}
+ $('#cal').innerHTML=h;$('#pm').onclick=()=>{mo.setMonth(mo.getMonth()-1);cal()};$('#nm').onclick=()=>{mo.setMonth(mo.getMonth()+1);cal()};
+ $$('#cal button[data-d]').forEach(b=>b.onclick=()=>{pick=new Date(y,m,+b.dataset.d);cal();sum()})}
+function sum(){const t=$('#type .on').textContent;$('#sum').textContent=pick?`${t} session on ${pick.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`:`${t} session · pick a date`}
+$('#type').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#type button').forEach(x=>x.classList.toggle('on',x===b));sum()};cal();sum();
+EREVEAL();})();
+</script>
+</body>
+</html>

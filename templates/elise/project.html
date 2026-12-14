@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · Elise Marchetti</title>
+<meta name="description" content="A photography story by Elise Marchetti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ph{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%)}
+.ph .grid-l,.ph .corners{z-index:2}
+.ph .wrap{position:relative;z-index:3;width:100%;padding-bottom:60px;max-width:none}
+.ph h1{font:500 clamp(56px,8vw,124px)/.9 var(--f);letter-spacing:-.075em}
+.ph .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.ph .meta span{padding:10px 14px;border-radius:99px;font:600 12px var(--g)}
+.story{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.story .lede{font:500 clamp(24px,2.4vw,34px)/1.15 var(--f);letter-spacing:-.05em}
+.story p{color:var(--mu);font-size:16px;margin-top:20px}
+.mas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:80px}
+.mas button{display:block;border-radius:10px;overflow:hidden;position:relative}
+.mas button:first-child{grid-column:1/-1}
+.mas img{width:100%;height:100%;object-fit:cover;aspect-ratio:1.3;transition:transform 1.3s var(--e)}
+.mas button:first-child img{aspect-ratio:2}
+.mas button:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(10,10,11,.94);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:88vw;max-height:80vh;border-radius:6px}
+.lb .x{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;color:#fff;display:grid;place-items:center}
+.lb .hud{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:99px;color:#fff;font:600 12px var(--g);display:flex;gap:14px}
+.lb .nv{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;color:#fff;display:grid;place-items:center}.lb .p{left:20px}.lb .n{right:20px}
+.nextp{position:relative;display:block;height:70vh;min-height:420px;overflow:hidden;color:#fff}
+.nextp img{width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:transform 1.6s var(--e),filter .8s}
+.nextp:hover img{transform:scale(1.05);filter:brightness(.7)}
+.nextp div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.nextp small{font:600 12px var(--g);padding:8px 14px;border-radius:99px;margin-bottom:18px}
+.nextp h2{font:500 clamp(48px,7vw,110px)/.92 var(--f);letter-spacing:-.075em}
+@media(max-width:900px){.story{grid-template-columns:1fr;gap:20px}.mas{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="portfolio">
+<main>
+<section class="ph"><img id="pimg" alt=""><div class="grid-l"><i></i><i></i><i></i><i></i><i></i></div><div class="corners"><i></i><i></i><i></i><i></i></div>
+<div class="wrap"><span style="font:600 13px var(--g)" id="pcat"></span><h1 class="ln" id="pt"></h1><div class="meta" id="meta"></div></div></section>
+<section class="sec"><div class="wrap"><div class="story"><div class="lab" style="margin:0;border:0;padding:0;align-self:start"><span id="pd"></span></div><div><p class="lede rv" id="pl"></p><p class="rv" id="pb"></p><div style="margin-top:30px"><a href="contact.html" class="ulink">Book a session like this <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div>
+<div class="mas" id="mas"></div></div></section>
+<a class="nextp" id="next" data-cur="Next"><img alt="" id="nimg"><div><small class="lg dk">Next story</small><h2 id="nt"></h2></div></a>
+<div class="lb" id="lb"><img id="lbi" alt=""><button class="x lg dk" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="nv p lg dk" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nv n lg dk" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><div class="hud lg dk" id="lbh"></div></div>
+</main>
+<script src="assets/data.js"></script>
+<script>(()=>{const id=new URLSearchParams(location.search).get('p'),p=EM.projects.find(x=>x.id===id)||EM.projects[0];window.EP=p;document.title=p.title+' · Elise Marchetti';document.getElementById('pt').textContent=p.title;})();</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const D=EM,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const AR=EAR;
+const p=EP;$('#pimg').src=p.img;$('#pimg').alt=p.title;$('#pcat').textContent='( '+p.cat+' )';
+$('#meta').innerHTML=[p.place,p.cam,p.date].map(t=>`<span class="lg dk" data-refract>${t}</span>`).join('');
+$('#pd').textContent=p.date+' · '+p.place;$('#pl').textContent=p.lede;$('#pb').textContent=p.body;
+const pics=[p.img,...p.gallery];$('#mas').innerHTML=pics.slice(1).concat(pics[0]).map((g,i)=>`<button class="rv" data-i="${(i+1)%pics.length}" data-cur="Open"><img class="dev" src="${g}" alt="" loading="lazy"></button>`).join('');
+const i=D.projects.indexOf(p),n=D.projects[(i+1)%D.projects.length];$('#next').href='project.html?p='+n.id;$('#nimg').src=n.img;$('#nt').textContent=n.title;
+const lb=$('#lb');let li=0;const open=k=>{li=(k+pics.length)%pics.length;$('#lbi').src=pics[li];$('#lbh').innerHTML=`<span>${String(li+1).padStart(2,'0')} / ${String(pics.length).padStart(2,'0')}</span><span>${p.cam}</span>`;lb.classList.add('on')};
+$('#mas').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=()=>open(li-1);lb.querySelector('.n').onclick=()=>open(li+1);lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')open(li+1);if(e.key==='ArrowLeft')open(li-1)});
+ETICK(()=>{if(scrollY<innerHeight*1.1)$('#pimg').style.transform=`translateY(${scrollY*.3}px) scale(${1.04+scrollY/innerHeight*.06})`});
+EREVEAL();})();
+</script>
+</body>
+</html>
