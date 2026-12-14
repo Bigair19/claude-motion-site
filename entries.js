@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "korva-template",
+    "title": "Korva® Studio · Conversion-first agency website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Agency"
+    ],
+    "format": "Website template · 5 pages",
+    "video": "media/korva-template.mp4",
+    "poster": "media/korva-template.jpg",
+    "card": "media/cards/korva-template-hd.mp4",
+    "card_poster": "media/cards/korva-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-15",
+    "summary": "A bold black, grey and orange agency site whose hero is a live A/B test: drag the split between a cluttered generic site and the studio’s own version, and the conversion, bounce and time-to-action readouts change as you go. Then a stacked case-study reel, pricing table and a giant wordmark footer.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Hero A/B split you can drag, with live readouts that update with the split",
+        "Sticky stacked case studies that scale back as the next project slides in",
+        "Services accordion with prices, a comparison pricing table and a drawn signature quote",
+        "Slots-left meter, live studio time, rotating client stories and a project brief form"
+      ],
+      "steps": [
+        "Open data.js and replace the studio name, city, numbers, prices and copy",
+        "Swap the photos and case-study screenshots in assets/img, keeping the same file names",
+        "Adjust the accent colour in the :root block of site.css",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/korva/index.html"
+  },
+  {
     "id": "calma-template",
     "title": "Calma · Calm dental studio website template",
     "kind": "template",
