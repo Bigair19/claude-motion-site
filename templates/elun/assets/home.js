@@ -26,7 +26,7 @@ $('#tr').innerHTML=['Clinically tested','Dermatologist reviewed','Fragrance free
 const big=$('#big');big.innerHTML=big.textContent.split(' ').map(w=>`<span class="w2${/numbers|percentages/.test(w)?' n':''}">${w}</span>`).join(' ');const bw=$$('.w2',big);
 /* ---------- system */
 const P=D.products,sys=$('#sys'),spec=$('#spec');
-sys.innerHTML=P.map((p,i)=>`<button class="tube${i==1?' on':''}" data-i="${i}" aria-label="${p.n}"><div class="tt"><b class="mono">${p.code}</b><span class="sw" style="background:${p.c}"></span></div><div class="ti"><img src="${p.img}" alt="${p.n} tube" loading="lazy"></div><div class="bb"><div><b>${p.n}</b><span>${p.size}</span></div><em class="mono">${D.fmt(p.p)}</em></div></button>`).join('');
+sys.innerHTML=P.map((p,i)=>`<button class="tube${i==1?' on':''}" data-i="${i}" aria-label="${p.n}"><div class="tt"><b class="mono">${p.code}</b><span class="sw" style="background:${p.c}"></span></div><div class="ti"><img src="${p.img}" alt="${p.n} tube" decoding="async"></div><div class="bb"><div><b>${p.n}</b><span>${p.size}</span></div><em class="mono">${D.fmt(p.p)}</em></div></button>`).join('');
 const tubes=$$('.tube',sys);let si=1;
 const showSpec=i=>{si=i;tubes.forEach((t,j)=>t.classList.toggle('on',j==i));spec.classList.add('sw');setTimeout(()=>{const p=P[i];
  spec.innerHTML=`<div class="sh"><span class="pill" style="background:#fff"><span class="sw" style="width:10px;height:10px;border-radius:50%;background:${p.c}"></span>${p.code} · ${p.short}</span><h3 style="margin-top:14px">${p.n}</h3><p>${p.x}</p><div class="meta"><span class="pill" style="background:#fff">pH ${p.ph}</span><span class="pill" style="background:#fff">${p.time.join(' + ')}</span><span class="pill" style="background:#fff">${p.tex}</span></div></div>
