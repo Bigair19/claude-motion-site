@@ -91,7 +91,7 @@ button{cursor:pointer;background:none;border:0}
 .sh .meta b{font-size:23px;font-weight:600;letter-spacing:-.05em}
 .panel{border-radius:var(--r);background:var(--card);overflow:hidden}
 .dark{background:var(--ink);color:#fff}
-.sec{padding:clamp(70px,9vw,130px) 0}
+.sec{padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px)}
 /* footer */
 .ft{margin:0 var(--pad) var(--pad);border-radius:var(--r);background:#fff;padding:clamp(24px,3vw,40px);overflow:hidden;position:relative}
 .ft .fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
