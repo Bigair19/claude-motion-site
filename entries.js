@@ -3,6 +3,43 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "fernhill-template",
+    "title": "Fernhill · Small-batch bakery website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Food & drink"
+    ],
+    "format": "Website template · One-page bakery site with pickup box",
+    "video": "media/fernhill-template.mp4?v=1215b",
+    "poster": "media/fernhill-template.jpg?v=1215b",
+    "card": "media/cards/fernhill-template-hd.mp4?v=1215b",
+    "card_poster": "media/cards/fernhill-template-hd.jpg?v=1215b",
+    "creator": "Claude Motion",
+    "added": "2026-12-15",
+    "summary": "A warm one-page bakery site in espresso, caramel and cream: floating pastry plates around a big headline with a live next-batch countdown, a filterable daily menu with stock bars and an add-to-box pickup drawer, a live open/closed badge, a drawn map, an event form that suggests how much to order per guest, FAQ, scrolling reviews and a kitchen gallery.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Live next-batch countdown and open/closed status from your opening hours",
+        "Filterable menu with stock bars and an add-to-box pickup drawer with pickup times",
+        "Floating pastry plates that drift with the cursor and scroll",
+        "Event form with a guest slider that suggests an order size",
+        "FAQ, two-row review marquee and a kitchen gallery"
+      ],
+      "steps": [
+        "Open data.js and set your bakery name, hours, address, menu and prices",
+        "Swap the sample photos in /img for your own bakes (same file names)",
+        "Adjust the colours in the :root block of site.css",
+        "Connect the order and event forms to your own checkout or email",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/fern/index.html"
+  },
+  {
     "id": "solvane-template",
     "title": "Solvane · Creative studio agency website template",
     "kind": "template",
