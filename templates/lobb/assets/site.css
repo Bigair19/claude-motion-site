@@ -256,7 +256,15 @@ background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),t
 .back .fb{background:var(--cream);color:var(--ink)}
 
 /* mixtape */
-.mix{background:var(--yel);overflow:hidden}
+.mix{position:relative;background:var(--yel);height:calc(var(--n) * 45svh + 100svh)}
+.mpin{position:sticky;top:0;height:100svh;overflow:hidden}
+.mwrap{height:100%;display:flex;flex-direction:column;padding:96px 0 32px}
+.mix .h2{font-size:clamp(56px,6.4vw,104px)}
+.mix .mgrid{flex:1;min-height:0;margin-top:26px;align-items:stretch}
+.mix .jcard{position:relative;top:0;align-self:start}
+.tl{position:relative;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 10%,#000 88%,transparent);mask:linear-gradient(transparent,#000 10%,#000 88%,transparent)}
+.tlin{transition:transform .6s var(--e);padding:18px 0}
+.trk .th{display:none}
 .mgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px);margin-top:50px;align-items:start}
 .jcard{position:sticky;top:110px;background:var(--ink);color:var(--cream);border-radius:24px;padding:22px;box-shadow:0 40px 70px -30px rgba(17,17,20,.5)}
 .jcard .tv{margin-bottom:18px}
@@ -391,6 +399,13 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radiu
   .links{display:none}
   .bgrid,.mgrid,.fgrid,.fqgrid{grid-template-columns:1fr}
   .jcard{position:relative;top:0}
+  .mwrap{padding:80px 0 20px}
+  .mix .mgrid{grid-template-rows:auto 1fr;gap:14px;margin-top:14px}
+  .mix .jcard .tcap,.mix .jcard .ch{display:none}
+  .mix .jcard{display:grid;grid-template-columns:54% 1fr;gap:4px 14px;align-items:center;padding:12px;border-radius:18px}
+  .mix .jcard .tv{grid-row:1/4;margin:0}
+  .mix .jcard h3{font-size:30px}.mix .jcard .ctrl{display:none}.mix .jcard .prog{margin-top:6px}
+  .mix .trk b{font-size:26px}
   .pgrid{grid-template-columns:1fr;grid-template-rows:auto 18svh auto auto;padding:80px 0 22px;row-gap:12px;align-content:start}
   .reelw{grid-row:2}.ptxt{grid-row:4}
   .deck2{grid-row:3;grid-column:1;justify-self:stretch;max-width:none}

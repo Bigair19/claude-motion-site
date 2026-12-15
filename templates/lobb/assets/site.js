@@ -91,15 +91,15 @@ document.getElementById('app').innerHTML = `
   </div>
 </section>
 
-<section class="sec mix" id="mix">
-  <div class="wrap">
+<section class="mix" id="mix" style="--n:${D.roll.length}">
+  <div class="mpin"><div class="wrap mwrap">
     <span class="eyebrow m">The full capsule</span>
     <h2 class="h2 x rv">Channel guide.</h2>
     <div class="mgrid">
       <div class="jcard">${tv('tv2', D.roll[0][2], 'CH 01', D.roll[0][0], 'mini')}<h3 class="x">Capsule 01</h3><span class="m">12 channels · one run · never restocked</span>
         <div class="prog"><i id="prog"></i></div>
-        <div class="ctrl"><button class="btn y" id="play"><i>▶</i> Play</button><span class="now m" id="now">Press play to flick through every piece</span></div></div>
-      <div class="tl">${['01–06', '07–12'].map((s, k) => `<h4 class="m">Channels ${s}</h4><ol>${D.roll.slice(k * 6, k * 6 + 6).map((r, i) => `<li class="trk" data-i="${k * 6 + i}" data-img="${r[2]}" tabindex="0"><span class="n">${String(k * 6 + i + 1).padStart(2, '0')}</span><b class="x">${r[0]}</b><span class="m">${r[1]}</span><span class="eq"><i></i><i></i><i></i></span><div class="th"><img src="${r[2]}" alt="" loading="lazy"></div></li>`).join('')}</ol>`).join('')}</div>
+        <div class="ctrl"><span class="now m" id="now">Scroll to flick through every channel ↓</span></div></div>
+      <div class="tl"><div class="tlin" id="tlin">${['01–06', '07–12'].map((s, k) => `<h4 class="m">Channels ${s}</h4><ol>${D.roll.slice(k * 6, k * 6 + 6).map((r, i) => `<li class="trk" data-i="${k * 6 + i}" data-img="${r[2]}" tabindex="0"><span class="n">${String(k * 6 + i + 1).padStart(2, '0')}</span><b class="x">${r[0]}</b><span class="m">${r[1]}</span><span class="eq"><i></i><i></i><i></i></span><div class="th"><img src="${r[2]}" alt="" loading="lazy"></div></li>`).join('')}</ol>`).join('')}</div></div>
     </div>
   </div>
 </section>
@@ -308,25 +308,25 @@ addEventListener('keydown', e => { if (e.key === 'Escape') openBag(false); });
 renderBag();
 
 /* ---------- mixtape ---------- */
-const trks = $$('.trk'), tv2 = $('#tv2'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-let playing = false, cur = -1, pt, onTv = 0;
+const trks = $$('.trk'), tv2 = $('#tv2'), mix = $('#mix'), tlin = $('#tlin'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+let cur = -1, onTv = 0, scrollIdx = -1;
 function show(i) { if (i < 0 || i === onTv) return; onTv = i; tune(tv2, D.roll[i][2], 'CH ' + String(i + 1).padStart(2, '0'), D.roll[i][0]); }
-function setTrack(i, open) {
-  cur = i; trks.forEach((t, k) => { t.classList.toggle('on', k === i); const th = $('.th', t); th.style.height = (open && k === i && !fine) ? th.scrollHeight + 10 + 'px' : '0px'; });
-  if (i >= 0) { $('#now').textContent = `On now: CH ${String(i + 1).padStart(2, '0')} · ${D.roll[i][0]}`; show(i); }
+function setTrack(i) {
+  cur = i; trks.forEach((t, k) => t.classList.toggle('on', k === i));
+  if (i < 0) return; $('#now').textContent = `On now: CH ${String(i + 1).padStart(2, '0')} · ${D.roll[i][0]}`; show(i);
+  const box = tlin.parentElement, row = trks[i], y = Math.max(0, Math.min(tlin.scrollHeight - box.clientHeight, row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2));
+  tlin.style.transform = `translateY(${-y}px)`;
 }
+function mixScroll() {
+  const r = mix.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  $('#prog').style.width = (p * 100) + '%';
+  const i = Math.min(trks.length - 1, Math.floor(p * trks.length)); if (i !== scrollIdx) { scrollIdx = i; setTrack(i); }
+}
+addEventListener('scroll', () => requestAnimationFrame(mixScroll), { passive: true }); addEventListener('resize', mixScroll); mixScroll();
 trks.forEach((t, i) => {
-  t.addEventListener('mouseenter', () => { if (fine && !playing) setTrack(i); });
-  t.addEventListener('mouseleave', () => { if (fine && !playing) setTrack(-1); });
-  t.addEventListener('click', () => { stop(); setTrack(cur === i && !fine ? -1 : i, true); });
+  t.addEventListener('mouseenter', () => { if (fine) setTrack(i); });
+  t.addEventListener('click', () => { const top = mix.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (mix.offsetHeight - innerHeight) * (i + .5) / trks.length, behavior: RM ? 'auto' : 'smooth' }); });
   t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
-});
-function stop() { playing = false; clearInterval(pt); $('#play').innerHTML = '<i>▶</i> Play'; $('#prog').style.width = '0'; }
-$('#play').addEventListener('click', () => {
-  if (playing) { stop(); setTrack(-1); return; }
-  playing = true; $('#play').innerHTML = '<i>❚❚</i> Pause'; let i = cur < 0 ? 0 : cur, k = 0; setTrack(i, true);
-  pt = setInterval(() => { k++; $('#prog').style.width = ((i * 14 + k) / (14 * trks.length) * 100) + '%';
-    if (k >= 14) { k = 0; i++; if (i >= trks.length) { stop(); setTrack(-1); return; } setTrack(i, true); } }, 100);
 });
 
 /* ---------- fit finder ---------- */
