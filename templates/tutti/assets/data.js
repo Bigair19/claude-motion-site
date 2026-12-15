@@ -12,7 +12,7 @@ window.SITE = {
   tagline: "Gel, art & builder sets in Fitzroy.",
   nav: [["About", "#about"], ["Sets", "#sets"], ["Menu", "#menu"], ["Build a set", "#build"], ["FAQ", "#faq"]],
 
-  hero: { top: "TINY ART,", big: "LOUD HANDS.", photo: "assets/img/pill.webp", blob: "assets/img/blob.webp", alt: "Hands holding a cup, each nail a different glossy colour" },
+  hero: { top: "TINY ART,", big: "LOUD HANDS.", photo: "assets/img/pill.webp", blob: "assets/img/blob.webp", alt: "Woman on a pink backdrop holding out two pastel macarons, nails painted white, lime and grey" },
   stickers: ["GEL ART", "CHROME", "FRENCH", "BUILDER", "CAT-EYE", "DOTS"],
 
   shades: [

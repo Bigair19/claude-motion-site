@@ -1,7 +1,7 @@
 Photos in assets/img are from Unsplash (unsplash.com) and are free to use under the Unsplash License.
 Swap them for your own studio photos before launch. Credits:
 blob.webp  ola szkolda  https://unsplash.com/photos/__lJO-tRhuo
-pill.webp  Raphael Renter  https://unsplash.com/photos/E2sYKNi9K08
+pill.webp  Olga Zhushman  https://unsplash.com/photos/X1Ay58ovd7I
 s1.webp  Margarita Yutsaytis  https://unsplash.com/photos/qs1XNUcNQJM
 s2.webp  Stefan Vibes  https://unsplash.com/photos/uPkUaF2NhbQ
 s3.webp  Kambria Trout  https://unsplash.com/photos/8XgdwxIJQAQ
