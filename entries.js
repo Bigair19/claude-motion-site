@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "varga-template",
+    "title": "Odile Varga · Designer portfolio website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Portfolio"
+    ],
+    "format": "Website template · Work index + case study page + 404",
+    "video": "media/varga-template.mp4",
+    "poster": "media/varga-template.jpg",
+    "card": "media/cards/varga-template-hd.mp4",
+    "card_poster": "media/cards/varga-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-15",
+    "summary": "A portfolio for an independent web designer, built around HD screenshots. The hero is a light table of past projects with a magnifying loupe that shows each site sharp and in colour; the index previews a project by scrolling its whole page in a floating window; a pinned reel walks through each project; case studies scroll the full page inside a browser frame.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Light-table hero with a magnifying loupe over HD project screenshots",
+        "Filterable index with a live-scrolling page preview on hover",
+        "Pinned horizontal reel and a case-study page that scrolls the full site in a frame",
+        "Process timeline, rotating quotes and an intro-call slot picker that writes the email"
+      ],
+      "steps": [
+        "Open data.js and replace the name, projects, process and contact details",
+        "Add your own project screenshots to /img (same file names)",
+        "Adjust the palette in the :root block of site.css",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/varga/index.html"
+  },
+  {
     "id": "tutti-template",
     "title": "TUTTI · Playful nail studio website template",
     "kind": "template",
