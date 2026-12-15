@@ -12,19 +12,19 @@ window.ENTRIES = [
       "Food & drink"
     ],
     "format": "Website template · One-page bakery site with pickup box",
-    "video": "media/fernhill-template.mp4?v=1215b",
-    "poster": "media/fernhill-template.jpg?v=1215b",
-    "card": "media/cards/fernhill-template-hd.mp4?v=1215b",
-    "card_poster": "media/cards/fernhill-template-hd.jpg?v=1215b",
+    "video": "media/fernhill-template.mp4?v=1215c",
+    "poster": "media/fernhill-template.jpg?v=1215c",
+    "card": "media/cards/fernhill-template-hd.mp4?v=1215c",
+    "card_poster": "media/cards/fernhill-template-hd.jpg?v=1215c",
     "creator": "Claude Motion",
     "added": "2026-12-15",
-    "summary": "A warm one-page bakery site in espresso, caramel and cream: floating pastry plates around a big headline with a live next-batch countdown, a filterable daily menu with stock bars and an add-to-box pickup drawer, a live open/closed badge, a drawn map, an event form that suggests how much to order per guest, FAQ, scrolling reviews and a kitchen gallery.",
+    "summary": "A warm one-page bakery site in espresso, caramel and cream: tossable pastry cutouts and drifting flour around a big headline with a live next-batch countdown, a filterable daily menu with stock bars and an add-to-box pickup drawer, a live open/closed badge, a real map, an event form that suggests how much to order per guest, FAQ, scrolling reviews and a kitchen gallery.",
     "preview_label": "Open live preview",
     "skill": {
       "features": [
         "Live next-batch countdown and open/closed status from your opening hours",
         "Filterable menu with stock bars and an add-to-box pickup drawer with pickup times",
-        "Floating pastry plates that drift with the cursor and scroll",
+        "Transparent pastry cutouts you can toss around, or tap to drop into your box, over drifting flour",
         "Event form with a guest slider that suggests an order size",
         "FAQ, two-row review marquee and a kitchen gallery"
       ],

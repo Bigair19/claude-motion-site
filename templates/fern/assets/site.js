@@ -12,12 +12,11 @@ const cats=['All',...new Set(D.menu.map(m=>m.cat))];
 document.body.insertAdjacentHTML('afterbegin',`<header class="nav" id="nav"><div class="wrap nin">${LOGO}<nav class="links" aria-label="Main">${[['Home','#top'],['Menu','#menu'],['About','#about'],['Visit','#visit'],['Events','#events']].map(([t,h])=>`<a href="${h}">${t}</a>`).join('')}</nav><div class="nr"><button class="boxb" id="boxb" aria-label="Open your box">${I.box}<span>Your box</span><b id="bc">0</b></button><button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button></div></div></header>`);
 
 const H=[];
-H.push(`<section class="hero" id="top">
-<div class="plate p1" data-k="1.2"><img src="img/h1.webp" alt="Butter croissant" fetchpriority="high"></div><div class="plate p2" data-k="-.9"><img src="img/h2.webp" alt="Chocolate almond donut"></div><div class="plate p3" data-k=".7"><img src="img/h3.webp" alt="Sourdough loaves"></div>
-<span class="pin" style="left:15%;top:46%">Croissant <small>${money(D.menu[5].p)}</small></span><span class="pin" style="right:24%;bottom:12%">Sourdough <small>fresh at 6 AM</small></span>
+H.push(`<section class="hero" id="top"><canvas id="flour" aria-hidden="true"></canvas>
+<span class="fbadge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="rb" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text><textPath href="#rb">WARM · FRESH · DAILY · WARM · FRESH · </textPath></text></svg>6 AM</span>
 <div class="hin"><span class="batch"><i></i><span id="bl">Next batch out of the oven in</span><b id="bt">--:--</b></span>
 <h1 class="h"><span>${D.hero.h1a}</span><span><em>${D.hero.h1b}</em></span></h1><p>${D.hero.sub}</p>
-<div class="hbtn"><a class="btn d" href="#menu">${I.arrow}Order for pickup</a><a class="btn l" href="#events">${I.cake}Plan an event</a></div></div>
+<div class="hbtn"><a class="btn d" href="#menu">${I.arrow}Order for pickup</a><a class="btn l" href="#events">${I.cake}Plan an event</a></div><p class="toss"><i>🥐</i> Psst — toss a pastry, or tap one to drop it in your box</p></div>
 <div class="hfoot"><div class="love"><span class="av">${[['EM','#8C6239'],['JR','#5A4D46'],['SK','#A57B52'],['LD','#311E17']].map(([t,c])=>`<span style="background:${c}">${t}</span>`).join('')}</span><span><span class="st5">★★★★★</span><br>Loved by the neighbourhood</span></div>
 <div class="strip"><div>${(D.strip.map(s=>`<span>${s}</span>`).join('')).repeat(2)}</div></div></div></section>`);
 
@@ -32,7 +31,7 @@ H.push(`<section class="sec" id="about" style="padding-top:0"><div class="wrap a
 H.push(`<section class="sec visit" id="visit"><div class="wrap"><div class="st rv"><span class="chip">${I.pin}Visit the counter</span><h2 class="h">Come say hi.</h2><p>Drop by for fresh morning bakes, good coffee and walk-in pickups.</p></div>
 <div class="vgrid"><div class="vc rv"><span class="ic">${I.clock}</span><h3>Opening hours</h3><p>${D.hours.label}</p><span class="open" id="open"><i></i>…</span></div>
 <div class="vc rv"><span class="ic">${I.pin}</span><h3>Find us at</h3><p>${D.address}</p><p style="font-size:14px">${D.phone}</p></div>
-<div class="map rv" aria-label="Map showing ${D.name}"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#E8E1D2"/><path d="M0 80h600M0 210h600M140 0v340M330 0v340M470 0v340" stroke="#fff" stroke-width="16"/><path d="M0 150c120-30 230 40 340 10s180-50 260-20" stroke="#fff" stroke-width="10" fill="none"/><path d="M0 280h600M60 0v340" stroke="#F4EFE5" stroke-width="7"/><rect x="360" y="230" width="95" height="90" rx="10" fill="#D6DDC6"/><rect x="160" y="96" width="150" height="100" rx="10" fill="#E0D7C4"/><circle cx="510" cy="40" r="40" fill="#C9D9DE"/></svg><div class="mpin"><b>${D.name} Bakery</b><i></i></div><a class="dir" href="https://maps.google.com/?q=${encodeURIComponent(D.address)}">${I.arrow}Get directions</a></div></div></div></section>`);
+<div class="map rv"><iframe title="Map to ${D.name}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${D.map.lat},${D.map.lng}&z=${D.map.zoom}&output=embed"></iframe><a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=${D.map.lat},${D.map.lng}" target="_blank" rel="noopener">${I.arrow}Get directions</a></div></div></div></section>`);
 
 H.push(`<section class="sec" id="events"><div class="wrap evg"><div class="evl rv"><span class="chip">${I.cake}Event inquiries</span><h2 class="h">${D.events.title}</h2><p>${D.events.text}</p><div class="evimg"><img src="${D.events.img}" alt="Pastries on a party table" loading="lazy"><div class="cap"><span>Weddings</span><span>Office breakfasts</span><span>Birthdays</span><span>Pop-ups</span></div></div></div>
 <form class="ev rv" id="evf"><label class="f">Name<input required placeholder="Jane Smith"></label><label class="f">Email<input type="email" required placeholder="jane@email.com"></label>
@@ -71,10 +70,7 @@ const tick=()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60+n.getSeconds
  let next;if(!isOpen){next=(h<o?o:o+24)-h;$('#bl').textContent='First batch of the day in'}else{const k=Math.ceil((h-o+1e-6)/D.batchEvery);next=o+k*D.batchEvery-h;if(o+k*D.batchEvery>=c){next=o+24-h;$('#bl').textContent='Tomorrow’s first batch in'}else $('#bl').textContent='Next batch out of the oven in'}
  const s=Math.round(next*3600);$('#bt').textContent=(s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s%3600/60))+':'+pad(s%60)};tick();setInterval(tick,1000);
 
-/* hero plates follow cursor + scroll */
-let mx=0,my=0;if(fine)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;pl()},{passive:true});
-const plates=$$('.plate');const pl=()=>{const y=scrollY;plates.forEach((p,i)=>{const k=+p.dataset.k;p.style.setProperty('--x',(mx*28*k).toFixed(1)+'px');p.style.setProperty('--y',(my*22*k-y*.12*k).toFixed(1)+'px');p.style.setProperty('--r',(y*.03*k).toFixed(1)+'deg')})};
-addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>40);if(scrollY<innerHeight*1.2)pl()},{passive:true});
+addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40),{passive:true});
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach((x,i)=>{x.style.transitionDelay=(x.classList.contains('card')?(i%4)*.07:0)+'s';io.observe(x)});
@@ -90,6 +86,7 @@ const render=()=>{const ids=Object.keys(box).filter(k=>box[k]>0);let n=0,t=0;
  bc.textContent=n;$('#tot').textContent=money(t)};
 const openBox=o=>document.body.classList.toggle('bopen',o);
 boxb.onclick=()=>openBox(true);$('#obox').onclick=()=>openBox(true);$('#dx').onclick=()=>openBox(false);$('#scrim').onclick=()=>openBox(false);addEventListener('keydown',e=>{if(e.key==='Escape')openBox(false)});
+const addItem=i=>{box[i]=(box[i]||0)+1;render();boxb.classList.remove('bump');void boxb.offsetWidth;boxb.classList.add('bump')};
 $$('.add').forEach(b=>b.onclick=()=>{const i=b.dataset.i;box[i]=(box[i]||0)+1;render();b.classList.add('ok');b.innerHTML=I.check+'Added';setTimeout(()=>{b.classList.remove('ok');b.innerHTML=I.plus+'Add'},1200);boxb.classList.remove('bump');void boxb.offsetWidth;boxb.classList.add('bump');toast(`${D.menu[i].n} added to your box`)});
 $('#items').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;box[b.dataset.k]=Math.max(0,box[b.dataset.k]+ +b.dataset.d);render()});
 $$('#pick button').forEach(b=>b.onclick=()=>$$('#pick button').forEach(x=>x.classList.toggle('on',x===b)));
@@ -103,5 +100,33 @@ $('#nl').onsubmit=e=>{e.preventDefault();$('button',e.target).textContent='Subsc
 
 /* faq */
 $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=!q.classList.contains('o');$$('.qa').forEach(x=>{x.classList.remove('o');$('button',x).setAttribute('aria-expanded',false)});if(o){q.classList.add('o');b.setAttribute('aria-expanded',true)}});
-pl();
+/* hero: tossable pastries — drag & throw, tap to drop into your box */
+const hero=$('.hero'),P=[];
+const spawn=(d,i,delay)=>{const el=document.createElement('div');el.className='pastry';const m=D.menu[d.item];el.innerHTML=`<img src="${d.img}" alt="${m.n}" draggable="false" style="animation-delay:${delay}s"><span class="lbl">${m.n.split(' ').slice(-1)[0]} · <b>${money(m.p)}</b></span>`;hero.appendChild(el);
+ const o={el,d,x:0,y:0,vx:0,vy:0,r:(Math.random()-.5)*20,vr:0,w:0,h:0,held:false,ph:Math.random()*6,moved:0};
+ const size=()=>{const W=hero.clientWidth;o.w=Math.max(innerWidth<760?92:120,W*d.w/100*(innerWidth<760?1.7:1));el.style.width=o.w+'px';o.h=el.offsetHeight||o.w*.8};size();
+ o.x=hero.clientWidth*d.x/100;o.y=hero.clientHeight*d.y/100;if(innerWidth<760){o.x=d.x<50?-o.w*.25:hero.clientWidth-o.w*.75;o.y=hero.clientHeight*(d.y<50?.1:.62)}
+ let lx,ly,lt;el.addEventListener('pointerdown',e=>{o.held=true;o.moved=0;el.setPointerCapture(e.pointerId);el.classList.add('held');lx=e.clientX;ly=e.clientY;lt=performance.now();o.vx=o.vy=0});
+ el.addEventListener('pointermove',e=>{if(!o.held)return;const dx=e.clientX-lx,dy=e.clientY-ly,t=performance.now(),dt=Math.max(8,t-lt);o.x+=dx;o.y+=dy;o.vx=dx/dt*16;o.vy=dy/dt*16;o.vr=dx*.3;o.moved+=Math.abs(dx)+Math.abs(dy);lx=e.clientX;ly=e.clientY;lt=t});
+ const up=e=>{if(!o.held)return;o.held=false;el.classList.remove('held');if(o.moved<6)grab(o)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ P[i]=o;return o};
+const sparks=(x,y)=>{if(reduce)return;const C=['#8C6239','#E9C9A3','#311E17','#F0B8C8','#fff'];for(let k=0;k<16;k++){const s=document.createElement('i');s.className='sprk';s.style.background=C[k%5];document.body.appendChild(s);let a=Math.random()*Math.PI*2,v=3+Math.random()*5,px=x,py=y,vx=Math.cos(a)*v,vy=Math.sin(a)*v-3,r=Math.random()*360,t=0;const f=()=>{t++;vy+=.3;px+=vx;py+=vy;r+=12;s.style.transform=`translate(${px}px,${py}px) rotate(${r}deg)`;s.style.opacity=1-t/40;t<40?requestAnimationFrame(f):s.remove()};f()}};
+const grab=o=>{const r=o.el.getBoundingClientRect(),b=$('#boxb').getBoundingClientRect(),i=P.indexOf(o);const fl=o.el.querySelector('img').cloneNode();fl.className='flyer';fl.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`;document.body.appendChild(fl);o.el.remove();
+ requestAnimationFrame(()=>{fl.style.transform=`translate(${b.left+b.width/2-r.left-r.width/2}px,${b.top+b.height/2-r.top-r.height/2}px) scale(.12) rotate(220deg)`;fl.style.opacity='.6'});
+ setTimeout(()=>{fl.remove();addItem(o.d.item);sparks(b.left+b.width/2,b.top+b.height/2);const p=document.createElement('span');p.className='plus1';p.textContent='+1';p.style.left=b.right-26+'px';p.style.top=b.top-4+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),900);spawn(o.d,i,0)},760)};
+D.pastries.forEach((d,i)=>spawn(d,i,.25+i*.12));
+let hv=true;new IntersectionObserver(es=>hv=es[0].isIntersecting).observe(hero);
+const phys=t=>{requestAnimationFrame(phys);if(!hv)return;const W=hero.clientWidth,Hh=hero.clientHeight-70;
+ P.forEach(o=>{if(!o)return;if(!o.held){o.vx*=.95;o.vy*=.95;o.vr*=.9;o.x+=o.vx;o.y+=o.vy;o.r+=o.vr*.1;
+  const mnx=-o.w*.35,mxx=W-o.w*.65,mny=70,mxy=Hh-o.h*.7;if(o.x<mnx){o.x=mnx;o.vx*=-.7}if(o.x>mxx){o.x=mxx;o.vx*=-.7}if(o.y<mny){o.y=mny;o.vy*=-.7}if(o.y>mxy){o.y=mxy;o.vy*=-.7}}
+  const fy=o.held?0:Math.sin(t/900+o.ph)*7,fr=o.held?0:Math.sin(t/1300+o.ph)*4;o.el.style.transform=`translate3d(${o.x}px,${o.y+fy-scrollY*.15}px,0) rotate(${o.r+fr}deg)`})};
+requestAnimationFrame(phys);
+addEventListener('resize',()=>P.forEach(o=>{if(o){const W=hero.clientWidth;o.w=Math.max(innerWidth<760?92:120,W*o.d.w/100*(innerWidth<760?1.7:1));o.el.style.width=o.w+'px';o.h=o.el.offsetHeight}}));
+
+/* hero: drifting flour that swirls around the cursor */
+const cv=$('#flour'),cx=cv.getContext('2d');let fw,fh,dots=[],cmx=-999,cmy=-999;const dpr=Math.min(2,devicePixelRatio||1);
+const fsz=()=>{fw=hero.clientWidth;fh=hero.clientHeight;cv.width=fw*dpr;cv.height=fh*dpr;cx.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:Math.round(fw*fh/9000)},()=>({x:Math.random()*fw,y:Math.random()*fh,r:.6+Math.random()*1.8,s:.15+Math.random()*.35,o:.15+Math.random()*.35,dx:0,dy:0}))};fsz();addEventListener('resize',fsz);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();cmx=e.clientX-r.left;cmy=e.clientY-r.top});hero.addEventListener('pointerleave',()=>{cmx=cmy=-999});
+const fl=()=>{requestAnimationFrame(fl);if(!hv||reduce)return;cx.clearRect(0,0,fw,fh);dots.forEach(d=>{const ddx=d.x-cmx,ddy=d.y-cmy,dd=ddx*ddx+ddy*ddy;if(dd<12000){const k=(12000-dd)/12000;d.dx+=ddx/90*k;d.dy+=ddy/90*k}d.dx*=.94;d.dy*=.94;d.x+=d.dx+Math.sin(d.y/60)*.2;d.y-=d.s-d.dy;if(d.y<-5){d.y=fh+5;d.x=Math.random()*fw}if(d.x<-5)d.x=fw+5;if(d.x>fw+5)d.x=-5;cx.globalAlpha=d.o;cx.fillStyle='#C9B79F';cx.beginPath();cx.arc(d.x,d.y,d.r,0,6.283);cx.fill()})};requestAnimationFrame(fl);
+
 })();

@@ -5,8 +5,15 @@ window.FH = {
   email: "hello@fernhillbakery.com",
   address: "48 Millbrook Lane, Old Town",
   hours: { open: 6, close: 18, label: "Mon – Sun · 6 AM – 6 PM" },
+  map: { lat: 51.5055, lng: -0.0910, zoom: 16 },   // set to your bakery’s location
   batchEvery: 2,           // a fresh batch comes out every N hours from opening
   hero: { h1a: "Freshly baked.", h1b: "Made to gather.", sub: "Small-batch breads, pastries and celebration cakes, baked every morning. Order for pickup in minutes or plan something sweet for your next event." },
+  pastries: [ // hero cutouts: image, menu item they add to the box, size (% of hero width), start x/y (%)
+    { img: "img/c-croissant.webp", item: 5, w: 15, x: 7, y: 20 },
+    { img: "img/c-donut.webp", item: 3, w: 11, x: 80, y: 30 },
+    { img: "img/c-tart.webp", item: 6, w: 13, x: 10, y: 60 },
+    { img: "img/c-puff.webp", item: 4, w: 14, x: 74, y: 62 }
+  ],
   strip: ["Mon – Sun · 6 AM – 6 PM", "Pickup in 15 minutes", "Baked fresh daily", "Local delivery", "Catering available", "Wedding & party cakes"],
   menu: [
     { n: "Strawberry Mille-Feuille", cat: "Pastry", p: 7.5, o: 9, img: "img/m1.webp", tag: "Bestseller", left: 6 },
