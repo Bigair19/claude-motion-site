@@ -4,7 +4,9 @@ window.RK = {
   logo: "rook",
   tag: ["rook.portfolio", "Independent design / 2026"],
   email: "hello@tamsinrook.com",
-  hero: { chip: "Selected work", l1: "Built with", hl: "intention.", text: "Websites I designed and built for brands that wanted to feel like themselves online, across very different industries." },
+  hero: { chip: "Selected work", l1: "Built with", hl: "intention.", text: "Websites I designed and built for brands that wanted to feel like themselves online, across very different industries.",
+    photo: "img/me.webp", hi: "Hi, I’m Tamsin!", role: "Designer & builder", stickers: ["Open to projects", "Pixel picky", "Type nerd", "Coffee-powered"] },
+  skills: ["Brand identity", "Web design", "Webflow & code", "Motion", "Art direction", "Design systems"],
   projects: [
     { id: "velde", n: "VELDE", cat: "Skincare · Shop", year: 2026, d: "A one-product skincare store where the jar follows you down the page.", tags: ["6 pages", "Shop + journal"], c: "pink" },
     { id: "oriva", n: "ORIVA", cat: "Real estate · Website", year: 2026, d: "A sunlit property site with swipe-to-shortlist homes and neighbourhood guides.", tags: ["9 pages", "Listings CMS"], c: "lime" },

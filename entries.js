@@ -18,18 +18,19 @@ window.ENTRIES = [
     "card_poster": "media/cards/rook-template-hd.jpg",
     "creator": "Claude Motion",
     "added": "2026-12-15",
-    "summary": "A bold, playful work page for an independent designer: lime highlight headings with offset shadows, a giant outline WORK that fills in where you look, projects as colourful folder files that stack as you scroll, artwork panels that scroll the whole site on hover, and a magnifying bottom dock.",
+    "summary": "A bold, playful work page for an independent designer in tomato, butter, lilac and mint: a taped polaroid portrait with a talking speech bubble and draggable, tossable stickers, a skills marquee, a giant outline WORK that fills in where you look, folder-file projects that swing into place as you scroll, artwork panels that scroll the whole site on hover, confetti moments and a magnifying bottom dock.",
     "preview_label": "Open live preview",
     "skill": {
       "features": [
-        "Folder-file project cards that stack as you scroll",
+        "Polaroid portrait hero with a clickable speech bubble and draggable, tossable stickers",
+        "Folder-file project cards that swing into place as you scroll, with parallax artwork",
         "Artwork panels with Figma-style selection handles that scroll the full site on hover",
         "Outline WORK headline that fills in under the cursor, plus a magnifying dock nav",
-        "Tilting 3D call-to-action card and a case-study page with a full-page scroller"
+        "Tilting 3D call-to-action card, confetti on key clicks and a case-study page with a full-page scroller"
       ],
       "steps": [
         "Open data.js and replace the name, projects and contact details",
-        "Add your own project screenshots to /img (same file names)",
+        "Add your own portrait (img/me.webp) and project screenshots to /img (same file names)",
         "Adjust the palette in the :root block of site.css",
         "Publish the folder to any static host"
       ],

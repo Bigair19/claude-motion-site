@@ -23,7 +23,10 @@ ${[['Home',I.home,'index.html#top'],['About',I.user,'index.html#about'],['Work',
 
 const R={};
 R.hero=()=>`<section class="hero" id="about"><div class="ghost" id="ghost" aria-hidden="true"><span class="o">WORK</span><span class="f" id="gf">WORK</span><svg class="path" viewBox="0 0 900 120"><path d="M10 90 C 200 10, 360 10, 520 60 S 800 100, 890 20" /></svg>${star}</div>
-<div class="hin">${chip(D.hero.chip)}<h1 class="h1"><span class="w">${D.hero.l1}</span><br>${hl(D.hero.hl)}</h1></div><p class="htxt rv">${D.hero.text}</p></section>`;
+<div class="hin">${chip(D.hero.chip)}<h1 class="h1"><span class="w">${D.hero.l1}</span><br>${hl(D.hero.hl)}</h1><p class="htxt rv">${D.hero.text}</p></div>
+<div class="me" id="me"><button class="bub" id="bub" type="button">${D.hero.hi}<i></i></button><figure class="pol" id="pol"><span class="tape"></span><span class="pimg"><img src="${D.hero.photo}" alt="Portrait of ${D.name}" width="1000" height="1250" fetchpriority="high"></span><figcaption><b>${D.name}</b><span class="mono">${D.hero.role}</span></figcaption></figure>
+${D.hero.stickers.map((t,i)=>`<span class="stk s${i}" data-drag>${t}</span>`).join('')}<span class="stk sm sface" data-drag aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><circle cx="14" cy="16" r="2.2"/><circle cx="26" cy="16" r="2.2"/><path d="M12 24c4 5 12 5 16 0"/></svg></span><span class="mono dhint">Psst: drag the stickers</span></div></section>
+<div class="mq" aria-hidden="true"><div class="mqt">${(D.skills.map(t=>`<span>${t}</span><b>✳</b>`).join('')).repeat(4)}</div></div>`;
 
 R.work=()=>`<section class="work" id="work"><span class="cross c1"></span><span class="cross c2"></span><span class="cross c3"></span><span class="cross c4"></span>
 <div class="wrap"><div class="whead">${chip('All projects')}<span class="mono tagb">Selected files / ${new Date().getFullYear()}</span></div>
@@ -67,7 +70,7 @@ if(fine&&!reduce){let cur=scrollY,tgt=scrollY,raf=0;const maxY=()=>document.docu
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;let h=a.getAttribute('href')||'';if(h.startsWith('index.html#')&&page==='home')h=h.slice(10);if(!h.startsWith('#'))return;const t=h==='#top'?document.body:$(h);if(t){e.preventDefault();smoothTo(h==='#top'?0:scrollY+t.getBoundingClientRect().top-20)}});
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.rv,.file,.cbox,.hh,.lcard,.end').forEach(x=>io.observe(x));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.rv,.cw .file,.cbox,.hh,.lcard,.end').forEach(x=>io.observe(x));
 
 /* ghost WORK: the outline fills where you look */
 const gh=$('#ghost'),gf=$('#gf');
@@ -92,8 +95,29 @@ const mail=$('#mail');if(mail)mail.onclick=async()=>{try{await navigator.clipboa
 /* scroll scenes: stacking files, full-page scroller, dock state */
 const files=$$('.work:not(.cw) .file'),long=$('#long'),limg=$('#limg'),secs=[['about','#about'],['work','#work'],['process','#process']];let tk=false;
 const fr=()=>{tk=false;const vh=innerHeight;
- files.forEach((f,i)=>{const nx=files[i+1];if(!nx||innerWidth<900){f.style.setProperty('--k',0);return}const a=f.getBoundingClientRect(),b=nx.getBoundingClientRect();f.style.setProperty('--k',cl(1-(b.top-a.top)/a.height).toFixed(3))});
+ files.forEach(f=>{const r=f.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=cl((vh-r.top)/(vh*.62)),q=1-Math.pow(1-p,3),k=cl((vh*.5-r.top-r.height*.5)/vh,-1,1);f.style.setProperty('--p',q.toFixed(3));f.style.setProperty('--y',(k*-40).toFixed(1)+'px')});
  if(long&&limg.complete){const r=long.getBoundingClientRect();const p=cl((vh*.5-r.top)/(r.height-vh*.2));const w=limg.parentElement;limg.style.transform=`translate3d(0,${-p*Math.max(0,limg.offsetHeight-w.offsetHeight)}px,0)`;$('#lbi').style.transform=`scaleX(${p})`}
  if(page==='home'){let cur='about';secs.forEach(([k,s])=>{const el=$(s);if(el&&el.getBoundingClientRect().top<vh*.45)cur=k});if(scrollY<120)cur='home';$$('.dock a[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===cur))}};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(fr)}},{passive:true});addEventListener('resize',fr);limg&&limg.addEventListener('load',fr);fr();
+
+/* fun: draggable, tossable stickers */
+$$('[data-drag]').forEach((el,i)=>{let x=0,y=0,vx=0,vy=0,lx=0,ly=0,dn=false,raf=0,r0=0;el.style.setProperty('--d',(i*.12)+'s');
+ const put=()=>el.style.translate=`${x}px ${y}px`;
+ const box=()=>{const h=el.closest('.me,.fgrid').getBoundingClientRect(),b=el.getBoundingClientRect();return{l:h.left-(b.left-x)-30,r:h.right-(b.right-x)+30,t:h.top-(b.top-y)-30,b:h.bottom-(b.bottom-y)+30}};
+ const fly=()=>{vx*=.93;vy*=.93;x+=vx;y+=vy;const B=box();if(x<B.l||x>B.r){x=cl(x,B.l,B.r);vx*=-.6}if(y<B.t||y>B.b){y=cl(y,B.t,B.b);vy*=-.6}put();raf=Math.abs(vx)+Math.abs(vy)>.2?requestAnimationFrame(fly):0};
+ el.addEventListener('pointerdown',e=>{dn=true;cancelAnimationFrame(raf);el.setPointerCapture(e.pointerId);lx=e.clientX;ly=e.clientY;vx=vy=0;el.classList.add('held');el.style.zIndex=++r0+30});
+ el.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-lx,dy=e.clientY-ly;x+=dx;y+=dy;vx=dx;vy=dy;lx=e.clientX;ly=e.clientY;put()});
+ const up=()=>{if(!dn)return;dn=false;el.classList.remove('held');raf=requestAnimationFrame(fly);const h=$('.dhint');h&&h.classList.add('gone')};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+
+/* fun: confetti */
+const confetti=(cx,cy,n=46)=>{if(reduce)return;const cols=['#FF5B37','#FFE066','#CBB9FF','#A8EBCB','#16130F'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='cf';const a=Math.random()*Math.PI*2,v=6+Math.random()*9;let x=cx,y=cy,vx=Math.cos(a)*v,vy=Math.sin(a)*v-7,r=Math.random()*360,vr=(Math.random()-.5)*24,t=0;c.style.background=cols[i%5];if(i%3==0)c.style.borderRadius='50%';document.body.appendChild(c);
+ const f=()=>{t++;vy+=.45;vx*=.98;x+=vx;y+=vy;r+=vr;c.style.transform=`translate3d(${x}px,${y}px,0) rotate(${r}deg)`;c.style.opacity=cl(2-t/45);if(t<90)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}};
+const boom=e=>{const r=e.currentTarget.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2)};
+const bub=$('#bub'),hellos=['Hi, I’m Tamsin!','Nice to meet you!','Scroll for the good stuff ↓','Let’s build something!'];let hn=0;
+if(bub)bub.addEventListener('click',e=>{hn=(hn+1)%hellos.length;bub.firstChild.textContent=hellos[hn];bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');boom(e)});
+if(mail)mail.addEventListener('click',boom);
+$$('.btn.pk,.hello').forEach(b=>b.addEventListener('click',boom));
+
+/* fun: polaroid leans toward the cursor */
+const pol=$('#pol');if(pol&&fine){const me=$('#me');me.addEventListener('pointermove',e=>{if(e.target.closest('[data-drag]'))return;const r=pol.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pol.style.transform=`rotate(${3+x*4}deg) rotateY(${x*12}deg) rotateX(${-y*10}deg)`});me.addEventListener('pointerleave',()=>pol.style.transform='')}
 })();
