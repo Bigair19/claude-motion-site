@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "salta-template",
+    "title": "Salta — Hydration e-commerce",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Wellness"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/salta-template.mp4?v=1216a",
+    "poster": "media/salta-template.jpg?v=1216a",
+    "card": "media/cards/salta-template-hd.mp4?v=1216a",
+    "card_poster": "media/cards/salta-template-hd.jpg?v=1216a",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Single-product e-commerce site for a hydration brand with its own AI-made brand imagery: a flavour-swapping pouch hero that re-themes the whole page, a pinned 'what's in one stick' scroll, a word-by-word manifesto, a horizontal 30-day strip, a plan builder, reviews and a bag.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hero pouch carousel (drag, tap, arrows, keys) that re-colours the whole site per flavour",
+        "Real cast shadows: pouch photo blended under a clean cut-out",
+        "Pinned scroll: ingredients orbit a dissolving glass with 3 steps",
+        "Manifesto that lights up word by word with inline fruit",
+        "Pinned horizontal '30 days' lifestyle strip with day counter",
+        "Plan builder: mix 30 sticks, cadence, subscribe discount, live price",
+        "Draggable reviews, FAQ, newsletter and bag drawer",
+        "17 original brand images: 4 flavour pouches, group shot, lifestyle and ingredients"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/salta/index.html"
+  },
+  {
     "id": "lobb-template",
     "title": "LOBB. · Retro sportswear drop website template",
     "kind": "template",
