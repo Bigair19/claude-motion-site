@@ -12,21 +12,24 @@ window.ENTRIES = [
       "Fashion"
     ],
     "format": "Website template · One-page product drop site with bag",
-    "video": "media/lobb-template.mp4?v=1215b",
-    "poster": "media/lobb-template.jpg?v=1215b",
-    "card": "media/cards/lobb-template-hd.mp4?v=1215b",
-    "card_poster": "media/cards/lobb-template-hd.jpg?v=1215b",
+    "video": "media/lobb-template.mp4?v=1215c",
+    "poster": "media/lobb-template.jpg?v=1215c",
+    "card": "media/cards/lobb-template-hd.mp4?v=1215c",
+    "card_poster": "media/cards/lobb-template-hd.jpg?v=1215c",
     "creator": "Claude Motion",
     "added": "2026-12-15",
-    "summary": "A loud, playful 80s court-and-track drop site: a working CRT TV in the hero that flicks through product channels with real static, tossable retro shapes, a channel ticker, a blue court-lines story with count-up stats, draggable polaroids on a pink grid, product cards that tune in through static, a scroll-pinned drop roll, a size chart with cm/in and a remembered size, a flip-clock countdown, FAQ and a working bag.",
+    "summary": "Retro court-and-track product drop: an LED stadium scoreboard hero with realistic 3D props you can grab and throw, a Side A / Side B cassette story, flip-over trading-card products, a mixtape tracklist, a fit finder and a live drop countdown.",
     "preview_label": "Open live preview",
     "skill": {
       "features": [
-        "Working CRT TV hero with channel buttons and real TV static between channels",
-        "Tossable retro shapes and draggable polaroids",
-        "Product cards that tune in through static as they scroll into view",
-        "Scroll-pinned drop roll with a TV that follows the list",
-        "Size chart with tops/bottoms, cm/in and a remembered size, flip-clock countdown and a working bag"
+        "LED scoreboard hero with live countdown and a rally counter",
+        "Realistic 3D cutouts (cassette, racket, medal, headphones) that tilt and can be thrown",
+        "Cassette story with reels that spin as you scroll",
+        "Photo-booth strips that develop on view",
+        "Trading-card products that tilt, flip and add to bag",
+        "Mixtape tracklist with hover previews and auto-play",
+        "Fit finder with cm/in size table that remembers your size",
+        "Bag drawer, FAQ and dot-matrix countdown board"
       ],
       "steps": [
         "Open data.js and set your brand, products, prices, sizes and drop date",
