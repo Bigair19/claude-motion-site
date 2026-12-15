@@ -59,7 +59,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 @keyframes rise1{to{transform:translateY(-36px);opacity:0}}
 .flyer{position:fixed;z-index:79;pointer-events:none;transition:transform .75s cubic-bezier(.5,-.3,.6,1),opacity .75s}
 .sprk{position:fixed;z-index:81;width:6px;height:12px;border-radius:3px;pointer-events:none}
-.toss{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:500 13.5px "Inter";color:var(--mut)}.toss i{font-style:normal;display:inline-block;animation:wig 1.6s ease-in-out infinite}
+.toss{display:inline-flex;align-items:center;gap:8px;margin-top:30px;font:500 13.5px "Inter";color:var(--mut)}.toss i{font-style:normal;display:inline-block;animation:wig 1.6s ease-in-out infinite}
 @keyframes wig{50%{transform:rotate(-14deg)}}
 .fbadge{position:absolute;z-index:2;right:calc(var(--g) + 2%);top:120px;width:118px;height:118px;border-radius:50%;background:var(--esp);color:var(--c1);display:grid;place-items:center;font:600 22px "Playfair Display";box-shadow:var(--sh)}
 .fbadge svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 18s linear infinite}.fbadge text{font:600 8.4px "Inter";letter-spacing:.24em;fill:#E9C9A3}

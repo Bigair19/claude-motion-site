@@ -11,7 +11,7 @@ window.FH = {
   pastries: [ // hero cutouts: image, menu item they add to the box, size (% of hero width), start x/y (%)
     { img: "img/c-croissant.webp", item: 5, w: 15, x: 7, y: 20 },
     { img: "img/c-donut.webp", item: 3, w: 11, x: 80, y: 30 },
-    { img: "img/c-tart.webp", item: 6, w: 13, x: 10, y: 60 },
+    { img: "img/c-sprinkle.webp", item: 3, w: 13, x: 9, y: 60 },
     { img: "img/c-puff.webp", item: 4, w: 14, x: 74, y: 62 }
   ],
   strip: ["Mon – Sun · 6 AM – 6 PM", "Pickup in 15 minutes", "Baked fresh daily", "Local delivery", "Catering available", "Wedding & party cakes"],
