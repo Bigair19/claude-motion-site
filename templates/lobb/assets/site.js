@@ -14,52 +14,50 @@ const court = `<svg class="court" viewBox="0 0 1440 900" preserveAspectRatio="xM
 <path d="M360 330 L1080 330 L1380 900 L60 900 Z" stroke-opacity=".18"/><path d="M450 330 L340 900 M990 330 L1100 900" stroke-opacity=".14"/>
 <path d="M410 450 L1030 450" stroke-opacity=".14"/><path d="M720 450 L720 900" stroke-opacity=".14"/><path d="M300 560 L1140 560" stroke-opacity=".22" stroke-width="5" stroke-dasharray="2 10"/></svg>`;
 
-const tape = cls => `<div class="tape ${cls || ''}"><img src="img/o-cassette.webp" alt="" width="760" height="478"><i class="reel a"></i><i class="reel b"></i>
-<div class="label"><b>LOBB. Capsule 01</b><span class="m">Side A · 90 min</span></div></div>`;
+const tv = (id, img, ch, cap, cls = '') => `<div class="tv ${cls}" id="${id}"><div class="scr"><img src="${img}" alt=""><canvas class="static" width="160" height="120"></canvas><i class="scan"></i>
+<span class="ch m">${ch}</span>${cap ? `<span class="tcap m">${cap}</span>` : ''}</div>${cls === 'mini' ? '' : '<div class="tvb"><i class="grill"></i><i class="knob"></i><i class="knob"></i></div>'}</div>`;
 
 document.getElementById('app').innerHTML = `
 <header class="nav">
   <a class="logo" href="#top" aria-label="LOBB. home"><i class="ball"></i><b>${D.brand}</b></a>
-  <nav class="links" aria-label="Main"><a href="#shop">Shop</a><a href="#story">Story</a><a href="#mix">Mixtape</a><a href="#fit">Fit</a><a href="#faq">FAQ</a></nav>
+  <nav class="links" aria-label="Main"><a href="#shop">Shop</a><a href="#story">Story</a><a href="#mix">Guide</a><a href="#fit">Fit</a><a href="#faq">FAQ</a></nav>
   <button class="bagb" id="bagb" aria-label="Open bag">Bag <span id="bagn">0</span></button>
 </header>
 
 <section class="hero" id="top">
   ${court}
-  <div class="wrap hgrid">
-    <div>
-      <span class="kick m"><i></i>${D.hero.kicker}</span>
-      <h1 class="hl x"><span class="ln"><span>${D.hero.lines[0]}</span></span><span class="ln"><span>${D.hero.lines[1]}</span><b class="lane tri" style="--h:auto"></b></span></h1>
-      <p class="hsub">${D.hero.sub}</p>
-      <div class="cta"><a class="btn" href="#shop">Shop the capsule <i>${arrow}</i></a><a class="btn l" href="#drop">Drop countdown</a></div>
-    </div>
-    <div class="board" aria-label="Drop scoreboard">
-      <div class="bhead"><div class="rivets"><i></i><i></i></div><b>LOBB. ARENA · COURT 1</b><div class="rivets"><i></i><i></i></div></div>
-      <div class="marq screen"><span class="led">${D.hero.marquee.repeat(2)}</span></div>
-      <div class="cd" id="cd1">${cdHTML()}</div>
-      <div class="bfoot">
-        <div class="screen"><span class="m">Set</span><span class="led">01</span></div>
-        <i class="serve" aria-hidden="true"></i>
-        <div class="screen"><span class="m">Rallies</span><span class="led" id="rally">000</span></div>
+  <div class="wrap hwrap">
+    <span class="kick m"><i></i>${D.hero.kicker}</span>
+    <h1 class="sr">${D.hero.lines.join(' ')}</h1>
+    <div class="hstage" aria-hidden="false">
+      <span class="hw x l" aria-hidden="true"><span>${D.hero.words[0]}</span></span>
+      <div class="wall" id="wall">
+        <div class="inplate screen" aria-hidden="true"><span class="led">${D.hero.words[1]}</span></div>
+        ${D.hero.tvs.map((ch, k) => { const p = D.products[ch[0]]; return `<div class="tvw tvw${k}" data-k="${k}">${tv('htv' + k, p.img, 'CH ' + p.no, `${p.n} · ${money(p.p)}`, 'w')}<a class="shopb" href="#shop" data-card="${p.id}">Shop this ${arrow}</a></div>`; }).join('')}
       </div>
-      <div class="flash" id="flash"><span class="led">ACE!</span></div>
+      <span class="hw x r" aria-hidden="true"><span>${D.hero.words[2]}</span><b class="lane tri"></b></span>
     </div>
+    <div class="hfoot"><p class="hsub">${D.hero.sub}</p><div class="cta"><a class="btn" href="#shop">Shop the capsule <i>${arrow}</i></a><a class="btn l" href="#drop">Drop countdown</a></div></div>
   </div>
   <div class="props" id="props">${D.props.map(p => `<div class="prop" data-id="${p.id}"><img src="${p.img}" alt="${p.alt}" draggable="false"></div>`).join('')}</div>
-  <div class="hint m"><i></i>Grab anything. Throw it.</div>
+  <div class="hint m"><i></i>Hover the toys · grab one and throw it</div>
   <div class="track m"><div class="run">${Array(2).fill(['Lane 1 · Court', 'Lane 2 · Track', 'Lane 3 · Rink', 'Lane 4 · Street'].map(t => `<span>${t}</span>`).join('')).join('')}</div></div>
 </section>
 
 <div class="band" aria-hidden="true"><div class="run">${Array(2).fill(`<span class="led">${D.products.map(p => `${p.n} <em>${money(p.p)}</em> ★ `).join('')}</span>`).join('')}</div></div>
 
-<section class="sec story" id="story">
+<section class="story" id="story" style="--n:${D.story.steps.length}">
+  <div class="pin"><div class="wrap pgrid">
+    <div class="ptop"><span class="eyebrow m">${D.story.kicker}</span><span class="m"><b id="pcode">A1</b> · <span id="pc">01</span> / ${String(D.story.steps.length).padStart(2, '0')}<span class="hm"> · Scroll to roll ↓</span></span></div>
+    <div class="reelw"><div class="yrs" id="yrs">${D.story.steps.map(s => `<div class="yr x">${s[1]}</div>`).join('')}</div></div>
+    <div class="deck2">${tv('tv1', D.story.steps[0][4], 'CH ' + D.story.steps[0][1], D.story.steps[0][0] + ' · ' + D.story.steps[0][5])}
+      <div class="chs" role="group" aria-label="Channels">${D.story.steps.map((s, i) => `<button data-go="${i}">${s[1]}</button>`).join('')}</div></div>
+    <div class="ptxt"><h3 class="sx" id="pt">${D.story.steps[0][2]}</h3><p id="pp">${D.story.steps[0][3]}</p><div class="pbar"><i id="pbar"></i></div></div>
+  </div></div>
+</section>
+<section class="sec story2">
   <div class="wrap">
-    <span class="eyebrow m">${D.story.kicker}</span>
-    <h2 class="h2 x rv">${D.story.title.join('<br>')}</h2>
-    <div class="sgrid">
-      <div class="deck">${tape('rv')}<div class="side"><button class="on" data-side="A">Side A · then</button><button data-side="B">Side B · now</button></div></div>
-      <div class="steps">${D.story.steps.map((s, i) => `<article class="step" data-i="${i}" data-side="${s[0][0]}"><div class="top"><span class="no">${s[0]}</span><span class="yr x">${s[1]}</span></div><h3 class="sx">${s[2]}</h3><p>${s[3]}</p></article>`).join('')}</div>
-    </div>
+    <h2 class="h2 x rv">${D.story.title.join(' ')}</h2>
     <div class="stats">${D.story.stats.map(s => `<div class="rv"><b class="x" data-n="${s[0]}">0</b><span class="m">${s[1]}</span></div>`).join('')}</div>
   </div>
 </section>
@@ -96,16 +94,15 @@ document.getElementById('app').innerHTML = `
 <section class="sec mix" id="mix">
   <div class="wrap">
     <span class="eyebrow m">The full capsule</span>
-    <h2 class="h2 x rv">The mixtape.</h2>
+    <h2 class="h2 x rv">Channel guide.</h2>
     <div class="mgrid">
-      <div class="jcard">${tape()}<h3 class="x">Capsule 01</h3><span class="m">12 tracks · 2 sides · one pressing</span>
+      <div class="jcard">${tv('tv2', D.roll[0][2], 'CH 01', D.roll[0][0], 'mini')}<h3 class="x">Capsule 01</h3><span class="m">12 channels · one run · never restocked</span>
         <div class="prog"><i id="prog"></i></div>
-        <div class="ctrl"><button class="btn y" id="play"><i>▶</i> Play</button><span class="now m" id="now">Press play to preview every piece</span></div></div>
-      <div class="tl">${['A', 'B'].map((s, k) => `<h4 class="m">Side ${s}</h4><ol>${D.roll.slice(k * 6, k * 6 + 6).map((r, i) => `<li class="trk" data-i="${k * 6 + i}" data-img="${r[2]}" tabindex="0"><span class="n">${String(k * 6 + i + 1).padStart(2, '0')}</span><b class="x">${r[0]}</b><span class="m">${r[1]}</span><span class="eq"><i></i><i></i><i></i></span><div class="th"><img src="${r[2]}" alt="" loading="lazy"></div></li>`).join('')}</ol>`).join('')}</div>
+        <div class="ctrl"><button class="btn y" id="play"><i>▶</i> Play</button><span class="now m" id="now">Press play to flick through every piece</span></div></div>
+      <div class="tl">${['01–06', '07–12'].map((s, k) => `<h4 class="m">Channels ${s}</h4><ol>${D.roll.slice(k * 6, k * 6 + 6).map((r, i) => `<li class="trk" data-i="${k * 6 + i}" data-img="${r[2]}" tabindex="0"><span class="n">${String(k * 6 + i + 1).padStart(2, '0')}</span><b class="x">${r[0]}</b><span class="m">${r[1]}</span><span class="eq"><i></i><i></i><i></i></span><div class="th"><img src="${r[2]}" alt="" loading="lazy"></div></li>`).join('')}</ol>`).join('')}</div>
     </div>
   </div>
 </section>
-<div class="peek" id="peek"><img alt=""></div>
 
 <section class="sec fit" id="fit">
   <div class="wrap">
@@ -131,7 +128,12 @@ document.getElementById('app').innerHTML = `
   <div class="wrap">
     <span class="eyebrow m">Doors open</span>
     <h2 class="h2 x rv">${D.dropLabel.replace(', ', ',<br>')}</h2>
-    <div class="big"><div class="cd" id="cd2">${cdHTML()}</div></div>
+    <div class="board arena" aria-label="Drop scoreboard">
+      <div class="bhead"><div class="rivets"><i></i><i></i></div><b>LOBB. ARENA · COURT 1</b><div class="rivets"><i></i><i></i></div></div>
+      <div class="marq screen"><span class="led">${D.hero.marquee.repeat(2)}</span></div>
+      <div class="cd" id="cd2">${cdHTML()}</div>
+      <div class="bfoot"><div class="screen"><span class="m">Capsule</span><span class="led">01</span></div><i class="serve" aria-hidden="true"></i><div class="screen"><span class="m">Run</span><span class="led">3000</span></div></div>
+    </div>
     <div class="dfoot"><div class="perks">${D.perks.map(p => `<span>${p}</span>`).join('')}</div><button class="btn c remind" id="remind">Remind me <i>${arrow}</i></button></div>
   </div>
 </section>
@@ -177,13 +179,13 @@ function tickCD() {
 tickCD(); setInterval(tickCD, 1000);
 
 /* ---------- hero props: float, tilt, drag & throw ---------- */
-const hero = $('.hero'), layer = $('#props'), flash = $('#flash');
-let rallies = 0, mx = .5, my = .5, heroOn = true;
+const hero = $('.hero'), layer = $('#props');
+let mx = .5, my = .5, heroOn = true;
 const P = $$('.prop', layer).map((el, i) => ({ el, cfg: D.props[i], x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0, rot: D.props[i].r, vr: 0, drag: false, moved: false, ph: i * 1.7 }));
 function place() {
   const W = layer.clientWidth, H = layer.clientHeight, mob = W < 1080, k = mob ? Math.min(1.4, W / 390) : 1;
   P.forEach(p => { const c = mob ? p.cfg.m : p.cfg.d; p.w = c[2] * k; p.el.style.width = p.w + 'px'; const img = $('img', p.el); p.h = p.w * (img.naturalHeight / img.naturalWidth || 1);
-    if (!p.moved) { p.x = c[0] / 100 * W; p.y = c[1] < 0 ? H + c[1] : c[1] / 100 * H; } p.x = Math.min(Math.max(p.x, -p.w * .3), W - p.w * .7); p.y = Math.min(Math.max(p.y, 0), H - p.h * .7); });
+    if (!p.moved) { p.x = c[0] / 100 * W - p.w / 2; p.y = (c[1] < 0 ? H + c[1] : c[1] / 100 * H) - p.h / 2; } p.x = Math.min(Math.max(p.x, -p.w * .3), W - p.w * .7); p.y = Math.min(Math.max(p.y, 0), H - p.h * .7); });
 }
 $$('img', layer).forEach(im => im.complete ? 0 : im.addEventListener('load', place));
 place(); addEventListener('resize', place);
@@ -197,14 +199,14 @@ P.forEach(p => {
     p.vx = p.vx * .5 + ((e.clientX - lx) / dt * 1000) * .5; p.vy = p.vy * .5 + ((e.clientY - ly) / dt * 1000) * .5; lx = e.clientX; ly = e.clientY; lt = t; });
   const up = () => { if (!p.drag) return; p.drag = false; p.el.classList.remove('drag'); p.el.style.zIndex = '';
     const sp = Math.hypot(p.vx, p.vy); p.vr = p.vx * .02;
-    if (sp > 650) { rallies++; $('#rally').textContent = String(rallies).padStart(3, '0'); flash.querySelector('.led').textContent = rallies === 1 ? 'ACE!' : ['NICE!', 'RALLY!', 'OUT!', 'LOVE!', 'GAME!'][rallies % 5]; flash.classList.add('on'); clearTimeout(up.t); up.t = setTimeout(() => flash.classList.remove('on'), 900); } };
+  };
   p.el.addEventListener('pointerup', up); p.el.addEventListener('pointercancel', up);
 });
 new IntersectionObserver(es => heroOn = es[0].isIntersecting).observe(hero);
 let last = performance.now();
 function loop(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t;
-  if (heroOn) {
+  if (heroOn && !hero.classList.contains('gl')) {
     const W = layer.clientWidth, H = layer.clientHeight;
     P.forEach(p => {
       if (!p.drag) {
@@ -223,23 +225,50 @@ function loop(t) {
 }
 requestAnimationFrame(loop);
 
-/* ---------- story: reels spin with scroll, active side ---------- */
-const reels = $$('.reel'); let ticking = false;
+/* ---------- booth parallax ---------- */
+let ticking = false;
 const strips = $$('.strip'), booth = $('#booth');
 function onScroll() {
   if (ticking) return; ticking = true;
   requestAnimationFrame(() => { ticking = false; const y = scrollY;
-    reels.forEach(r => { if (!r.closest('.jcard') || !playing) r.style.transform = `rotate(${y * .6}deg)`; });
     const br = booth.getBoundingClientRect(), pr = (innerHeight - br.top) / (innerHeight + br.height);
     if (pr > -.1 && pr < 1.1 && !RM) strips.forEach(s => s.style.transform = `translateY(${(pr - .5) * s.dataset.k * -400}px)`);
   });
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const steps = $$('.step'), sideBtns = $$('.side button');
-const setStep = i => { steps.forEach((s, k) => s.classList.toggle('on', k === i)); const sd = steps[i].dataset.side; sideBtns.forEach(b => b.classList.toggle('on', b.dataset.side === sd)); $('.deck .label .m').textContent = `Side ${sd} · ${D.story.steps[i][1]}`; };
-const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStep(+e.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' });
-steps.forEach(s => sio.observe(s)); setStep(0);
-sideBtns.forEach(b => b.addEventListener('click', () => { const i = steps.findIndex(s => s.dataset.side === b.dataset.side); steps[i].scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }));
+/* ---------- retro TV: static between channels ---------- */
+function tune(tvEl, img, ch, cap) {
+  const scr = $('.scr', tvEl), cv = $('.static', tvEl), x = cv.getContext('2d'), im = $('img', scr); let n = 0;
+  scr.classList.add('tuning'); clearTimeout(tvEl._r);
+  const noise = () => { const d = x.createImageData(160, 120); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0);
+    if (++n === 5) { im.src = img; $('.ch', scr).textContent = ch; const c = $('.tcap', scr); if (c) c.textContent = cap; }
+    if (n < (RM ? 1 : 10)) tvEl._r = setTimeout(noise, 35); else scr.classList.remove('tuning'); };
+  noise();
+}
+/* ---------- hero wall of TVs ---------- */
+const wall = $$('.tvw'), wallIdx = D.hero.tvs.map(() => 0); let wallHover = -1;
+wall.forEach((w, k) => {
+  w.addEventListener('mouseenter', () => wallHover = k); w.addEventListener('mouseleave', () => wallHover = -1);
+  $('.shopb', w).addEventListener('click', e => { e.preventDefault(); const p = D.products[D.hero.tvs[k][wallIdx[k]]], card = $(`.card[data-id="${p.id}"]`);
+    card.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => card.classList.add('flip'), RM ? 0 : 700); });
+});
+if (!RM) wall.forEach((w, k) => setTimeout(() => setInterval(() => {
+  if (wallHover === k || document.hidden) return; const list = D.hero.tvs[k]; wallIdx[k] = (wallIdx[k] + 1) % list.length; const p = D.products[list[wallIdx[k]]];
+  tune($('.tv', w), p.img, 'CH ' + p.no, `${p.n} · ${money(p.p)}`); }, 4200), 1400 + k * 1400));
+
+const story = $('#story'), yrs = $$('#yrs .yr'), N = D.story.steps.length, tv1 = $('#tv1'), chs = $$('.chs button'); let shown = 0;
+chs[0].classList.add('on');
+function roll() {
+  const r = story.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))), f = p * (N - 1);
+  const h = yrs[0].offsetHeight;
+  yrs.forEach((el, i) => { const d = i - f, ad = Math.abs(d); el.style.transform = `translateY(${d * h * 1.02}px) scale(${1 - Math.min(ad, 1.5) * .12})`; el.style.setProperty('--fill', Math.max(0, 1 - ad * 1.8)); el.style.opacity = Math.max(0, 1 - ad * .38); });
+  $('#pbar').style.width = (p * 100) + '%';
+  const a = Math.round(f); if (a !== shown) { shown = a; const s = D.story.steps[a]; $('#pcode').textContent = s[0]; $('#pc').textContent = String(a + 1).padStart(2, '0');
+    chs.forEach((b, i) => b.classList.toggle('on', i === a)); tune(tv1, s[4], 'CH ' + s[1], s[0] + ' · ' + s[5]);
+    const tx = $('.ptxt'); tx.classList.remove('sw'); void tx.offsetWidth; tx.classList.add('sw'); $('#pt').textContent = s[2]; $('#pp').textContent = s[3]; }
+}
+chs.forEach((b, i) => b.addEventListener('click', () => { const top = story.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (story.offsetHeight - innerHeight) * i / (N - 1) + 2, behavior: RM ? 'auto' : 'smooth' }); }));
+addEventListener('scroll', () => requestAnimationFrame(roll), { passive: true }); addEventListener('resize', roll); roll();
 // count-up stats
 const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target); const el = e.target, raw = el.dataset.n, n = +raw.replace(/,/g, ''), t0 = performance.now();
   const step = t => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(n * (1 - Math.pow(1 - k, 3))); el.textContent = raw.includes(',') ? v.toLocaleString('en-GB') : v; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }), { threshold: .5 });
@@ -279,26 +308,25 @@ addEventListener('keydown', e => { if (e.key === 'Escape') openBag(false); });
 renderBag();
 
 /* ---------- mixtape ---------- */
-const trks = $$('.trk'), peek = $('#peek'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-let playing = false, cur = -1, pt;
+const trks = $$('.trk'), tv2 = $('#tv2'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+let playing = false, cur = -1, pt, onTv = 0;
+function show(i) { if (i < 0 || i === onTv) return; onTv = i; tune(tv2, D.roll[i][2], 'CH ' + String(i + 1).padStart(2, '0'), D.roll[i][0]); }
 function setTrack(i, open) {
   cur = i; trks.forEach((t, k) => { t.classList.toggle('on', k === i); const th = $('.th', t); th.style.height = (open && k === i && !fine) ? th.scrollHeight + 10 + 'px' : '0px'; });
-  if (i >= 0) $('#now').textContent = `Now playing: ${String(i + 1).padStart(2, '0')} ${D.roll[i][0]}`;
+  if (i >= 0) { $('#now').textContent = `On now: CH ${String(i + 1).padStart(2, '0')} · ${D.roll[i][0]}`; show(i); }
 }
 trks.forEach((t, i) => {
-  t.addEventListener('mouseenter', () => { if (!fine) return; $('img', peek).src = t.dataset.img; peek.classList.add('on'); if (!playing) setTrack(i); });
-  t.addEventListener('mouseleave', () => { peek.classList.remove('on'); if (!playing) setTrack(-1); });
+  t.addEventListener('mouseenter', () => { if (fine && !playing) setTrack(i); });
+  t.addEventListener('mouseleave', () => { if (fine && !playing) setTrack(-1); });
   t.addEventListener('click', () => { stop(); setTrack(cur === i && !fine ? -1 : i, true); });
   t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
 });
-addEventListener('mousemove', e => { if (peek.classList.contains('on')) peek.style.transform = `translate(${e.clientX + 24}px,${e.clientY - 140}px)`; });
-const jreels = $$('.jcard .reel');
 function stop() { playing = false; clearInterval(pt); $('#play').innerHTML = '<i>▶</i> Play'; $('#prog').style.width = '0'; }
 $('#play').addEventListener('click', () => {
   if (playing) { stop(); setTrack(-1); return; }
-  playing = true; $('#play').innerHTML = '<i>❚❚</i> Pause'; let i = cur < 0 ? 0 : cur, k = 0, rot = 0; setTrack(i, true);
-  pt = setInterval(() => { k++; rot += 18; jreels.forEach(r => r.style.transform = `rotate(${rot}deg)`); $('#prog').style.width = ((i * 12 + k) / 144 * 100) + '%';
-    if (k >= 12) { k = 0; i++; if (i >= trks.length) { stop(); setTrack(-1); return; } setTrack(i, true); } }, 100);
+  playing = true; $('#play').innerHTML = '<i>❚❚</i> Pause'; let i = cur < 0 ? 0 : cur, k = 0; setTrack(i, true);
+  pt = setInterval(() => { k++; $('#prog').style.width = ((i * 14 + k) / (14 * trks.length) * 100) + '%';
+    if (k >= 14) { k = 0; i++; if (i >= trks.length) { stop(); setTrack(-1); return; } setTrack(i, true); } }, 100);
 });
 
 /* ---------- fit finder ---------- */

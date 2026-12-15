@@ -7,16 +7,21 @@ window.LB = {
   hero: {
     kicker: "Rally Capsule 01 · 12 pieces · one run",
     lines: ["BACK IN", "PLAY."],
+    words: ["BACK", "IN", "PLAY."],          // big word left, LED plate, big word right
+    tvs: [[0, 3], [2, 5], [1, 4]],            // which products (by position in the list below) each hero TV flicks between
     sub: "Court and track kit from 1984, remade in recycled poly and soft cotton. Made once, never restocked.",
-    marquee: "NOW SERVING: RALLY CAPSULE 01 ★ COURT 1 ★ DOORS OPEN FRIDAY 10:00 GMT ★ ONE RUN ONLY ★ GRAB A RACKET, THROW THE BALL ★ "
+    marquee: "NOW SERVING: RALLY CAPSULE 01 ★ COURT 1 ★ DOORS OPEN FRIDAY 10:00 GMT ★ ONE RUN OF 3,000 ★ NEVER RESTOCKED ★ "
   },
-  // floating 3D objects in the hero: [left %, top (% of hero, or negative = px from the bottom), width px] for desktop and mobile, plus resting tilt
+  // live 3D toys in the hero: [centre x %, centre y % (negative = px up from the bottom), width px] for desktop and mobile, plus resting turn in degrees.
+  // Shapes: arch, pill, sparkle, terrazzo, squiggle, band, tennis. img is the still used if WebGL is unavailable.
   props: [
-    { id: "cassette", img: "img/o-cassette.webp", alt: "Cassette tape", d: [41, 63, 250], m: [57, 40, 122], r: -12 },
-    { id: "racket", img: "img/o-racket.webp", alt: "Tennis racket and balls", d: [33, 5, 160], m: [3, -262, 112], r: 16 },
-    { id: "ball", img: "img/o-ball.webp", alt: "Tennis ball", d: [61, 76, 70], m: [44, -190, 50], r: 0 },
-    { id: "medal", img: "img/o-medal.webp", alt: "Gold medal", d: [88, 7, 128], m: [79, 30, 64], r: 10 },
-    { id: "phones", img: "img/o-phones.webp", alt: "Headphones", d: [85, 66, 200], m: [64, -250, 122], r: -8 }
+    { id: "arch", img: "img/s-arch.webp", d: [11, 17, 190], m: [27, -300, 150], r: -8 },
+    { id: "pill", img: "img/s-pill.webp", d: [88, 15, 140], m: [76, -312, 100], r: 20 },
+    { id: "sparkle", img: "img/s-sparkle.webp", d: [95, 40, 100], m: [88, 15, 60], r: 10 },
+    { id: "terrazzo", img: "img/s-terrazzo.webp", d: [81, 68, 84], m: [53, -215, 70], r: 0 },
+    { id: "squiggle", img: "img/s-squiggle.webp", d: [70, 21, 140], m: [22, -158, 130], r: -14 },
+    { id: "band", img: "img/s-band.webp", d: [5, 60, 110], m: [80, -172, 96], r: 0 },
+    { id: "tennis", img: "img/o-ball.webp", d: [33, 13, 64], m: [92, -255, 44], r: 0 }
   ],
   products: [
     { id: "sock", no: "01", n: "Court Crew Sock", type: "Socks · 3-pack", p: 16, img: "img/p1.webp", c: ["#EFEBE3", "#F0472C", "#2340E0"], sz: ["S", "M", "L"], tone: "#F0472C", fab: "Organic cotton, ribbed", d: "The knee-high tube sock from the ’84 club kit, double stripe back where it belongs." },
@@ -26,7 +31,7 @@ window.LB = {
     { id: "lr84", no: "05", n: "LR-84", type: "Court shoe", p: 95, img: "img/p5.webp", c: ["#EFEBE3", "#F0472C", "#8FE3C6"], sz: ["5", "6", "7", "8", "9", "10", "11"], tone: "#F2B6C8", fab: "Suede, gum sole", d: "The court shoe from 1984, re-lasted with a gum sole and a heel that doesn’t rub." },
     { id: "polo", no: "06", n: "Baseline Polo", type: "Piqué polo", p: 48, img: "img/p6.webp", c: ["#F6F2EA", "#FFD23F"], sz: ["XS", "S", "M", "L", "XL"], tone: "#2340E0", fab: "Organic cotton piqué", d: "Cotton piqué with a soft collar, cut a touch longer so it stays tucked through a long rally." }
   ],
-  // the mixtape: every piece in the capsule, side A and side B
+  // the channel guide: every piece in the capsule
   roll: [
     ["Court Crew Sock", "Socks", "img/p1.webp"], ["Rink Runner", "Skate", "img/p2.webp"], ["Club Track Set", "Tracksuit", "img/p3.webp"],
     ["Paddock Suit", "Tracksuit", "img/p4.webp"], ["LR-84", "Shoe", "img/p5.webp"], ["Baseline Polo", "Polo", "img/p6.webp"],
@@ -34,13 +39,14 @@ window.LB = {
     ["Shell Suit ’86", "Tracksuit", "img/r1.webp"], ["Rally Visor", "Visor", "img/court.webp"], ["Lounge Set", "Set", "img/r2.webp"]
   ],
   story: {
-    kicker: "The tape so far",
-    title: ["SIDE A,", "SIDE B."],
+    kicker: "The story so far",
+    title: ["SIDE A,", "SIDE B."],  // shown above the stats
     steps: [
-      ["A1", "1984", "Two sisters, one sewing machine", "The first club tracksuits are cut on a kitchen table and sold from a car boot at the Riverside Park courts."],
-      ["A2", "1986", "The shell suit summer", "Every court in town is wearing the stripe. The car boot becomes a stall, the stall becomes a shop."],
-      ["A3", "1991", "Lights out", "The workshop closes. The patterns go into a shoebox and the shoebox goes into the loft."],
-      ["B1", "2026", "Flip the tape", "We found the shoebox. Capsule 01 remakes twelve of those pieces properly, once."]
+      // [code, year, title, text, photo, photo caption]
+      ["A1", "1984", "Two sisters, one sewing machine", "The first club tracksuits are cut on a kitchen table and sold from a car boot at the Riverside Park courts.", "img/r1.webp", "Riverside Park, 1984"],
+      ["A2", "1986", "The shell suit summer", "Every court in town is wearing the stripe. The car boot becomes a stall, the stall becomes a shop.", "img/r3.webp", "Club track day, 1986"],
+      ["A3", "1991", "Lights out", "The workshop closes. The patterns go into a shoebox and the shoebox goes into the loft.", "img/court.webp", "Last match on Court 1, 1991"],
+      ["B1", "2026", "Rewind and replay", "We found the shoebox. Capsule 01 remakes twelve of those pieces properly, once.", "img/p3.webp", "Capsule 01, 2026"]
     ],
     stats: [["42", "Years on court"], ["12", "Pieces in Capsule 01"], ["3,000", "Made, then never again"]]
   },

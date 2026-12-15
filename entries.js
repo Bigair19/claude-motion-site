@@ -12,24 +12,24 @@ window.ENTRIES = [
       "Fashion"
     ],
     "format": "Website template · One-page product drop site with bag",
-    "video": "media/lobb-template.mp4?v=1215c",
-    "poster": "media/lobb-template.jpg?v=1215c",
-    "card": "media/cards/lobb-template-hd.mp4?v=1215c",
-    "card_poster": "media/cards/lobb-template-hd.jpg?v=1215c",
+    "video": "media/lobb-template.mp4?v=1215d",
+    "poster": "media/lobb-template.jpg?v=1215d",
+    "card": "media/cards/lobb-template-hd.mp4?v=1215d",
+    "card_poster": "media/cards/lobb-template-hd.jpg?v=1215d",
     "creator": "Claude Motion",
     "added": "2026-12-15",
-    "summary": "Retro court-and-track product drop: an LED stadium scoreboard hero with realistic 3D props you can grab and throw, a Side A / Side B cassette story, flip-over trading-card products, a mixtape tracklist, a fit finder and a live drop countdown.",
+    "summary": "Retro court-and-track clothing drop: a wall of retro TVs flicking through products between a giant BACK / PLAY. headline, live 3D toys with real shadows you can throw, a TV-screen story roll, trading-card products, a channel guide, a fit finder and an LED arena countdown.",
     "preview_label": "Open live preview",
     "skill": {
       "features": [
-        "LED scoreboard hero with live countdown and a rally counter",
-        "Realistic 3D cutouts (cassette, racket, medal, headphones) that tilt and can be thrown",
-        "Cassette story with reels that spin as you scroll",
+        "Hero wall of three retro TVs that flick through products with static; hover to pull one forward and shop it",
+        "Live 3D toys (three.js) with real cast shadows that drop in, hop from the cursor and can be thrown",
+        "Pinned story roll: years roll past while a retro TV changes channel",
         "Photo-booth strips that develop on view",
         "Trading-card products that tilt, flip and add to bag",
-        "Mixtape tracklist with hover previews and auto-play",
+        "Channel guide with a TV preview and auto-play",
         "Fit finder with cm/in size table that remembers your size",
-        "Bag drawer, FAQ and dot-matrix countdown board"
+        "LED arena scoreboard countdown, FAQ and bag drawer"
       ],
       "steps": [
         "Open data.js and set your brand, products, prices, sizes and drop date",

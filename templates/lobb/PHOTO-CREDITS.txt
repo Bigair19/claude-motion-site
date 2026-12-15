@@ -1,6 +1,6 @@
 Sample photos from Unsplash — replace with your own product shots before going live.
 Product & archive photos: Annie Spratt, jana bemol, kam myers, Batuhan Doğan, Irene Kredenets, Kassim Ajao, Jim Sung,
 Maurits Bausenhart, Yanhao Fang, Deny Hill, Marcin Sajur, Moises Alex.
-3D hero objects (background removed): cassette — Namroud Gorguis; racket, tennis balls and medal — Kingsley Mkpandiok;
-headphones — Suleman Serwar.
-Scoreboard, court lines, stripes and icons are drawn in code.
+Tennis ball (logo and still fallback) — Kingsley Mkpandiok, background removed.
+Hero toys are live 3D (three.js, MIT) modelled in code for this template; s-*.webp are stills used if WebGL is off.
+Scoreboard, court lines and stripes are drawn in code.
