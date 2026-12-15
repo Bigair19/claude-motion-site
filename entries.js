@@ -3,6 +3,42 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "limonaia-template",
+    "title": "Limonaia — Lemon pantry shop",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Food"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/limonaia-template.mp4?v=1216a",
+    "poster": "media/limonaia-template.jpg?v=1216a",
+    "card": "media/cards/limonaia-template-hd.mp4?v=1216a",
+    "card_poster": "media/cards/limonaia-template-hd.jpg?v=1216a",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Amalfi-style pantry store with 8 jars and bottles modelled in 3D: a hero stage where each product drops into a tiled majolica disc under a rotating badge, a filterable shop, a gift-crate builder (pick 3, bundle discount), grove-to-jar steps, recipe cards with method pop-ups, reviews, newsletter and bag.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "8 jars and bottles modelled in 3D, HD transparent renders",
+        "Hero product switcher with rotating text ring and price sticker",
+        "Majolica tile pattern and wavy bands drawn in code",
+        "Filterable shop grid with quick add",
+        "Gift-crate builder: pick any 3, bundle discount",
+        "Grove-to-jar steps and values",
+        "Recipe cards with ingredient and method pop-ups",
+        "Reviews carousel, newsletter, bag drawer",
+        "Editable 3D source: colours, labels and shapes in /src"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/limonaia/index.html"
+  },
+  {
     "id": "brisa-template",
     "title": "BRISA — Sparkling water store",
     "kind": "template",
