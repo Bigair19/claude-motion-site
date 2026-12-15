@@ -3,6 +3,42 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "solvane-template",
+    "title": "Solvane · Creative studio agency website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Agency"
+    ],
+    "format": "Website template · One-page agency site",
+    "video": "media/solvane-template.mp4",
+    "poster": "media/solvane-template.jpg",
+    "card": "media/cards/solvane-template-hd.mp4",
+    "card_poster": "media/cards/solvane-template-hd.jpg",
+    "creator": "Claude Motion",
+    "added": "2026-12-15",
+    "summary": "A bold one-page site for a creative studio in ink, bone and electric mint: a full-bleed hero that opens with a slat reveal under a giant wordmark, a statement image that grows to full screen as the words light up, stacked full-screen project panels, live counters, services with a cursor-following image, a bento of animated cards, a Core/Pro pricing switch, FAQ, a draggable testimonial rail and a journal.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Slat-reveal hero with a giant wordmark, slow image drift and a spinning scroll badge",
+        "Statement image that grows to full screen while each word lights up",
+        "Stacked full-screen project panels that settle back as the next one slides over",
+        "Bento benefits with a live request board, rings, an orbit and a drag slider",
+        "Core/Pro pricing switch with a rolling price, FAQ accordion and a draggable testimonial rail"
+      ],
+      "steps": [
+        "Open data.js and replace the studio name, projects, numbers, plans and contact details",
+        "Swap the sample photos in /img for your own (same file names)",
+        "Adjust the palette in the :root block of site.css",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/solv/index.html"
+  },
+  {
     "id": "rook-template",
     "title": "Tamsin Rook · Playful designer portfolio website template",
     "kind": "template",
