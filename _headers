@@ -1,2 +1,11 @@
 /media/*
   Cache-Control: public, max-age=604800
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/entries.js
+  Cache-Control: no-cache
