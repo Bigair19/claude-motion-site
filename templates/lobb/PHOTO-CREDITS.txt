@@ -1,0 +1,4 @@
+Sample photos from Unsplash — replace with your own product shots before going live.
+Annie Spratt, jana bemol, kam myers, Batuhan Doğan, Irene Kredenets, Kassim Ajao, Jim Sung,
+Maurits Bausenhart, Yanhao Fang, Deny Hill, Marcin Sajur, Moises Alex.
+Decorative shapes are drawn in code (SVG).

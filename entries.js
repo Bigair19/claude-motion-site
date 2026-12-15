@@ -3,6 +3,43 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "lobb-template",
+    "title": "LOBB. · Retro sportswear drop website template",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website templates",
+      "Fashion"
+    ],
+    "format": "Website template · One-page product drop site with bag",
+    "video": "media/lobb-template.mp4?v=1215b",
+    "poster": "media/lobb-template.jpg?v=1215b",
+    "card": "media/cards/lobb-template-hd.mp4?v=1215b",
+    "card_poster": "media/cards/lobb-template-hd.jpg?v=1215b",
+    "creator": "Claude Motion",
+    "added": "2026-12-15",
+    "summary": "A loud, playful 80s court-and-track drop site: a working CRT TV in the hero that flicks through product channels with real static, tossable retro shapes, a channel ticker, a blue court-lines story with count-up stats, draggable polaroids on a pink grid, product cards that tune in through static, a scroll-pinned drop roll, a size chart with cm/in and a remembered size, a flip-clock countdown, FAQ and a working bag.",
+    "preview_label": "Open live preview",
+    "skill": {
+      "features": [
+        "Working CRT TV hero with channel buttons and real TV static between channels",
+        "Tossable retro shapes and draggable polaroids",
+        "Product cards that tune in through static as they scroll into view",
+        "Scroll-pinned drop roll with a TV that follows the list",
+        "Size chart with tops/bottoms, cm/in and a remembered size, flip-clock countdown and a working bag"
+      ],
+      "steps": [
+        "Open data.js and set your brand, products, prices, sizes and drop date",
+        "Swap the sample photos in /img for your own product shots (same file names)",
+        "Adjust the colours in the :root block of site.css",
+        "Connect the bag and reminder form to your own shop and email tool",
+        "Publish the folder to any static host"
+      ],
+      "status": "Coming soon"
+    },
+    "live": "templates/lobb/index.html"
+  },
+  {
     "id": "fernhill-template",
     "title": "Fernhill · Small-batch bakery website template",
     "kind": "template",
