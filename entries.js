@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "brisa-template",
+    "title": "BRISA — Sparkling water store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Drinks"
+    ],
+    "format": "HTML · CSS · JS · three.js",
+    "video": "media/brisa-template.mp4?v=1216a",
+    "poster": "media/brisa-template.jpg?v=1216a",
+    "card": "media/cards/brisa-template-hd.mp4?v=1216a",
+    "card_poster": "media/cards/brisa-template-hd.jpg?v=1216a",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Sparkling-water brand store with a live 3D can modelled in code: drag it to spin, pick one of 8 flavours and it spins to a new label, bubbles rise around it over a sea backdrop. Lineup grid, a pinned flavour flip where the can turns once per flavour and the page re-colours, about, reviews wall, FAQ and cart.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Live 3D can (three.js) with real metal, printed label and ring pull",
+        "Drag to spin, cursor tilt, rising bubbles",
+        "8 flavour labels generated in code, swap with a spin",
+        "Pinned flavour flip: one turn per flavour, page re-colours",
+        "Lineup grid with 4K can renders and quick add",
+        "Fizz and sweetness meters, pairing notes",
+        "Two-row reviews wall, FAQ, newsletter, cart drawer",
+        "Editable can source: colours, names and label in /src"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/brisa/index.html"
+  },
+  {
     "id": "salta-template",
     "title": "Salta — Hydration e-commerce",
     "kind": "template",

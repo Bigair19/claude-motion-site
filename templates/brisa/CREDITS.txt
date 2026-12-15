@@ -1,0 +1,3 @@
+Hero photo: Simona Sergi on Unsplash. About photo: Jorge Fernández Salas on Unsplash (free licence).
+The BRISA cans are modelled and rendered in code for this template (three.js, MIT). Source in /src: can.js (model + label), flavours.js (colours), hero3d.js (live viewer).
+img/can-*.webp are 4K-height stills of the same model used as fallbacks and in the lineup.
