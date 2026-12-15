@@ -2,7 +2,7 @@
 const D=window.KS,{$,$$}=D,P=D.projects,N=P.length,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fine=matchMedia('(hover:hover)').matches;
 const helix=$('#helix'),cam=$('#cam'),stage=$('#stage');let G={};
 const S=16,COPIES=[-1,0,1],STEP=62,ARC=56;
-const geo=()=>{const w=innerWidth,mob=w<900;const R=mob?Math.min(w*.5,230):clamp(w*.24,280,450),H=mob?R*.72:R*.62,DY=H*1.16/(360/STEP);const sw=2*Math.PI*R*(ARC/360)/S;return {R,H,DY,sw,mob}};
+const geo=()=>{const w=innerWidth,mob=w<900;const R=mob?Math.min(w*.3,125,innerHeight*.165):clamp(w*.155,190,300),H=mob?R*.82:R*.6,DY=H*1.16/(360/STEP);const sw=2*Math.PI*R*(ARC/360)/S;return {R,H,DY,sw,mob}};
 const build=()=>{G=geo();let h='';COPIES.forEach(c=>P.forEach((p,k)=>{const K=k+c*N;h+=`<div class="pj" data-k="${K}" data-i="${k}">`;for(let s=0;s<S;s++){const a=K*STEP+(s-(S-1)/2)*(ARC/S);h+=`<div class="strip" style="width:${G.sw+.8}px;height:${G.H}px;margin:${-G.H/2}px 0 0 ${-G.sw/2}px;background-image:url(${'img/'+p.id+'.webp'});background-size:${S*G.sw}px ${G.H}px;background-position:${-s*G.sw}px 0;transform:translateY(${K*G.DY}px) rotateY(${a}deg) translateZ(${G.R}px)"></div>`}h+='</div>'}));helix.innerHTML=h};
 build();
 const pjs=()=>$$('.pj',helix);let PJ=pjs();

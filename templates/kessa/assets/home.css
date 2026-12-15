@@ -4,7 +4,7 @@ body[data-page=home]{overflow:hidden;height:100svh}
 .ready .intro{opacity:1;transform:none}
 .stage{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 46%;cursor:grab;touch-action:none;outline:0}
 .stage:active{cursor:grabbing}
-.cam{position:absolute;left:52%;top:47%;transform-style:preserve-3d;transition:transform 1.2s var(--e)}
+.cam{position:absolute;left:50%;top:44%;transform-style:preserve-3d;transition:transform 1.2s var(--e)}
 .helix{position:absolute;transform-style:preserve-3d}
 .strip{position:absolute;left:0;top:0;backface-visibility:visible;background-repeat:no-repeat;will-change:transform}
 .strip.edge{box-shadow:inset 0 0 0 0 transparent}
@@ -30,5 +30,5 @@ body[data-page=home]{overflow:hidden;height:100svh}
 .ready .hero .l1,.ready .hero .l2{clip-path:inset(-10% -5% -20% -5%);transform:none}
 .hfoot{position:absolute;left:28px;right:28px;bottom:18px;z-index:5;display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
 .hint{display:flex;gap:6px}
-@media(max-width:900px){.plist{left:16px;right:16px;width:auto;top:auto;bottom:102px;height:0}.plist li{transition:transform .8s var(--e),opacity .4s}.plist li:not(.on){opacity:0!important;pointer-events:none}.intro{left:16px;top:80px;font-size:15px;max-width:260px}.hero{left:16px;bottom:auto;top:150px}.hero .h1{font-size:15vw}.hfoot{left:16px;right:16px}.hfoot>span:first-child{display:none}.hint{font-size:11px}.cam{top:55%}}
-@media(max-width:900px) and (max-height:700px){.intro{display:none}.hero{top:76px}}
+@media(max-width:900px){.plist{left:16px;right:16px;width:auto;top:auto;bottom:102px;height:0}.plist li{transition:transform .8s var(--e),opacity .4s}.plist li:not(.on){opacity:0!important;pointer-events:none}.intro{left:16px;top:80px;font-size:15px;max-width:260px}.hero{left:16px;bottom:auto;top:150px}.hero .h1{font-size:15vw}.hfoot{left:16px;right:16px}.hfoot>span:first-child{display:none}.hint{font-size:11px}.cam{top:57%}}
+@media(max-width:900px) and (max-height:700px){.intro{display:none}.hero{top:76px}.cam{top:54%}}
