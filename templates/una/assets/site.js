@@ -19,7 +19,7 @@ const I = {
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const check = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>';
-const laurel = d => `<svg class="laurel${d ? ' r' : ''}" viewBox="0 0 40 80" fill="currentColor" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<ellipse cx="${22 - i * 1.6}" cy="${10 + i * 11}" rx="4" ry="8" transform="rotate(${-40 + i * 6} ${22 - i * 1.6} ${10 + i * 11})"/><ellipse cx="${10 + i * .4}" cy="${16 + i * 11}" rx="3.4" ry="7" transform="rotate(${50 - i * 4} ${10 + i * .4} ${16 + i * 11})"/>`).join('')}</svg>`;
+const _laurel = d => `<svg class="laurel${d ? ' r' : ''}" viewBox="0 0 40 80" fill="currentColor" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<ellipse cx="${22 - i * 1.6}" cy="${10 + i * 11}" rx="4" ry="8" transform="rotate(${-40 + i * 6} ${22 - i * 1.6} ${10 + i * 11})"/><ellipse cx="${10 + i * .4}" cy="${16 + i * 11}" rx="3.4" ry="7" transform="rotate(${50 - i * 4} ${10 + i * .4} ${16 + i * 11})"/>`).join('')}</svg>`;
 const ch = (k, t, p) => `<div class="ch rv"><span class="pill">${k}</span><h2>${t}</h2>${p ? `<p>${p}</p>` : ''}</div>`;
 
 /* five big hero gummies: left %, top %, width (vw), rotation, depth, image */
@@ -47,8 +47,6 @@ $('#app').innerHTML = `
   <p class="cue"><i></i>Scroll to open</p>
 </div></section>
 
-<section class="trust"><div class="wrap tin rv">${laurel(0)}<div><div class="avs">${D.reviews.map((r, i) => `<span style="--i:${i}">${ini(r.n)}</span>`).join('')}</div><div class="st">★★★★★</div><h3>Loved on kitchen counters</h3><p>Real reviews from people who swapped their shelf for one jar.</p></div>${laurel(1)}</div></section>
-
 <section class="say" id="say"><div class="fl f1" data-sp=".18"><img src="img/p-hand.webp" alt="" loading="lazy"></div><div class="fl f2" data-sp="-.12"><img src="img/l-1.webp" alt="" loading="lazy"></div><div class="fl f3" data-sp=".1"><img src="img/p-open.webp" alt="" loading="lazy"></div><div class="fl f4 gm" data-sp="-.22"><img src="img/g4.webp" alt=""></div><div class="fl f5 gm" data-sp=".26"><img src="img/g2.webp" alt=""></div>
   <div class="wrap"><span class="pill">Why one</span><p class="words" id="words">${statement.split(' ').map(w => `<span>${w}</span>`).join(' ')}</p><p class="sig">${mark} The UNA formula</p></div></section>
 
@@ -65,10 +63,15 @@ $('#app').innerHTML = `
     <div class="bx bxf glass rv"><div><h3>What we left out</h3><p>Pectin from fruit, colour from fruit and vegetable extracts, and a short list you can actually read.</p></div><div class="nolist" id="nolist">${D.leftout.map(x => `<span>${x}</span>`).join('')}</div></div>
   </div></div></section>
 
-<section class="weeks" id="weeks"><div class="worb"></div><div class="wrap">${ch('Timeline', 'What happens after you start', 'No overnight miracles. Just a small daily habit that is easy to keep.')}
-  <div class="wline" id="wline"><i></i><b></b></div>
-  <div class="wgrid">${D.weeks.map(w => `<div class="wc"><span class="w">${w.w}</span><h3>${w.t}</h3><p>${w.d}</p></div>`).join('')}</div>
-</div></section>
+<section class="weeks" id="weeks">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="wbg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><img class="wgm k1" src="img/g3.webp" alt=""><img class="wgm k2" src="img/g5.webp" alt=""><img class="wgm k3" src="img/g6.webp" alt=""><img class="wgm k4" src="img/g1.webp" alt=""></div>
+  <div class="wrap wlay">
+    <div class="wl"><span class="pill">Timeline</span><h2>What happens after you start</h2><p>No overnight miracles. Just a small daily habit that is easy to keep.</p>
+      <div class="rail" id="rail"><span class="rf" id="railf"></span>${D.weeks.map((w, i) => `<div class="rn" data-n="${i}"><b>${['01', '04', '08'][i]}</b><span>${w.w}</span></div>`).join('')}</div></div>
+    <div class="wr">${D.weeks.map((w, i) => { const wk = [1, 4, 8][i]; return `<article class="lg wc" style="--i:${i}"><span class="glare"></span><div class="wtop"><span class="w">${w.w}</span><span class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="rp" cx="22" cy="22" r="18" style="--k:${wk / 8}"/></svg><em>${wk}/8</em></span></div><span class="big">${String(wk).padStart(2, '0')}</span><h3>${w.t}</h3><p>${w.d}</p><div class="segs">${Array.from({ length: 8 }, (_, s) => `<i class="${s < wk ? 'on' : ''}"></i>`).join('')}</div><div class="wfoot"><span>Day ${String(wk === 1 ? 1 : wk * 7).padStart(2, '0')}</span><span>One gummy · with breakfast</span></div></article>`; }).join('')}</div>
+  </div>
+</section>
 
 <section class="buy" id="buy"><div class="wrap bgrid">
   <div class="gal"><div class="gmain glass" id="gmain"><img class="ph" src="img/p-front.webp" alt="UNA jar"></div>
@@ -123,7 +126,7 @@ if (window.Lenis && !reduce) { lenis = new Lenis({ lerp: 0.085, smoothWheel: tru
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href'); const el = id === '#top' ? null : $(id); if (id !== '#top' && !el) return; e.preventDefault(); lenis ? lenis.scrollTo(el || 0, { offset: -90 }) : (el ? el.scrollIntoView({ behavior: 'smooth' }) : scrollTo({ top: 0, behavior: 'smooth' })); });
 
 /* scroll-driven motion */
-const HERO = $('.hero'), HP = $('#hpin'), NAV = $('#nav'), WL = $('#wline'), WS = $('#weeks'), wcs = $$('.wc');
+const HERO = $('.hero'), HP = $('#hpin'), NAV = $('#nav'), WS = $('#weeks'), wcs = $$('.wc'), RF = $('#railf'), rns = $$('.rn');
 const SAY = $('#say'), WORDS = $$('#words span'), FLS = $$('.fl'), SPIN = $('#spin'), FAN = $('#fan');
 let mx = 0, my = 0, sx = 0, sy = 0;
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
@@ -139,11 +142,17 @@ function loop() {
     const c = sr.top + sr.height / 2 - vh / 2; FLS.forEach(f => f.style.setProperty('--py', (c * +f.dataset.sp).toFixed(1) + 'px'));
   }
   const r = SPIN.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) SPIN.style.setProperty('--sr', ((vh - r.top) * .25).toFixed(1) + 'deg');
-  const wr = WS.getBoundingClientRect(); if (wr.top < vh && wr.bottom > 0) { const p = cl((vh * .7 - wr.top) / (wr.height * .7)); WL.style.setProperty('--p', `${p * 100}%`); const a = Math.min(2, Math.floor(p * 3)); wcs.forEach((w, i) => w.classList.toggle('on', i <= a)); }
+  const wr = WS.getBoundingClientRect();
+  if (wr.top < vh && wr.bottom > 0) {
+    const p = cl((vh * .45 - wr.top) / (wr.height - vh * .8)); RF.style.setProperty('--p', p.toFixed(4));
+    const a = p < .3 ? 0 : p < .66 ? 1 : 2; rns.forEach((n, i) => n.classList.toggle('on', i <= a));
+    wcs.forEach((c, i) => { const nx = wcs[i + 1]; let s = 0; if (nx) { const r1 = c.getBoundingClientRect(), r2 = nx.getBoundingClientRect(); s = cl(1 - (r2.top - r1.top) / Math.max(1, r1.height)); } c.style.setProperty('--s', s.toFixed(3)); });
+  }
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 FAN.addEventListener('pointermove', e => { const r = FAN.getBoundingClientRect(); FAN.style.setProperty('--fx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); FAN.classList.add('on'); });
+wcs.forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }));
 FAN.addEventListener('pointerleave', () => FAN.classList.remove('on'));
 
 /* reveal + counter */

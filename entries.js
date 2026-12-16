@@ -13,21 +13,21 @@ window.ENTRIES = [
       "Health"
     ],
     "format": "HTML · CSS · JS",
-    "video": "media/una-template.mp4?v=1216b",
-    "poster": "media/una-template.jpg?v=1216b",
-    "card": "media/cards/una-template-hd.mp4?v=1216b",
-    "card_poster": "media/cards/una-template-hd.jpg?v=1216b",
+    "video": "media/una-template.mp4?v=1216c",
+    "poster": "media/una-template.jpg?v=1216c",
+    "card": "media/cards/una-template-hd.mp4?v=1216c",
+    "card_poster": "media/cards/una-template-hd.jpg?v=1216c",
     "creator": "Claude Motion",
     "added": "2026-12-16",
-    "summary": "Premium, technical one-product supplement store. A giant frosted jar sits under the headline with its lid hovering above; scroll and the lid lifts away as the jar rises to reveal the label, while five big HD gummies drift out. Then a trust row, a statement that comes into focus word by word with drifting photos, glass benefit cards, an interactive bento (formula, 30-day jar counter, buy toggle, left-out list), a dark glass timeline, buy box, ingredient cards, two drifting review rows, FAQ and a fanned-photo footer, all with Lenis smooth scroll.",
+    "summary": "Premium, technical one-product supplement store. A giant see-through frosted jar full of gummies sits under the headline with its lid hovering above; scroll and the lid lifts away as the jar rises to reveal the label, while five big HD gummies drift out. Then a statement that comes into focus word by word with drifting photos, glass benefit cards, an interactive bento (formula, 30-day jar counter, buy toggle, left-out list), liquid-glass timeline cards that stack as you scroll, buy box, ingredient cards, two drifting review rows, FAQ and a fanned-photo footer, all with Lenis smooth scroll.",
     "preview_label": "Live site",
     "skill": {
       "features": [
-      "Pinned hero: giant HD jar, lid lifts off on scroll, five big gummies",
+      "Pinned hero: see-through frosted jar, lid lifts off on scroll, five big gummies",
       "Lenis smooth scroll and scroll-driven animations throughout",
       "Statement that comes into focus word by word with drifting photos",
       "Interactive glass bento: formula, 30-day counter, buy toggle, left-out list",
-      "Dark glass week 1 / 4 / 8 timeline with progress line",
+      "Liquid-glass week 1 / 4 / 8 cards that stack, with a progress rail",
       "Subscribe or one-time buy box, gallery, full formula table",
       "Two drifting review rows, centred FAQ, fanned-photo footer",
       "Manrope + Switzer (reference type), Unbounded logo, JetBrains Mono labels"
