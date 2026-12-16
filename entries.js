@@ -3,6 +3,40 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "orvane-template",
+    "title": "ORVANE — Visual practice portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Photography"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/orvane-template.mp4?v=1216q",
+    "poster": "media/orvane-template.jpg?v=1216q",
+    "card": "media/cards/orvane-template-hd.mp4?v=1216q",
+    "card_poster": "media/cards/orvane-template-hd.jpg?v=1216q",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "White, minimal portfolio for a photographer or art director, built around the darkroom. A 3D fan of project cards spins in the hero as you drag or scroll; cards turn into amber film negatives as they rotate away and become prints at the front. Then a dark contact sheet with a magnifying loupe and a grease-pencil pick, a projector index where the photo wipes in as each title crosses the centre, opening discipline panels, a print that develops from white as you scroll, light-meter dials, a negative/print drag slider, typed FAQ answers, a fill-in-the-blanks contact sentence, a draggable film strip and an elastic giant wordmark.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "3D card fan: drag, scroll, tilt, negatives turn to prints",
+        "Contact sheet with cursor loupe and grease-pencil pick",
+        "Projector work index with wipe transitions",
+        "Scroll-developed print with darkroom timer",
+        "Light-meter dials and negative/print slider",
+        "Typed FAQ, fill-in-the-blanks contact form, draggable film strip",
+        "Live city clock, lightbox, Lenis smooth scroll, responsive"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/orvane/index.html"
+  },
+  {
     "id": "monotone-template",
     "title": "MONOTONE — Social-first studio",
     "kind": "template",

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORVANE — Visual practice</title>
+<meta name="description" content="ORVANE is a visual practice for art direction, photography and brand identity.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header id="hd">
+  <a href="#top" class="logo">ORVANE</a>
+  <nav class="nv"><a href="#top">Home</a><a href="#latest">Works <sup id="wcount">[10]</sup></a></nav>
+  <nav class="nv"><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="clk"><span id="clock">00:00:00</span><span id="city"></span></div>
+</header>
+
+<main id="top">
+
+<!-- hero: 3D fan, negatives turn to prints at the front -->
+<section id="hero">
+  <div class="stage" id="stage"><div class="fan" id="fan"></div></div>
+  <span class="side l">Latest work</span><span class="side r">Vol. 01</span>
+  <div class="cap"><span id="capn">001</span><b id="capt">Monolith</b><span id="capc">Art direction</span></div>
+  <span class="hint">[ Drag to spin · click to open ]</span>
+  <a href="#roll" class="scr">[ Scroll down ]</a>
+  <span class="legend"><i></i>Negative<i class="p"></i>Print</span>
+</section>
+
+<!-- contact sheet + loupe -->
+<section id="roll">
+  <div class="sheet-wrap" id="sw">
+    <div class="sh-top mono"><span>Contact sheet</span><span>Roll 01 · 2023 — 2026</span><span>ORVANE</span></div>
+    <div class="sheet" id="sheet"></div>
+    <svg class="pencil" id="pencil" viewBox="0 0 100 70" preserveAspectRatio="none"><path pathLength="1" d="M8 38C6 16 34 5 56 6s40 12 38 32-30 28-52 27S10 58 8 38c-1-9 4-17 12-22"/></svg>
+    <div class="loupe" id="loupe"><div class="lin" id="lin"></div><i></i></div>
+  </div>
+  <div class="hb mono"><span>Pick: <b id="pick">001 — Monolith</b></span><span class="hide-m">Move to inspect · click a frame to open</span><a href="#latest">[ Scroll ]</a></div>
+</section>
+
+<!-- projector -->
+<section id="latest">
+  <div class="lh mono"><span>Selected work</span><span>( <b id="pc">01</b> / 10 )</span></div>
+  <div class="proj">
+    <ol class="titles" id="titles"></ol>
+    <div class="screen"><div class="scr-in" id="scr"></div><div class="scr-cap mono" id="scap"></div></div>
+  </div>
+</section>
+
+<!-- disciplines -->
+<section id="services">
+  <div class="sec-h"><h2 class="big">Disciplines</h2><span class="mono">Four ways in</span></div>
+  <div class="acc" id="acc"></div>
+</section>
+
+<!-- about + develop -->
+<section id="about">
+  <div class="ah mono"><span>What I do</span><span>A selected approach</span></div>
+  <p class="manifest" id="manifest">ORVANE is a visual practice working where art direction, photography and identity meet, making calm, exact images and the systems that hold them together.</p>
+  <div class="dev" id="dev">
+    <div class="dev-in">
+      <div class="tray"><img src="img/w05.jpg" alt="Night field, developing" id="devimg"></div>
+      <div class="dev-l mono"><span>Developer</span><b id="devt">00:00</b></div>
+      <div class="dev-r mono"><span>Exposure</span><b id="devp">0%</b></div>
+      <div class="dev-c"><span>ORVANE</span><span>2026</span><span>Tallinn, EE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- meters -->
+<section id="exp">
+  <div class="sec-h"><h2 class="big">Light readings</h2><span class="mono">Experience guides the work</span></div>
+  <div class="meters" id="meters"></div>
+</section>
+
+<!-- negative / print -->
+<section id="show">
+  <div class="sec-h"><h2 class="big">Negative / Print</h2><span class="mono">Drag the line</span></div>
+  <div class="cmp" id="cmp">
+    <img class="pr" id="cpr" src="img/w06.jpg" alt="Print">
+    <div class="ng" id="cng"><img id="cngi" src="img/w06.jpg" alt="Negative"></div>
+    <div class="hdl" id="hdl"><i></i><span class="mono">⟷</span></div>
+    <span class="tag l mono">Neg</span><span class="tag r mono">Print</span>
+  </div>
+  <div class="cthumbs" id="cth"></div>
+</section>
+
+<!-- faq -->
+<section id="faq">
+  <div class="sec-h"><h2 class="big">Questions</h2><span class="mono">Ask anything</span></div>
+  <div class="fgrid"><ol class="fql" id="fql"></ol><div class="fcard"><span class="mono" id="ft">Timeline</span><p id="fa"></p><i class="cur"></i></div></div>
+</section>
+
+<!-- voices -->
+<section id="voices">
+  <div class="vh mono"><span id="vf">Frame 01 / 03</span><span>Testimonial</span></div>
+  <blockquote id="vq"></blockquote>
+  <div class="vw mono"><span id="vn"></span><span id="vr"></span></div>
+  <div class="vbar"><i id="vbar"></i></div>
+</section>
+
+<!-- contact: fill-in sentence -->
+<section id="contact">
+  <div class="sec-h"><h2 class="big">Let’s talk</h2><a class="mono ml" id="mail1"></a></div>
+  <form class="letter" id="form" onsubmit="event.preventDefault();this.classList.add('sent')">
+    <p>Hi ORVANE, I’m <span class="f"><input required placeholder="your name" aria-label="Your name"></span> from <span class="f"><input placeholder="company" aria-label="Company"></span>.
+    I’d like help with <span class="f sel"><select aria-label="Topic"><option>art direction</option><option>photography</option><option>a brand identity</option><option>a film</option><option>something else</option></select></span>
+    around <span class="f"><input placeholder="month" aria-label="When"></span>. You can reach me at <span class="f"><input type="email" required placeholder="email" aria-label="Email"></span>.</p>
+    <div class="lf"><button class="mono sub">[ Send it ]</button><span class="mono ok">[ Received. Talk soon. ]</span></div>
+  </form>
+</section>
+
+<!-- film strip -->
+<section class="film" id="film"><div class="ftrack" id="ftrack"></div></section>
+
+</main>
+
+<footer id="ft2">
+  <div class="fr mono"><span></span><span>Contact</span><span>For all enquiries please contact<br><a id="mail2"></a></span></div>
+  <div class="giant" id="giant"></div>
+  <div class="fr mono fb"><span>ORVANE</span><span>© 2026<br>All rights reserved</span><span>Cookies policy<br>Privacy policy</span><span>Instagram<br>Behance</span></div>
+</footer>
+
+<div id="lb" aria-hidden="true">
+  <button class="mono lbx" id="lbx">[ Close ]</button>
+  <figure><img id="lbi" alt=""></figure>
+  <div class="lbt"><span class="mono" id="lbn"></span><h3 id="lbh"></h3><p id="lbd"></p><span class="mono" id="lbc"></span>
+    <div class="lbnav mono"><button id="lbp">[ ← Prev ]</button><button id="lbnx">[ Next → ]</button></div></div>
+</div>
+
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
