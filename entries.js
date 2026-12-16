@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "axial-template",
+    "title": "AXIAL — Luxury maison",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Fashion"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/axial-template.mp4?v=1216o",
+    "poster": "media/axial-template.jpg?v=1216o",
+    "card": "media/cards/axial-template-hd.mp4?v=1216o",
+    "card_poster": "media/cards/axial-template-hd.jpg?v=1216o",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Quiet-luxury store for a maison of leather goods, timepieces and eyewear, in ivory, black and champagne gold with a text-only serif wordmark. A split hero sets 'Quiet luxury' over a black-and-white wrist shot beside a spotlight where fully cut-out pieces float under a rotating gold ring and auto-advance. Then a house statement that sharpens out of a blur, house tiles revealed by a slow curtain wipe, a piece-of-the-season panel with hotspots, a collection grid with floating cut-outs and wishlist hearts, a salon photo that opens from the centre as gold rings expand, a draggable photo strip, journal, private-list signup and an outlined wordmark footer, with a bag and wishlist drawer, film grain and Lenis smooth scroll.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Text-only serif wordmark, ivory / black / champagne-gold palette",
+        "Product spotlight slider with cut-out pieces and rotating gold ring",
+        "Statement text that sharpens out of a blur",
+        "House tiles revealed with a slow curtain wipe",
+        "Season piece with tap-to-open hotspots",
+        "Salon photo that opens from the centre with expanding rings",
+        "Draggable photo strip, bag + wishlist drawer",
+        "Instrument Serif + Manrope, film grain, Lenis smooth scroll"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/axial/index.html"
+  },
+  {
     "id": "graven-template",
     "title": "GRAVEN — Herbal hair growth",
     "kind": "template",
