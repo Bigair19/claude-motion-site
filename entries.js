@@ -3,6 +3,40 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "monotone-template",
+    "title": "MONOTONE — Social-first studio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Portfolio"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/monotone-template.mp4?v=1216p",
+    "poster": "media/monotone-template.jpg?v=1216p",
+    "card": "media/cards/monotone-template-hd.mp4?v=1216p",
+    "card_poster": "media/cards/monotone-template-hd.jpg?v=1216p",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "Bold social-first agency site in cream, red, deep red and orange with an overlapping-circles logo. A loader cycles words to a percentage, then a giant red wordmark sits over an editorial photo grid. Every photo stays black and white until a colour lens passes over it or it reaches the centre of the screen. Then a dark work grid, sticky numbered services that turn red, an orange manifesto block that grows as you scroll, a red results bento with count-up numbers, draggable stickers, a glass client wall, team rows that open to portraits, a note slider, pricing, journal, an FAQ over a photo and a dark footer whose wordmark sharpens out of a blur, with a dot-art menu and heavy Lenis smooth scrolling with photo parallax.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Colour lens: black-and-white photos turn colour under the cursor and at screen centre",
+        "Dot-art menu drawn from the hero photo",
+        "Pill nav with live section label and scroll line",
+        "Heavy smooth scrolling (also on touch) with photo parallax",
+        "Sticky numbered services, count-up results bento",
+        "Draggable stickers, team rows, note slider, FAQ",
+        "Inter Display + JetBrains Mono, fully responsive"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/monotone/index.html"
+  },
+  {
     "id": "axial-template",
     "title": "AXIAL — Luxury maison",
     "kind": "template",
