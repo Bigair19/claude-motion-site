@@ -13,19 +13,13 @@ $('#app').innerHTML = `
 <nav><a href="#shop">Shop</a><a href="#ingredients">Ingredients</a><a href="#ritual">Ritual</a><a href="#set">Ritual set</a><a href="#journal">Journal</a></nav>
 <button class="bagb" id="bagb" aria-label="Open bag">Bag <span id="bagn">0</span></button></header>
 
-<section class="hero" id="top"><div class="sky" id="sky"></div>
-  <div class="puff" style="width:520px;height:200px;top:30%;--t:90s;--dl:-30s"></div>
-  <div class="puff" style="width:380px;height:150px;top:12%;--t:120s;--dl:-80s"></div>
-  <div class="puff" style="width:700px;height:260px;top:62%;--t:100s;--dl:-10s"></div>
-  <div class="htxt"><p class="k">Everyday skincare · made gently</p><h1 class="s">Skin, under an <em>open sky.</em></h1>
-    <p>Barrier-loving formulas with clinically studied actives and calming botanicals, for skin that feels light all day.</p></div>
-  <div class="portrait" id="portrait"><img src="img/hero.webp" alt="Woman with glowing skin against a pastel sky"></div>
-  <div class="float fcream" data-k=".6"><img src="${pimg(2)}" alt=""></div>
-  <div class="float fserum" data-k="-.8"><img src="${pimg(0)}" alt=""></div>
-  <div class="chip glass c1"><div><b>Cloud Glow Serum</b><small>30 mL · ${money(P[0].price)}</small></div><button class="add" data-add="0" aria-label="Add Cloud Glow Serum">+</button></div>
-  <div class="chip glass c2"><div><b>Barrier Halo Cream</b><small>50 mL · ${money(P[2].price)}</small></div><button class="add" data-add="2" aria-label="Add Barrier Halo Cream">+</button></div>
-  <div class="scrollhint">Scroll to drift</div>
-</section>
+<section class="hero" id="top"><div class="hstage" id="hstage">
+  <div class="himg" id="himg"><img src="img/hero2.webp" alt="Woman with glowing skin among pastel clouds" fetchpriority="high"></div>
+  <div class="hcl l" id="cl"><img src="img/cloud-l.webp" alt=""></div><div class="hcl r" id="cr"><img src="img/cloud-r.webp" alt=""></div>
+  <div class="beat b1" id="b1"><p class="k">CIRRA skincare</p><h1 class="s"><span><i>Light</i></span> <span><i>as</i></span> <span><i><em>air.</em></i></span></h1><p class="sub">Gentle skincare for an everyday glow.</p></div>
+  <div class="beat b2" id="b2"><h2 class="s">Made for skin <em>that breathes.</em></h2><a class="btn" href="#shop">Shop the collection →</a></div>
+  <div class="scrollhint" id="sh"><span></span>Scroll to part the clouds</div>
+</div></section>
 
 <section class="coll" id="shop"><div class="wrap">
   <div class="sh rv"><div><p class="k">The collection</p><h2 class="s">Six steps of <em>soft</em></h2></div>
@@ -91,13 +85,18 @@ $('#app').innerHTML = `
 <div class="df"><div class="tot"><span>Subtotal</span><span id="subt">$0</span></div><button class="btn">Checkout →</button></div></aside>
 <div class="toast" id="toast"></div>`;
 
-/* hero parallax */
-const sky = $('#sky'), floats = $$('.float'), port = $('#portrait'); let mx = 0, my = 0;
+/* hero: intro + clouds part on scroll */
+const HS = $('.hero'), himg = $('#himg'), cl = $('#cl'), cr = $('#cr'), b1 = $('#b1'), b2 = $('#b2'), sh = $('#sh'); let mx = 0, my = 0, sx = 0, sy = 0;
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-function heroLoop() { const y = scrollY; if (y < innerHeight * 1.3) {
-  sky.style.transform = `translate(${mx * -20}px,${y * .25 + my * -12}px) scale(1.04)`;
-  port.style.transform = `translateX(-50%) translateY(${y * .12}px)`;
-  floats.forEach(f => { const k = +f.dataset.k; f.style.transform = `translate(${mx * 40 * k}px,${my * 30 * k - y * .3 * Math.abs(k)}px)`; }); }
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('ready'), 80));
+const cl01 = v => Math.min(1, Math.max(0, v)), ease = t => 1 - Math.pow(1 - t, 3);
+function heroLoop() { const r = HS.getBoundingClientRect(), tot = HS.offsetHeight - innerHeight; sx += (mx - sx) * .06; sy += (my - sy) * .06;
+  if (r.bottom > 0) { const p = cl01(-r.top / tot), e = ease(cl01(p / .8));
+    himg.style.transform = `translate(${sx * -14}px,${sy * -10}px) scale(${1 + p * .12})`;
+    cl.style.transform = `translate(${-e * 46 + sx * 3}%,${e * -8 + sy * 2}%)`; cr.style.transform = `translate(${e * 46 + sx * 3}%,${e * -8 + sy * 2}%)`;
+    b1.style.opacity = 1 - cl01(p / .35); b1.style.transform = `translateY(${-p * 120}px)`; b1.style.filter = `blur(${cl01(p / .35) * 8}px)`;
+    const q = cl01((p - .4) / .35); b2.style.opacity = q; b2.style.transform = `translate(-50%,${(1 - q) * 40}px)`; b2.style.pointerEvents = q > .5 ? 'auto' : 'none';
+    sh.style.opacity = 1 - cl01(p / .15); }
   ritualTick(); requestAnimationFrame(heroLoop); }
 
 /* reveal */
