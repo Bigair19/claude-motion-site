@@ -3,6 +3,42 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "cirra-template",
+    "title": "CIRRA — Skincare shop",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Beauty"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/cirra-template.mp4?v=1216a",
+    "poster": "media/cirra-template.jpg?v=1216a",
+    "card": "media/cards/cirra-template-hd.mp4?v=1216a",
+    "card_poster": "media/cards/cirra-template-hd.jpg?v=1216a",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Dreamy pastel-sky skincare store with 6 products modelled in 3D and HD brand photography: drifting-cloud hero with floating products, filterable collection in arch cards, floating ingredient bubbles, a pinned ritual where the sky turns from dawn to dusk as you scroll, ritual-set builder, texture comparison slider, reviews, journal, FAQ and bag.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "6 skincare packs modelled in 3D, HD transparent renders",
+        "Drifting-cloud hero with parallax products and glass add-to-bag chips",
+        "Arch product cards with category filter",
+        "Floating ingredient bubbles with detail card",
+        "Pinned 'skin sky' ritual: dawn to dusk as you scroll",
+        "Ritual-set builder: pick 3, save 20%",
+        "Drag-to-compare texture slider",
+        "Reviews marquee, journal, FAQ, newsletter, glass bag drawer",
+        "4K cloud sky generated in code"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/cirra/index.html"
+  },
+  {
     "id": "limonaia-template",
     "title": "Limonaia — Lemon pantry shop",
     "kind": "template",
