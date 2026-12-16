@@ -49,11 +49,11 @@ a{color:inherit;text-decoration:none}
 @keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
 .fr.pop img{animation:pop .7s var(--ease)}
 @keyframes pop{0%{transform:scale(0) rotate(-40deg)}100%{transform:none}}
-.hfoot{position:absolute;left:0;right:0;bottom:24px;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:min(1260px,92vw);margin:0 auto}
+.hfoot{position:absolute;left:0;right:0;bottom:78px;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:min(1260px,92vw);margin:0 auto}
 .hl{max-width:360px}
 .hl h1{font-size:clamp(22px,2.2vw,32px);margin-bottom:14px}
 .hl p{font-weight:500;font-size:16px;margin-bottom:18px}
-.picks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:520px}
+.picks{display:grid;grid-template-columns:repeat(3,auto);gap:8px;justify-content:end}
 .picks button{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:3px solid var(--ink);background:#fff;font-family:Unbounded;font-size:11px;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);transition:transform .2s var(--ease)}
 .picks button i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:var(--c)}
 .picks button[aria-pressed=true]{background:var(--ink);color:#fff;transform:translateY(-3px)}
@@ -232,16 +232,18 @@ footer{background:var(--ink);color:#fff;padding:70px 0 0;overflow:hidden}
 }
 @media (max-width:700px){
   .nav nav{display:none}.logo{font-size:20px}
-  .hero{min-height:max(720px,100svh)}
+  .hero{min-height:max(680px,100svh)}
   .word{top:40%;font-size:26vw;-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--ink)}
-  #b3d{width:70vw;height:48svh;top:42%}
+  #b3d{width:66vw;height:44svh;top:41%}
   #fc,#fd{display:none}
   .bhead .meter{text-align:left}
   .hname{top:96px;left:5vw;font-size:12px}.hname b{font-size:24px}
   .price{top:92px;right:5vw;width:96px;height:96px;font-size:9px}.price b{font-size:22px}
-  .hfoot{flex-direction:column;align-items:stretch;bottom:18px;gap:12px}
+  .hfoot{flex-direction:column;align-items:stretch;bottom:64px;gap:12px;width:100%}
   .hl{max-width:none;text-align:center}.hl h1{font-size:18px;margin-bottom:10px}.hl p{display:none}
-  .picks{justify-content:center;max-width:none;gap:6px}.picks button{padding:6px 10px 6px 6px;font-size:9px}.picks button i{width:16px;height:16px}
+  .picks{grid-template-columns:repeat(3,1fr);justify-content:stretch;gap:6px;padding:0 4vw}
+  .picks button{justify-content:flex-start;padding:5px 6px;gap:5px;font-size:clamp(8px,2.35vw,10px);white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}.picks button i{width:14px;height:14px;flex:none}
+  #fa{left:6%!important;top:30%!important}#fb{right:6%!important;bottom:auto!important;top:46%!important}
   .hl .btn{display:none}
   .shop,.ingr,.kit,.revs,.stores,.faq,.state{padding:80px 0}
   .grid{grid-template-columns:1fr}.cimg{height:320px}
