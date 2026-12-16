@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "graven-template",
+    "title": "GRAVEN — Herbal hair growth",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Beauty"
+    ],
+    "format": "HTML · CSS · JS · three.js",
+    "video": "media/graven-template.mp4?v=1216n",
+    "poster": "media/graven-template.jpg?v=1216n",
+    "card": "media/cards/graven-template-hd.mp4?v=1216n",
+    "card_poster": "media/cards/graven-template-hd.jpg?v=1216n",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Light, airy one-product store for a men's herbal hair-growth brand. A sprig draws itself as the preloader, then a full-bleed photo of a model holding fresh rosemary shrinks into a framed picture as you scroll while the short italic headline 'Rooted / in herbs.' drifts apart and leaves fall. Below: an 'In the bottle' herb list with photo thumbnails and a cursor-following herb preview, a ritual list with icons, a pinned section where a real-time 3D amber dropper bottle turns with scroll as numbered benefits swap, a range of three draggable 3D products with a set discount, a staggered gallery, FAQ and a footer wordmark that fades in letter by letter, with a bag drawer and Lenis smooth scroll. All photos are AI-generated.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hero that shrinks from full-bleed into a framed photo on scroll",
+        "Short italic headline with drifting leaves",
+        "Herb list with photo thumbnails and cursor-following preview",
+        "Real-time 3D amber bottles (three.js), scroll-turned and draggable",
+        "Pinned 3D bottle section with swapping numbered benefits",
+        "Bag drawer with a 3-product set discount",
+        "Footer wordmark that fades in letter by letter",
+        "Manrope + Instrument Serif italic, own GRAVEN brand"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/graven/index.html"
+  },
+  {
     "id": "aurel-template",
     "title": "AUREL — Growth studio",
     "kind": "template",
