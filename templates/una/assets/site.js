@@ -6,7 +6,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('una-' 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sub = D.price * (1 - D.subOff);
 
-/* brand mark: one ring, one slice: "one of everything" */
+/* brand mark: one ring, one slice */
 const mark = '<svg class="mk" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="2.4"/><path d="M20 20 L20 3 A17 17 0 0 1 34.7 11.5 Z" fill="currentColor"/><circle cx="20" cy="20" r="2.4" fill="currentColor"/></svg>';
 const logo = `<a class="logo" href="#top" aria-label="UNA home">${mark}<span>UNA</span></a>`;
 const I = {
@@ -18,39 +18,54 @@ const I = {
 };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-const head = (n, k, t, p) => `<div class="sh rv"><div><p class="eb"><span>${n}</span>${k}</p><h2>${t}</h2></div>${p ? `<p class="shp">${p}</p>` : ''}</div>`;
+const check = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+const laurel = d => `<svg class="laurel${d ? ' r' : ''}" viewBox="0 0 40 80" fill="currentColor" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<ellipse cx="${22 - i * 1.6}" cy="${10 + i * 11}" rx="4" ry="8" transform="rotate(${-40 + i * 6} ${22 - i * 1.6} ${10 + i * 11})"/><ellipse cx="${10 + i * .4}" cy="${16 + i * 11}" rx="3.4" ry="7" transform="rotate(${50 - i * 4} ${10 + i * .4} ${16 + i * 11})"/>`).join('')}</svg>`;
+const ch = (k, t, p) => `<div class="ch rv"><span class="pill">${k}</span><h2>${t}</h2>${p ? `<p>${p}</p>` : ''}</div>`;
 
-/* hero gummies: x,y (in % of stage height from centre), size, rotation, depth (-1 behind glass … 1 in front), image */
-const gums = [[-46, -24, 15, -24, -.5, 1], [45, -30, 13, 32, -.4, 2], [-52, 24, 13, 64, .5, 3], [50, 28, 16, -40, .6, 4], [-98, -6, 11, 20, -.7, 5], [100, 6, 12, -60, -.6, 6], [-86, 48, 10, 110, .3, 2], [88, -54, 9, -130, .85, 1], [-150, -64, 13, 40, .9, 3], [152, -86, 15, -20, .9, 5], [-134, -112, 9, 150, -.85, 4], [130, -126, 10, 80, -.9, 6], [-176, 34, 14, -70, .7, 1], [176, 40, 12, 30, .6, 2], [-30, 52, 8, 12, -.9, 5], [26, -58, 7, -110, .9, 6]];
-const calls = [['Vitamin C', '80 mg', -1, -18], ['Ashwagandha', '300 mg', -1, 20], ['Vitamin D3', '25 µg', 1, -24], ['L-theanine', '100 mg', 1, 16]];
+/* five big hero gummies: left %, top %, width (vw), rotation, depth, image */
+const hg = [[7, 22, 10.5, -28, .8, 1], [86, 26, 11.5, 34, .6, 2], [4, 66, 12.5, 62, 1, 3], [83, 70, 9.5, -46, .9, 6], [71, 8, 6.5, 120, .4, 5]];
 const bar = ['60-day guarantee', 'Free shipping over $40', 'Code HELLOUNA · 10% off your first jar', 'Vegan · gelatin-free', 'Every dose printed on the label'];
+const statement = 'One gummy replaces the shelf of half-finished bottles. Nine actives, every dose printed, nothing hidden, and it tastes like sour lime.';
+const formula = [['Vitamin C', '80 mg'], ['Vitamin D3', '25 µg'], ['B-complex (B6, B12, folate)', '—'], ['Zinc', '10 mg'], ['Magnesium', '50 mg'], ['Elderberry extract', '120 mg'], ['Ashwagandha root extract', '300 mg'], ['L-theanine', '100 mg'], ['Ginger root extract', '50 mg']];
+const ini = n => n.split(' ').map(w => w[0]).join('');
+const revCard = r => `<div class="rc glass"><div class="st">★★★★★</div><p>“${r.t}”</p><div class="who"><span class="av">${ini(r.n)}</span><div><b>${r.n}</b><small>${r.r}</small></div></div></div>`;
 
 $('#app').innerHTML = `
 <div class="bar"><div class="t">${[0, 1].map(() => bar.map(b => `<span>${b}</span>`).join('')).join('')}</div></div>
 <header class="nav" id="nav">${logo}<nav><a href="#benefits">Benefits</a><a href="#weeks">Timeline</a><a href="#ingredients">Ingredients</a><a href="#faq">FAQ</a></nav><button class="bagb" id="bagb" aria-label="Open bag">Bag <span id="bagn">0</span></button></header>
 
-<section class="hero" id="top">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div>
-  <div class="hcopy">
+<section class="hero" id="top"><div class="hpin" id="hpin">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div>
+  ${hg.map(([x, y, w, r, z, k], i) => `<img class="hg" src="img/g${k}.webp" alt="" style="--l:${x}%;--t:${y}%;--w:${w}vw;--r:${r}deg;--z:${z};--i:${i};--dx:${((x - 50) / 50).toFixed(2)}">`).join('')}
+  <div class="hcopy" id="hcopy">
     <p class="chip"><i></i>One gummy · five daily goals</p>
     <h1>Your whole shelf,<br>in <em>one gummy.</em></h1>
     <p class="hsub">One citrus gummy each morning for energy, focus, sleep, immunity and digestion.</p>
     <div class="hbtns"><a class="btn" href="#buy">Get UNA <span class="pp">${money(sub)}</span></a><a class="btn gl" href="#benefits">How it works ${arrow}</a></div>
   </div>
-  <div class="stage" id="stage">
-    <div class="halo"></div><div class="ring"></div>
-    ${gums.map(([x, y, s, r, z, k]) => `<img class="gm${z > 0 ? ' fr' : ''}${Math.abs(z) >= .8 ? ' bl' : ''}${Math.abs(x) > 120 ? ' far' : ''}" src="img/g${k}.webp" alt="" style="--x:${x};--y:${y};--s:${s};--r:${r}deg;--z:${z}">`).join('')}
-    <div class="jarw"><img class="jar" src="img/jar.webp" alt="UNA Daily Gummies jar" fetchpriority="high"></div>
-    ${calls.map(([n, d, side, y]) => `<div class="call ${side < 0 ? 'l' : 'r'}" style="--y:${y}"><b>${n}</b><span>${d}</span></div>`).join('')}
-  </div>
-</section>
+  <div class="pod" id="pod"><div class="pglow"></div><img class="lid" id="lid" src="img/lid.webp" alt=""><img class="body" src="img/body.webp" alt="UNA Daily Gummies jar" fetchpriority="high"></div>
+  <p class="cue"><i></i>Scroll to open</p>
+</div></section>
 
-<section class="specs"><div class="wrap"><div class="sbar glass rv">${[['01', 'gummy a day'], ['09', 'active ingredients'], ['00', 'gelatin or fillers'], ['30', 'gummies per jar']].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div></div></section>
+<section class="trust"><div class="wrap tin rv">${laurel(0)}<div><div class="avs">${D.reviews.map((r, i) => `<span style="--i:${i}">${ini(r.n)}</span>`).join('')}</div><div class="st">★★★★★</div><h3>Loved on kitchen counters</h3><p>Real reviews from people who swapped their shelf for one jar.</p></div>${laurel(1)}</div></section>
 
-<section class="five" id="benefits"><div class="wrap">${head('01', 'Benefits', 'One gummy, five ways it works for your day', 'Each gummy combines vitamins, minerals and botanicals chosen for five everyday goals.')}
+<section class="say" id="say"><div class="fl f1" data-sp=".18"><img src="img/p-hand.webp" alt="" loading="lazy"></div><div class="fl f2" data-sp="-.12"><img src="img/l-1.webp" alt="" loading="lazy"></div><div class="fl f3" data-sp=".1"><img src="img/p-open.webp" alt="" loading="lazy"></div><div class="fl f4 gm" data-sp="-.22"><img src="img/g4.webp" alt=""></div><div class="fl f5 gm" data-sp=".26"><img src="img/g2.webp" alt=""></div>
+  <div class="wrap"><span class="pill">Why one</span><p class="words" id="words">${statement.split(' ').map(w => `<span>${w}</span>`).join(' ')}</p><p class="sig">${mark} The UNA formula</p></div></section>
+
+<section class="five" id="benefits"><div class="wrap">${ch('Benefits', 'One gummy, five ways it works for your day', 'Each gummy combines vitamins, minerals and botanicals chosen for five everyday goals.')}
   <div class="fgrid5">${D.benefits.map((b, i) => `<div class="bc glass rv" style="--d:${i * 70}ms"><div class="bt"><span class="ic">${ico(b.ic)}</span><span class="n">0${i + 1}</span></div><h3>${b.t}</h3><p>${b.d}</p></div>`).join('')}</div></div></section>
 
-<section class="weeks" id="weeks"><div class="worb"></div><div class="wrap">${head('02', 'Timeline', 'What happens after you start', 'No overnight miracles. Just a small daily habit that is easy to keep.')}
+<section class="why"><div class="wrap">${ch('Why UNA', 'Built like a formula, not a chore', 'A short list of actives, clear doses and a jar that lasts a month.')}
+  <div class="bento">
+    <div class="bx bxa glass rv"><h3>Nine actives,<br>one dose</h3><ul>${formula.slice(0, 7).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><a class="lnk" href="#buy">Full formula ${arrow}</a></div>
+    <div class="bx bxb rv" style="--d:80ms"><img src="img/p-open.webp" alt="Open UNA jar with gummies spilling out" loading="lazy"><span class="tag">Pectin, not gelatin</span><h3>Clean ingredients<br>you can read</h3></div>
+    <div class="bx bxc glass rv" style="--d:160ms"><div class="cal" id="cal">${Array.from({ length: 30 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div><div class="cnum"><b id="cnum">0</b><span>days in<br>every jar</span></div></div>
+    <div class="bx bxd glass rv"><img class="spin" id="spin" src="img/g1.webp" alt="" loading="lazy"><h3>Sour lime.<br>Zero gelatin.</h3><p>Sugar-coated citrus slices, made with fruit pectin.</p></div>
+    <div class="bx bxe glass rv" style="--d:80ms"><h3>Pick how you buy</h3><div class="seg" id="seg"><button aria-pressed="true" data-o="sub">Subscribe</button><button aria-pressed="false" data-o="one">One-time</button></div><div class="sp"><b id="segp">${money(sub)}</b><span id="segt">per jar · ships every 30 days · save ${D.subOff * 100}%</span></div></div>
+    <div class="bx bxf glass rv"><div><h3>What we left out</h3><p>Pectin from fruit, colour from fruit and vegetable extracts, and a short list you can actually read.</p></div><div class="nolist" id="nolist">${D.leftout.map(x => `<span>${x}</span>`).join('')}</div></div>
+  </div></div></section>
+
+<section class="weeks" id="weeks"><div class="worb"></div><div class="wrap">${ch('Timeline', 'What happens after you start', 'No overnight miracles. Just a small daily habit that is easy to keep.')}
   <div class="wline" id="wline"><i></i><b></b></div>
   <div class="wgrid">${D.weeks.map(w => `<div class="wc"><span class="w">${w.w}</span><h3>${w.t}</h3><p>${w.d}</p></div>`).join('')}</div>
 </div></section>
@@ -58,41 +73,38 @@ $('#app').innerHTML = `
 <section class="buy" id="buy"><div class="wrap bgrid">
   <div class="gal"><div class="gmain glass" id="gmain"><img class="ph" src="img/p-front.webp" alt="UNA jar"></div>
     <div class="thumbs" id="thumbs">${['p-front', 'p-open', 'p-hand', 'l-1'].map((s, i) => `<button class="glass" data-s="${s}" data-ph="1" aria-pressed="${!i}" aria-label="View image ${i + 1}"><img class="ph" src="img/${s}.webp" alt="" loading="lazy"></button>`).join('')}</div></div>
-  <div class="info"><p class="eb"><span>03</span>UNA Daily Gummies · 30 per jar</p><h2>One jar. The whole routine.</h2>
+  <div class="info"><span class="pill">UNA Daily Gummies · 30 per jar</span><h2>One jar. The whole routine.</h2>
     <p class="lead">A vegan green citrus gummy with vitamins, minerals and botanicals in one dose. Take one with breakfast.</p>
     <div class="opts" id="opts">
       <button class="opt glass" data-o="sub" aria-pressed="true"><span class="dot"></span><div><b>Subscribe & save <span class="save">−${D.subOff * 100}%</span></b><small>Ships every 30 days · skip or cancel any time</small></div><span class="pr"><s>${money(D.price)}</s>${money(sub)}</span></button>
       <button class="opt glass" data-o="one" aria-pressed="false"><span class="dot"></span><div><b>One-time purchase</b><small>A single jar, no strings</small></div><span class="pr">${money(D.price)}</span></button>
     </div>
     <div class="qrow"><div class="qty glass"><button id="qm" aria-label="Less">−</button><span id="qn">1</span><button id="qp" aria-label="More">+</button></div><button class="btn wide" id="buyadd">Add to bag · <span id="bp"></span></button></div>
-    <div class="trust">${['Vegan', 'Gelatin-free', 'Third-party tested', '60-day guarantee'].map(t => `<span>${t}</span>`).join('')}</div>
+    <ul class="trustl">${['Vegan and gelatin-free', 'Third-party tested', '60-day guarantee'].map(t => `<li>${check}${t}</li>`).join('')}</ul>
     <div class="facts glass">
-      <details open><summary>Full formula · per gummy</summary><table>${[['Vitamin C', '80 mg'], ['Vitamin D3', '25 µg'], ['B-complex (B6, B12, folate)', '—'], ['Zinc', '10 mg'], ['Magnesium', '50 mg'], ['Elderberry extract', '120 mg'], ['Ashwagandha root extract', '300 mg'], ['L-theanine', '100 mg'], ['Ginger root extract', '50 mg']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></details>
+      <details open><summary>Full formula · per gummy</summary><table>${formula.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></details>
       <details><summary>How to take</summary><p>One gummy a day, ideally with breakfast. Do not exceed the stated dose. Food supplements should not replace a varied diet.</p></details>
       <details><summary>Shipping & returns</summary><p>Ships in 1–2 working days. Not happy? Return your first jar within 60 days for a refund.</p></details>
     </div></div>
 </div></section>
 
-<section class="ingr" id="ingredients"><div class="wrap">${head('04', 'Ingredients', 'What is inside every gummy', 'Every ingredient is listed with its dose. No proprietary blends, nothing hidden.')}
+<section class="ingr" id="ingredients"><div class="wrap">${ch('Ingredients', 'What is inside every gummy', 'Every ingredient is listed with its dose. No proprietary blends, nothing hidden.')}
   <div class="igrid">${D.ingredients.map((x, i) => `<div class="ic2 glass rv" style="--d:${(i % 3) * 80}ms"><div class="itop"><span class="n">0${i + 1}</span><span class="dose">${x.dose}</span></div><div class="im">${x.img === 'sun' ? '<div class="sunico"></div>' : `<img src="img/${x.img}.webp" alt="${x.src}" loading="lazy">`}</div><small>${x.src}</small><h3>${x.n}</h3><p>${x.d}</p></div>`).join('')}</div>
 </div></section>
 
-<section class="left"><div class="wrap lgrid"><div class="rv"><p class="eb"><span>05</span>Nothing extra</p><h2>What we left out, on purpose</h2><p class="shp">Pectin from fruit instead of gelatin, colour from fruit and vegetable extracts, and a short ingredient list you can actually read.</p></div>
-  <div class="nolist" id="nolist">${D.leftout.map(x => `<span class="glass">${x}</span>`).join('')}</div></div></section>
+<section class="revs" id="reviews"><div class="wrap">${ch('Reviews', 'What people say after a month', 'Kind words from people who swapped their shelf for one jar.')}</div>
+  <div class="mq"><div class="mrow">${[0, 1].map(() => [...D.reviews, ...D.reviews].map(revCard).join('')).join('')}</div></div>
+  <div class="mq rev"><div class="mrow">${[0, 1].map(() => [...D.reviews.slice(2), ...D.reviews, ...D.reviews.slice(0, 2)].map(revCard).join('')).join('')}</div></div></section>
 
-<section class="life"><div class="wrap lifew"><div class="ph"><img src="img/l-2.webp" alt="Man stretching on a sunny rooftop" loading="lazy"></div><div class="qcard glass rv"><p class="eb"><span>06</span>The morning habit</p><blockquote>One gummy. Thirty seconds. Then get on with your day.</blockquote><a class="btn" href="#buy">Start your routine ${arrow}</a></div></div></section>
-
-<section class="revs" id="reviews"><div class="wrap">${head('07', 'Reviews', 'Loved on the counter', '')}
-  <div class="rgrid">${D.reviews.map((r, i) => `<div class="rc glass rv" style="--d:${i * 70}ms"><div class="st">★★★★★</div><p>“${r.t}”</p><div class="who"><span class="av">${r.n.split(' ').map(w => w[0]).join('')}</span><div><b>${r.n}</b><small>${r.r}</small></div></div></div>`).join('')}</div></div></section>
-
-<section class="faq" id="faq"><div class="wrap fgrid"><div class="rv"><p class="eb"><span>08</span>FAQ</p><h2>Good questions</h2><p class="shp">Still unsure? Write to us any time.</p></div>
-  <div class="fql">${D.faq.map((f, i) => `<div class="fq glass${i ? '' : ' on'}"><button aria-expanded="${!i}">${f.q}<i></i></button><div class="a"><p>${f.a}</p></div></div>`).join('')}</div></div></section>
+<section class="faq" id="faq"><div class="wrap">${ch('FAQ', 'Good questions', 'Still unsure? Write to us any time.')}
+  <div class="fql">${D.faq.map((f, i) => `<div class="fq glass rv${i ? '' : ' on'}" style="--d:${i * 60}ms"><button aria-expanded="${!i}">${f.q}<i></i></button><div class="a"><p>${f.a}</p></div></div>`).join('')}</div></div></section>
 
 <section class="cta"><picture><source media="(max-width:760px)" srcset="img/hero-m.webp"><img class="cbg" src="img/hero-d.webp" alt="" loading="lazy"></picture>
-  <div class="wrap"><div class="cpan glass rv"><p class="eb"><span>09</span>Newsletter</p><h2>Try UNA</h2><p>Join the list for 10% off your first jar and the occasional sunny email.</p>
+  <div class="wrap"><div class="cpan glass rv"><span class="pill">Newsletter</span><h2>Try UNA</h2><p>Join the list for 10% off your first jar and the occasional sunny email.</p>
   <form class="nform" id="nform"><input type="email" required placeholder="Your email" aria-label="Email"><button class="btn">Sign up</button></form><p class="nok" id="nok"></p></div></div></section>
 
-<footer><div class="wrap ft"><div>${logo}<p>One daily citrus gummy. Vegan, gelatin-free and made in small batches.</p></div>
+<footer><div class="fan" id="fan">${['p-hand', 'p-front', 'p-open'].map((s, i) => `<div class="fc" style="--i:${i - 1}"><img src="img/${s}.webp" alt="" loading="lazy"></div>`).join('')}</div>
+  <div class="wrap ft"><div>${logo}<p>One daily citrus gummy. Vegan, gelatin-free and made in small batches.</p></div>
   <div><h5>Shop</h5><a href="#buy">UNA Daily</a><a href="#buy">Subscribe</a><a href="#top">Gift cards</a></div>
   <div><h5>Learn</h5><a href="#ingredients">Ingredients</a><a href="#weeks">Timeline</a><a href="#faq">FAQ</a></div>
   <div><h5>Help</h5><a href="#top">hello@una.example</a><a href="#top">Shipping</a><a href="#top">Returns</a></div></div>
@@ -107,27 +119,41 @@ requestAnimationFrame(() => setTimeout(() => document.body.classList.add('ready'
 
 /* smooth scroll */
 let lenis = null;
-if (window.Lenis && !reduce) { lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href'); const el = id === '#top' ? document.body : $(id); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(id === '#top' ? 0 : el, { offset: -90 }) : (id === '#top' ? scrollTo({ top: 0, behavior: 'smooth' }) : el.scrollIntoView({ behavior: 'smooth' })); });
+if (window.Lenis && !reduce) { lenis = new Lenis({ lerp: 0.085, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href'); const el = id === '#top' ? null : $(id); if (id !== '#top' && !el) return; e.preventDefault(); lenis ? lenis.scrollTo(el || 0, { offset: -90 }) : (el ? el.scrollIntoView({ behavior: 'smooth' }) : scrollTo({ top: 0, behavior: 'smooth' })); });
 
-/* hero motion: pointer parallax by depth, scroll spreads the gummies */
-const ST = $('#stage'), HERO = $('.hero'), NAV = $('#nav'), WL = $('#wline'), WS = $('#weeks'), wcs = $$('.wc');
+/* scroll-driven motion */
+const HERO = $('.hero'), HP = $('#hpin'), NAV = $('#nav'), WL = $('#wline'), WS = $('#weeks'), wcs = $$('.wc');
+const SAY = $('#say'), WORDS = $$('#words span'), FLS = $$('.fl'), SPIN = $('#spin'), FAN = $('#fan');
 let mx = 0, my = 0, sx = 0, sy = 0;
-new ResizeObserver(() => ST.style.setProperty('--u', (ST.clientHeight / 100).toFixed(2) + 'px')).observe(ST);
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 function loop() {
   sx += (mx - sx) * .06; sy += (my - sy) * .06;
-  const y = scrollY, h = HERO.offsetHeight;
-  if (y < h * 1.1) { const p = cl(y / h); ST.style.setProperty('--mx', sx.toFixed(4)); ST.style.setProperty('--my', sy.toFixed(4)); ST.style.setProperty('--sp', p.toFixed(4)); }
+  const y = scrollY, vh = innerHeight;
+  if (y < HERO.offsetHeight + vh) { const p = cl(y / Math.max(1, HERO.offsetHeight - vh)); HP.style.setProperty('--p', p.toFixed(4)); HP.style.setProperty('--mx', sx.toFixed(4)); HP.style.setProperty('--my', sy.toFixed(4)); }
   NAV.classList.toggle('sc', y > 30);
-  const wr = WS.getBoundingClientRect(); if (wr.top < innerHeight && wr.bottom > 0) { const p = cl((innerHeight * .7 - wr.top) / (wr.height * .7)); WL.style.setProperty('--p', `${p * 100}%`); const a = Math.min(2, Math.floor(p * 3)); wcs.forEach((w, i) => w.classList.toggle('on', i <= a)); }
+  const sr = SAY.getBoundingClientRect();
+  if (sr.top < vh && sr.bottom > 0) {
+    const p = cl((vh * .85 - sr.top) / (sr.height * .75)), n = WORDS.length;
+    WORDS.forEach((w, i) => w.style.setProperty('--f', cl(p * n * 1.1 - i).toFixed(3)));
+    const c = sr.top + sr.height / 2 - vh / 2; FLS.forEach(f => f.style.setProperty('--py', (c * +f.dataset.sp).toFixed(1) + 'px'));
+  }
+  const r = SPIN.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) SPIN.style.setProperty('--sr', ((vh - r.top) * .25).toFixed(1) + 'deg');
+  const wr = WS.getBoundingClientRect(); if (wr.top < vh && wr.bottom > 0) { const p = cl((vh * .7 - wr.top) / (wr.height * .7)); WL.style.setProperty('--p', `${p * 100}%`); const a = Math.min(2, Math.floor(p * 3)); wcs.forEach((w, i) => w.classList.toggle('on', i <= a)); }
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+FAN.addEventListener('pointermove', e => { const r = FAN.getBoundingClientRect(); FAN.style.setProperty('--fx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); FAN.classList.add('on'); });
+FAN.addEventListener('pointerleave', () => FAN.classList.remove('on'));
 
-/* reveal */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+/* reveal + counter */
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  if (e.target.classList.contains('bxc')) { const n = $('#cnum'); let t0 = 0; const tick = t => { t0 = t0 || t; const k = cl((t - t0) / 1400); n.textContent = Math.round(30 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); } }), { threshold: .15 });
 $$('.rv').forEach(el => io.observe(el)); io.observe($('#nolist'));
+
+/* bento: buy-mode toggle */
+$('#seg').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; $$('#seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); const s = b.dataset.o === 'sub';
+  $('#segp').textContent = money(s ? sub : D.price); $('#segt').textContent = s ? `per jar · ships every 30 days · save ${D.subOff * 100}%` : 'per jar · a single jar, no strings'; });
 
 /* gallery + buy box */
 $('#thumbs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; $$('#thumbs button').forEach(x => x.setAttribute('aria-pressed', x === b));
