@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "aurel-template",
+    "title": "AUREL — Growth studio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Marketing"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/aurel-template.mp4?v=1216l",
+    "poster": "media/aurel-template.jpg?v=1216l",
+    "card": "media/cards/aurel-template-hd.mp4?v=1216l",
+    "card_poster": "media/cards/aurel-template-hd.jpg?v=1216l",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Light, editorial agency site on a blueprint grid of dashed guides. A marble statue rises behind the serif headline and drifts with scroll and mouse, then a client marquee, an about bento with counting stats and an orbiting icon ring, accordion services with image galleries, case studies that reveal details on hover, a sticky process timeline with a progress rail, pricing with a monthly or yearly toggle, blog, team, sliding testimonials, FAQ, a booking form in a pop-up and a full-width wordmark footer, all with Lenis smooth scroll.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Marble statue hero with scroll and mouse parallax",
+        "Client marquee and counting stats",
+        "About bento with an orbiting icon ring",
+        "Accordion services with image galleries",
+        "Case studies with hover details and a View cursor",
+        "Sticky process timeline with a progress rail",
+        "Pricing toggle, booking pop-up, FAQ, sliding testimonials",
+        "Hedvig Letters Serif + Switzer, own Aurel logo"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/aurel/index.html"
+  },
+  {
     "id": "strata-template",
     "title": "STRATA — Technical outerwear store",
     "kind": "template",
