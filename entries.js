@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "una-template",
+    "title": "UNA — Daily gummies shop",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Health"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/una-template.mp4?v=1216a",
+    "poster": "media/una-template.jpg?v=1216a",
+    "card": "media/cards/una-template-hd.mp4?v=1216a",
+    "card_poster": "media/cards/una-template-hd.jpg?v=1216a",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Premium, technical one-product supplement store: a centred hero with a cut-out frosted jar inside a glass halo, floating gummies with depth and parallax, glass dose callouts, a spec strip, glass cards site-wide, smooth scroll, a dark glass timeline, subscribe-or-one-time buy box, ingredient cards with doses, reviews, FAQ and bag.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+      "Centred hero: transparent HD jar in a glass halo, floating gummies with depth blur",
+      "Mouse parallax and scroll motion, Lenis smooth scroll",
+      "Glass dose callouts and a technical spec strip",
+      "Glass-morphism cards and blur across every section",
+      "Dark glass week 1 / 4 / 8 timeline with progress line",
+      "Subscribe & save or one-time buy box, gallery, formula table",
+      "Reviews, FAQ, glass newsletter over a photo, bag drawer",
+      "Manrope + Switzer (reference type), Unbounded logo, JetBrains Mono labels"
+    ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/una/index.html"
+  },
+  {
     "id": "sipsy-template",
     "title": "SIPSY — Kombucha shop",
     "kind": "template",
