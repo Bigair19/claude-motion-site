@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "sipsy-template",
+    "title": "SIPSY — Kombucha shop",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Drinks"
+    ],
+    "format": "HTML · CSS · JS · three.js",
+    "video": "media/sipsy-template.mp4?v=1216a",
+    "poster": "media/sipsy-template.jpg?v=1216a",
+    "card": "media/cards/sipsy-template-hd.mp4?v=1216a",
+    "card_poster": "media/cards/sipsy-template-hd.jpg?v=1216a",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Loud, playful kombucha store: a live 3D bottle you can spin, six flavours that recolour the whole hero, realistic HD fruit cut-outs, a pinned day-by-day brew timeline, a 6-bottle tasting-box builder, sticker reviews, stockist finder, FAQ and bag.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Live 3D bottle: drag to spin, turns with scroll",
+        "6 flavours recolour the hero and relabel the bottle",
+        "Realistic HD fruit cut-outs with true transparency",
+        "Pinned brew timeline: Day 1 to Day 14 with rising bubbles",
+        "Tasting-box builder: pick 6, save 15%",
+        "Inline-image statement, tilted marquees, sticker reviews",
+        "Stockist finder by city, FAQ, signup, bag drawer",
+        "Editable 3D bottle and label source in /src"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/sipsy/index.html"
+  },
+  {
     "id": "cirra-template",
     "title": "CIRRA — Skincare shop",
     "kind": "template",
