@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "strata-template",
+    "title": "STRATA — Technical outerwear store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Fashion"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/strata-template.mp4?v=1216k",
+    "poster": "media/strata-template.jpg?v=1216k",
+    "card": "media/cards/strata-template-hd.mp4?v=1216k",
+    "card_poster": "media/cards/strata-template-hd.jpg?v=1216k",
+    "creator": "Claude Motion",
+    "added": "2026-12-16",
+    "summary": "Dark, grid-lined streetwear and technical-outerwear store with a safety-yellow accent. A four-slide hero with live rain, slow zoom and progress thumbnails opens onto New Arrivals and Best Sellers grids with shoppable hotspots, quick-add sizes and a product pop-up, then marquee category tiles, a draggable kit rail with filters, collection and about panels whose headlines fill in as you scroll, an endless Instagram strip, a journal, and a full-width wordmark end card. Includes a working bag with quantities, a 20% off threshold bar and saved state, plus search and a mega menu.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Four-slide hero with rain overlay, slow zoom, swipe and progress thumbnails",
+        "New Arrivals and Best Sellers grids with New, Best seller and Sale badges",
+        "Shoppable hotspots, quick-add sizes and a product pop-up with colour and size",
+        "Working bag: quantities, remove, 20% off over $200, saved between visits",
+        "Category tiles with marquee titles, draggable kit rail with filter tabs",
+        "Headlines that fill in on scroll, endless Instagram strip, journal",
+        "Search, mega menu, mobile menu, Lenis smooth scroll",
+        "Anton + Archivo Narrow type, JetBrains Mono labels, own STRATA logo"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/strata/index.html"
+  },
+  {
     "id": "una-template",
     "title": "UNA — Daily gummies shop",
     "kind": "template",
