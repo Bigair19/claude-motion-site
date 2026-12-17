@@ -19,7 +19,7 @@ $('#cmpb').onclick = () => { const on = $('#cmpw').classList.toggle('on'); $('#c
 
 /* ---------- scroll, nav, global ---------- */
 let lenis = null;
-if (window.Lenis && !RM) { lenis = new Lenis({ lerp: .085, smoothWheel: true, syncTouch: true, syncTouchLerp: .08 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+if (window.Lenis && !RM && FINE) { lenis = new Lenis({ lerp: .085, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'), t = id.length > 1 && $(id); if (!t) return; e.preventDefault(); $('#mnav').classList.remove('on'); $('#burger').classList.remove('on'); lenis && lenis.start(); lenis ? lenis.scrollTo(t, { offset: -20, duration: 1.5 }) : t.scrollIntoView({ behavior: 'smooth' }); }));
 $('#burger').onclick = () => { const on = $('#mnav').classList.toggle('on'); $('#burger').classList.toggle('on', on); lenis && (on ? lenis.stop() : lenis.start()); };
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
@@ -86,7 +86,7 @@ setTimeout(() => { h1.classList.add('in'); $$('.hin [data-r]').forEach(e => e.cl
 (() => {
   const pcs = $$('.pc'), idx = $$('#pidx li'), bal = $('#pbal'); let v = 43400, shown = false;
   function upd() {
-    let act = 0; pcs.forEach((p, i) => { const top = parseFloat(getComputedStyle(p).top); if (p.getBoundingClientRect().top <= top + 30) act = i; });
+    let act = 0; pcs.forEach((p, i) => { const top = p._top ?? (p._top = parseFloat(getComputedStyle(p).top)); if (p.getBoundingClientRect().top <= top + 30) act = i; });
     pcs.forEach((p, i) => { const d = act - i; p.style.transform = d > 0 ? `scale(${1 - d * .05})` : ''; p.style.filter = d > 0 ? `brightness(${1 - d * .04})` : ''; p.classList.toggle('act', p.getBoundingClientRect().top < innerHeight * .75); });
     idx.forEach((l, i) => l.classList.toggle('on', i === act));
   }

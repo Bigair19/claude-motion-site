@@ -67,7 +67,7 @@ $('#app').innerHTML = `
 
 /* smooth scroll */
 let lenis = null;
-if (window.Lenis && !matchMedia('(prefers-reduced-motion:reduce)').matches) { lenis = new Lenis({ duration: 1.2 }); const f = t => { lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+if (window.Lenis && !matchMedia('(prefers-reduced-motion:reduce)').matches && matchMedia('(pointer:fine)').matches) { lenis = new Lenis({ duration: 1.2 }); const f = t => { lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); $('#menu').classList.remove('open'); const h = a.getAttribute('href'), el = h === '#top' ? 0 : $(h); lenis ? lenis.scrollTo(el, { offset: h === '#oil' ? 0 : -60 }) : (el ? el.scrollIntoView({ behavior: 'smooth' }) : scrollTo({ top: 0, behavior: 'smooth' })); });
 
 /* 3D */
@@ -75,7 +75,8 @@ const views = {};
 const can3d = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 function fallback(el, kind) { el.innerHTML = `<img src="img/r-${kind}.webp" alt="" style="width:100%;height:100%;object-fit:contain">`; }
 async function start3d() {
-  if (!can3d || !window.G3D) { fallback($('#s3d'), 'oil'); $$('.v3').forEach(v => fallback(v, v.dataset.kind)); return; }
+  const lite = matchMedia('(max-width:900px), (pointer:coarse)').matches;
+  if (!can3d || !window.G3D || lite) { fallback($('#s3d'), 'oil'); $$('.v3').forEach(v => fallback(v, v.dataset.kind)); return; }
   await G3D.ready();
   views.spin = G3D.mount($('#s3d'), { kind: 'oil', yaw: 0, fit: 1.25, float: true });
   $$('.v3').forEach(v => {

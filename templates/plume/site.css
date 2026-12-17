@@ -401,3 +401,16 @@ html:not(.has3d) .hin{pointer-events:none}.hin a,.hin .tag{pointer-events:auto}
   .orbi{width:clamp(40px,11.5vw,56px)}
   .bub small{font-size:11px}
 }
+
+/* mobile performance: no live blur, lighter effects, native scroll */
+@media (max-width:900px),(pointer:coarse){
+  .gl,.mnav,.orbi,.badge2,.pr .f,.pr .s,.pr .t,.pocket,.tag,.chip,.hint,.ntf{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .gl{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.74))}
+  .mnav{background:rgba(245,244,249,.97)}
+  .amb i{animation:none}
+  .ico,.swap img,.cico img{filter:none!important;animation:none}
+  .swap img{transition:opacity .5s,transform .7s var(--e)}
+  .pcard{filter:drop-shadow(0 18px 22px rgba(90,50,130,.22))}
+  .sp:after,.gl.sp:after{display:none}
+  [data-r]{filter:none!important}
+}

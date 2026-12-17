@@ -9,7 +9,7 @@ const secP = el => { const r = el.getBoundingClientRect(); return clamp((innerHe
 
 /* ---------- smooth scroll, nav, reveal ---------- */
 let lenis = null;
-if (window.Lenis && !RM) { lenis = new Lenis({ lerp: .08, smoothWheel: true, syncTouch: true, syncTouchLerp: .08 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+if (window.Lenis && !RM && FINE) { lenis = new Lenis({ lerp: .08, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'), t = id.length > 1 && $(id); if (!t) return; e.preventDefault(); $('#mnav').classList.remove('on'); $('#burger').classList.remove('on'); lenis && lenis.start(); lenis ? lenis.scrollTo(t, { offset: -30, duration: 1.6 }) : t.scrollIntoView({ behavior: 'smooth' }); }));
 $('#burger').onclick = () => { const on = $('#mnav').classList.toggle('on'); $('#burger').classList.toggle('on', on); lenis && (on ? lenis.stop() : lenis.start()); };
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });

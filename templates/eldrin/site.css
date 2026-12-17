@@ -209,3 +209,26 @@ footer{width:var(--w);margin:auto;padding:60px 0 26px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 .logo{white-space:nowrap}@media (max-width:600px){.logo{font-size:13px;letter-spacing:.18em}#hd{padding-left:16px}.hr{gap:8px}}
+
+/* mobile nav */
+@media (max-width:1000px){
+  #hd{padding:6px 6px 6px 18px}
+  .hr .btn.sm{height:38px;padding:0 16px;font-size:14px}
+  .burger{width:40px;height:40px}
+  .mnav{gap:4px}.mnav a{font-size:36px}
+  .mcta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}.mcta .btn{font:500 15px T;letter-spacing:0;height:48px}
+}
+@media (max-width:480px){
+  .logo span{display:none}
+  .hr .btn.sm{display:none}
+}
+.mcta{display:none}@media (max-width:1000px){.mcta{display:flex}}
+/* mobile performance */
+@media (max-width:900px),(pointer:coarse){
+  .gl,.bcard,.m.bk,.vc,.mnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .gl{background:linear-gradient(150deg,rgba(32,29,25,.96),rgba(18,16,14,.96))}
+  .mnav{background:rgba(11,10,9,.97)}
+  .face,.mc,.gbars,.shield,.vd img{filter:none!important}
+  .sp:after{display:none}
+  [data-r]{filter:none!important}
+}
