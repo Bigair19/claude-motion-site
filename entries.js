@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "maren-template",
+    "title": "MAREN · Interior architecture studio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Interior",
+      "Architecture",
+      "Luxury",
+      "Glassmorphism"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/maren-template.mp4?v=1",
+    "poster": "media/maren-template.jpg?v=1",
+    "card": "media/cards/maren-template-hd.mp4?v=1",
+    "card_poster": "media/cards/maren-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A warm, photoreal interior studio site. One alpine room shifts from morning to golden hour to evening with a glass light switch and a full-screen film, stacked projects open glass spec sheets, a material library builds a palette board, and headings reveal word by word with smooth scroll.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hero room that shifts morning, golden hour and evening",
+        "Watch-the-film button with a day-in-the-room film",
+        "Stacked full-screen projects with glass spec sheets",
+        "Material library that builds a palette board",
+        "Expanding service panels and a floor-plan process line",
+        "Word-by-word scroll reveals with smooth scroll"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/maren/index.html"
+  },
+  {
     "id": "eldrin-template",
     "title": "ELDRIN · Private banking",
     "kind": "template",
