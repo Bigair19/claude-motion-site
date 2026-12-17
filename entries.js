@@ -3,6 +3,40 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "plume-template",
+    "title": "PLUME · Money app landing page",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fintech",
+      "App",
+      "Glassmorphism"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/plume-template.mp4?v=1",
+    "poster": "media/plume-template.jpg?v=1",
+    "card": "media/cards/plume-template-hd.mp4?v=1",
+    "card_poster": "media/cards/plume-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A pastel glass-morphism landing page for a money app. A photoreal glass card fan tilts, spreads, shuffles and deals on scroll, photoreal glass icons float with the cursor, plus live card controls, Track/Send/Analyze panels and a pinned roadmap.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Photoreal glass card fan hero",
+        "Photoreal glass 3D icons with cursor parallax",
+        "Track / Send / Analyze interactive panels",
+        "Card controls with freeze frost",
+        "Pinned scroll roadmap and trust stats",
+        "Pricing toggle with comparison table"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/plume/index.html"
+  },
+  {
     "id": "kiln-template",
     "title": "KILN · AI portfolio intelligence",
     "kind": "template",
