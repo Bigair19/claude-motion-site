@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E6E5E1">
+<title>Morsel | Point. Snap. Know.</title>
+<meta name="description" content="Point your camera at any plate. Morsel pins the calories to every ingredient, then helps you decide what to eat next.">
+<link rel="preload" href="fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/scan-xl.webp" as="image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav glass" id="nav">
+  <a href="#top" class="brand" aria-label="Morsel home"><span class="mark" aria-hidden="true"></span>morsel</a>
+  <nav class="links"><a href="#swipe">Swipe</a><a href="#decode">Decode</a><a href="#day">Your day</a><a href="#chef">AI chef</a><a href="#pricing">Pricing</a></nav>
+  <a href="#pricing" class="cta"><span>Get the app</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="sheet" aria-hidden="true"><a href="#swipe">Swipe</a><a href="#decode">Decode</a><a href="#day">Your day</a><a href="#chef">AI chef</a><a href="#pricing">Pricing</a></div>
+
+<main id="top">
+
+<!-- ========== HERO: full-bleed AR scan that shrinks into the phone ========== -->
+<section class="hero" id="hero">
+  <div class="pin">
+    <div class="photo" id="photo"><img src="img/scan-xl.webp" alt="An acai bowl seen through the Morsel camera" id="pimg"><i class="shade"></i></div>
+    <div class="scanline" id="scanline" aria-hidden="true"></div>
+    <div class="ar" id="ar" aria-hidden="true"></div>
+    <div class="arsum glass" id="arsum" aria-hidden="true"><span class="rec"></span><span>Scanning plate</span><b><span id="arn">0</span> kcal</b></div>
+
+    <div class="floaters" aria-hidden="true">
+      <img class="fz z1" data-z="1.2" src="img/icons/i7.webp" alt=""><img class="fz z2" data-z=".6" src="img/icons/i0.webp" alt="">
+      <img class="fz z3" data-z="1" src="img/icons/i10.webp" alt=""><img class="fz z4" data-z=".45" src="img/icons/i4.webp" alt="">
+      <img class="fz z5" data-z="1.4" src="img/icons/i6.webp" alt=""><img class="fz z6" data-z=".7" src="img/icons/i3.webp" alt="">
+      <img class="fz z7" data-z=".35" src="img/icons/i8.webp" alt=""><img class="fz z8" data-z=".9" src="img/icons/i2.webp" alt="">
+      <img class="fz z9" data-z=".4" src="img/icons/i11.webp" alt=""><img class="fz z10" data-z=".55" src="img/icons/i9.webp" alt="">
+    </div>
+    <div class="htxt" id="htxt">
+      <span class="kicker glass"><i></i>AR nutrition, live in your camera</span>
+      <h1><span class="ln"><span>Point.</span></span> <span class="ln"><span>Snap.</span></span> <span class="ln"><span><em>Know.</em></span></span></h1>
+      <div class="hfoot">
+        <p>Morsel pins the calories to every ingredient on your plate, then helps you decide what to eat next.</p>
+        <div class="hbtns"><a href="#pricing" class="btn lime"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/></svg>Download for iPhone</a><a href="#pricing" class="btn glass">Android</a></div>
+        <div class="proof"><span class="avs"><img src="img/s1.webp" alt=""><img src="img/s2.webp" alt=""><img src="img/s3.webp" alt=""></span><span><b>4.9</b> from 38k reviews</span></div>
+      </div>
+    </div>
+
+    <div class="rings" id="rings" aria-hidden="true">
+      <svg viewBox="0 0 600 600"><circle class="tr" cx="300" cy="300" r="282"/><circle class="tr" cx="300" cy="300" r="256"/><circle class="tr" cx="300" cy="300" r="230"/><circle class="tr" cx="300" cy="300" r="204"/>
+        <circle class="ar1" cx="300" cy="300" r="282" style="--c:#7FA8FF;--v:.32"/><circle class="ar1" cx="300" cy="300" r="256" style="--c:#C8F560;--v:.68"/><circle class="ar1" cx="300" cy="300" r="230" style="--c:#FFB547;--v:.26"/><circle class="ar1" cx="300" cy="300" r="204" style="--c:#FF7FA8;--v:.52"/></svg>
+      <span class="rl r0"><i style="background:#7FA8FF"></i>Protein <b>9 g</b></span><span class="rl r1"><i style="background:#C8F560"></i>Carbs <b>68 g</b></span><span class="rl r2"><i style="background:#FFB547"></i>Fat <b>13 g</b></span><span class="rl r3"><i style="background:#FF7FA8"></i>Sugar <b>38 g</b></span>
+    </div>
+
+    <div class="device" id="device" aria-hidden="true">
+      <span class="island"></span>
+      <div class="dsheet" id="dsheet">
+        <span class="grab"></span>
+        <div class="dh"><div><small>Acai bowl · 340 g</small><b><span id="dk">412</span> kcal</b></div><span class="grade">A–</span></div>
+        <div class="dbtns"><span class="add">Log it</span><span>Adjust</span></div>
+      </div>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true"><span>Scroll to scan</span><i></i></div>
+  </div>
+</section>
+
+<!-- ========== SWIPE DECK ========== -->
+<section class="swipe" id="swipe">
+  <div class="sw-l">
+    <span class="eyebrow">Should I eat it?</span>
+    <h2 class="rv">Swipe on your <em>cravings.</em></h2>
+    <p class="rv">Morsel weighs every food against your goals and everything you've eaten today. Swipe right to log it, left to skip.</p>
+  </div>
+  <div class="sw-r">
+    <div class="deck" id="deck"></div>
+    <div class="dctl"><button class="no" id="bno" aria-label="Skip this food"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="again" id="bagain" aria-label="Shuffle the deck again"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></button><button class="yes" id="byes" aria-label="Log this food"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button></div>
+    <div class="budget glass"><div class="bt"><small>Left today</small><b><span id="left">760</span> kcal</b></div><div class="bbar"><i id="bused"></i><i id="bnew"></i></div><small id="bmsg">Drag a card, or use the buttons.</small></div>
+  </div>
+</section>
+
+<!-- ========== DECODE: burger that turns into a chart ========== -->
+<section class="decode" id="decode">
+  <div class="dpin">
+    <div class="dtop"><span class="eyebrow">Decode</span><h2>Every layer, <em>measured.</em></h2></div>
+    <div class="stage" id="stage"></div>
+    <div class="dbot"><div class="seg glass" role="group" aria-label="Measure by"><button class="on" data-k="kcal">Calories</button><button data-k="protein">Protein</button><button data-k="fat">Fat</button><i></i></div>
+      <div class="dsum glass"><small>Whole burger</small><b id="dsum">0 kcal</b></div></div>
+  </div>
+</section>
+
+<!-- ========== A DAY (horizontal) ========== -->
+<section class="day" id="day">
+  <div class="hpin">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="dayhead"><span class="eyebrow">A day with Morsel</span><h2>From first coffee to <em>burger night.</em></h2></div>
+    <div class="dayring glass" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="p" id="dring" cx="50" cy="50" r="42"/></svg><div><b id="dtotal">0</b><small>of 2,000 kcal</small></div></div>
+    <div class="track" id="track"></div>
+    <div class="dprog"><i id="dprog"></i></div>
+  </div>
+</section>
+
+<!-- ========== TOOLS ========== -->
+<section class="tools" id="tools">
+  <div class="shd"><span class="eyebrow">In your pocket</span><h2 class="rv">Small tools, <em>big</em> habits.</h2></div>
+  <div class="bento">
+    <article class="bc portion glass spot up">
+      <div class="pv"><img src="img/icons/i6.webp" alt="" id="pimg2"><div class="pnums"><b><span id="pk">120</span> kcal</b><small><span id="pg">100</span> g avocado</small></div></div>
+      <div class="pmac"><span><i style="background:#7FA8FF"></i>Protein <b id="pp">2</b> g</span><span><i style="background:#C8F560"></i>Carbs <b id="pc">6</b> g</span><span><i style="background:#FFB547"></i>Fat <b id="pf">11</b> g</span></div>
+      <input type="range" min="25" max="300" step="5" value="100" id="portion" aria-label="Portion size in grams">
+      <h4>Portions, by feel</h4><p>Drag to the size on your plate. Everything updates as you go.</p>
+    </article>
+    <article class="bc streak glass spot up">
+      <div class="heat" id="heat" aria-hidden="true"></div>
+      <div class="sk"><b>23</b><small>day streak</small></div>
+      <h4>Streaks that forgive</h4><p>Miss a day and the streak bends, not breaks.</p>
+    </article>
+    <article class="bc bar glass spot up">
+      <div class="bcode"><i></i><i></i><i></i><i></i><div class="bars"></div><span class="beam"></span></div><span class="bfound">Oat bar · 198 kcal</span>
+      <h4>Barcodes in a blink</h4><p>Any package, logged before you blink.</p>
+    </article>
+    <article class="bc water glass spot up" role="button" tabindex="0" aria-label="Add a glass of water">
+      <div class="wglass"><i class="wat" id="wat"></i><span><b id="wn">5</b>/8</span></div><small class="wt" id="wt">Tap to add a glass</small>
+      <h4>Water, sorted</h4><p>One tap per glass. Gentle nudges only when you're behind.</p>
+    </article>
+    <article class="bc sync glass spot up">
+      <div class="sy"><div class="sring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle class="p" cx="50" cy="50" r="40"/></svg><b>8,412</b><small>steps</small></div><div class="burn"><small>Earned back</small><b>+340 kcal</b></div></div>
+      <h4>Moves with you</h4><p>Syncs with your watch, so a long walk earns dessert.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========== AI CHEF ========== -->
+<section class="chef" id="chef">
+  <div class="cgrid">
+    <div class="cl">
+      <span class="eyebrow">Morsel AI</span><h2 class="rv">Your plate, <em>composed.</em></h2>
+      <p class="rv">Pick what matters today. Morsel builds a meal around what you've already eaten, one ingredient at a time.</p>
+      <div class="chips" id="chips"></div>
+      <button class="btn lime gen" id="gen"><span>Build my plate</span><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
+    </div>
+    <div class="cr">
+      <div class="plate" id="plate">
+        <img class="pe" src="img/plate-empty.webp" alt="A plate being filled by Morsel AI">
+        <img class="pf q0" src="img/plate-full.webp" alt=""><img class="pf q1" src="img/plate-full.webp" alt=""><img class="pf q2" src="img/plate-full.webp" alt=""><img class="pf q3" src="img/plate-full.webp" alt="">
+        <svg class="orbit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/></svg>
+      </div>
+    </div>
+    <div class="cres glass"><ul class="ing" id="ing"></ul><div class="itot"><small>Total</small><b><span id="ak">0</span> kcal</b><em><span id="ap">0</span> g protein</em></div></div>
+  </div>
+</section>
+
+<!-- ========== STORIES ========== -->
+<section class="stories" id="stories">
+  <div class="shd"><span class="eyebrow">Stories</span><h2 class="rv">Real people, <em>real lines.</em></h2><p class="rv">Every result here was logged, bite by bite, in Morsel.</p></div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<!-- ========== PRICING ========== -->
+<section class="pricing" id="pricing">
+  <div class="shd"><span class="eyebrow">Pricing</span><h2 class="rv">Start free. <em>Stay</em> because it works.</h2>
+    <div class="seg glass bill" role="group" aria-label="Billing period"><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly <em>−30%</em></button><i></i></div></div>
+  <div class="plans" id="plans"></div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq" id="faq">
+  <div class="fqgrid"><div><span class="eyebrow">FAQ</span><h2 class="rv">Good <em>questions.</em></h2><p class="rv">Still curious? Our team answers within a day.</p></div><div class="qs" id="qs"></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="mq" aria-hidden="true"><div class="mqi" id="mqi"><span>Every bite, <em>understood</em></span><span class="mark"></span><span>Eat with <em>intention</em></span><span class="mark"></span><span>Every bite, <em>understood</em></span><span class="mark"></span><span>Eat with <em>intention</em></span><span class="mark"></span></div></div>
+  <div class="ft">
+    <div class="fb"><a href="#top" class="brand"><span class="mark"></span>morsel</a><p>The calorie app that shows its working.</p><a href="#pricing" class="btn lime sm">Get the app</a></div>
+    <nav class="fl1"><a href="#swipe">Swipe</a><a href="#decode">Decode</a><a href="#day">Your day</a><a href="#chef">AI chef</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav class="fl2"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a><a href="#">Contact</a></nav>
+  </div>
+  <div class="fbot"><small>© 2026 Morsel Labs</small><span><a href="#">Terms</a><a href="#">Privacy</a></span></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="img/burger/layers.js"></script>
+<script src="lenis.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

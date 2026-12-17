@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "morsel-template",
+    "title": "morsel",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "App landing",
+      "Health",
+      "Food",
+      "Interactive"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/morsel-template.mp4?v=1",
+    "poster": "media/morsel-template.jpg?v=1",
+    "card": "media/cards/morsel-template-hd.mp4?v=1",
+    "card_poster": "media/cards/morsel-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A light grey, noise-textured calorie app landing page with an AR hero that pins calorie tags to a 4K bowl and shrinks into a phone, a swipeable food deck, a burger that explodes into a bar chart, a sideways day timeline and an AI plate builder.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "AR hero: calorie tags pin to each ingredient, then the photo morphs into a phone",
+        "Swipeable food deck with a live calorie budget",
+        "Exploding burger that becomes a layer bar chart",
+        "Horizontal day timeline under a time-of-day sky",
+        "Portion slider, streak heatmap, barcode beam and water tracker",
+        "AI plate builder with goal chips"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/morsel/index.html"
+  },
+  {
     "id": "sola-template",
     "title": "sola",
     "kind": "template",
