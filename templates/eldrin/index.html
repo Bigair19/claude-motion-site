@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eldrin Private — Wealth, held with precision</title>
+<meta name="description" content="Private banking for founders and their companies. One banker, one balance sheet, cash that works around the clock.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="amb" aria-hidden="true"><i></i><i></i></div>
+
+<header id="hd" class="gl">
+  <a href="#top" class="logo">ELDRIN <span>PRIVATE</span></a>
+  <nav id="nav"><a href="#banking">Banking</a><a href="#app">Treasury</a><a href="#cards">Cards</a><a href="#membership">Membership</a><a href="#faq">Journal</a></nav>
+  <div class="hr"><a href="#cta" class="login">Log in</a><a href="#cta" class="btn w sm mag">Apply</a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button></div>
+</header>
+<div class="mnav" id="mnav"><a href="#banking">Banking</a><a href="#app">Treasury</a><a href="#cards">Cards</a><a href="#membership">Membership</a><a href="#cta">Apply</a></div>
+
+<main id="top">
+
+<section id="hero">
+  <svg class="dial" id="hdial" aria-hidden="true"></svg>
+  <div class="hin">
+    <span class="kick" data-r>By invitation · Zürich and London</span>
+    <h1 id="h1"><span>Wealth, held</span><span class="g">with precision.</span></h1>
+    <p data-r style="--d:.45s">Private banking for founders and their companies. One banker, one balance sheet, cash that works around the clock.</p>
+    <div class="hb" data-r style="--d:.6s"><a href="#membership" class="btn w mag">Apply for membership</a><a href="#banker" class="btn o mag">Meet your banker</a></div>
+  </div>
+  <div class="cardstage" id="cardstage">
+    <div class="flip" id="flip">
+      <div class="face fr"><img src="r/card-black.webp" alt="" draggable="false"><div class="cx"><b class="cb">ELDRIN</b><span class="ct">PRIVATE</span><span class="cn">•••• 0001</span><span class="cm">MARA LINDGREN</span><span class="cw">METAL</span></div><i class="sheen"></i></div>
+      <div class="face bk"><img src="r/card-gold.webp" alt="" draggable="false"><div class="cx dk"><b class="cb">ELDRIN</b><span class="ct">TEAM</span><span class="cn">•••• 0217</span><span class="cm">TOMAS NORD</span><span class="cw">METAL</span></div><i class="sheen"></i></div>
+    </div>
+    <div class="shadow"></div>
+    <span class="flipi" id="flipi">Scroll or click to turn the card</span>
+  </div>
+</section>
+
+<section class="logos">
+  <p>Founders of these companies bank here</p>
+  <div class="lg" id="lgs"></div>
+</section>
+
+<section id="idea" class="sec">
+  <span class="kick">The idea</span>
+  <p class="big" id="idea-t"></p>
+</section>
+
+<section id="banking" class="sec">
+  <span class="kick" data-r>Banking</span>
+  <h2 data-r>One balance sheet.<br><span class="g">Three ways it works for you.</span></h2>
+  <div class="f3">
+    <div class="fc gl sp tilt" data-r style="--d:0s"><small>Accounts</small><h3>Personal and company, side by side.</h3><p>Every account in one view, in every currency, with moves between them in seconds.</p>
+      <div class="ent gl2"><div class="eh"><span>Total, all entities</span><em>+2.4%</em></div><b class="num" id="entot">€0</b><ul id="ents"></ul><div class="sbar" id="sbar"><i></i><i></i><i></i></div></div></div>
+    <div class="fc gl sp tilt" data-r style="--d:.1s"><small>Treasury</small><h3>Idle cash earns 4.1%. Automatically.</h3><p>Excess cash sweeps into government bills overnight and comes back the moment you need it.</p>
+      <div class="lad gl2"><div class="eh"><span>T-bill ladder</span><em>Yield 4.10%</em></div><div class="bars" id="ladder"></div><img class="gbars" src="r/bars.webp" alt=""><div class="ef"><span>Earned this year</span><b class="num" id="earned">€0</b></div></div></div>
+    <div class="fc gl sp tilt" data-r style="--d:.2s" id="cards"><small>Cards</small><h3>18 grams of steel. No limit you'll hit.</h3><p>Metal cards for you and your team, with lounge access, no FX fees and 1% back in cash.</p>
+      <div class="mcard gl2"><div class="mc"><img src="r/card-gold.webp" alt=""><div class="cx dk sm"><b class="cb">ELDRIN</b><span class="ct">TEAM</span><span class="cn">•••• 0217</span><span class="cm">TOMAS NORD</span></div><i class="sheen"></i></div></div></div>
+  </div>
+</section>
+
+<section id="app" class="sec">
+  <span class="kick" data-r>The app</span>
+  <h2 data-r>Your whole balance sheet,<br><span class="g">on one screen.</span></h2>
+  <div class="dash gl" data-r>
+    <div class="dtop"><span class="dl">ELDRIN</span><span class="ent2">Aldermoor Holdings <em>4 entities</em></span><span class="srch">Search accounts, payments, documents <kbd>⌘K</kbd></span><span class="cur">EUR</span><button class="np">+ New payment</button></div>
+    <div class="dbody">
+      <aside class="side" id="side"><b>Overview</b><a>Accounts</a><a>Payments</a><a>Treasury</a><a>Cards</a><a>Lending</a><small>Reports</small><a>Statements</a><a>Tax documents</a><a>Audit exports</a></aside>
+      <div class="dmain">
+        <div class="dh"><h4>Overview <span>Updated 07:02 CET</span></h4><div class="per" id="per"><i id="peri"></i><button>1M</button><button>3M</button><button class="on">1Y</button><button>All</button></div></div>
+        <div class="kpis"><div><small>Net worth</small><b class="num" id="k1">€0</b><em>▲ €1,204,330 · 10.7% YTD</em></div><div><small>Cash</small><b class="num" id="k2">€0</b><span>4 accounts · 3 currencies</span></div><div><small>Treasury</small><b class="num" id="k3">€0</b><span class="gd">4.10% blended yield</span></div><div><small>Credit line</small><b class="num" id="k4">€0</b><span>€0 drawn</span></div></div>
+        <div class="drow">
+          <div class="chart"><div class="ch"><span>Net worth</span><span class="lgd"><i></i>Total <i class="c"></i>Companies</span></div><svg id="nw" viewBox="0 0 600 220" preserveAspectRatio="none"><defs><linearGradient id="nwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8c39a" stop-opacity=".35"/><stop offset="1" stop-color="#d8c39a" stop-opacity="0"/></linearGradient></defs><g id="nwgrid"></g><path id="nwa" fill="url(#nwg)"/><path id="nwc" fill="none" stroke="#7d7466" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><path id="nwl" fill="none" stroke="#e5d2a8" stroke-width="2" vector-effect="non-scaling-stroke"/><circle id="nwd" r="5" fill="#e5d2a8"/></svg></div>
+          <div class="alloc"><span>Allocation</span><div class="donut" id="donut"></div><ul id="alg"></ul><div class="mat"><small>Next maturity</small><b>€512,400 · 6M T-bill · 22 Nov</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banker" class="sec">
+  <div class="bk2">
+    <div><span class="kick" data-r>Your banker</span><h2 data-r>A person,<br><span class="g">not a ticket number.</span></h2><p class="lead" data-r>Every member gets a named private banker with a direct line. Average reply on a weekday: 2 minutes. On a Sunday: still a person.</p>
+      <ul class="ticks" data-r><li>Direct line, WhatsApp and Signal</li><li>Lending against equity and secondaries</li><li>Tax and estate structuring with partners</li></ul></div>
+    <div class="chatw gl" id="chatw"><svg class="dial sm" id="cdial" aria-hidden="true"></svg>
+      <div class="bcard gl2"><canvas id="pdot" width="80" height="80"></canvas><div><b id="bn"></b><small id="br"></small></div><dl id="bstats"></dl></div>
+      <div class="msgs" id="msgs"></div><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<section id="vault" class="sec">
+  <div class="v2">
+    <div class="vd" id="vd"><img src="r/dial.webp" alt="" id="vdial"><svg class="vring" id="vring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" pathLength="100"/></svg><div class="vc"><b class="num" id="vamt">€0</b><small>Protected per member</small><span class="vst" id="vst">Locked</span></div></div>
+    <div><h2 data-r>Built like a vault.<br><span class="g">Audited like one too.</span></h2><div class="vl" id="vl"></div><img class="shield" src="r/shield.webp" alt="" data-r></div>
+  </div>
+</section>
+
+<section id="membership" class="sec">
+  <div class="mh"><div><span class="kick" data-r>Membership</span><h2 data-r>Membership,<br><span class="g">not a price list.</span></h2></div><p data-r>No monthly fees. Membership is based on the assets you bring, and you can move up whenever you like.</p></div>
+  <div class="asl gl" data-r><span>Assets you'd bring</span><b class="num" id="asv">€1,000,000</b><input type="range" id="asr" min="0" max="100" value="50" aria-label="Assets"><div class="ast"><span>€250k</span><span>€1M</span><span>€10M+</span></div></div>
+  <div class="tiers" id="tiers"></div>
+</section>
+
+<section id="story" class="sec">
+  <p class="quote" id="qt"></p>
+  <div class="qa"><b id="qn"></b><small id="qr"></small></div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="fq"><div><span class="kick" data-r>Questions</span><h2 data-r>Before you<br><span class="g">apply.</span></h2></div><div class="qs" id="qs"></div></div>
+</section>
+
+<section id="cta">
+  <svg class="dial" id="fdial" aria-hidden="true"></svg>
+  <div class="ctain"><span class="kick" data-r>By invitation · 4 places left this month</span><h2 class="hu" data-r>Apply for<br><span class="g">membership.</span></h2><div class="hb" data-r><a href="mailto:apply@eldrin.ch" class="btn w mag">Start your application</a><a href="#banker" class="btn o mag">Meet your banker</a></div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ft"><div><a href="#top" class="logo">ELDRIN <span>PRIVATE</span></a><p>Private banking for founders and their companies. Zürich and London.</p></div>
+    <nav><div><b>Bank</b><a href="#banking">Banking</a><a href="#app">Treasury</a><a href="#cards">Cards</a><a href="#membership">Membership</a></div><div><b>Company</b><a href="#faq">Journal</a><a href="#cta">Apply</a><a href="#cta">Contact</a><a href="#cta">Log in</a></div><div><b>Legal</b><a href="#vault">Security</a><a href="#cta">Privacy</a><a href="#cta">Terms</a><a href="#cta">Disclosures</a></div></nav></div>
+  <canvas id="fdots" aria-label="ELDRIN"></canvas>
+  <div class="fb"><span>© 2026 Eldrin Private AG</span><span>Licensed in Switzerland and the United Kingdom</span></div>
+</footer>
+
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -3,6 +3,40 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "eldrin-template",
+    "title": "ELDRIN · Private banking",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fintech",
+      "Luxury",
+      "Glassmorphism"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/eldrin-template.mp4?v=1",
+    "poster": "media/eldrin-template.jpg?v=1",
+    "card": "media/cards/eldrin-template-hd.mp4?v=1",
+    "card_poster": "media/cards/eldrin-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A dark gold-and-glass private bank site. A photoreal metal card flips on scroll over draggable vault-dial rings, a vault dial turns its combination and unlocks, a live banker chat, a glass app dashboard and a membership slider that qualifies your tier.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Flipping photoreal metal card hero with draggable dial rings",
+        "Vault dial that turns and unlocks on scroll",
+        "Glass app dashboard with period tabs",
+        "Live banker chat with dot-matrix portrait",
+        "Membership assets slider",
+        "Glowing dot-matrix footer wordmark"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/eldrin/index.html"
+  },
+  {
     "id": "plume-template",
     "title": "PLUME · Money app landing page",
     "kind": "template",
