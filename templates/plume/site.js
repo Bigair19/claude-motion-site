@@ -85,12 +85,19 @@ setTimeout(() => { h1.classList.add('in'); $$('.hin [data-r]').forEach(e => e.cl
 /* ---------- product stacking ---------- */
 (() => {
   const pcs = $$('.pc'), idx = $$('#pidx li'), bal = $('#pbal'); let v = 43400, shown = false;
+  pcs.forEach(p => { const d = document.createElement('i'); d.className = 'pdim'; p.append(d); p._d = d; });
+  let lastAct = -1, tk = false;
   function upd() {
-    let act = 0; pcs.forEach((p, i) => { const top = p._top ?? (p._top = parseFloat(getComputedStyle(p).top)); if (p.getBoundingClientRect().top <= top + 30) act = i; });
-    pcs.forEach((p, i) => { const d = act - i; p.style.transform = d > 0 ? `scale(${1 - d * .05})` : ''; p.style.filter = d > 0 ? `brightness(${1 - d * .04})` : ''; p.classList.toggle('act', p.getBoundingClientRect().top < innerHeight * .75); });
+    tk = false;
+    const tops = pcs.map(p => p.getBoundingClientRect().top), VH = innerHeight;
+    let act = 0; pcs.forEach((p, i) => { const top = p._top ?? (p._top = parseFloat(getComputedStyle(p).top)); if (tops[i] <= top + 30) act = i; });
+    pcs.forEach((p, i) => { const on = tops[i] < VH * .75; if (p._on !== on) { p._on = on; p.classList.toggle('act', on); } });
+    if (act === lastAct) return; lastAct = act;
+    pcs.forEach((p, i) => { const d = act - i; p.style.transform = d > 0 ? `scale(${1 - d * .05})` : ''; p._d.style.opacity = d > 0 ? Math.min(.5, d * .08) : 0; });
     idx.forEach((l, i) => l.classList.toggle('on', i === act));
   }
-  addEventListener('scroll', upd, { passive: true }); upd();
+  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', () => { pcs.forEach(p => p._top = null); lastAct = -1; upd(); }); upd();
   inView(pcs[0], vv => { if (vv && !shown) { shown = true; count(bal, 43400, 1600, money); setInterval(() => { if (document.hidden) return; v += (Math.random() - .45) * 60; bal.textContent = money(v); bal.animate([{ transform: 'scale(1.04)', color: '#7c5ce0' }, { transform: 'none', color: 'inherit' }], { duration: 600, easing: 'ease-out' }); }, 2600); } }, .5);
 })();
 
@@ -150,11 +157,12 @@ setTimeout(() => { h1.classList.add('in'); $$('.hin [data-r]').forEach(e => e.cl
   dots.innerHTML = S.map((s, i) => `<b>0${i + 1}</b>`).join(''); const ds = $$('b', dots); let cur = -1;
   function show(k) { if (k === cur) return; cur = k; $$('#svis img').forEach((m, j) => m.classList.toggle('on', j === k));
     $('#stx').innerHTML = `<h3>Step ${k + 1}: ${S[k].t}</h3><p>${S[k].d}</p><ul>${S[k].l.map(l => `<li>${l}</li>`).join('')}</ul>`; }
-  function upd() { const r = sec.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1), k = Math.min(3, Math.floor(p * 4));
-    $('#tfill').style.width = clamp(p * 1.1, 0, 1) * 100 + '%'; ds.forEach((d, i) => d.classList.toggle('on', i <= k)); show(k); }
+  const tf = $('#tfill'); let tk2 = false, lp = -1;
+  function upd() { tk2 = false; const r = sec.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const p = clamp(-r.top / (r.height - innerHeight), 0, 1), k = Math.min(3, Math.floor(p * 4));
+    const w = Math.round(clamp(p * 1.1, 0, 1) * 1000) / 1000; if (w !== lp) { lp = w; tf.style.transform = `scaleX(${w})`; } ds.forEach((d, i) => d.classList.toggle('on', i <= k)); show(k); }
   ds.forEach((d, i) => d.onclick = () => { const top = sec.offsetTop + (sec.offsetHeight - innerHeight) * (i + .5) / 4; lenis ? lenis.scrollTo(top, { duration: 1.2 }) : scrollTo({ top, behavior: 'smooth' }); });
   ds.forEach(d => d.style.cursor = 'pointer');
-  addEventListener('scroll', upd, { passive: true }); upd();
+  addEventListener('scroll', () => { if (!tk2) { tk2 = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
 })();
 
 /* ---------- voices (touch: tap to open) ---------- */
