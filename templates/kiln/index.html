@@ -3,523 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kiln · Finance tools for modern startups</title>
-<meta name="description" content="Kiln replaces spreadsheets with one source of truth. Track cash flow, automate payroll and compliance, and forecast runway in one secure place.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* VOICE calm, precise, reassuring · IDEA a ruled ledger sheet lit by kiln-orange glow
-   TYPE Geist (everything), Geist Mono (labels, buttons) · COLOR paper #F5F5F5, ink #0D0D0D, kiln orange #E85002 */
-:root{--bg:#F5F5F5;--ink:#0D0D0D;--mute:rgba(13,13,13,.64);--grey:#737373;--line:rgba(13,13,13,.12);--o:#E85002;--o2:#F09566;--o3:#F8C6AB;--o4:#FDE6DA;--card:#fff;--f:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1);--fw:1240px}
-*{box-sizing:border-box;margin:0;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}
-/* the page sits in a ruled column with hatched gutters */
-.frame{position:relative;width:min(var(--fw) + 80px,100%);margin:0 auto;padding:0 40px;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(13,13,13,.13) 6px 7px) left/40px 100% repeat-y,repeating-linear-gradient(135deg,transparent 0 6px,rgba(13,13,13,.13) 6px 7px) right/40px 100% repeat-y}
-.col{background:var(--bg);box-shadow:-1px 0 0 var(--line),1px 0 0 var(--line)}
-.bar{height:26px;background:repeating-linear-gradient(90deg,rgba(13,13,13,.22) 0 1px,transparent 1px 7px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.lab{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;font:400 12px/16px var(--mono);letter-spacing:.008em;text-transform:uppercase}
-.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--o)}
-.h1{font:400 64px/68px var(--f);letter-spacing:-.06em}
-.h2{font:400 48px/56px var(--f);letter-spacing:-.06em}
-.h3{font:400 24px/32px var(--f);letter-spacing:-.04em}
-.lead{font:400 20px/28px var(--f);letter-spacing:-.03em;color:var(--mute)}
-.p{font:400 16px/24px var(--f);letter-spacing:-.04em;color:var(--mute)}
-.head{text-align:center;padding:96px 24px 0;display:flex;flex-direction:column;align-items:center;gap:16px}
-.head .h2{max-width:640px}.head .lead{max-width:640px}
-/* buttons: every letter lifts out and back in */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:4px;font:400 14px/1 var(--mono);text-transform:uppercase;white-space:nowrap;overflow:hidden;transition:background .25s,transform .25s}
-.btn:active{transform:scale(.97)}
-.btn.o{background:var(--o);color:#fff}.btn.o:hover{background:#d24700}
-.btn.g{background:#888;color:#fff}.btn.g:hover{background:#6f6f6f}
-.btn.l{background:#EBEBEB;color:var(--ink)}.btn.l:hover{background:#e0e0e0}
-.btn.w{background:#fff;color:var(--ink)}
-.btn .ch{display:inline-block;position:relative;overflow:hidden;height:1.2em;line-height:1.2em;vertical-align:middle}
-.btn .ch>i{display:block;font-style:normal;transition:transform .45s var(--ease)}
-.btn .ch>i+i{position:absolute;left:0;top:100%}
-.btn:hover .ch>i{transform:translateY(-100%)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:50}
-.nav .col{display:flex;align-items:center;height:72px;padding:0 32px 0 32px;border-bottom:1px solid var(--line);background:rgba(245,245,245,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.logo{display:flex;align-items:center;gap:8px;font:600 20px/1 var(--f);letter-spacing:-.05em}
-.logo i{width:24px;height:24px;border-radius:6px;background:var(--o);display:grid;place-items:center}.logo svg{width:14px;height:14px}
-.links{display:flex;gap:32px;margin:0 auto}
-.links a{font:400 15px var(--f);overflow:hidden;height:22px;display:flex}
-.links a .ch>i{display:block;font-style:normal;transition:transform .4s var(--ease)}.links a .ch{position:relative;display:inline-block;overflow:hidden;height:22px;line-height:22px}.links a .ch>i+i{position:absolute;left:0;top:100%;color:var(--o)}
-.links a:hover .ch>i{transform:translateY(-100%)}
-.burger{display:none;width:40px;height:40px;place-items:center;margin-left:auto}.burger i{width:18px;height:1.5px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
-.mnav{position:fixed;inset:72px 0 0;z-index:49;background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:4px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease)}
-.mnav.on{clip-path:inset(0)}.mnav a{font:400 32px/1.3 var(--f);letter-spacing:-.05em;border-bottom:1px solid var(--line);padding:10px 0}
-
-/* hero */
-.hero{text-align:center;padding:72px 24px 0;display:flex;flex-direction:column;align-items:center}
-.hero .h1{max-width:660px;margin:22px 0 22px}.hero .lead{max-width:560px;color:var(--grey)}
-.acts{display:flex;gap:12px;margin-top:32px}
-.stage{position:relative;margin-top:64px;height:640px;overflow:hidden;background:#1a0500}
-.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dash{position:absolute;left:50%;top:64px;width:1080px;transform:translateX(-50%) scale(var(--s,1));transform-origin:50% 0;background:#fff;border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.25);display:grid;grid-template-columns:190px 1fr;overflow:hidden;font-size:12px}
-.dside{border-right:1px solid #eee;padding:14px 12px;display:flex;flex-direction:column;gap:2px}
-.dside .logo{font-size:15px;margin-bottom:14px}.dside .logo i{width:20px;height:20px}
-.dside small{font:400 10px var(--mono);color:var(--grey);padding:10px 8px 4px;text-transform:uppercase}
-.dside a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;color:#555}.dside a.on{background:#F3F3F3;color:var(--ink);font-weight:500}
-.dside a svg{width:13px;height:13px}
-.dmain{padding:14px 18px}
-.dtop{display:flex;align-items:center;gap:10px}.dtop b{font:500 15px var(--f)}
-.dtop .srch{margin-left:auto;width:200px;height:30px;border-radius:7px;background:#F5F5F5;display:flex;align-items:center;padding:0 10px;color:#999;font-size:11px}
-.dtop .b1{height:30px;padding:0 10px;border-radius:7px;display:flex;align-items:center;font-size:11px}.dtop .b1.o{background:var(--o);color:#fff}.dtop .b1.l{box-shadow:inset 0 0 0 1px #E85002;color:var(--o)}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.kp div{border:1px solid #eee;border-radius:10px;padding:10px 12px}
-.kp small{color:#777;font-size:10.5px}.kp b{display:block;font:500 20px/1.3 var(--f);letter-spacing:-.04em}
-.kp em{font-style:normal;font-size:10px;color:#777;display:flex;justify-content:space-between;align-items:center}.kp em span{color:#16a34a;background:#e9f8ef;border-radius:4px;padding:1px 4px}
-.drow{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;margin-top:10px}
-.pnl{border:1px solid #eee;border-radius:10px;padding:10px 12px}
-.pnl .t{display:flex;justify-content:space-between;align-items:center;font:500 12px var(--f)}.pnl .t span{font-size:10px;color:#777;border:1px solid #eee;border-radius:5px;padding:2px 6px;font-weight:400}
-.heat{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin-top:10px}
-.heat i{aspect-ratio:1;border-radius:2px;background:var(--o4);transition:background .5s}
-.months{display:flex;justify-content:space-between;color:#999;font-size:9.5px;margin-top:6px}
-.leg{display:flex;gap:6px;align-items:center;margin-top:8px;color:#888;font-size:9.5px}.leg i{width:10px;height:10px;border-radius:2px}
-.gauge{position:relative;height:150px;display:grid;place-items:end center}
-.gauge svg{position:absolute;inset:0;width:100%;height:100%}
-.gauge b{position:relative;font:500 30px/1 var(--f);letter-spacing:-.04em;margin-bottom:22px}.gauge small{position:absolute;bottom:8px;color:#777;font-size:10px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:10px;color:#666}.cats span{display:flex;justify-content:space-between;background:#F7F7F7;border-radius:5px;padding:3px 6px}
-/* trust */
-.trust{display:grid;grid-template-columns:240px 1fr;border-top:1px solid var(--line)}
-.trust .n{padding:22px 24px;border-right:1px solid var(--line)}.trust .n b{display:block;font:400 48px/56px var(--f);letter-spacing:-.06em}.trust .n span{font-size:14px;line-height:20px;display:block;max-width:140px}
-.mq{overflow:hidden;display:grid;align-content:center;gap:10px;padding:16px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.mq .tr{display:flex;gap:44px;width:max-content;animation:mq 36s linear infinite}.mq .tr.r{animation-direction:reverse}
-.mq span{display:flex;align-items:center;gap:8px;font:600 18px var(--f);letter-spacing:-.04em;color:rgba(13,13,13,.45)}.mq svg{width:18px;height:18px}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:48px 24px 96px}
-.st{position:relative;border-radius:8px;overflow:hidden;height:200px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:#EBEBEB}
-.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.st:hover img{transform:scale(1.08)}
-.st b,.st span{position:relative}.st b{font:400 48px/56px var(--f);letter-spacing:-.06em}.st span{font:400 24px/32px var(--f);letter-spacing:-.04em}
-.st.im{color:#fff}
-
-/* features */
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:40px 40px;padding:48px 24px 96px}
-.fc .vis{height:300px;border-radius:8px;background:#EBEBEB;padding:16px;position:relative;overflow:hidden}
-.fc .h3{margin:24px 0 16px}.fc .p{max-width:600px}
-.chart{background:#fff;border-radius:8px;height:100%;padding:14px 16px;display:flex;flex-direction:column}
-.chart .t{display:flex;justify-content:space-between;align-items:center;font:500 14px var(--f)}
-.seg{display:flex;background:#F2F2F2;border-radius:7px;padding:2px}.seg button{font:400 12px var(--f);padding:4px 9px;border-radius:5px;color:var(--grey);transition:.25s}.seg button.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.bars{flex:1;display:flex;gap:16px;align-items:flex-end;padding:10px 0 0 34px;position:relative}
-.bars .ax{position:absolute;left:0;top:10px;bottom:20px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#aaa}
-.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;position:relative}
-.bars div i{width:100%;border-radius:4px;background:repeating-linear-gradient(135deg,#e7e7e7 0 4px,#fff 4px 8px);box-shadow:inset 0 0 0 1px #e4e4e4;height:0;transition:height 1.1s var(--ease)}
-.bars div.hot i{background:var(--o);box-shadow:none}
-.bars div small{font-size:10px;color:#999}
-.bars .tip{position:absolute;top:-30px;background:var(--ink);color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;white-space:nowrap;opacity:0;transition:opacity .4s .9s}
-.in .bars .tip{opacity:1}
-.radar{flex:1;display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center}
-.rleg{font-size:10.5px;white-space:nowrap;color:#666;display:grid;gap:6px}.rleg div{display:grid;grid-template-columns:30px 1fr 1fr;gap:6px}.rleg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
-.radar svg{width:100%;height:220px;overflow:visible}
-.team{display:grid;gap:8px;flex:1;align-content:center}
-.tm{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;align-items:center;background:#FAFAFA;border-radius:8px;padding:8px 10px;font-size:12.5px}
-.tm img,.tm .av{width:30px;height:30px;border-radius:50%;object-fit:cover}.tm .av{background:var(--o3);display:grid;place-items:center;font:600 11px var(--f);color:var(--o)}
-.tm small{display:block;color:#888;font-size:11px}
-.role{font-size:11px;border:1px solid #e5e5e5;border-radius:6px;padding:3px 7px;background:#fff}
-.tg{width:30px;height:17px;border-radius:9px;background:#ddd;position:relative;transition:background .3s;cursor:pointer}.tg::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .35s var(--ease)}
-.tg.on{background:var(--o)}.tg.on::after{transform:translateX(13px)}
-.line svg{width:100%;flex:1;overflow:visible}
-
-/* how */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:48px 24px 96px}
-.hw .h3{margin:14px 0 16px}.hw .vis{height:300px;border-radius:8px;background:#EBEBEB;padding:16px;overflow:hidden;position:relative}.hw .p{margin-top:22px;color:var(--ink)}
-.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;height:100%}
-.icons span{border-radius:8px;background:#F7F7F7;display:grid;place-items:center;color:#999;transition:background .4s,color .4s}.icons span.on{background:#fff;color:var(--o)}
-.icons svg{width:20px;height:20px}
-.icons .hub{grid-column:2/span 3;grid-row:2/span 2;border-radius:10px;overflow:hidden;position:relative}.icons .hub img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.icons .hub svg{position:relative;width:34px;height:34px;color:#fff}
-.rules{background:#fff;border-radius:10px;padding:14px;height:100%;display:flex;flex-direction:column;gap:10px;font-size:12px}
-.rules b{font:500 13.5px var(--f)}.rules>small{color:#888;margin-top:-6px}
-.rule{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #eee;border-radius:8px;padding:8px 10px}.rule small{display:block;color:#888;font-size:10.5px}
-.rbt{display:flex;gap:6px;margin-top:auto;font:400 11px var(--mono)}.rbt span{padding:7px 9px;border-radius:5px;background:#F3F3F3;color:rgba(30,30,30,.64)}.rbt span:last-child{margin-left:auto;background:var(--o);color:#fff}
-.cal{background:#fff;border-radius:10px;padding:12px;height:100%;display:flex;flex-direction:column;font-size:11px}
-.cal .t{display:flex;justify-content:space-between;align-items:center;font:500 13px var(--f)}.cal .t span{font-size:11px;border:1px solid #eee;border-radius:5px;padding:2px 7px;font-weight:400}
-.calg{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}
-.calg div{display:grid;grid-template-rows:auto repeat(5,1fr);gap:4px;text-align:center;color:#999;font-size:10px}
-.calg i{border-radius:4px;background:#F4F4F4;transition:background .5s}
-.scale{display:flex;align-items:center;gap:6px;margin-top:8px;color:#999;font-size:10px}.scale span{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--o4),var(--o))}
-
-/* product overview */
-.ov{display:grid;grid-template-columns:1fr 1.25fr;margin:48px 24px 96px;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:620px}
-.ovl{display:flex;flex-direction:column}
-.ovi{border-bottom:1px solid var(--line);text-align:left;padding:24px 28px;position:relative;transition:background .3s}
-.ovi.on{background:#fff}
-.ovi h3{font:400 24px/32px var(--f);letter-spacing:-.04em;color:var(--mute);transition:color .3s}.ovi.on h3{color:var(--ink);font-size:32px;line-height:40px}
-.ovi p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}.ovi p span{overflow:hidden;font:400 18px/27px var(--f);color:var(--mute)}
-.ovi.on p{grid-template-rows:1fr;margin-top:10px}
-.ovi .pb{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--o)}.ovi.on .pb{animation:fill 6s linear forwards}
-@keyframes fill{to{width:100%}}
-.ovr{position:relative;overflow:hidden;background:#1a0500}
-.ovr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ovp{position:absolute;inset:32px;display:flex;flex-direction:column;gap:14px;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .7s var(--ease);pointer-events:none}
-.ovp.on{opacity:1;transform:none;pointer-events:auto}
-.uc{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);font-size:12.5px}
-.uc .t{display:flex;justify-content:space-between;align-items:center;font:500 14px var(--f)}.uc .t small{color:var(--o);font-size:11px}
-.uc .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.uc .g2 div{background:#F7F7F7;border-radius:8px;padding:8px 10px}.uc .g2 b{display:block;font:500 17px var(--f);letter-spacing:-.04em}.uc .g2 small{color:#888;font-size:11px}
-.uc .warn{display:inline-flex;gap:6px;align-items:center;margin-top:8px;background:#FDECEC;color:#d23;border-radius:6px;padding:4px 8px;font-size:11px}
-.avs{display:flex;margin-top:10px}.avs img,.avs i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-6px;object-fit:cover}.avs img:first-child{margin-left:0}.avs i{background:var(--o);color:#fff;display:grid;place-items:center;font:600 10px var(--f);font-style:normal}
-.rec{display:grid;gap:6px;margin-top:10px}.rec div{display:flex;gap:10px;align-items:center;border:1px solid #eee;border-radius:8px;padding:7px 10px;opacity:0;transform:translateX(-8px);transition:.5s var(--ease)}.ovp.on .rec div{opacity:1;transform:none}.ovp.on .rec div:nth-child(2){transition-delay:.15s}.ovp.on .rec div:nth-child(3){transition-delay:.3s}
-.rec em{font-style:normal;width:20px;height:20px;border-radius:6px;background:#F3F3F3;display:grid;place-items:center;font-size:11px}
-.new{background:var(--o);color:#fff;border-radius:5px;padding:1px 6px;font-size:10px;margin-left:6px}
-
-/* built for */
-.bf{display:grid;grid-template-columns:repeat(4,1fr);padding:48px 24px 0;gap:0}
-.bfi{padding:20px 16px 26px;border-top:2px solid var(--line);text-align:left;transition:border-color .35s,background .35s}
-.bfi svg{width:22px;height:22px;color:var(--grey);transition:color .3s}.bfi .h3{margin:16px 0 12px}
-.bfi.on{border-color:var(--o);background:#fff}.bfi.on svg{color:var(--o)}
-.bfimg{position:relative;margin:24px 24px 96px;height:520px;border-radius:8px;overflow:hidden;background:#ddd}
-.bfimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s,transform 1.4s var(--ease)}.bfimg img.on{opacity:1;transform:none}
-
-/* integrations */
-.ig{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:88px;margin:48px 24px 96px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
-.ig span{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:7px;font:500 15px var(--f);letter-spacing:-.03em;color:rgba(13,13,13,.55);transition:background .3s,color .3s}
-.ig span:hover{background:#fff;color:var(--ink)}.ig span svg{width:18px;height:18px}
-.ig .hub{grid-column:3/span 2;grid-row:2/span 2;position:relative;overflow:hidden}.ig .hub img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ig .hub svg{position:relative;width:56px;height:56px;color:#fff}
-
-/* compare */
-.cmp{margin:48px 24px 96px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.cr{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:center;border-bottom:1px solid var(--line);min-height:80px}
-.cr:last-child{border-bottom:0}
-.cr>*{padding:0 28px;height:100%;display:flex;align-items:center}.cr>*:nth-child(n+2){justify-content:center}
-.cr.h{min-height:76px;font:400 24px/32px var(--f);letter-spacing:-.04em;background:#FAFAFA}.cr.h>*:first-child{justify-content:center}
-.cr>*:last-child{background:#FFF6F1}
-.cr span{font:400 20px/24px var(--f);letter-spacing:-.04em}
-.ix{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}.ix.no{background:#EF4444}.ix.ok{background:#22C55E}
-
-/* pricing */
-.tog{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:24px;font-size:14px}
-.sw{width:42px;height:24px;border-radius:12px;background:#D9D9D9;position:relative;transition:background .3s}.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .4s var(--ease)}
-.sw.on{background:var(--o)}.sw.on::after{transform:translateX(18px)}.tog .save{background:var(--o);color:#fff;font:400 11px var(--mono);border-radius:4px;padding:3px 6px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 24px 96px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.pl{padding:26px 24px 30px;border-right:1px solid var(--line)}.pl:last-child{border-right:0}
-.pl.best{background:linear-gradient(#FFF6F1,#fff 40%)}
-.pl .nm{display:flex;justify-content:space-between;align-items:center;font:500 20px var(--f)}.pl .nm span{font:400 11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
-.pl>p{font-size:14px;color:var(--mute);margin:8px 0 22px;min-height:42px}
-.pr{display:flex;align-items:baseline;gap:4px}.pr b{font:400 48px/1 var(--f);letter-spacing:-.06em;transition:opacity .25s}.pr small{color:var(--grey);font-size:14px}
-.pl .btn{width:100%;margin:22px 0 26px}
-.pl h6{font:400 12px var(--mono);color:var(--grey);text-transform:uppercase;margin-bottom:12px}
-.pl ul{list-style:none;padding:0;display:grid;gap:12px;font-size:14.5px}.pl li{display:flex;gap:10px;align-items:center}
-.pl li::before{content:"✓";width:18px;height:18px;border-radius:5px;background:#F3F3F3;color:var(--o);display:grid;place-items:center;font-size:11px;flex:none}
-
-/* testimonials */
-.tst{display:grid;grid-template-columns:340px 1fr;gap:16px;margin:48px 24px 96px}
-.score{position:relative;border-radius:8px;overflow:hidden;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
-.score>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.score>*{position:relative}
-.score .stars{color:#fff;letter-spacing:3px}.score b{font:400 96px/1 var(--f);letter-spacing:-.06em}.score small{font-size:14px}
-.score .avs img{border-color:rgba(255,255,255,.7)}
-.slider{overflow:hidden;position:relative}
-.strk{display:flex;gap:16px;transition:transform .8s var(--ease)}
-.q{flex:0 0 calc(50% - 8px);background:#fff;border-radius:8px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:290px;box-shadow:inset 0 0 0 1px var(--line)}
-.q .qm{font:600 40px/1 var(--f);color:var(--o)}.q p{font:400 18px/27px var(--f);letter-spacing:-.03em;margin-top:10px}
-.q .by{display:flex;gap:10px;align-items:center;margin-top:24px}.q .by img{width:40px;height:40px;border-radius:50%;object-fit:cover}.q .by b{display:block;font:500 15px var(--f)}.q .by small{color:var(--grey);font-size:13px}
-.arw{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.arw button{width:38px;height:38px;border-radius:6px;background:#EBEBEB;display:grid;place-items:center;transition:background .25s}.arw button:hover{background:var(--o);color:#fff}
-
-/* blog */
-.blog{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:48px 24px 96px}
-.post{background:#fff;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
-.post .im{aspect-ratio:1.85;overflow:hidden}.post img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.post:hover img{transform:scale(1.05)}
-.post .tx{padding:20px 22px 22px}.post h3{font:400 24px/32px var(--f);letter-spacing:-.04em}.post p{font-size:15px;color:var(--mute);margin-top:10px}
-.post .mt{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font:400 12px var(--mono);color:var(--grey);text-transform:uppercase}.post .mt span:last-child{color:var(--o);border:1px solid var(--o3);border-radius:4px;padding:3px 7px}
-
-/* faq */
-.faq{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;padding:96px 24px}
-.faq .l{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.qa{border-bottom:1px solid var(--line)}
-.qa button{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;padding:20px 0;font:400 20px/28px var(--f);letter-spacing:-.04em}
-.qa button i{position:relative;width:14px;height:14px;flex:none;margin-top:7px}.qa button i::before,.qa button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .4s var(--ease)}.qa button i::after{transform:rotate(90deg)}.qa.on button i::after{transform:none}
-.qa.on button{color:var(--o)}
-.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}.qa.on .a{grid-template-rows:1fr}.qa .a>div{overflow:hidden}.qa .a p{padding:0 30px 20px 0;color:var(--mute);font-size:16px;line-height:24px}
-
-/* cta + footer */
-.cta{position:relative;margin:0 24px 96px;border-radius:8px;overflow:hidden;color:#fff;text-align:center;padding:110px 24px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cta>*:not(img){position:relative}
-.cta .lab{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .lab::before{background:#fff}
-.cta .lead{color:rgba(255,255,255,.85);max-width:560px}.cta .h2{max-width:640px}
-footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;border-top:1px solid var(--line)}
-footer .in>div{padding:28px 24px;border-right:1px solid var(--line)}footer .in>div:last-child{border-right:0}
-footer p{font-size:15px;color:var(--mute);margin-top:14px;max-width:320px}
-footer h6{font:400 12px var(--mono);color:var(--grey);margin-bottom:14px}
-footer .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-footer a{display:block;font-size:15px;line-height:30px;transition:color .2s}footer a:hover{color:var(--o)}
-.soc{display:flex;gap:8px;margin-top:22px}.soc a{width:34px;height:34px;border-radius:6px;background:#EBEBEB;display:grid;place-items:center}.soc svg{width:15px;height:15px}
-.copy{display:flex;justify-content:space-between;padding:18px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--grey)}
-
-@media(max-width:1100px){.dash{--s:.86}}
-@media(max-width:900px){.links,.nav .btn{display:none}.burger{display:grid}.nav .col{padding:0 16px}
-  .h1{font-size:44px;line-height:48px}.h2{font-size:34px;line-height:40px}
-  .stage{height:auto;aspect-ratio:var(--ar,1)}.trust{grid-template-columns:1fr}.trust .n{border-right:0;border-bottom:1px solid var(--line)}
-  .stats{grid-template-columns:1fr 1fr}.feat,.how{grid-template-columns:1fr}.ov{grid-template-columns:1fr}.ovr{height:560px}
-  .bf{grid-template-columns:1fr 1fr}.bfimg{height:340px}.ig{grid-template-columns:repeat(3,1fr)}.ig .hub{grid-column:2/span 1;grid-row:2/span 2}
-  .cr{grid-template-columns:1.2fr .9fr .9fr}.cr>*{padding:0 12px}.cr span{font-size:15px}.cr.h{font-size:15px;line-height:20px}
-  .plans{grid-template-columns:1fr}.pl{border-right:0;border-bottom:1px solid var(--line)}.tst{grid-template-columns:1fr}.q{flex:0 0 100%}
-  .blog{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.faq .l{position:static}footer .in{grid-template-columns:1fr 1fr}footer .in>div:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}}
-@media(max-width:560px){.chart .t{flex-wrap:wrap;gap:8px}.bars .tip{top:-24px}.hw .vis{height:auto;min-height:270px}.icons{height:270px}.fc .vis{height:auto;min-height:280px}.radar svg{height:200px}.frame{padding:0 14px;background-size:14px 100%}.acts{flex-direction:column;width:100%}.acts .btn{width:100%}.stats{grid-template-columns:1fr}.bf{grid-template-columns:1fr}.fc .vis,.hw .vis{height:270px}.radar{grid-template-columns:1fr}.rleg{display:none}.copy{flex-direction:column;gap:6px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
-</style>
+<title>KILN — Clarity for every portfolio decision</title>
+<meta name="description" content="KILN watches your portfolio around the clock and turns markets, news and your goals into clear suggestions you approve.">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <symbol id="k" viewBox="0 0 20 20"><path fill="currentColor" d="M3 2h4v7l6-7h5l-7 8 7 8h-5l-6-7v7H3z"/></symbol>
- <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g></symbol>
- <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></g></symbol>
- <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 2.8 2.6 3 5.2"/></g></symbol>
- <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 19V11M12 19V5M19 19v-6"/></symbol>
- <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
- <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></g></symbol>
- <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></symbol>
- <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19c0-3 1-5 3-6l3 3c-1 2-3 3-6 3z"/><path d="M8 13c2-6 6-9 12-9 0 6-3 10-9 12z"/><circle cx="15" cy="9" r="1.5"/></g></symbol>
- <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h17M8 8h1M8 12h1M8 16h1M16 12h1M16 16h1"/></g></symbol>
- <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h3l2 11h11l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></g></symbol>
- <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z"/></symbol>
- <symbol id="i-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-5 9 5z"/><path d="M5 10v7M10 10v7M14 10v7M19 10v7M3 20h18"/></g></symbol>
- <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 5h16v11H9l-5 4z"/></symbol>
- <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></g></symbol>
- <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></g></symbol>
- <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
- <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g></symbol>
- <symbol id="i-sheet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></g></symbol>
- <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
- <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></g></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h4.5l4 5.6L17 3h3l-6 7.1L21 21h-4.5l-4.4-6.1L7 21H4l6.8-8z"/></symbol>
- <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h3.5v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.8 3.5-1.8 3.6 0 4.2 2.3 4.2 5.3V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></symbol>
- <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></symbol>
-</defs></svg>
+<div class="amb" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<div class="frame">
-<header class="nav"><div class="col">
-  <a class="logo" href="#top"><i><svg style="color:#fff"><use href="#k"/></svg></i>Kiln</a>
-  <nav class="links" aria-label="Main"><a href="#about" data-r>About</a><a href="#features" data-r>Features</a><a href="#pricing" data-r>Pricing</a><a href="#integrations" data-r>Integration</a><a href="#blog" data-r>Blog</a></nav>
-  <a class="btn o" href="#cta" data-r>Book a demo</a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i></button>
-</div></header>
-<div class="mnav" id="mnav"><a href="#about">About</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#integrations">Integration</a><a href="#blog">Blog</a><a href="#cta">Book a demo</a></div>
+<header id="hd" class="gl">
+  <a href="#top" class="mark" aria-label="KILN home"><svg viewBox="0 0 30 20"><path d="M0 20V12a8 8 0 0 1 8-8h4v16z"/><rect x="15" y="0" width="15" height="20" rx="3"/></svg></a>
+  <nav id="nav"><a href="#top">Home</a><a href="#features">Features</a><a href="#alloc">Allocation</a><a href="#pricing">Pricing</a><a href="#voices">Stories</a><a href="#faq">FAQ</a><i class="hl" id="hl"></i></nav>
+  <a href="#cta" class="pillb mag">Get started</a>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  <span class="prog" id="prog"></span>
+</header>
+<div class="mnav" id="mnav"><a href="#features">Features</a><a href="#alloc">Allocation</a><a href="#pricing">Pricing</a><a href="#voices">Stories</a><a href="#faq">FAQ</a><a href="#cta">Get started</a></div>
 
-<main class="col" id="top">
-<section class="hero">
-  <span class="lab rv">Voted finance tool of the year 2026</span>
-  <h1 class="h1 rv d1">Calm, Clear Finance for Fast Startups</h1>
-  <p class="lead rv d2">Swap spreadsheets for one source of truth. Watch cash flow, automate compliance and forecast runway, all in one secure place.</p>
-  <div class="acts rv d3"><a class="btn o" href="#cta" data-r>Get started free</a><a class="btn g" href="#cta" data-r>Join waitlist</a></div>
-</section>
-<div class="stage rv" id="stage"><img src="img/glow0.webp" alt="">
-  <div class="dash" id="dash"><div class="dside"><span class="logo"><i><svg style="color:#fff"><use href="#k"/></svg></i>Kiln</span><small>Main</small>
-    <a class="on"><svg><use href="#i-grid"/></svg>Dashboard</a><a><svg><use href="#i-chart"/></svg>Overview</a><a><svg><use href="#i-wallet"/></svg>Payouts</a><a><svg><use href="#i-card"/></svg>Invoices</a><a><svg><use href="#i-doc"/></svg>Expenses</a><a><svg><use href="#i-shield"/></svg>Compliance</a><a><svg><use href="#i-users"/></svg>Team</a><a><svg><use href="#i-bank"/></svg>Banking</a><small>Others</small><a><svg><use href="#i-gear"/></svg>Settings</a><a><svg><use href="#i-chat"/></svg>Help center</a></div>
-    <div class="dmain"><div class="dtop"><b>Dashboard</b><span class="srch"><svg style="width:12px;height:12px;margin-right:6px"><use href="#i-search"/></svg>Search…</span><span class="b1 l">Add teammate</span><span class="b1 o">+ New payment</span></div>
-      <div class="kp"><div><small>Total cash balance</small><b data-c="418920" data-p="$">$418,920</b><em>vs last month<span>+6.2%</span></em></div><div><small>Monthly burn rate</small><b data-c="38400" data-p="$">$38,400</b><em>vs last month<span>−3.1%</span></em></div><div><small>Runway</small><b>10.9 Months</b><em>at current burn<span>+0.6</span></em></div><div><small>Net revenue</small><b data-c="126750" data-p="$">$126,750</b><em>vs last month<span>+11%</span></em></div></div>
-      <div class="drow"><div class="pnl"><div class="t">Cash flow overview<span>2026 ▾</span></div><div class="heat" id="heat"></div><div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
-          <div class="leg">Low<i style="background:var(--o4)"></i><i style="background:var(--o3)"></i><i style="background:var(--o2)"></i><i style="background:var(--o)"></i>High</div></div>
-        <div class="pnl"><div class="t">Spending breakdown<span>See all</span></div><div class="gauge"><svg viewBox="0 0 200 110" id="gsvg"></svg><b id="gnum">0</b><small>transactions this month</small></div>
-          <div class="cats"><span>Payroll <b>48%</b></span><span>Software <b>17%</b></span><span>Office <b>12%</b></span><span>Marketing <b>23%</b></span></div></div></div></div></div>
-</div>
-<div class="trust"><div class="n"><b data-c="2400">0</b><span>Teams trust Kiln around the world</span></div>
-  <div class="mq"><div class="tr" id="mq1"></div><div class="tr r" id="mq2"></div></div></div>
-<div class="bar"></div>
+<main id="top">
 
-<section id="about"><div class="head"><span class="lab rv">About us</span><h2 class="h2 rv d1">Made for Finance. Trusted by Banks.</h2><p class="lead rv d2">We swap scattered workflows for one smart system. Started by CFOs and engineers who know what scaling feels like.</p></div>
-  <div class="stats"><div class="st im rv"><img src="img/glow1.webp" alt=""><b data-c="2.8" data-p="$" data-s="B+" data-d="1">0</b><span>Processed</span></div><div class="st rv d1"><b data-c="18000" data-s="+">0</b><span>Teams</span></div><div class="st im rv d2"><img src="img/glow2.webp" alt=""><b data-c="99.99" data-s="%" data-d="2">0</b><span>Uptime</span></div><div class="st rv d3"><b data-p="< " data-c="4" data-s=" Min">0</b><span>Reply time</span></div></div>
-</section>
-<div class="bar"></div>
-
-<section id="features"><div class="head"><span class="lab rv">Features</span><h2 class="h2 rv d1">Full Control Over Every Part of Your Finances.</h2><p class="lead rv d2">From automatic payroll to live compliance, get the tools to run your startup's money with precision and peace of mind.</p></div>
-  <div class="feat">
-    <div class="fc rv"><div class="vis"><div class="chart"><div class="t">Payroll accuracy &amp; savings<div class="seg"><button class="on">Monthly</button><button>Weekly</button><button>Yearly</button></div></div>
-        <div class="bars" id="pbars"><span class="ax"><span>20h</span><span>15h</span><span>10h</span><span>5h</span><span>$0</span></span></div></div></div>
-      <h3 class="h3">Hands-Off Payroll</h3><p class="p">No more manual maths or tax headaches. Kiln files multi-state taxes, pays contractors and sends salaries on its own, so your team is paid right and on time, every time.</p></div>
-    <div class="fc rv d1"><div class="vis"><div class="chart"><div class="t">Expense chart<div class="seg"><button class="on">Monthly</button><button>Weekly</button><button>Yearly</button></div></div>
-        <div class="radar"><div class="rleg"><div><span></span><span><i style="background:var(--o)"></i>Expense</span><span><i style="background:#ccc"></i>Income</span></div><div><span>Jan</span><span>$12k</span><span>$14k</span></div><div><span>Feb</span><span>$19k</span><span>$27k</span></div><div><span>Mar</span><span>$24k</span><span>$31k</span></div><div><span>Apr</span><span>$30k</span><span>$42k</span></div></div><svg viewBox="-110 -110 220 220" id="radar"></svg></div></div></div>
-      <h3 class="h3">Always Ready for an Audit</h3><p class="p">Stop scrambling before audit season. Kiln checks your workflows against SOC 2, GDPR and PCI-DSS around the clock, and tells you the moment anything drifts.</p></div>
-    <div class="fc rv"><div class="vis"><div class="chart"><div class="t">Team access<span style="font-size:12px;color:var(--grey);font-weight:400">4 members</span></div>
-        <div class="team" id="team"></div></div></div>
-      <h3 class="h3">Safe Team Collaboration</h3><p class="p">Give people the access they need without giving away the keys. Set custom roles, add multi-step approvals for big payments and keep a full log of who saw or changed what.</p></div>
-    <div class="fc rv d1"><div class="vis"><div class="chart line"><div class="t">Cash flow &amp; runway forecast<div class="seg"><button>Weekly</button><button class="on">Monthly</button><button>Yearly</button></div></div><svg viewBox="0 0 560 200" preserveAspectRatio="none" id="lsvg"></svg></div></div>
-      <h3 class="h3">Live Cash Flow Insight</h3><p class="p">Go beyond static monthly reports. Get a live read on your business with dashboards that track burn, recurring revenue and spending across every connected account.</p></div>
+<section id="hero">
+  <div class="hin">
+    <span class="badge gl"><i></i>AI portfolio intelligence</span>
+    <h1 id="h1"><span>Clarity for every</span><span>portfolio decision.</span></h1>
+    <p data-r>KILN watches your holdings around the clock and turns markets, news and your goals into clear suggestions. You approve every move.</p>
+    <div class="hb" data-r><a href="#cta" class="btn w mag">Get started <i class="ar">→</i></a><a href="#core" class="btn g gl mag">See how it works</a></div>
+  </div>
+  <div class="stack" id="stack">
+    <div class="pn gl pb" data-z="-140">
+      <div class="ph"><span><i class="dot"></i>Portfolio overview</span><em>Sample data</em></div>
+      <div class="pv"><div><small>Total value</small><b id="pval">$0</b><span class="up" id="pchg">+2.4% this month</span></div>
+        <div class="tabs" id="tabs"><button data-k="w">1W</button><button data-k="m" class="on">1M</button><button data-k="y">1Y</button><i id="tabi"></i></div></div>
+      <svg class="chart" viewBox="0 0 600 200" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a2f" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></linearGradient></defs>
+        <path id="carea" fill="url(#ga)"/><path id="cline" fill="none" stroke="#ff8a45" stroke-width="2.2" vector-effect="non-scaling-stroke"/><g id="cgrid"></g></svg>
+    </div>
+    <div class="pn gl pm" data-z="90">
+      <div class="ph"><span>Allocation</span></div>
+      <div class="ring" id="ring"><b>4</b><small>asset classes</small></div>
+      <ul class="lg" id="lg"></ul>
+    </div>
+    <div class="pn gl pf" data-z="180">
+      <div class="ph"><span><i class="dot live"></i>Suggestion ready</span><em>now</em></div>
+      <p>Equities drifted <b>4.2%</b> above your target mix.</p>
+      <div class="pfb"><button class="mini o">Review</button><button class="mini">Later</button></div>
+    </div>
   </div>
 </section>
-<div class="bar"></div>
 
-<section id="how"><div class="head"><span class="lab rv">How it works</span><h2 class="h2 rv d1">Up and Running in Three Simple Steps</h2><p class="lead rv d2">No IT project needed. Connect the tools you already use, set up your team, and let Kiln do the rest.</p></div>
-  <div class="how">
-    <div class="hw rv"><span class="lab">Step 1</span><h3 class="h3">Connect Your Stack</h3><div class="vis"><div class="icons" id="icons"></div></div><p class="p">Securely sync your bank accounts, accounting software and payroll providers through our encrypted API.</p></div>
-    <div class="hw rv d1"><span class="lab">Step 2</span><h3 class="h3">Set Your Rules</h3><div class="vis"><div class="rules"><b>Approval &amp; compliance rules</b><small>Automate the workflows your finance team runs.</small>
-        <div class="rule"><span>Auto-approve payments &lt; $500<small>Anything under this limit clears instantly.</small></span><span class="tg on"></span></div>
-        <div class="rule"><span>CFO sign-off &gt; $5k<small>Big payments wait for a manual review.</small></span><span class="tg on"></span></div>
-        <div class="rule"><span>Flag new suppliers<small>First-time payees get a second look.</small></span><span class="tg"></span></div>
-        <div class="rbt"><span>Add rules</span><span>Cancel</span><span>Save changes</span></div></div></div><p class="p">Set approval flows, define roles and lay down compliance rules that fit your industry.</p></div>
-    <div class="hw rv d2"><span class="lab">Step 3</span><h3 class="h3">Automate &amp; Scale</h3><div class="vis"><div class="cal"><div class="t">Automation rate<span>2026 ▾</span></div><div class="calg" id="calg"></div><div class="scale">0%<span></span>100%</div></div></div><p class="p">Sit back while Kiln runs payroll, flags anything odd and builds live reports for your leadership, with zero manual effort.</p></div>
+<section id="heat">
+  <p class="heatline" id="heatline">Invest with confidence. Backed by intelligence.</p>
+  <div class="thermo gl"><i id="thermo"></i></div>
+</section>
+
+<section id="core">
+  <div class="stk">
+    <div class="ch"><h2 data-r>Smarter investing starts<br>with better inputs.</h2><p data-r>Scroll to feed the engine.</p></div>
+    <div class="stage" id="stage">
+      <div class="srcs" id="srcs"></div>
+      <div class="lens" id="lens">
+        <div class="lr r1"></div><div class="lr r2"></div><div class="lr r3"></div>
+        <div class="lcore gl"><span>KILN engine</span><b id="lcnt">0/6</b><small>inputs weighed</small></div>
+        <div class="sats" id="sats"></div>
+        <svg class="lprog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="100" id="lpc"/></svg>
+      </div>
+      <svg class="beam" id="beam"><path id="beamp"/></svg>
+      <div class="out gl" id="out">
+        <div class="ph"><span><i class="dot live"></i>Suggestion</span><em>Sample</em></div>
+        <p id="otxt"></p>
+        <div class="why" id="why"><span>Drift +4.2%</span><span>Est. fees $3</span><span>Within your limits</span></div>
+        <div class="pfb"><button class="mini o">Approve</button><button class="mini">Adjust</button></div>
+      </div>
+    </div>
   </div>
 </section>
-<div class="bar"></div>
 
-<section id="overview"><div class="head"><span class="lab rv">Product overview</span><h2 class="h2 rv d1">Run Finance Without the Busywork</h2><p class="lead rv d2">Automate payroll, stay audit-ready and see your cash flow live, all from one secure platform made for modern startups.</p></div>
-  <div class="ov rv" id="ov"><div class="ovl">
-      <button class="ovi on"><h3>Automate Monthly Payroll</h3><p><span>Stop doing tax maths by hand. Kiln runs payroll and files every month for you.</span></p><i class="pb"></i></button>
-      <button class="ovi"><h3>Set Rules Once</h3><p><span>Approvals, limits and roles that apply themselves, with every action logged.</span></p><i class="pb"></i></button>
-      <button class="ovi"><h3>See Your Cash Flow Live</h3><p><span>Balances, burn and runway update as money moves, across every account.</span></p><i class="pb"></i></button>
-      <div style="flex:1;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(13,13,13,.06) 6px 7px)"></div></div>
-    <div class="ovr"><img src="img/glow3.webp" alt="">
-      <div class="ovp on"><div class="uc"><div class="t">Automated payroll<small>● Live</small></div><div class="g2"><div><small>All operations</small><b>−$7,214.00</b><small>Next run in 6 days</small></div><div><small>Monthly expense</small><b>$52,830</b><small>Spent in Sep 2026</small></div></div><span class="warn">⚠ 2 tax filings due this week</span>
-          <div class="t" style="margin-top:12px">Employees on this run<small>See all</small></div><div class="avs" id="pavs"></div></div>
-        <div class="uc"><div class="t">AI suggestions <span class="new">New</span></div><small style="color:#888">Based on 260 finance teams like yours.</small><div class="rec"><div><em>1</em>Add CFO approval for payments over $10k</div><div><em>2</em>Merge 3 steps to save 2 days a cycle</div><div><em>3</em>Reconcile card payouts every day</div></div></div></div>
-      <div class="ovp"><div class="uc"><div class="t">Approval rules<small>3 active</small></div><div class="rec"><div><em>✓</em>Auto-approve under $500</div><div><em>✓</em>CFO sign-off over $5k</div><div><em>✓</em>Two approvers for new suppliers</div></div></div>
-        <div class="uc"><div class="t">Audit trail<small>Today</small></div><div class="rec"><div><em>↳</em>Maya approved $4,200 to Northloop</div><div><em>↳</em>Rule "CFO sign-off" held $12,900</div><div><em>↳</em>Daniel changed a role to Viewer</div></div></div></div>
-      <div class="ovp"><div class="uc"><div class="t">Activity<small>Last 5 months</small></div><div class="g2"><div><small>Balance</small><b>$14,870.00</b><small>Recent account activity</small></div><div><small>Change</small><b style="color:#16a34a">+2.4%</b><small>vs last month</small></div></div><svg viewBox="0 0 300 110" style="width:100%;height:130px;margin-top:8px" id="asvg"></svg></div></div>
-    </div></div>
+<section id="alloc" class="sec">
+  <div class="al2">
+    <div class="alt">
+      <h2 data-r>Seamless asset allocation.</h2>
+      <p data-r>Set how bold you want to be. Watch the mix reshape itself, with every change shown before anything happens.</p>
+      <div class="dial gl" data-r><div class="dl"><span>Cautious</span><span>Balanced</span><span>Bold</span></div><input type="range" id="risk" min="0" max="100" value="50" aria-label="Risk level"><div class="mix" id="mix"></div></div>
+      <small class="fine">Illustrative mix, not a recommendation.</small>
+    </div>
+    <div class="prisms" id="prisms" data-r></div>
+  </div>
 </section>
-<div class="bar"></div>
 
-<section id="built"><div class="head"><span class="lab rv">Built for</span><h2 class="h2 rv d1">Made for Every Key Player in Your Finance Stack</h2><p class="lead rv d2">Solo founder, scaling CFO or operations lead, Kiln bends to your workflow to make finance faster and safer.</p></div>
-  <div class="bf" id="bf">
-    <button class="bfi on"><svg><use href="#i-rocket"/></svg><h3 class="h3">Founders</h3><p class="p">See burn and runway instantly without hiring a full-time CFO. Decide with data from day one.</p></button>
-    <button class="bfi"><svg><use href="#i-building"/></svg><h3 class="h3">Scaling CFOs</h3><p class="p">Automate SOC 2 and GDPR checks and run multi-state payroll. Spend time on strategy, not audits.</p></button>
-    <button class="bfi"><svg><use href="#i-cart"/></svg><h3 class="h3">Online Retail</h3><p class="p">Connect your store and payments to see profit by product, and automate tax filing everywhere you sell.</p></button>
-    <button class="bfi"><svg><use href="#i-cloud"/></svg><h3 class="h3">SaaS Teams</h3><p class="p">Track MRR, churn and LTV live. Automate billing reconciliation and keep revenue recognition clean.</p></button></div>
-  <div class="bfimg rv" id="bfimg"><img class="on" src="img/o0.webp" alt="Founders reviewing numbers together"><img src="img/o1.webp" alt="A finance lead at work"><img src="img/o2.webp" alt="A retail owner checking sales"><img src="img/o3.webp" alt="A SaaS team planning"></div>
+<section id="features" class="sec">
+  <h2 class="ct" data-r>Smarter investing.<br>Stronger decisions.</h2>
+  <div class="fgrid" id="fgrid"></div>
 </section>
-<div class="bar"></div>
 
-<section id="integrations"><div class="head"><span class="lab rv">Integrations</span><h2 class="h2 rv d1">Works Smoothly With the Stack You Already Have.</h2><p class="lead rv d2">Connect banks, accounting software and team tools in minutes. No code, just secure, real-time sync.</p></div>
-  <div class="ig rv" id="ig"></div>
+<section id="stats" class="sec">
+  <div class="sgr" id="sgr"></div>
+  <small class="fine c">Sample figures for this template.</small>
 </section>
-<div class="bar"></div>
 
-<section id="compare"><div class="head"><span class="lab rv">Comparison</span><h2 class="h2 rv d1">A Smarter Alternative to Old Tools.</h2><p class="lead rv d2">See why modern startups are leaving manual spreadsheets and patchwork tools for one smart platform.</p></div>
-  <div class="cmp rv" id="cmp"></div>
+<section id="pricing" class="sec">
+  <h2 class="ct" data-r>Pricing options</h2>
+  <p class="cs" data-r>Choose the plan that suits how you invest.</p>
+  <div class="tog gl" id="tog"><i id="togi"></i><button class="on" data-m="m">Monthly</button><button data-m="y">Yearly <em>−20%</em></button></div>
+  <div class="plans" id="plans"></div>
 </section>
-<div class="bar"></div>
 
-<section id="pricing"><div class="head"><span class="lab rv">Pricing</span><h2 class="h2 rv d1">Simple, Honest Pricing for Every Stage.</h2><p class="lead rv d2">Start free, grow with confidence. Pick the plan that fits, with no hidden fees and no surprises.</p></div>
-  <div class="tog rv"><span>Monthly</span><button class="sw" id="sw" aria-label="Bill yearly" aria-pressed="false"></button><span>Yearly</span><span class="save">Save 20%</span></div>
-  <div class="plans rv" id="plans"></div>
+<section id="voices" class="sec">
+  <div class="vw">
+    <div class="vh"><h2 data-r>Trusted by thoughtful investors.</h2><p data-r>Stories from early users about clarity, not promises.</p></div>
+    <div class="cols" id="cols"><div class="col"><div class="tr"></div></div><div class="col r"><div class="tr"></div></div></div>
+  </div>
 </section>
-<div class="bar"></div>
 
-<section id="testimonials"><div class="head"><span class="lab rv">Testimonials</span><h2 class="h2 rv d1">Trusted by Finance Leaders at Fast-Growing Startups.</h2><p class="lead rv d2">See how teams swapped manual spreadsheets for automated, compliant finance.</p></div>
-  <div class="tst"><div class="score rv"><img src="img/glow1.webp" alt=""><span class="stars">★★★★★</span><div><b>4.9/5</b><small style="display:block;margin-top:8px">Rated by teams worldwide</small><div class="avs" id="savs"></div></div></div>
-    <div class="rv d1"><div class="slider"><div class="strk" id="strk"></div></div><div class="arw"><button id="qp" aria-label="Previous">←</button><button id="qn" aria-label="Next">→</button></div></div></div>
+<section id="faq" class="sec">
+  <h2 class="ct" data-r>FAQ</h2>
+  <div class="qs" id="qs"></div>
 </section>
-<div class="bar"></div>
 
-<section id="blog"><div class="head"><span class="lab rv">Blog</span><h2 class="h2 rv d1">Ideas for Modern Finance Leaders.</h2><p class="lead rv d2">Practical guides on compliance, automation and scaling your finance operations, from people who do it every day.</p></div>
-  <div class="blog"><a class="post rv" href="#blog"><div class="im"><img src="img/o1.webp" alt="" loading="lazy"></div><div class="tx"><h3>The 2026 Guide to SOC 2 for Startups</h3><p>Audits do not have to hurt. Learn how to automate evidence collection and stay audit-ready all year.</p><div class="mt"><span>7 min read | Feb 23, 2026</span><span>Compliance</span></div></div></a>
-    <a class="post rv d1" href="#blog"><div class="im"><img src="img/o3.webp" alt="" loading="lazy"></div><div class="tx"><h3>What Manual Payroll Really Costs You</h3><p>Beyond the lost hours, small tax filing errors can mean real penalties. Here is how to go hands-off.</p><div class="mt"><span>6 min read | Feb 16, 2026</span><span>Automation</span></div></div></a></div>
+<section id="cta" class="sec">
+  <div class="ctac gl" id="ctac" data-r><div class="glow" id="glow"></div>
+    <h2>Invest with a clearer head.</h2><p>See your portfolio the way KILN does. Free for 14 days, cancel anytime.</p>
+    <a href="mailto:hello@kiln.app" class="btn w mag">Get started <i class="ar">→</i></a></div>
 </section>
-<div class="bar"></div>
 
-<section class="faq" id="faq"><div class="l"><span class="lab rv">FAQ</span><h2 class="h2 rv d1">Got Questions? We've Got Answers!</h2><p class="lead rv d2">Everything you need to know about security, integrations and getting started.</p></div>
-  <div id="qas"></div></section>
-<div class="bar"></div>
-
-<section class="cta" id="cta" style="margin-top:96px"><img src="img/glow0.webp" alt=""><span class="lab">Get started</span><h2 class="h2 rv">Ready to Modernize Your Finance Stack?</h2><p class="lead rv d1">Join 2,400+ startups that swapped manual spreadsheets for automated, compliant and smart finance.</p><div class="acts rv d2" style="margin-top:12px"><a class="btn w" href="#cta" data-r>Book a demo</a><a class="btn o" href="#pricing" data-r>See pricing</a></div></section>
 </main>
 
-<footer class="col"><div class="in"><div><a class="logo" href="#top"><i><svg style="color:#fff"><use href="#k"/></svg></i>Kiln</a><p>Simplify your finance stack with AI that handles payroll, compliance and reporting so your team can focus on growth.</p><h6 style="margin-top:24px">Follow us</h6><div class="soc"><a href="#top" aria-label="X"><svg><use href="#i-x"/></svg></a><a href="#top" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a><a href="#top" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a></div></div>
-  <div><h6>All pages</h6><div class="cols2"><a href="#top">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#integrations">Integration</a><a href="#pricing">Pricing</a><a href="#blog">Blog</a><a href="#blog">Blog details</a><a href="#cta">Contact</a></div></div>
-  <div><h6>Others</h6><a href="#faq">Terms &amp; Conditions</a><a href="#faq">Privacy Policy</a><a href="#top">404</a><a href="#cta">Waitlist</a></div>
-  <div><h6>Contact</h6><a href="#cta">hello@yourdomain.com</a><a href="#cta">Your city</a></div></div>
-  <div class="copy"><span>All rights reserved © 2026 Kiln Inc.</span><span>Made with Claude Motion</span></div></footer>
-</div>
+<footer>
+  <div class="fword" id="fword" aria-hidden="true"><span>KILN</span><span class="hot">KILN</span></div>
+  <div class="frow">
+    <a href="#top" class="logo"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M0 20V12a8 8 0 0 1 8-8h4v16z"/><rect x="15" y="0" width="15" height="20" rx="3"/></svg>KILN</a>
+    <nav><a href="#top">Home</a><a href="#features">Features</a><a href="#alloc">Allocation</a><a href="#pricing">Pricing</a><a href="#voices">Stories</a><a href="#faq">FAQ</a></nav>
+    <span>© 2026 KILN</span>
+  </div>
+  <p class="disc">KILN provides information, not financial advice. Investing involves risk, including loss of capital. Past performance does not guarantee future results.</p>
+</footer>
 
-<script>
-const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const once=(el,fn,th=.3)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:th});o.observe(el)};
-const vis=new Map(),vo=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));const seen=el=>{if(!vis.has(el))vo.observe(el);return vis.get(el)};
-
-/* letter-by-letter roll on buttons and nav links */
-document.querySelectorAll('[data-r]').forEach(el=>{const t=el.textContent.trim();el.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';const a=c===' '?' ':c;s.innerHTML=`<i style="transition-delay:${i*18}ms">${esc(a)}</i><i style="transition-delay:${i*18}ms">${esc(a)}</i>`;el.appendChild(s)})});
-const mn=$('mnav');$('burger').onclick=()=>{const v=!mn.classList.contains('on');mn.classList.toggle('on',v);$('burger').setAttribute('aria-expanded',v)};mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('on'));
-
-/* content */
-const LOGOS=['Northloop','Quillstack','Brightline','Orbital','Fernway','Cobalt','Lumen','Halcyon','Meridian','Arbor','Driftwood','Keystone'];
-const LI=['M10 2l8 8-8 8-8-8z','M3 3h14v14H3z','M10 2a8 8 0 1 0 0 16a8 8 0 1 0 0-16zm0 4a4 4 0 1 1 0 8a4 4 0 1 1 0-8z','M2 16L10 3l8 13z'];
-const mk=(a)=>a.map((b,i)=>`<span><svg viewBox="0 0 20 20"><path fill="currentColor" d="${LI[i%4]}"/></svg>${b}</span>`).join('');
-$('mq1').innerHTML=mk([...LOGOS.slice(0,6),...LOGOS.slice(0,6)]);$('mq2').innerHTML=mk([...LOGOS.slice(6),...LOGOS.slice(6)]);
-const IG=[['Ledgerly','i-sheet'],['Payline','i-card'],['Bankwise','i-bank'],['Chatter','i-chat'],['Inboxly','i-mail'],['Calendo','i-cal'],['Storefront','i-cart'],['Datavault','i-db'],null,null,['Cloudnine','i-cloud'],['Teamly','i-users'],['Docuflow','i-doc'],['Shieldly','i-shield'],null,null,['Gearbox','i-gear'],['Chartly','i-chart'],['Walletly','i-wallet'],['Launchpad','i-rocket'],['Towerly','i-building'],['Gridly','i-grid'],['Seekr','i-search'],['Sendly','i-arrow']];
-$('ig').innerHTML=IG.map((x,i)=>x?`<span><svg><use href="#${x[1]}"/></svg>${x[0]}</span>`:(i===8?`<span class="hub"><img src="img/glow2.webp" alt=""><svg><use href="#k"/></svg></span>`:'')).join('');
-const CMP=['Onboarding','Data visibility','Compliance','Risk management','Scalability','Integration','Support'];
-$('cmp').innerHTML=`<div class="cr h"><span>Features</span><span>Old finance tools</span><span><svg style="width:20px;height:20px;color:var(--o);margin-right:8px"><use href="#k"/></svg>Kiln</span></div>`+CMP.map(c=>`<div class="cr"><span>${c}</span><span><i class="ix no">✕</i></span><span><i class="ix ok">✓</i></span></div>`).join('');
-const PL=[['Starter','For solo founders and small teams just starting out.',0,'/always free','Includes',['1 user seat','Automatic payroll & tax filing','Live cash flow dashboard','5 integrations','Email support','Built-in security layer']],
- ['Growth','For growing startups that need more power and teamwork.',29,'/monthly','Everything in Starter, plus',['Up to 5 user seats','Advanced analytics & KPIs','Role-based access','Priority email + chat support','Compliance dashboard','Custom approval flows'],1],
- ['Enterprise','For large teams and regulated companies with complex needs.',59,'/monthly','Everything in Growth, plus',['Unlimited seats','A dedicated account manager','Custom integrations & API','Onboarding & team training','Quarterly compliance reviews','SLA & 24/7 priority support']]];
-let yearly=false;const renderPlans=()=>{$('plans').innerHTML=PL.map(p=>`<div class="pl${p[6]?' best':''}"><div class="nm">${p[0]}${p[6]?'<span>Best value</span>':''}</div><p>${p[1]}</p><div class="pr"><b>$${p[2]?(yearly?Math.round(p[2]*.8):p[2]):0}</b><small>${p[2]?(yearly?'/month, billed yearly':p[3]):p[3]}</small></div><a class="btn ${p[6]?'o':'l'}" href="#cta" data-r>Get started</a><h6>${p[4]}</h6><ul>${p[5].map(f=>`<li>${f}</li>`).join('')}</ul></div>`).join('');
-  $('plans').querySelectorAll('[data-r]').forEach(el=>{const t=el.textContent.trim();el.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';const a=c===' '?' ':c;s.innerHTML=`<i style="transition-delay:${i*18}ms">${a}</i><i style="transition-delay:${i*18}ms">${a}</i>`;el.appendChild(s)})})};renderPlans();
-$('sw').onclick=()=>{yearly=!yearly;$('sw').classList.toggle('on',yearly);$('sw').setAttribute('aria-pressed',yearly);renderPlans()};
-const QS=[['“Holding investor money means strict compliance. The built-in SOC 2 and GDPR checks saved us thousands and weeks of prep.”','Alejandro Ruiz','CEO at Tradewell','a0'],['“We closed our books four days faster in month one. Payroll, approvals and reporting finally live in one place.”','Maya Lin','CFO at Northloop','a1'],['“Our auditors loved it. Every approval and payment has a full trail, so audit season went from weeks to one afternoon.”','Daniel Mensah','Head of Finance at Brightline','a2'],['“Runway forecasts used to be a spreadsheet nightmare. Now our board gets live numbers every week without anyone opening Excel.”','Sofia Berg','Founder at Quillstack','a3']];
-$('strk').innerHTML=QS.map(q=>`<div class="q"><div><span class="qm">“</span><p>${q[0].slice(1,-1)}</p></div><div class="by"><img src="img/${q[3]}.webp" alt=""><span><b>${q[1]}</b><small>${q[2]}</small></span></div></div>`).join('');
-$('savs').innerHTML=['a0','a1','a2','a3'].map(a=>`<img src="img/${a}.webp" alt="">`).join('')+'<i>+2k</i>';
-$('pavs').innerHTML=['a1','a2','a0','a3','a1','a2'].map(a=>`<img src="img/${a}.webp" alt="">`).join('')+'<i>+18</i>';
-let qi=0;const qmax=()=>innerWidth<900?QS.length-1:QS.length-2;const qgo=i=>{qi=Math.max(0,Math.min(qmax(),i));const w=$('strk').children[0].offsetWidth+16;$('strk').style.transform=`translateX(${-qi*w}px)`};
-$('qp').onclick=()=>qgo(qi-1);$('qn').onclick=()=>qgo(qi+1);addEventListener('resize',()=>qgo(qi));setInterval(()=>{if(seen($('strk')))qgo(qi>=qmax()?0:qi+1)},6000);
-const FAQ=[['How safe is my financial data?','Everything is encrypted in transit and at rest with bank-grade AES-256. We are SOC 2 Type II certified and monitor security around the clock.'],['Can I connect my current accounting software?','Yes. Kiln syncs both ways with the major accounting platforms, so payroll, expenses and invoices update your ledger with no CSV exports.'],['How long does setup take?','Most teams are fully running in under a day. Guided onboarding connects your banks and accounting software in minutes, and our team helps with anything custom.'],['Is Kiln a fit for early-stage startups?','Yes. The Starter plan is free and made for early teams who want clean books, basic payroll and runway tracking from day one.'],['Do you handle multi-state or international payroll?','Yes. Kiln handles multi-state tax for US teams and pays contractors in 50+ countries, with currency and local rules handled for you.'],['How do approval flows work?','You set rules for your company, for example auto-approve under $500 and send anything over $5,000 to the CFO. Every action lands in a secure audit trail.'],['Do Enterprise plans get dedicated support?','Yes. Enterprise teams get a dedicated success manager, a shared chat channel and a 99.99% uptime SLA.'],['Can we bring in our old spreadsheets?','Yes. Use our templated uploaders, or let our onboarding team map and import larger histories for you.'],['What if I need to change plans later?','Upgrade or downgrade any time from settings. Upgrades are prorated, downgrades start next cycle, and there are no long contracts.']];
-$('qas').innerHTML=FAQ.map((f,i)=>`<div class="qa${i?'':' on'}"><button aria-expanded="${!i}">${f[0]}<i></i></button><div class="a"><div><p>${f[1]}</p></div></div></div>`).join('');
-document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,on=!q.classList.contains('on');document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('on');x.querySelector('button').setAttribute('aria-expanded','false')});if(on){q.classList.add('on');b.setAttribute('aria-expanded','true')}});
-document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');s.closest('.chart').dispatchEvent(new Event('seg'))}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* counters */
-function count(el){const to=+el.dataset.c,d=+(el.dataset.d||0),pre=el.dataset.p||'',suf=el.dataset.s||'',t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=pre+(to*e).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+suf;if(k<1)requestAnimationFrame(f)})(t0)}
-document.querySelectorAll('[data-c]').forEach(el=>once(el,()=>count(el),.5));
-
-/* hero dashboard: fit, heatmap, gauge */
-const dash=$('dash'),stg=$('stage');function fit(){const s=Math.min(1,(stg.clientWidth-(innerWidth<900?24:120))/1080);dash.style.setProperty('--s',s.toFixed(4));stg.style.setProperty('--ar',(stg.clientWidth/(dash.offsetHeight*s+80)).toFixed(3))}addEventListener('resize',fit);fit();
-const heat=$('heat');const lv=['var(--o4)','var(--o3)','var(--o2)','var(--o)'];for(let i=0;i<26*8;i++)heat.appendChild(document.createElement('i'));
-const paint=()=>[...heat.children].forEach((c,i)=>{const col=i%26,v=Math.max(0,Math.min(3,Math.round(1.3+Math.sin(col*.5+i*.7)*1.2+Math.random()*.9)));c.style.background=lv[v]});
-once(stg,()=>{paint();setInterval(()=>{if(seen(stg))paint()},2600)},.2);
-(function(){const g=$('gsvg');let h='';const N=34;for(let i=0;i<N;i++){const a=Math.PI*(1-i/(N-1)),r1=62,r2=92,c=`hsl(${8+i*.9},${92-i*.3}%,${48+i*.7}%)`;h+=`<line x1="${100+Math.cos(a)*r1}" y1="${100-Math.sin(a)*r1}" x2="${100+Math.cos(a)*r2}" y2="${100-Math.sin(a)*r2}" stroke="${i<26?c:'#eee'}" stroke-width="5" stroke-linecap="round" opacity="0" style="transition:opacity .3s ${i*30}ms"/>`}g.innerHTML=h;
-  once(stg,()=>{g.querySelectorAll('line').forEach(l=>l.setAttribute('opacity',1));const n=$('gnum'),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);n.textContent=Math.round(512*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)},.2)})();
-
-/* feature charts */
-const PB=[[.45,.6,.5,.72,.95,.66],[.6,.4,.7,.55,.8,.5],[.5,.7,.62,.9,.76,.84]];const MO=['Jan','Feb','Mar','Apr','May','Jun'];
-$('pbars').insertAdjacentHTML('beforeend',MO.map((m,i)=>`<div class="${i===4?'hot':''}">${i===4?'<span class="tip">$31,480 saved</span>':''}<i></i><small>${m}</small></div>`).join(''));
-const setBars=k=>$('pbars').querySelectorAll('div i').forEach((b,i)=>b.style.height=(PB[k][i]*82)+'%');
-once($('pbars'),()=>setBars(0));$('pbars').closest('.chart').addEventListener('seg',e=>{const k=[...$('pbars').closest('.chart').querySelectorAll('.seg button')].findIndex(b=>b.classList.contains('on'));setBars(k)});
-(function(){const s=$('radar');const ax=7,R=90;let h='';for(let r=1;r<=3;r++){h+=`<polygon points="${[...Array(ax)].map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/ax;return (Math.cos(a)*R*r/3)+','+(Math.sin(a)*R*r/3)}).join(' ')}" fill="none" stroke="#e8e8e8"/>`}
-  ['Jan','Feb','Mar','Apr','May','Jun','Jul'].forEach((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/ax;h+=`<text x="${Math.cos(a)*(R+14)}" y="${Math.sin(a)*(R+14)+3}" font-size="9" fill="#999" text-anchor="middle">${m}</text>`});
-  const poly=(v,c,o)=>`<polygon class="rp" data-v="${v.join(',')}" points="${v.map(()=> '0,0').join(' ')}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="1.5" style="transition:all 1.2s cubic-bezier(.22,1,.36,1)"/>`;
-  h+=poly([.55,.7,.45,.8,.6,.4,.65],'#ccc',.25)+poly([.4,.55,.8,.6,.9,.55,.5],'#E85002',.28);s.innerHTML=h;
-  once(s,()=>s.querySelectorAll('.rp').forEach(p=>{const v=p.dataset.v.split(',').map(Number);p.setAttribute('points',v.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/ax;return (Math.cos(a)*R*x).toFixed(1)+','+(Math.sin(a)*R*x).toFixed(1)}).join(' '))}))})();
-$('team').innerHTML=[['a1','Maya Lin','maya@northloop.co','Admin',1],['a2','Daniel Mensah','daniel@northloop.co','Approver',1],['a0','Alejandro Ruiz','alex@northloop.co','Editor',0],['','Priya Shah','priya@northloop.co','Viewer',0]].map(m=>`<div class="tm">${m[0]?`<img src="img/${m[0]}.webp" alt="">`:'<span class="av">PS</span>'}<span>${m[1]}<small>${m[2]}</small></span><span class="role">${m[3]}</span><span class="tg${m[4]?' on':''}" role="switch" aria-checked="${!!m[4]}" tabindex="0"></span></div>`).join('');
-document.querySelectorAll('.tg').forEach(t=>t.addEventListener('click',()=>{t.classList.toggle('on');t.setAttribute('aria-checked',t.classList.contains('on'))}));
-(function(){const s=$('lsvg');const pts=[18,22,20,27,26,33,31,38,36,42,40,47].map((v,i)=>[i*(560/11),200-v*3.6]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  let h='';for(let k=0;k<6;k++)h+=`<line x1="0" x2="560" y1="${k*36+10}" y2="${k*36+10}" stroke="#f0f0f0"/>`;
-  h+=`<defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E85002" stop-opacity=".28"/><stop offset="1" stop-color="#E85002" stop-opacity="0"/></linearGradient></defs><path d="${d} L560,200 L0,200 Z" fill="url(#lg)"/><path id="lp" d="${d}" fill="none" stroke="#E85002" stroke-width="2.5"/><circle id="ld" r="5" fill="#fff" stroke="#E85002" stroke-width="2.5" cx="${pts[8][0]}" cy="${pts[8][1]}"/>`;
-  ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m,i)=>h+=`<text x="${i*(560/11)}" y="198" font-size="10" fill="#aaa" text-anchor="${i?i===11?'end':'middle':'start'}">${m}</text>`);s.innerHTML=h;
-  const lp=$('lp'),L=lp.getTotalLength();lp.style.strokeDasharray=L;lp.style.strokeDashoffset=L;once(s,()=>{lp.style.transition='stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1)';lp.style.strokeDashoffset=0})})();
-
-/* how it works */
-const ICS=['i-bank','i-sheet','i-card','i-chat','i-mail','i-cal','HUB','i-db','i-cloud','i-users','i-doc','i-shield','i-gear','i-chart','i-wallet'];
-$('icons').innerHTML=ICS.map(x=>x==='HUB'?'<span class="hub"><img src="img/glow0.webp" alt=""><svg><use href="#k"/></svg></span>':x?`<span><svg><use href="#${x}"/></svg></span>`:'').join('');
-const ispans=[...$('icons').querySelectorAll('span:not(.hub)')];setInterval(()=>{if(!seen($('icons')))return;ispans.forEach(s=>s.classList.remove('on'));for(let k=0;k<3;k++)ispans[Math.random()*ispans.length|0].classList.add('on')},900);
-$('calg').innerHTML=MO.map(m=>`<div><span>${m}</span>${'<i></i>'.repeat(5)}</div>`).join('');
-const cells=[...$('calg').querySelectorAll('i')];const shade=()=>cells.forEach((c,i)=>{const col=Math.floor(i/5),v=Math.min(1,.15+col*.16+Math.random()*.25);c.style.background=`rgba(232,80,2,${v.toFixed(2)})`});
-once($('calg'),()=>{shade();setInterval(()=>{if(seen($('calg')))shade()},2400)});
-
-/* product overview tabs */
-const ovi=[...document.querySelectorAll('.ovi')],ovp=[...document.querySelectorAll('.ovp')];let oi=0,oT;
-function setOv(i){oi=i;ovi.forEach((b,k)=>{b.classList.toggle('on',k===i);const p=b.querySelector('.pb');p.style.animation='none';void p.offsetWidth;p.style.animation=''});ovp.forEach((p,k)=>p.classList.toggle('on',k===i));clearTimeout(oT);oT=setTimeout(()=>{setOv(seen($('ov'))?(oi+1)%3:oi)},6000)}
-ovi.forEach((b,i)=>b.onclick=()=>setOv(i));once($('ov'),()=>setOv(0));
-(function(){const s=$('asvg');const v=[30,42,38,55,48,62,58,74,70,86];const d=v.map((y,i)=>(i?'L':'M')+(i*33.3).toFixed(1)+','+(105-y)).join(' ');s.innerHTML=`<defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E85002" stop-opacity=".3"/><stop offset="1" stop-color="#E85002" stop-opacity="0"/></linearGradient></defs><path d="${d} L300,110 L0,110Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#E85002" stroke-width="2"/>`})();
-
-/* built for */
-const bfi=[...document.querySelectorAll('.bfi')],bfim=[...document.querySelectorAll('#bfimg img')];let bi=0;
-const setBf=i=>{bi=i;bfi.forEach((b,k)=>b.classList.toggle('on',k===i));bfim.forEach((m,k)=>m.classList.toggle('on',k===i))};
-bfi.forEach((b,i)=>{b.onclick=()=>setBf(i);b.onmouseenter=()=>setBf(i)});setInterval(()=>{if(seen($('bfimg')))setBf((bi+1)%4)},5000);
-
-/* smooth scroll: wheel glides, anchors ease, touch stays native */
-const SS=(()=>{let target=scrollY,cur=scrollY,raf=0,last=0;const max=()=>document.documentElement.scrollHeight-innerHeight,clp=v=>Math.max(0,Math.min(max(),v));
-  function lp(n){const dt=Math.min(.05,(n-(last||n))/1000||.016);last=n;cur+=(target-cur)*(1-Math.pow(1-.1,dt*60));if(Math.abs(target-cur)<.4){cur=target;raf=0;last=0}else raf=requestAnimationFrame(lp);scrollTo(0,cur)}
-  const go=()=>{if(!raf){last=0;raf=requestAnimationFrame(lp)}},stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}cur=target=scrollY};
-  if(!RM&&!matchMedia('(pointer:coarse)').matches)addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);if(!raf)cur=target=scrollY;target=clp(target+d);go()},{passive:false});
-  addEventListener('scroll',()=>{if(!raf)cur=target=scrollY;else if(Math.abs(scrollY-Math.round(cur))>3)stop()},{passive:true});
-  ['touchstart','keydown'].forEach(t=>addEventListener(t,()=>{if(raf)stop()},{passive:true}));
-  return {to(y){if(RM){scrollTo(0,y);return}if(!raf)cur=scrollY;target=clp(y);go()}}})();
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):null;if(id&&!el)return;e.preventDefault();SS.to(id&&id!=='top'?el.getBoundingClientRect().top+scrollY-80:0)});
-</script>
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -3,6 +3,40 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "kiln-template",
+    "title": "KILN · AI portfolio intelligence",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fintech",
+      "AI",
+      "Glassmorphism"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/kiln-template.mp4?v=1",
+    "poster": "media/kiln-template.jpg?v=1",
+    "card": "media/cards/kiln-template-hd.mp4?v=1",
+    "card_poster": "media/cards/kiln-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A dark glass-morphism site for an AI investing app. Glass dashboard panes assemble as you scroll, data inputs fly into a glass lens that types a suggestion, glass 3D prisms follow a risk slider, plus rolling-digit pricing and a heat-reveal wordmark.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Glass dashboard hero that assembles on scroll",
+        "Pinned scene: inputs fly into a glass lens",
+        "Glass 3D allocation prisms on a risk slider",
+        "Tilting glass cards, magnetic buttons, cursor highlights",
+        "Rolling-digit pricing and two-way testimonial marquee",
+        "Built-in not-financial-advice disclaimer"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/kiln/index.html"
+  },
+  {
     "id": "sieve-template",
     "title": "SIEVE · AI compliance agents",
     "kind": "template",
