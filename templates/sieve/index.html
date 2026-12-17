@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIEVE — AI agents that sift risk from noise</title>
+<meta name="description" content="SIEVE runs AI agents that work every payment alert and hand your team only the cases that matter, already investigated.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header id="hd">
+  <div class="pill l"><a href="#top" class="logo"><i class="mk"></i>SIEVE</a><nav><a href="#triage">Platform</a><a href="#shift">Agents<sup>05</sup></a><a href="#voices">Customers</a><a href="#replay">Trust</a><a href="#pricing">Pricing</a></nav></div>
+  <div class="pill r"><a href="#journal" class="hide-m">Journal</a><a href="#contact" class="cta"><i class="px"></i>Book a demo</a></div>
+</header>
+
+<main id="top">
+
+<!-- hero: the sieve -->
+<section id="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="hcopy">
+    <h1><span>Sift the risk</span><span class="g">from the noise.</span></h1>
+    <p>SIEVE’s agents work every payment alert overnight, let the noise fall through, and hand your analysts the few cases that matter, already investigated.</p>
+    <div class="hb"><a href="#contact" class="btn k"><i class="px"></i>Book a demo</a><a href="#triage" class="lk mono">Try the queue →</a></div>
+  </div>
+  <div class="meter mono" id="meter"><div><span>Screened tonight</span><b class="pxn" id="ms">0</b></div><div><span>Fell through</span><b class="pxn" id="mf">0</b></div><div class="o"><span>Caught</span><b class="pxn" id="mc">0</b></div><em>Live demo · sample data</em></div>
+  <div class="card mono" id="hcard"><div class="ch"><b id="hcn">Entity</b><span class="flag">Flagged</span></div><div class="cs"><b class="pxn" id="hcs">88</b><span>/100 risk</span></div><div class="cr"><span>Pattern</span><b id="hcp"></b></div><div class="cr"><span>Agent</span><b>Drafting narrative…</b></div></div>
+</section>
+
+<!-- statement -->
+<section id="statement">
+  <span class="mono kick">Last night, at a digital bank</span>
+  <p class="stmt" id="stmt"></p>
+  <div class="funnel mono"><b class="pxn">2,940</b><i></i><em></em><b class="pxn o">37</b><span>cases for your analysts</span></div>
+</section>
+
+<!-- 01 triage -->
+<section id="triage" class="sec">
+  <div class="sh"><span class="chip mono"><b>01</b> The queue</span></div>
+  <div class="hh"><h2>Clear a few yourself.<span class="g">Then hand it over.</span></h2><p>Swipe right to escalate, left to clear. Each call is checked against what the agent decided. Then let the agents finish the rest of the queue.</p></div>
+  <div class="tri">
+    <div class="deck" id="deck"></div>
+    <div class="tside">
+      <div class="score mono"><div><span>You worked</span><b class="pxn" id="tw">0</b></div><div><span>Agreed with agent</span><b class="pxn" id="ta">0</b></div><div><span>Left in queue</span><b class="pxn" id="tl">2,940</b></div></div>
+      <div class="tbtns"><button class="btn w mono" id="bclear">← Clear</button><button class="btn k mono" id="besc">Escalate →</button></div>
+      <div class="verdict mono" id="verdict">Make your first call.</div>
+      <div class="piles"><div class="pile" id="pc"><span class="mono">Cleared</span><div class="pg" id="pgc"></div></div><div class="pile o" id="pe"><span class="mono">Escalated</span><div class="pg" id="pge"></div></div></div>
+      <button class="btn o mono run" id="brun"><i class="px"></i>Let the agents run</button>
+    </div>
+  </div>
+</section>
+
+<!-- 02 evidence board -->
+<section id="board" class="sec tint">
+  <div class="sh"><span class="chip mono"><b>02</b> The narrative</span></div>
+  <div class="hh"><h2>The case writes itself.<span class="g">Every line has a string.</span></h2><p>Hover a sentence and follow the red string to the evidence behind it. An analyst approves, edits or rejects.</p></div>
+  <div class="eb" id="eb"><svg id="strings"></svg><div class="pins" id="pins"></div><div class="paper"><div class="ph mono"><span>Case CS-2209 · Kestle Imports</span><span>Draft · 5 citations</span></div><p class="nar" id="nar"></p><div class="pf mono"><span>Awaiting analyst signature</span><button class="sign mono" id="sign">Approve &amp; file · analyst only</button></div></div></div>
+</section>
+
+<!-- 03 night shift -->
+<section id="shift" class="sec">
+  <div class="sh"><span class="chip mono"><b>03</b> The agents</span></div>
+  <div class="hh"><h2>Five agents.<span class="g">One night shift.</span></h2><p>Each agent does one job well. Watch their work land across the night, from midnight to the morning hand-off.</p></div>
+  <div class="gantt" id="gantt"><div class="gx mono" id="gx"></div><div class="now" id="now"><span class="mono" id="nowt">00:00</span></div></div>
+</section>
+
+<!-- 04 replay -->
+<section id="replay" class="sec dark">
+  <div class="sh"><span class="chip mono d"><b>04</b> The audit trail</span></div>
+  <div class="hh"><h2>Replay any case,<span class="g">step by step.</span></h2><p>Every action is logged, timed and chained to the one before it. Drag to replay case CS-2209.</p></div>
+  <div class="rp">
+    <div class="rpl"><div class="chain" id="chain"></div><div class="rstat mono"><div><span>Steps</span><b class="pxn" id="rs">0</b></div><div><span>Elapsed</span><b class="pxn" id="re">0:00</b></div><div><span>Retention</span><b class="pxn">7y</b></div></div></div>
+    <div class="rpr"><div class="scrub" id="scrub"><div class="st mono"><span>02:14:07</span><span>02:16:02</span></div><div class="track"><i id="sfill"></i><b id="sknob"></b></div></div><div class="logt mono" id="logt"></div></div>
+  </div>
+</section>
+
+<!-- 05 stats -->
+<section id="stats" class="sec">
+  <div class="sh"><span class="chip mono"><b>05</b> In numbers</span></div>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="mono fine">Figures shown are sample placeholders.</p>
+</section>
+
+<!-- 06 systems -->
+<section id="systems" class="sec tint">
+  <div class="sh"><span class="chip mono"><b>06</b> The connections</span></div>
+  <div class="hh"><h2>Plugs into what<span class="g">you already run.</span></h2><p>SIEVE reads from your systems and writes cases back. Nothing to rip out.</p></div>
+  <div class="sysw"><svg id="pipes"></svg><div class="sys l" id="sysl"></div><div class="hub"><i class="mk big"></i><span class="mono">5 agents · 1 queue</span></div><div class="sys r" id="sysr"></div></div>
+</section>
+
+<!-- 07 voices -->
+<section id="voices" class="sec">
+  <div class="sh"><span class="chip mono"><b>07</b> Customers</span></div>
+  <div class="hh"><h2>Fewer alerts.<span class="g">Better cases.</span></h2></div>
+  <div class="vq"><div class="vimg" id="vimg"></div><div class="vt"><p id="vqq"></p><div class="mono vw"><b id="vqn"></b><span id="vqr"></span></div><div class="vnav"><button id="vp" aria-label="Previous">←</button><span class="mono" id="vc">01 / 03</span><button id="vn" aria-label="Next">→</button></div></div></div>
+</section>
+
+<!-- 08 pricing -->
+<section id="pricing" class="sec tint">
+  <div class="sh"><span class="chip mono"><b>08</b> Pricing</span></div>
+  <div class="hh"><h2>Priced by the queue,<span class="g">not by the seat.</span></h2><p>Every plan includes all five agents. Slide to your monthly alert volume.</p></div>
+  <div class="pq"><label class="mono"><span>Alerts per month</span><b class="pxn" id="qv">3,000</b><input type="range" id="qr" min="0" max="100" value="38"></label>
+    <div class="pout"><div><span class="mono" id="qn">Growth</span><b class="pxn" id="qp">$2,700</b><span class="mono" id="qu">/ month, estimated</span></div><a href="#contact" class="btn k mono"><i class="px"></i>Talk to us</a></div>
+    <div class="ptiers mono" id="qt"></div></div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="fw"><div class="ft"><span class="logo lt"><i class="mk"></i>SIEVE</span><h2>Every alert, worked to the end.<span class="g">Your analysts sign every decision.</span></h2><a href="mailto:hello@sieve.dev" class="btn w mono" id="fmail"><i class="px"></i>Book a demo</a></div>
+    <nav class="fcols"><div><span class="mono">Product</span><a href="#triage">Platform</a><a href="#shift">Agents</a><a href="#replay">Trust</a><a href="#pricing">Pricing</a></div><div><span class="mono">Company</span><a href="#voices">Customers</a><a href="#contact">Careers</a><a href="#contact">Contact</a></div><div id="journal"><span class="mono">Resources</span><a href="#contact">Journal</a><a href="#contact">Changelog</a><a href="#contact">Security</a></div><div><span class="mono">Legal</span><a href="#contact">Privacy</a><a href="#contact">Terms</a></div></nav></div>
+  <canvas id="wm" aria-label="SIEVE"></canvas>
+  <div class="fb mono"><span>© 2026 SIEVE</span><span>Demo company and sample data</span></div>
+</footer>
+
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

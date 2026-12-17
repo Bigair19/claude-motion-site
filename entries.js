@@ -3,6 +3,40 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "sieve-template",
+    "title": "SIEVE · AI compliance agents",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "Fintech",
+      "AI"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/sieve-template.mp4?v=1",
+    "poster": "media/sieve-template.jpg?v=1",
+    "card": "media/cards/sieve-template-hd.mp4?v=1",
+    "card_poster": "media/cards/sieve-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A light dot-matrix site for an AI agents product. The hero is a live sieve that catches risks as orange dots, then a swipe-to-triage alert deck, an evidence board with red strings, a scroll-driven agent timeline, a draggable audit replay and a scattering pixel wordmark.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Live sieve hero canvas with case cards and dot-matrix counters",
+        "Swipe triage deck checked against the agent",
+        "Evidence board linking draft sentences to proof",
+        "Scroll-driven agent timeline and draggable audit replay",
+        "Numbers that assemble from dots, live system pipes",
+        "Volume pricing slider, scattering pixel wordmark"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/sieve/index.html"
+  },
+  {
     "id": "vernier-template",
     "title": "VERNIER — AI automation studio",
     "kind": "template",
