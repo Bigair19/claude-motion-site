@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "halo-template",
+    "title": "HALO",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Ecommerce",
+      "Food",
+      "Bakery",
+      "Colourful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/halo-template.mp4?v=1",
+    "poster": "media/halo-template.jpg?v=1",
+    "card": "media/cards/halo-template-hd.mp4?v=1",
+    "card_poster": "media/cards/halo-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A playful cream, cherry and pistachio donut shop with photoreal transparent donuts: a spinning hero donut, a scroll-scrubbed flavour picker that grows each colour from the donut, a tap-to-fill box builder, stacked reviews and throwable footer donuts.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Spinning hero donut that leans toward the cursor",
+        "Scroll-scrubbed flavour picker with colour-circle wash",
+        "Tap-to-fill donut box builder with surprise me",
+        "Stacked sticky reviews and FAQ",
+        "Draggable, throwable footer donuts",
+        "Lenis smooth scroll on desktop and touch"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/halo/index.html"
+  },
+  {
     "id": "sheen-template",
     "title": "sheen · Social media agency for beauty brands",
     "kind": "template",

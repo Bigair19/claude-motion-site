@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>halo — hand-glazed donuts, baked at 5am</title>
+<meta name="description" content="halo donut co. Small-batch donuts, glazed by hand every morning and delivered warm.">
+<meta name="theme-color" content="#FFF3E2">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/d-rasp.webp" as="image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header id="hd">
+  <nav class="nav">
+    <div class="nl"><a href="#flavours">shop</a><a href="#box">build a box</a><a href="#promise">our story</a></div>
+    <a href="#top" class="logo" aria-label="halo home">halo<i></i></a>
+    <div class="nr"><a href="#faq">delivery</a><a href="#club">contact</a><button class="bag" id="bag" aria-label="Your box"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13zM8 9l4-5 4 5"/></svg><b id="bagn">0</b></button><button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button></div>
+  </nav>
+  <div id="mnav"><a href="#flavours">shop</a><a href="#box">build a box</a><a href="#promise">our story</a><a href="#faq">delivery</a><a href="#club">contact</a></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="sprinkles" id="spr" aria-hidden="true"></div>
+  <h1 class="hw"><span class="hl"><span>FRESH</span></span><span class="hl r"><span>GLAZED</span></span></h1>
+  <div class="hdonut" id="hdonut"><div class="shadow"></div><img src="img/d-rasp.webp" alt="Raspberry glazed donut with freeze-dried raspberries" id="hd-img"></div>
+  <p class="hp">Small-batch donuts, glazed by hand every morning and delivered while they're still warm.</p>
+  <a href="#flavours" class="cta">shop the drop <span>→</span></a>
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><path id="sp" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/><text><textPath href="#sp">NEW · PISTACHIO CRUNCH · NEW · PISTACHIO · </textPath></text></svg><b>new</b></div>
+</section>
+
+<div class="ribbon"><div class="rrow" id="rrow"></div></div>
+
+<!-- FLAVOURS: sticky scroller -->
+<section class="flavours" id="flavours">
+  <div class="fpin" id="fpin">
+    <div class="fhead"><span>pick your glaze</span><span id="fcount">01 / 04</span></div>
+    <div class="fword" id="fword"></div>
+    <div class="fdonut" id="fdonut"></div>
+    <div class="finfo">
+      <p class="ftag" id="ftag"></p>
+      <p class="fp" id="fp"></p>
+      <p class="fmeta" id="fmeta"></p>
+    </div>
+    <button class="fadd" id="fadd">add to<br>box +</button>
+    <div class="fdots" id="fdots"></div>
+  </div>
+</section>
+
+<!-- BOX BUILDER -->
+<section class="box" id="box">
+  <div class="scallop top" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="pill">pick · pack · glaze</p>
+    <h2 class="big">BUILD YOUR BOX</h2>
+    <p class="lead">Tap a donut to drop it in. Mix any flavours you like, we bake at 5am and ship them warm.</p>
+    <div class="builder">
+      <div class="menu" id="menu"></div>
+      <div class="crate">
+        <div class="sizes" id="sizes"></div>
+        <div class="kraft" id="kraft"><div class="lid" id="lid">halo</div><div class="slots" id="slots"></div></div>
+        <div class="bfoot"><div><b id="btotal">$24</b><span id="bnote">0 of 6 picked</span></div><div class="bbtns"><button class="ghost" id="bauto">surprise me</button><button class="gob" id="bgo" disabled>add box +</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise" id="promise">
+  <div class="scallop top pink" aria-hidden="true"></div>
+  <div class="wrap pgrid">
+    <div class="pleft"><p class="pill dk">our promise</p><h2 class="big">THE HALO WAY</h2><p class="lead">Four rules we never break. Not on Mondays, not on holidays, not ever.</p></div>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap rgrid">
+    <div class="rleft">
+      <p class="small">the verdict is in</p>
+      <h2 class="big">GLAZE<br>REVIEWS</h2>
+      <p class="lead">12,400 boxes later, here's what people keep telling us.</p>
+      <div class="score"><div class="avs"><img src="img/d-cocoa.webp" alt=""><img src="img/d-rasp.webp" alt=""><img src="img/d-pista.webp" alt=""><img src="img/d-honey.webp" alt=""><span>+12k</span></div><b>4.9</b><span>★★★★★<br>12,400 happy eaters</span></div>
+    </div>
+    <div class="rstack" id="rstack"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <p class="pill">good to know</p>
+    <h2 class="big">GOT QUESTIONS?</h2>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+
+<!-- CLUB -->
+<section class="club" id="club">
+  <div class="wrap">
+    <div class="cbox">
+      <div><p class="pill lt">the halo club</p><h2 class="big">FIRST DIBS ON EVERY FRESH DROP.</h2><p>New flavours, secret menus and a free donut on your birthday.</p></div>
+      <form class="cform" id="cform"><input type="email" required placeholder="your email" aria-label="Email"><button type="submit">sign me up</button></form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft" id="ft">
+  <div class="wrap">
+    <p class="fl">life's better with a</p>
+    <div class="play" id="play"><span class="giant">halo</span><p class="drag">(go on, drag a donut)</p></div>
+    <div class="fbot"><span>© 2026 halo donut co.</span><span class="soc"><a href="#">instagram</a><a href="#">tiktok</a><a href="#">pinterest</a></span><span>baked fresh · never frozen</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
