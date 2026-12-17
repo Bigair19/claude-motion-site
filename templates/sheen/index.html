@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sheen — Social for beauty brands people can't scroll past</title>
+<meta name="description" content="sheen is a social media agency for beauty brands: short-form content, community and paid social that turn views into customers.">
+<meta name="theme-color" content="#EFEBE5">
+<link rel="preload" href="fonts/id-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-4 4v-4H5z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+
+<div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><span class="rings"><b></b><b></b><b></b><b></b></span></div>
+
+<header id="hd">
+  <nav class="pill">
+    <a href="#top" class="logo" aria-label="sheen home"><span class="mk">s</span>sheen</a>
+    <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+    <a href="#contact" class="cta">Book a call <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+    <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+  </nav>
+  <div id="mnav"><a href="#work">Work</a><a href="#services">Services</a><a href="#results">Results</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <p class="chip"><i></i>Social media agency for beauty brands</p>
+      <h1 class="h1"><span class="ln"><span>Posts people</span></span><span class="ln"><span>can't scroll <em>past.</em></span></span></h1>
+      <p class="sub">Strategy, short-form content and paid social that turn views into customers for skincare, makeup and haircare brands.</p>
+      <a href="#contact" class="btn k">Book a call <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div class="stackw">
+      <div class="stack" id="stack" aria-roledescription="carousel"></div>
+      <p class="hint">Drag or tap to swipe</p>
+    </div>
+    <div class="stat" id="stat">
+      <p class="sl"><i></i>Views delivered for clients</p>
+      <div class="odo" id="odo" aria-live="polite"></div>
+      <div class="srow"><span class="lk"><svg><use href="#i-heart"/></svg><b id="slikes">612K</b> likes on this post</span></div>
+      <span class="plus" id="splus">+2.4M views</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="plat" id="plat">
+  <div class="wrap center"><p class="chip"><i></i>Where we post</p><h2 class="h2">Every feed your <em>customers</em> scroll.</h2></div>
+  <div class="mq"><div class="mrow" id="m1"></div></div>
+  <div class="mq rev"><div class="mrow" id="m2"></div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="center"><p class="chip"><i></i>Services</p><h2 class="h2">Everything you need to <em>grow</em> on social.</h2><p class="lede">Three teams under one plan, working across every platform.</p></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="center"><p class="chip"><i></i>Results</p><h2 class="h2">Growth you can <em>actually</em> measure.</h2><p class="lede">One client's first year with us, month by month.</p></div>
+    <div class="rgrid">
+      <div class="card big"><div class="ch"><p class="sl"><i></i>Followers</p><span class="badge">+412%</span></div><b class="kp" data-to="214" data-suf="K">0K</b><div class="chart"><svg id="fchart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg><div class="mx" id="fmon"></div></div></div>
+      <div class="rcol">
+        <div class="card dark"><p class="sl"><i></i>Monthly views</p><div class="vrow"><div><b class="kp" data-to="38" data-suf="M">0M</b><small>Last 8 months</small></div><div class="bars" id="vbars"></div></div></div>
+        <div class="card peach"><p class="sl"><i></i>Engagement rate</p><div class="vrow"><div><b class="kp" data-to="8.4" data-suf="%" data-dec="1">0.0%</b><small>Industry average 1.9%</small></div><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="r0"/><circle cx="50" cy="50" r="40" class="r1" id="ering"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="whead"><div><p class="chip"><i></i>Work</p><h2 class="h2">Campaigns that <em>travelled.</em></h2><p class="lede">A few beauty brands we have grown, from first post to sold out.</p></div><a href="#work" class="btn o">See all work <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
+    <div class="wgrid" id="wgrid"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="center"><p class="chip"><i></i>Process</p><h2 class="h2">From brief to viral in <em>four steps.</em></h2><p class="lede">No long contracts, no guesswork. Just a plan we test every week.</p></div>
+    <div class="track"><div class="tline"><i id="tfill"></i><b id="tdot"></b></div><div class="steps" id="steps"></div></div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients" id="clients">
+  <div class="wrap">
+    <div class="center"><p class="chip"><i></i>Clients</p><h2 class="h2">In their <em>own words.</em></h2><p class="lede">What changed after a few months of working together.</p></div>
+    <div class="cgrid">
+      <div class="qpost"><img src="img/q-portrait.jpg" alt="" loading="lazy"><div class="qtop"><span class="av">s</span>@sheen.studio</div><div class="qbot"><p>We asked our clients one question: what changed?</p><span class="lk"><svg><use href="#i-heart"/></svg>18.2K</span></div></div>
+      <div class="qlist" id="qlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="center"><p class="chip"><i></i>Pricing</p><h2 class="h2">Simple pricing. <em>Room to grow.</em></h2><p class="lede">Month to month after the first 90 days. Ad spend is billed separately.</p>
+      <div class="tog" id="tog" role="group" aria-label="Billing"><button class="on" data-q="0">Monthly</button><button data-q="1">Quarterly <span>−10%</span></button></div></div>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap fgrid">
+    <div><h2 class="h2">Have <em>questions?</em></h2><p class="lede">Most clients see steady growth within 30 to 60 days. Ask us anything else.</p><a href="#contact" class="btn k">Contact us <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta2" id="contact">
+  <div class="wrap">
+    <div class="cbox">
+      <p class="chip lt"><i></i>Get started</p>
+      <h2 class="h1">Let's make your next post <em>the one.</em></h2>
+      <p class="lede">Book a free 30-minute call. We'll bring three ideas for your brand.</p>
+      <a href="mailto:hello@sheen.studio" class="btn p">Book a call <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+      <div class="tick"><div class="trow" id="trow"></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="fgrid2">
+      <div><a href="#top" class="logo"><span class="mk">s</span>sheen</a><p>Short-form content, community and paid social for beauty brands that want to be seen.</p><a href="#contact" class="btn k sm">Book a call <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
+      <div class="fc"><b>Pages</b><a href="#top">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a></div>
+      <div class="fc"><b>Follow</b><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a><a href="#">LinkedIn</a></div>
+      <div class="fc"><b>Info</b><a href="mailto:hello@sheen.studio">hello@sheen.studio</a><a href="#">Privacy and terms</a></div>
+    </div>
+    <div class="fword">sheen</div>
+    <div class="fbot"><span>© 2026 sheen. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

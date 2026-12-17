@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "sheen-template",
+    "title": "sheen · Social media agency for beauty brands",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Social media",
+      "Beauty",
+      "Light"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/sheen-template.mp4?v=1",
+    "poster": "media/sheen-template.jpg?v=1",
+    "card": "media/cards/sheen-template-hd.mp4?v=1",
+    "card_poster": "media/cards/sheen-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A warm cream social agency site for beauty brands on the ripple background. A swipeable story-style post stack with video posts and double-tap likes, a live views odometer, 3D service cards, growth charts, case studies with a live video campaign and a monthly/quarterly pricing switch.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Story-style post stack with swipe and double-tap likes",
+        "Live rolling views odometer",
+        "Ripple background with tap ripples",
+        "3D service cards and growth charts",
+        "Case studies with a live video campaign",
+        "Scroll-driven process line and pricing switch"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/sheen/index.html"
+  },
+  {
     "id": "citra-template",
     "title": "citra · Hydration-first skincare store",
     "kind": "template",
