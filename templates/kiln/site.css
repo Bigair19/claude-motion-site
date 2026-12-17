@@ -124,6 +124,7 @@ h1>span:last-child .ch{background:linear-gradient(180deg,#fff 30%,#ffb37a);-webk
 .slot{position:relative}
 .sl{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;border-radius:14px;border:1px dashed rgba(255,140,80,.35);font-size:12.5px;color:var(--o2);white-space:nowrap;opacity:0;transform:scale(.96);transition:opacity .5s,transform .6s var(--e)}
 .slot.done .sl{opacity:1;transform:none}
+.sl>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.sl em{font-style:normal}
 .chip{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:14px;will-change:transform,opacity;white-space:nowrap}
 .chip i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(160deg,#ff8a45,#b83a0a);font:500 12px D;font-style:normal;box-shadow:0 6px 16px -6px rgba(255,106,31,.7)}
 .chip b{font-weight:500;font-size:14px}.chip small{display:block;color:var(--mu);font-size:11.5px}
@@ -271,6 +272,7 @@ footer{width:var(--w);margin:auto;padding:40px 0 30px;border-top:1px solid var(-
   .chart{height:46%}
   .stage{grid-template-columns:1fr;height:auto;gap:22px;justify-items:center}
   .srcs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .sl{padding:0 10px;font-size:11.5px}.sl em{display:none}
   .chip{padding:8px 10px 8px 8px}.chip small{display:none}.chip b{font-size:12.5px}.chip i{width:24px;height:24px}
   .lens{width:min(190px,46vw)}
   .out{justify-self:center;max-width:none;padding:14px;transform:translateY(20px) scale(.96)}

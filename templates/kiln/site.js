@@ -108,7 +108,7 @@ requestAnimationFrame(() => setTimeout(() => { h1.classList.add('in'); $$('#hero
 /* ---------- core: inputs fly into the lens ---------- */
 (() => {
   const S = D.sources, core = $('#core'), stage = $('#stage'), lens = $('#lens'), lc = $('.lcore'), out = $('#out');
-  $('#srcs').innerHTML = S.map((s, i) => `<div class="slot"><span class="sl">✓ ${s.n} weighed</span><div class="chip gl"><i>${String(i + 1).padStart(2, '0')}</i><div><b>${s.n}</b><small>${s.d}</small></div></div></div>`).join('');
+  $('#srcs').innerHTML = S.map((s, i) => `<div class="slot"><span class="sl"><span>✓ ${s.n}<em> weighed</em></span></span><div class="chip gl"><i>${String(i + 1).padStart(2, '0')}</i><div><b>${s.n}</b><small>${s.d}</small></div></div></div>`).join('');
   $('#sats').innerHTML = S.map((s, i) => `<i class="sat" style="--a:${i * 60}deg"></i>`).join('');
   const chips = $$('.chip', stage), sats = $$('.sat'), why = $('#why'), otxt = $('#otxt');
   const TXT = 'Your equities have drifted 4.2% above your target mix. Rebalancing back to plan keeps your risk where you set it.';
