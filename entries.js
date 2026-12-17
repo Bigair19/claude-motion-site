@@ -3,6 +3,40 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "vernier-template",
+    "title": "VERNIER — AI automation studio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "SaaS"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/vernier-template.mp4?v=1216r",
+    "poster": "media/vernier-template.jpg?v=1216r",
+    "card": "media/cards/vernier-template-hd.mp4?v=1216r",
+    "card_poster": "media/cards/vernier-template-hd.jpg?v=1216r",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "Precise, grid-lined site for an AI automation agency. In the hero, 32 messy tasks float across the page until a draggable vernier caliper (Manual to Automated) sorts them into Leads, Docs, CRM and Reports lanes while a demo readout counts the queue and manual hours down. Then manual-vs-automated switch cards, a pinned pipeline that builds node by node as you scroll, results read on sliding vernier scales, a savings calculator using the visitor's own numbers, tabbed case files with stamped outcomes, an industry switchboard, a build-your-stack picker that writes an integration plan, chat-thread testimonials, a pricing configurator, a searchable FAQ and a terminal-style booking form.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Caliper hero: chaos sorted into lanes as you drag",
+        "Manual vs automated switch cards",
+        "Pinned scroll pipeline with live log",
+        "Vernier-scale results + savings calculator",
+        "Case files, industry switchboard, stack builder",
+        "Chat testimonials, pricing configurator, searchable FAQ",
+        "Terminal booking form, Lenis smooth scroll, responsive"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/vernier/index.html"
+  },
+  {
     "id": "orvane-template",
     "title": "ORVANE — Visual practice portfolio",
     "kind": "template",

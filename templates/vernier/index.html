@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VERNIER — AI automation studio</title>
+<meta name="description" content="VERNIER builds AI automation systems that remove manual work and help teams scale.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 32 32"><path d="M3 11V3h8M21 3h8v8M29 21v8h-8M11 29H3v-8" fill="none" stroke="currentColor" stroke-width="3.2"/><rect x="11" y="11" width="10" height="10" fill="currentColor"/></symbol>
+</svg>
+<div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header id="hd">
+  <a href="#top" class="logo"><svg><use href="#mk"/></svg>VERNIER</a>
+  <div class="hr"><i class="plus">+</i><a href="#contact" class="book mono">Book a call</a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+    <nav class="menu mono" id="menu"><a href="#top">Home</a><a href="#areas">Solutions</a><a href="#process">Process</a><a href="#cases">Case studies</a><a href="#pricing">Pricing</a><a href="#contact">Contacts</a></nav></div>
+</header>
+
+<main id="top">
+
+<!-- 01 hero: chaos to order, measured by a caliper -->
+<section id="hero" class="sec">
+  <canvas class="dots" id="dots1"></canvas>
+  <div class="hgrid">
+    <div class="hcopy">
+      <span class="tag mono"><b>01</b>Intro</span>
+      <h1 class="h1">Turn busywork into a system</h1>
+      <p class="mono sub">We build AI automation that takes the messy, repetitive work off your team and puts it in order.</p>
+      <div class="btns"><a href="#contact" class="btn w mono">Schedule an assessment</a><a href="#process" class="btn k mono">How it works</a></div>
+      <div class="readout mono"><div><span>Queue</span><b id="rq">32</b></div><div><span>Manual time</span><b id="rt">0h</b></div><div><span>Handled</span><b id="rd">0</b></div><em>Demo queue</em></div>
+    </div>
+    <div class="field" id="field"><div class="lanes" id="lanes"></div></div>
+  </div>
+  <div class="caliper" id="cal">
+    <div class="cal-scale" id="cals"></div>
+    <div class="cal-jaw" id="jaw" role="slider" tabindex="0" aria-label="Manual to automated" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="mono">Drag</span><i></i></div>
+    <div class="cal-lbl mono"><span>Manual</span><span id="cpct">0% automated</span><span>Automated</span></div>
+  </div>
+</section>
+
+<!-- 02 areas: manual vs automated -->
+<section id="areas" class="sec">
+  <div class="row"><div class="c-l sticky"><span class="tag mono"><b>02</b>Areas</span><h2 class="h2 rv">What we can automate</h2>
+    <div class="persona mono"><img src="img/p1.png" alt="" class="av"><span class="pn"></span><p class="tw">Flip each switch to see the same job, before and after.</p></div></div>
+    <div class="c-r"><div class="sw-grid" id="swg"></div></div></div>
+</section>
+
+<!-- 03 process: pinned pipeline build -->
+<section id="process" class="pin">
+  <div class="pin-in">
+    <div class="row"><div class="c-l"><span class="tag mono"><b>03</b>Process</span><h2 class="h2">From mess to machine</h2><p class="mono lead">Scroll to build the pipeline.</p><div class="pstep mono" id="pstep"></div></div>
+      <div class="c-r"><div class="pipe" id="pipe"><svg id="pwire"></svg><div class="plog mono" id="plog"></div></div></div></div>
+  </div>
+</section>
+
+<!-- 04 results: vernier scales + ROI -->
+<section id="results" class="sec tint2">
+  <div class="row"><div class="c-l"><span class="tag mono"><b>04</b>Results</span><h2 class="h2 rv">Read the results</h2><p class="mono note">Each result read on a vernier scale.</p></div>
+    <div class="c-r"><div id="scales"></div></div></div>
+  <div class="row roi-row">
+    <div class="c-l"><span class="mono sm">Your numbers</span><h3 class="h3">What could you get back?</h3><p class="mono note">Move the sliders. The estimate uses only your inputs.</p></div>
+    <div class="c-r"><div class="roi" id="roi">
+      <label class="mono"><span>Hours of manual work per week</span><b id="rh">25</b><input type="range" min="2" max="120" value="25" id="ih"></label>
+      <label class="mono"><span>Cost per hour</span><b id="rc">$40</b><input type="range" min="10" max="200" step="5" value="40" id="ic"></label>
+      <label class="mono"><span>Share you expect to automate</span><b id="rp">50%</b><input type="range" min="10" max="90" step="5" value="50" id="ip"></label>
+      <div class="out"><div><span class="mono">Hours back / week</span><b id="oh">12.5</b></div><div><span class="mono">Hours back / year</span><b id="oy">650</b></div><div class="acc"><span class="mono">Value / year</span><b id="ov">$26,000</b></div></div>
+    </div></div></div>
+</section>
+
+<!-- 05 cases: case files -->
+<section id="cases" class="sec dark">
+  <div class="row"><div class="c-l"><span class="tag mono d"><b>05</b>Projects</span><h2 class="h2">Case files</h2><p class="mono note dk">Pull a file to open it.</p></div>
+    <div class="c-r"><div class="files" id="files"></div></div></div>
+</section>
+
+<!-- 06 industries: switchboard -->
+<section id="industries" class="sec">
+  <div class="row"><div class="c-l"><span class="tag mono"><b>06</b>Environments</span><h2 class="h2 rv">Switchboard</h2><p class="mono note">Pick your industry. The flow rewires to what we usually automate first.</p>
+    <div class="ilist mono" id="ilist"></div></div>
+    <div class="c-r"><div class="board" id="board"><svg id="bwire"></svg><div class="bsrc mono"><span class="ib" id="bico"></span><b id="bname"></b></div><div class="bnodes" id="bnodes"></div><div class="bcore"><svg><use href="#mk"/></svg></div></div></div></div>
+</section>
+
+<!-- 07 stack builder -->
+<section id="stack" class="sec tint">
+  <div class="row"><div class="c-l"><span class="tag mono"><b>07</b>Stack</span><h2 class="h2 rv">Build your stack</h2><p class="mono note">Tap the tools you use today.</p></div>
+    <div class="c-r"><div class="tools" id="tools"></div>
+      <div class="tray"><span class="mono tl">Your stack</span><div class="chips" id="chips"><span class="mono ph">Nothing picked yet</span></div></div>
+      <p class="plan" id="plan">Pick a few tools and we’ll sketch how VERNIER connects them.</p></div></div>
+</section>
+
+<!-- 08 principles on a ruler -->
+<section id="why" class="sec">
+  <div class="row"><div class="c-l"><span class="tag mono"><b>08</b>Principles</span></div><div class="c-r"><div id="rules"></div></div></div>
+</section>
+
+<!-- 09 chat testimonials -->
+<section id="voices" class="sec tint2">
+  <div class="row"><div class="c-l"><span class="tag mono"><b>09</b>Testimonials</span><h2 class="h2 rv">Overheard in the inbox</h2><p class="mono note">Real-style messages. Names are placeholders.</p></div>
+    <div class="c-r"><div class="chat" id="chat"><div class="chd mono"><span>● #client-feedback</span><span id="cstat">3 messages</span></div><div class="cbody" id="cbody"></div></div></div></div>
+</section>
+
+<!-- 10 pricing configurator -->
+<section id="pricing" class="sec dark">
+  <div class="row"><div class="c-l"><span class="tag mono d"><b>10</b>Cost</span><h2 class="h2">Pricing</h2><p class="mono note dk">Tell us how many workflows you want automated.</p></div>
+    <div class="c-r"><div class="cfg">
+      <div class="cfg-top"><label class="mono">Workflows <b id="wv">3</b><input type="range" min="1" max="12" value="3" id="wf"></label><div class="tog mono" id="tog"><button data-p="a">Annual <em>−20%</em></button><button data-p="m" class="on">Monthly</button></div></div>
+      <div class="cfg-res"><div><span class="mono" id="ptag">Growth</span><div class="pp" id="pprice">$850</div><span class="pu mono" id="punit">/month</span><p id="pwho"></p></div><ul id="pfeat"></ul></div>
+      <div class="cfg-scale mono" id="pscale"></div>
+      <a href="#contact" class="btn o mono">Get started</a>
+    </div></div></div>
+</section>
+
+<!-- 11 faq search -->
+<section id="faq" class="sec">
+  <div class="row"><div class="c-l"><span class="tag mono"><b>11</b>FAQ</span><h2 class="h2 rv">Ask anything</h2>
+    <div class="persona mono"><img src="img/p1.png" alt="" class="av"><span class="pn"></span><p class="tw">Type a word. The answers filter as you go.</p></div></div>
+    <div class="c-r"><div class="cmdk"><div class="cin mono"><span>›</span><input id="fqs" placeholder="Search questions… e.g. tools, time, data" aria-label="Search questions"><kbd>/</kbd></div><div id="fres"></div><div class="fnone mono" id="fnone">No match. <a href="#contact">Ask us directly →</a></div></div></div></div>
+</section>
+
+<!-- 12 contacts -->
+<section id="contacts" class="sec tint">
+  <div class="row crow"><div class="c-l"><span class="tag mono"><b>12</b>Contacts</span></div>
+    <div class="c-r mono cinfo"><a id="cmail"></a><span id="cphone"></span><span class="soc"><a href="#contacts">X</a><a href="#contacts">LN</a><a href="#contacts">IG</a></span></div></div>
+</section>
+
+</main>
+
+<footer id="contact" class="sec">
+  <canvas class="dots" id="dots3"></canvas>
+  <div class="row"><div class="c-l"></div><div class="c-r"><h2 class="h1 fh">Put client operations on quiet autopilot</h2></div></div>
+  <div class="row fbody"><div class="c-l"></div>
+    <div class="c-r fcols"><nav class="mono fn"><a href="#top">Home</a><a href="#areas">Solutions</a><a href="#cases">Case studies</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+      <nav class="mono fl"><a href="#contact">Privacy policy</a><a href="#contact">Terms of service</a></nav>
+      <form class="term mono" id="ff" onsubmit="event.preventDefault();this.classList.add('sent')"><div class="tbar"><i></i><i></i><i></i><span>book_call.sh</span></div>
+        <p><span class="pr">~/vernier $</span> book_call \</p><p>&nbsp;&nbsp;--name "<input required placeholder="your name" aria-label="Name">" \</p><p>&nbsp;&nbsp;--email "<input type="email" required placeholder="you@company.com" aria-label="Email">"</p>
+        <button class="run">[ Run ↵ ]</button><p class="ok">✔ booked · we’ll reply within one working day</p></form></div></div>
+  <div class="row fbot mono"><div class="c-l"><span class="logo sm"><svg><use href="#mk"/></svg>VERNIER</span></div><div class="c-r"><span>All rights reserved © 2026</span><span>Built with care</span></div></div>
+</footer>
+
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
