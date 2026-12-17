@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "silq-template",
+    "title": "silq · Independent creative studio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Portfolio",
+      "Dark",
+      "Monochrome"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/silq-template.mp4?v=1",
+    "poster": "media/silq-template.jpg?v=1",
+    "card": "media/cards/silq-template-hd.mp4?v=1",
+    "card_poster": "media/cards/silq-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A monochrome creative studio site. A 4K silk hero with a cursor spotlight and a cycling headline, a paragraph that lights up word by word, tilting 4K work cards, a services list with a floating glass preview, stacking process cards, a review slider and a magnetic contact button.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "4K monochrome renders for the hero and every project",
+        "Cycling headline word with letter-by-letter blur",
+        "Intro paragraph that lights up as you scroll",
+        "Work cards with 3D tilt and a glass View cursor",
+        "Services accordion with a floating glass preview",
+        "Light About card with counting stats",
+        "Sticky stacking process cards",
+        "Auto-advancing glass review slider and client marquee",
+        "Magnetic contact button",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/silq/index.html"
+  },
+  {
     "id": "daex-template",
     "title": "daex · Electric motorcycle brand",
     "kind": "template",
