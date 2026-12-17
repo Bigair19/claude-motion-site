@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "citra-template",
+    "title": "citra · Hydration-first skincare store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Ecommerce",
+      "Beauty",
+      "Skincare",
+      "Colourful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/citra-template.mp4?v=1",
+    "poster": "media/citra-template.jpg?v=1",
+    "card": "media/cards/citra-template-hd.mp4?v=1",
+    "card_poster": "media/cards/citra-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A bright sea-glass aqua and citrus skincare store. A taped video card and photo card lead the hero with soft shadows and rising bubbles, add-to-bag works with a live count, skin-need portraits pick your product and the glow routine totals itself live.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Taped video and photo hero cards with shadows and rising bubbles",
+        "Spinning just-dropped sticker with quick add",
+        "Working add-to-bag with live bag count",
+        "Skin-need portraits that pick a matching product",
+        "Glow routine with live bundle total",
+        "Ingredient bars, reviews, journal and signup"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/citra/index.html"
+  },
+  {
     "id": "kova-template",
     "title": "KOVA · Money app for freelancers",
     "kind": "template",

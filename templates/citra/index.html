@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>citra | Hydration-first skincare</title>
+<meta name="description" content="Serums, creams and SPF that drench your skin in water and keep it there. Derm-tested and fragrance-free.">
+<meta name="theme-color" content="#0B3B3E">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/hero-poster.jpg" as="image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z"/></symbol>
+</defs></svg>
+
+<div class="ann"><div class="annrow" id="annrow"></div></div>
+
+<header id="hd">
+  <div class="nav wrap">
+    <a href="#top" class="logo" aria-label="citra home">citra</a>
+    <nav class="links"><a href="#shop">Shop all</a><a href="#shop">Bestsellers</a><a href="#needs">Skin needs</a><a href="#journal">Journal</a></nav>
+    <div class="nr">
+      <button class="ib" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <button class="ib bagb" id="bagb" aria-label="Bag"><svg><use href="#i-bag"/></svg><i id="bagn">0</i></button>
+      <a href="#shop" class="btn c sm">Shop now</a>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <div id="mnav"><a href="#shop">Shop all</a><a href="#shop">Bestsellers</a><a href="#needs">Skin needs</a><a href="#routine">The routine</a><a href="#journal">Journal</a></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="caustic" aria-hidden="true"></div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <h1 class="stack">
+        <span class="bl w"><span>SOAK IT IN.</span></span>
+        <span class="bl c"><span>KEEP IT</span></span>
+        <span class="bl w"><span>THERE.</span></span>
+      </h1>
+      <p class="sub">Serums, creams and SPF that drench your skin in water and lock it in, with real citrus vitamin C. Derm-tested and fragrance-free.</p>
+      <div class="btns"><a href="#shop" class="btn d">Shop bestsellers</a><a href="#needs" class="btn wh">Find your routine</a></div>
+      <div class="rating"><span class="stars" aria-hidden="true"></span><b>4.8</b> from 12.4k reviews</div>
+    </div>
+
+    <div class="hcards" id="hcards">
+      <figure class="pc pc-v" id="pcv">
+        <span class="tape t1"></span>
+        <div class="ph"><video id="hv" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+          <button class="vbtn" id="vbtn" aria-label="Pause video"><svg><use href="#i-pause"/></svg></button></div>
+        <figcaption><span>Under the surface</span><b>Sea Glass Serum</b></figcaption>
+      </figure>
+      <figure class="pc pc-i" id="pci">
+        <span class="tape t2"></span>
+        <div class="ph"><img src="img/glasses.jpg" alt="Close-up of an eye behind clear glasses with tiny goldfish swimming in the lens"></div>
+        <figcaption><span>Glow you can see through</span><b>$38</b></figcaption>
+      </figure>
+      <button class="badge" id="badge" aria-label="Just dropped: Chill Eye Stick" aria-expanded="false">
+        <svg viewBox="0 0 120 120" class="ring"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#circ">JUST DROPPED · CHILL EYE STICK · JUST DROPPED · </textPath></text></svg>
+        <span class="bcore">NEW</span>
+      </button>
+      <div class="drop" id="drop"><img src="img/p-eyestick.jpg" alt="Chill Eye Stick" loading="lazy"><div><small>Just dropped</small><b>Chill Eye Stick</b><span>Cooling gel for puffy mornings</span><button class="btn d sm" id="dropadd">Add · $22</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shd"><h2 class="disp">BESTSELLERS</h2><a href="#shop" class="ul">Shop all products</a></div>
+    <div class="grid4" id="prods"></div>
+  </div>
+</section>
+
+<!-- SKIN NEEDS -->
+<section class="needs" id="needs">
+  <div class="wrap">
+    <div class="shd"><div><h2 class="disp">SHOP BY SKIN NEED</h2><p class="lede">Not sure where to start? Tap what's bugging your skin most and we'll pick your match.</p></div></div>
+    <div class="ovals" id="ovals"></div>
+    <div class="match" id="match" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section class="routine" id="routine">
+  <div class="wrap">
+    <div class="rbox">
+      <div class="shd lt"><div><h2 class="disp">THE GLOW ROUTINE</h2><p class="lede">Three steps, two minutes, zero guesswork. Tap a step to swap it out. Bundle all three and save $15.</p></div></div>
+      <div class="rrow" id="rrow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingr" id="ingr">
+  <div class="igrid">
+    <figure class="ipic"><img src="img/i-swatch.jpg" alt="Clear gel swatch on an arm beside a slice of orange" loading="lazy"><span class="ichip"><svg><use href="#i-drop"/></svg>72-hour hydration</span></figure>
+    <div class="itext">
+      <h2 class="disp">WHAT'S ACTUALLY IN THE BOTTLE</h2>
+      <p class="lede">Three hardworking ingredients show up in almost everything we make. No fillers, no fragrance, nothing you need a chemistry degree to pronounce.</p>
+      <div class="ilist" id="ilist"></div>
+      <a href="#shop" class="btn d">Shop the formulas</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="shd"><h2 class="disp">REAL SKIN, REAL REVIEWS</h2><p class="avg"><span class="stars"></span>4.8 average from 12.4k reviews</p></div>
+    <div class="rtrack" id="rtrack"></div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="journal" id="journal">
+  <div class="wrap">
+    <div class="shd"><h2 class="disp">FROM THE JOURNAL</h2><a href="#journal" class="ul">Read more stories</a></div>
+    <div class="grid3" id="jgrid"></div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div class="sbox">
+      <div class="slices" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div><h2 class="disp">GET 15% OFF<br>YOUR FIRST ORDER</h2><p>Plus first dibs on new drops and restocks. Unsubscribe any time.</p></div>
+      <form class="sform" id="sform"><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn d" type="submit">Sign up</button></form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#top" class="logo big">citra</a><p>Hydration-first skincare, made in small batches in San Diego.</p></div>
+      <div class="fc"><b>Shop</b><a href="#shop">All products</a><a href="#shop">Bestsellers</a><a href="#routine">Sets and bundles</a><a href="#needs">Skin needs</a></div>
+      <div class="fc"><b>Help</b><a href="#">Shipping</a><a href="#">Returns</a><a href="#">FAQ</a><a href="#">Contact us</a></div>
+      <div class="fc"><b>About</b><a href="#">Our story</a><a href="#ingr">Ingredients</a><a href="#">Rewards</a><a href="#">Wholesale</a></div>
+    </div>
+    <div class="fbot"><span>© 2026 citra Skin Co.</span><span><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Accessibility</a></span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><svg><use href="#i-check"/></svg><span id="toastt">Added to bag</span></div>
+
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
