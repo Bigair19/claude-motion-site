@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "sola-template",
+    "title": "sola",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Personal",
+      "Glassmorphism",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/sola-template.mp4?v=1",
+    "poster": "media/sola-template.jpg?v=1",
+    "card": "media/cards/sola-template-hd.mp4?v=1",
+    "card_poster": "media/cards/sola-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A warm glass and liquid-glass portfolio for a design engineer: a 4K side-profile hero with a magnifier lens, a live sun-arc clock, animated project mock screens, experience timeline, services, reviews and a liquid-glass dock nav.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Frosted glass cards over drifting colour light",
+        "Liquid-glass refraction on the dock, chips and icons",
+        "Hover sheen and soft 3D tilt on cards",
+        "Tap squish with a liquid droplet ripple",
+        "Live local time with a moving sun arc",
+        "Smooth scroll on desktop and touch"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/sola/index.html"
+  },
+  {
     "id": "halo-template",
     "title": "HALO",
     "kind": "template",

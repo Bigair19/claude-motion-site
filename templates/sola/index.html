@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imani Lark — Product designer &amp; engineer</title>
+<meta name="description" content="Imani Lark designs and builds product interfaces end to end, from first sketch to shipped front end.">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<!-- liquid glass refraction filter (Chromium uses it, other browsers fall back to frosted blur) -->
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="lq" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.2"/>
+  </filter>
+</svg>
+
+<div class="sky" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><div class="grain"></div></div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap" id="home">
+    <div class="g card intro up hg">
+      <div class="who">
+        <img class="ava" src="img/ava.webp" alt="Portrait of Imani Lark">
+        <div><b>Imani Lark</b><span>Product designer &amp; engineer, Lisbon</span></div>
+        <span class="pill live"><i></i>Booking January</span>
+      </div>
+      <h1 class="split">Interfaces drawn, coded and shipped by <em>one</em> pair of hands.</h1>
+      <p class="lede">I'm Imani. I take products from the first rough sketch to the front end your customers touch, so nothing gets lost between the design file and the pull request.</p>
+      <div class="ctas">
+        <a class="btn dark tap" href="#contact">Book a call <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn lq tap" href="#work">See the work</a>
+      </div>
+    </div>
+    <figure class="card photo up" id="photo">
+      <img src="img/hero.webp" alt="Imani Lark in side profile against a soft linen backdrop" class="ph">
+      <div class="lens" aria-hidden="true"><img src="img/hero.webp" alt=""></div>
+      <figcaption class="chip lqc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Lisbon, PT</figcaption>
+      <div class="meter lqc" aria-hidden="true"><span>f/1.8</span><span>1/250</span><span>ISO 100</span></div>
+    </figure>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap stats">
+    <div class="g card st sun hg tap up">
+      <div class="lbl"><span>Local time</span><span id="dayl">Daylight</span></div>
+      <svg class="arc" viewBox="0 0 200 70" aria-hidden="true"><path id="arcp" d="M6 64 Q100 -18 194 64" /><circle id="sunc" r="6" cx="6" cy="64"/></svg>
+      <div class="big"><b id="clock">14:32</b><span>Lisbon</span></div>
+    </div>
+    <div class="g card st hg tap up"><div class="lbl"><span>Experience</span></div><div class="big"><b class="count" data-to="10">0</b><span>years</span></div><div class="dots" aria-hidden="true"></div></div>
+    <div class="card st now dk hg tap up"><div class="lbl"><span>Currently</span><i class="pulse"></i></div><p>Design engineer at Tidepool, three days a week</p></div>
+    <div class="g card st hg tap up"><div class="lbl"><span>Shipped</span></div><div class="big"><b class="count" data-to="71">0</b><span>releases</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </section>
+  <section class="wrap">
+    <div class="g card teams up">
+      <span class="tl">Teams I've shipped with</span>
+      <div class="mq"><div class="mqi">
+        <span class="t1">tidepool</span><span class="t2">Northfold</span><span class="t3">OKAPI</span><span class="t4">hushnote</span><span class="t5">Fernhouse</span><span class="t6">Larch &amp; Co</span><span class="t7">prism/ui</span><span class="t8">Solace</span>
+        <span class="t1" aria-hidden="true">tidepool</span><span class="t2" aria-hidden="true">Northfold</span><span class="t3" aria-hidden="true">OKAPI</span><span class="t4" aria-hidden="true">hushnote</span><span class="t5" aria-hidden="true">Fernhouse</span><span class="t6" aria-hidden="true">Larch &amp; Co</span><span class="t7" aria-hidden="true">prism/ui</span><span class="t8" aria-hidden="true">Solace</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="wrap" id="work">
+    <div class="sh"><h2 class="split">Selected work</h2><p>Five products from the last four years. I led the design on all of them and wrote most of the front end.</p></div>
+
+    <article class="g card wk wide hg tap up" style="--tone:#D9CCF5;--tone2:#F6D9C4">
+      <div class="stage">
+        <div class="ui cal lqc">
+          <div class="side"><b>tidepool</b><small>In the studio today</small>
+            <ul><li><i style="background:#7B6CF6"></i>Rosa M.<em>Desk 4</em></li><li><i style="background:#F08A4B"></i>Theo K.<em>Desk 9</em></li><li><i style="background:#222"></i>June P.<em>Studio</em></li><li><i style="background:#3BAA6E"></i>Lior S.<em>Desk 2</em></li></ul>
+          </div>
+          <div class="grid">
+            <div class="wh"><b>Week 6</b><span class="seg"><i>Day</i><i class="on">Week</i><i>Month</i></span></div>
+            <div class="cols">
+              <div><em>Mon</em><span class="ev" style="--c:#E7E2FF;top:8%;height:22%">Planning</span><span class="ev" style="--c:#F1EFEA;top:52%;height:18%">Focus</span></div>
+              <div><em>Tue</em><span class="ev dk" style="top:20%;height:30%">Studio day<small>6 of 6</small></span><span class="ev" style="--c:#FFE1CF;top:60%;height:12%">Design crit</span></div>
+              <div><em>Wed</em><span class="ev" style="--c:#DDF1DF;top:30%;height:20%">Client call</span><span class="ev" style="--c:#E7E2FF;top:68%;height:12%">1:1 Rosa</span></div>
+              <div><em>Thu</em><span class="ev dk" style="top:6%;height:30%">Studio day</span><span class="ev" style="--c:#FFF0B8;top:44%;height:18%">Team lunch</span></div>
+              <div><em>Fri</em><span class="ev" style="--c:#FFE1CF;top:14%;height:14%">Demo</span><span class="ev" style="--c:#F1EFEA;top:36%;height:26%">Focus</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="float toast dkq"><small>Thursday</small><b>6 of 6</b><span>Everyone's in. Lunch is booked for 12:30.</span><div class="seg6"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="meta"><div><h3>Tidepool <span>2025</span></h3><p>A shared studio calendar for hybrid teams that shows who's in before anyone commits to the commute.</p></div><div class="tags"><span>Product design</span><span>React</span><span>Design system</span></div><a class="go" href="#work" aria-label="Open Tidepool case study"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </article>
+
+    <div class="pair">
+      <article class="g card wk hg tap up" style="--tone:#FFD2BC;--tone2:#FFE9D6">
+        <div class="stage">
+          <div class="phone p1"><div class="scr dkscr"><small>Recording · 02:14</small><div class="wave" aria-hidden="true"></div><p>"The north wall gets light until four, then nothing."</p><span class="rec"></span></div></div>
+          <div class="phone p2"><div class="scr"><b>Field notes</b><div class="nt"><em>Site visit, Alfama</em><i></i><i></i></div><div class="nt"><em>Tenant interview 3</em><i></i><i></i></div><div class="nt"><em>Morning walk-through</em><i></i><i></i></div></div></div>
+        </div>
+        <div class="meta"><div><h3>Hushnote <span>2024</span></h3><p>Voice notes for field researchers, transcribed and tagged on the device so nothing leaves the room.</p></div><div class="tags"><span>iOS</span><span>SwiftUI</span><span>Research</span></div><a class="go" href="#work" aria-label="Open Hushnote case study"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="g card wk hg tap up" style="--tone:#CFE6C8;--tone2:#EEF6E2">
+        <div class="stage">
+          <div class="ui dash lqc"><div class="dh"><small>Paid this month</small><b>€21,640</b><span class="up">+12%</span></div><div class="chart" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i class="hi" style="--h:92%"></i><i style="--h:70%"></i><i style="--h:48%"></i></div>
+            <ul class="rows"><li><i style="background:#7B6CF6"></i>Northfold Studio<em>€4,200</em></li><li><i style="background:#F08A4B"></i>Fernhouse<em>€2,850</em></li><li><i style="background:#222"></i>Larch &amp; Co<em>€1,960</em></li></ul></div>
+          <div class="float paid dkq"><small>Invoice #0418</small><b>€3,920</b><span class="ok">Paid · 2 min ago</span></div>
+        </div>
+        <div class="meta"><div><h3>Northfold <span>2024</span></h3><p>Invoicing for freelancers in four taps, with a dashboard that answers one question: have I been paid?</p></div><div class="tags"><span>Web app</span><span>TypeScript</span><span>Data viz</span></div><a class="go" href="#work" aria-label="Open Northfold case study"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="g card wk hg tap up" style="--tone:#1D1C1A;--tone2:#3A3833">
+        <div class="stage kit">
+          <div class="tile t-a lqc"><span class="tg"><i></i></span><span class="tg off"><i></i></span></div>
+          <div class="tile t-b lqc"><span class="bt">Continue</span></div>
+          <div class="tile t-c lqc"><b class="spin"></b></div>
+          <div class="tile t-d lime"><b>Aa</b></div>
+          <div class="tile t-e lqc"><ul class="chk"><li class="on">Focusable</li><li class="on">Labelled</li><li>Reduced motion</li></ul></div>
+          <div class="tile t-f lqc"><b>52</b><small>parts</small></div>
+        </div>
+        <div class="meta"><div><h3>Prism UI <span>2023</span></h3><p>An open-source React library of 52 accessible glass components, themed with plain CSS variables.</p></div><div class="tags"><span>Open source</span><span>React</span><span>Accessibility</span></div><a class="go" href="#work" aria-label="Open Prism UI case study"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="g card wk hg tap up" style="--tone:#BFD8F2;--tone2:#E3EEF9">
+        <div class="stage">
+          <div class="widget w1 lqc"><small>Daylight · today</small><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle class="p" cx="50" cy="50" r="40"/></svg><b>7h<br><small>12m</small></b></div></div>
+          <div class="widget w2 dkq"><small>Sat, 14 Feb</small><b>Clear until five. Go outside at lunch.</b></div>
+          <div class="widget w3 lqc"><small>UV</small><div class="uv"><i style="--h:30%"></i><i style="--h:48%"></i><i class="hot" style="--h:86%"></i><i class="hot" style="--h:100%"></i><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:22%"></i></div></div>
+        </div>
+        <div class="meta"><div><h3>Solace <span>2022</span></h3><p>Home-screen widgets that turn sunlight and UV data into one plain sentence about your day.</p></div><div class="tags"><span>iOS widgets</span><span>SwiftUI</span><span>Motion</span></div><a class="go" href="#work" aria-label="Open Solace case study"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="wrap" id="about">
+    <div class="sh"><h2 class="split">About</h2><p>Based in Lisbon, working with product teams across Europe and the US east coast.</p></div>
+    <div class="ab">
+      <div class="g card bio up hg">
+        <p class="st2"><span class="rv">I trained as an illustrator, learned to code so my prototypes would stop pretending,</span> <span class="rv mute">and never went back to handing things over.</span></p>
+        <div class="two"><p>Most product problems hide in the gap between a design file and a browser. I work in that gap. I sketch in the morning, then move into code, where spacing, loading states and motion become real decisions instead of annotations.</p><p>Teams bring me in when they want one person to own an interface from first flow to merged pull request. Away from the screen I restore old film cameras and lose at backgammon to my grandmother.</p></div>
+        <dl class="facts"><div><dt>Based in</dt><dd>Lisbon, PT</dd></div><div><dt>Works in</dt><dd>English, Portuguese, French</dd></div><div><dt>Usual hours</dt><dd>09:30 to 18:00 WET</dd></div></dl>
+      </div>
+      <figure class="card desk up tap"><img src="img/desk.webp" alt="A sunlit desk with a lamp, sketchbook and a small olive tree" loading="lazy"><figcaption class="chip lqc">The desk, around five</figcaption></figure>
+    </div>
+    <div class="prin">
+      <div class="g card pc hg tap up"><span class="ic lqc"><svg viewBox="0 0 24 24"><path d="m4 20 4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></span><h4>Prototype in the real medium</h4><p>A coded prototype settles in a day what a static mock-up argues about for a week.</p></div>
+      <div class="g card pc hg tap up"><span class="ic lqc"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><h4>Fewer handoffs, fewer surprises</h4><p>When the person who drew it also builds it, the details survive the trip to production.</p></div>
+      <div class="g card pc hg tap up"><span class="ic lqc"><svg viewBox="0 0 24 24"><path d="M5 19c4-1 7-4 9-9l5-5-5 5c-5 2-8 5-9 9zM9 15l-3 3"/></svg></span><h4>Ship, then listen</h4><p>I'd rather release something small on Friday and learn from it on Monday.</p></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="wrap" id="experience">
+    <div class="sh"><h2 class="split">Experience</h2><a class="btn lq sm tap" href="#contact">Request my résumé <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    <div class="g card exp up">
+      <div class="er hd"><span>Period</span><span>Role</span><span>What I did</span></div>
+      <div class="er"><span>2023 – Now</span><div><b>Design engineer <em class="pill live sm"><i></i>Now</em></b><small>Tidepool · Lisbon, hybrid</small></div><p>I lead the interface end to end: flows, the design system and the React front end. Time from design sign-off to release went from three weeks to five days.</p></div>
+      <div class="er"><span>2020 – 2023</span><div><b>Senior product designer</b><small>Northfold · Porto</small></div><p>First design hire. I built the invoicing flow and the component library the team still uses, and coached two junior designers.</p></div>
+      <div class="er"><span>2017 – 2020</span><div><b>Product designer</b><small>Studio Okapi · Lisbon</small></div><p>Agency work for fourteen clients across fintech, health and travel. I brought coded prototypes into every pitch.</p></div>
+      <div class="er"><span>2016 – 2017</span><div><b>Illustrator &amp; designer</b><small>Fernhouse · Lyon</small></div><p>Identity and editorial work for cultural clients. I taught myself JavaScript on the night train home.</p></div>
+    </div>
+    <div class="pair2">
+      <div class="g card lst up"><span class="tl">Education</span>
+        <div class="li"><div><b>Accessibility specialist</b><small>Self-study, certified</small></div><em>2021</em></div>
+        <div class="li"><div><b>Front-end engineering</b><small>Evening programme, Lisbon</small></div><em>2018</em></div>
+        <div class="li"><div><b>BA Illustration</b><small>School of Fine Arts, Lyon</small></div><em>2012 – 2016</em></div>
+      </div>
+      <div class="g card lst up"><span class="tl">Recognition</span>
+        <div class="li"><div><b>Best developer tool, Prism UI</b><small>Atlantic Design Awards</small></div><em>2024</em></div>
+        <div class="li"><div><b>Speaker, Prototypes that don't pretend</b><small>Interface Week, Madrid</small></div><em>2023</em></div>
+        <div class="li"><div><b>Honourable mention, Solace</b><small>Southern Interface Awards</small></div><em>2022</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="wrap" id="services">
+    <div class="sh"><h2 class="split">Services</h2><p>Three ways to work together. Fixed scope, a demo every Friday and no surprise invoices.</p></div>
+    <div class="svc">
+      <div class="g card sv hg tap up"><span class="ic lqc"><svg viewBox="0 0 24 24"><path d="m15 4 5 5-9 9H6v-5zM13 6l5 5"/></svg></span><h3>Product design</h3><p>Flows, interface and a design system your engineers will actually adopt.</p><ul><li>Research and flows</li><li>Interface and motion</li><li>Design system</li></ul></div>
+      <div class="g card sv hg tap up"><span class="ic lqc"><svg viewBox="0 0 24 24"><path d="M8 5 3 12l5 7M16 5l5 7-5 7"/></svg></span><h3>Front-end build</h3><p>Production React or SwiftUI, typed, tested and reviewed like the rest of your codebase.</p><ul><li>React and TypeScript</li><li>SwiftUI</li><li>Accessibility pass</li></ul></div>
+      <div class="card sv dk hg tap up"><span class="ic lqd"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2 2M9 3h6"/></svg></span><h3>Prototype sprint</h3><p>Two weeks from a rough idea to a coded prototype you can put in front of customers.</p><ul><li>Fixed two weeks</li><li>Real data, real devices</li><li>From €5,800</li></ul></div>
+    </div>
+    <div class="g card tools up"><span class="tl">Daily tools</span><div class="tc"><span class="tap">Figma</span><span class="tap">Framer</span><span class="tap">React</span><span class="tap">TypeScript</span><span class="tap">SwiftUI</span><span class="tap">Tailwind CSS</span><span class="tap">Storybook</span><span class="tap">Playwright</span><span class="tap">Rive</span><span class="tap">Linear</span></div></div>
+  </section>
+
+  <!-- KIND WORDS -->
+  <section class="wrap" id="words">
+    <div class="sh"><h2 class="split">Kind words</h2><p>From the founders and engineers on the other side of the pull request.</p></div>
+    <div class="kw">
+      <figure class="g card q hg tap up"><span class="qm">“</span><blockquote>Imani is the only person I've worked with who can argue about a spring curve and a database index in the same meeting, and be right about both.</blockquote><figcaption><img src="img/p1.webp" alt="" loading="lazy"><div><b>Marco Vidal</b><small>CTO, Tidepool</small></div></figcaption></figure>
+      <figure class="g card q hg tap up"><span class="qm">“</span><blockquote>We stopped doing handoffs the week she joined. The prototype simply became the product, and we shipped a quarter early.</blockquote><figcaption><img src="img/p2.webp" alt="" loading="lazy"><div><b>Hanna Berg</b><small>Founder, Northfold</small></div></figcaption></figure>
+      <figure class="g card q hg tap up"><span class="qm">“</span><blockquote>Her components were documented so well that our interns shipped a change in their first week.</blockquote><figcaption><img src="img/p3.webp" alt="" loading="lazy"><div><b>Kenji Mori</b><small>Engineering lead, Studio Okapi</small></div></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="wrap" id="contact">
+    <div class="card cta dk up">
+      <img class="ctaimg" src="img/cta.webp" alt="" loading="lazy">
+      <div class="cin">
+        <div class="ctop"><span class="who2"><img src="img/ava.webp" alt="">I usually reply within a day</span><span class="pill live dkp"><i></i>Booking January</span></div>
+        <h2 class="split">Have a product that needs both halves of the brain?</h2>
+        <p>I take on two projects a quarter. The next opening is in January, and the first call is always free.</p>
+        <div class="cbot"><div class="ctas"><a class="btn light tap" href="mailto:hello@imanilark.com">Start a project <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn lqd tap" href="mailto:hello@imanilark.com">hello@imanilark.com</a></div>
+          <nav class="soc lqd"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Read.cv</a><a href="#">Dribbble</a></nav></div>
+      </div>
+    </div>
+    <footer class="foot"><span>© 2026 Imani Lark</span><span class="wm">Imani Lark</span><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></footer>
+  </section>
+</main>
+
+<!-- liquid glass dock -->
+<nav class="dock" aria-label="Sections">
+  <span class="blob" aria-hidden="true"></span>
+  <a href="#home" data-s="home" aria-label="Home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></a>
+  <a href="#work" data-s="work" aria-label="Work"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></a>
+  <a href="#about" data-s="about" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+  <a href="#experience" data-s="experience" aria-label="Experience"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></a>
+  <a href="#services" data-s="services" aria-label="Services"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></a>
+  <a href="#contact" data-s="contact" aria-label="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="cp" aria-label="Copy email address" data-mail="hello@imanilark.com"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+  <span class="tip" role="status"></span>
+</nav>
+
+<script src="lenis.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
