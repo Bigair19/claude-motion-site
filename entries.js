@@ -4,7 +4,7 @@ window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
     "id": "morsel-template",
-    "title": "morsel",
+    "title": "morsel · AR calorie tracking app",
     "kind": "template",
     "price": "[YOUR PRICE]",
     "categories": [
@@ -39,7 +39,7 @@ window.ENTRIES = [
   },
   {
     "id": "sola-template",
-    "title": "sola",
+    "title": "sola · Design engineer portfolio",
     "kind": "template",
     "price": "[YOUR PRICE]",
     "categories": [
@@ -74,7 +74,7 @@ window.ENTRIES = [
   },
   {
     "id": "halo-template",
-    "title": "HALO",
+    "title": "halo · Hand-glazed donut shop",
     "kind": "template",
     "price": "[YOUR PRICE]",
     "categories": [
@@ -385,7 +385,7 @@ window.ENTRIES = [
   },
   {
     "id": "vernier-template",
-    "title": "VERNIER — AI automation studio",
+    "title": "VERNIER · AI automation studio",
     "kind": "template",
     "price": "[YOUR PRICE]",
     "categories": [
