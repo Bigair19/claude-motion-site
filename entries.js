@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "brim-template",
+    "title": "brim · Cold-pressed smoothie shop",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Ecommerce",
+      "Food & drink",
+      "Playful",
+      "Colourful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/brim-template.mp4?v=1",
+    "poster": "media/brim-template.jpg?v=1",
+    "card": "media/cards/brim-template-hd.mp4?v=1",
+    "card_poster": "media/cards/brim-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A bright, playful smoothie shop with six 4K bottles in fun printed sleeves, a colour-flood flavour slider, a bottle that fills as you scroll, a self-stocking fridge and falling fruit in the footer.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Six 4K bottle renders with printed sleeves",
+        "Flavour slider with colour flood and fruit swap",
+        "Range grid with fruit burst on hover",
+        "Bottle that fills layer by layer as you scroll",
+        "Pinned 3-step story",
+        "Subscribe plans that stock a fridge",
+        "Review marquee and FAQ",
+        "Footer fruit you can drag",
+        "Add to bag with fly-to-bag animation",
+        "Smooth scroll on desktop and mobile"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/brim/index.html"
+  },
+  {
     "id": "morsel-template",
     "title": "morsel · AR calorie tracking app",
     "kind": "template",

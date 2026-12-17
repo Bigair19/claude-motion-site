@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>brim | Cold-pressed fruit smoothies</title>
+<meta name="description" content="Whole fruit, pressed cold and bottled the same day. Six flavours, no added sugar, delivered to your fridge.">
+<link rel="preload" href="fonts/clash-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="brim home">brim</a>
+  <nav class="links"><a href="#shop">Flavours</a><a href="#inside">Inside</a><a href="#made">How it's made</a><a href="#subscribe">Subscribe</a></nav>
+  <button class="bag" id="bag" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><b id="bagn">0</b></button>
+  <button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="sheet" aria-hidden="true"><a href="#shop">Flavours</a><a href="#inside">Inside</a><a href="#made">How it's made</a><a href="#subscribe">Subscribe</a><a href="#faq">FAQ</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="top">
+  <!-- HERO: flavour switcher with liquid flood -->
+  <section class="hero" id="hero" style="--bg:#C4B2EE">
+    <div class="flood" id="flood" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path id="wave" d="M0 60 Q 180 0 360 60 T 720 60 T 1080 60 T 1440 60 V120 H0Z"/></svg><i></i></div>
+    <h1 class="word" id="word" aria-live="polite"><span>Berry</span></h1>
+    <div class="hfruits" id="hfruits" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="bottle hb" id="hb"><img src="img/b/berry.webp" alt="A bottle of brim Wild Berry smoothie" draggable="false"></div>
+      <span class="shadow" aria-hidden="true"></span>
+    </div>
+    <div class="hinfo">
+      <p class="hn"><b id="hname">Wild Berry</b><span id="hnotes">Blueberry · raspberry · apple</span></p>
+      <div class="hctl">
+        <button class="arw" id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="dots" id="dots" role="tablist" aria-label="Flavours"></div>
+        <button class="arw" id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <button class="buy" id="hbuy"><span>Add to bag</span><em>$4.50</em></button>
+    </div>
+  </section>
+
+  <!-- RANGE -->
+  <section class="range" id="shop">
+    <div class="head"><span class="eb">The range</span><h2 class="rv">Six flavours. <em>All fruit.</em></h2><p class="rv">Every bottle is whole fruit, pressed cold the morning it was picked. Hover a bottle to see what's inside.</p></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- INSIDE: bottle fills on scroll -->
+  <section class="inside" id="inside">
+    <div class="ipin">
+      <div class="head"><span class="eb">What's inside</span><h2>Just fruit. <em>Nothing else.</em></h2></div>
+      <div class="ibody">
+        <div class="istats" id="istats"></div>
+        <div class="vessel">
+          <svg viewBox="0 0 200 420" class="vsvg" aria-hidden="true">
+            <defs><clipPath id="vclip"><path d="M70 14h60v34c0 10 8 16 20 26 22 18 34 34 34 62v240c0 20-14 32-34 32H50c-20 0-34-12-34-32V136c0-28 12-44 34-62 12-10 20-16 20-26z"/></clipPath></defs>
+            <g clip-path="url(#vclip)" id="layers"></g>
+            <path class="vout" d="M70 14h60v34c0 10 8 16 20 26 22 18 34 34 34 62v240c0 20-14 32-34 32H50c-20 0-34-12-34-32V136c0-28 12-44 34-62 12-10 20-16 20-26z"/>
+            <path class="vhi" d="M40 150v200"/>
+          </svg>
+          <div class="ilabels" id="ilabels"></div>
+        </div>
+        <div class="ilist" id="ilist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MADE: pinned steps -->
+  <section class="made" id="made">
+    <div class="mpin" id="mpin">
+      <div class="mleft">
+        <span class="eb">How it's made</span>
+        <h2>From tree to bottle in a day.</h2>
+        <div class="msteps" id="msteps"></div>
+        <div class="mbar"><i id="mbar"></i></div>
+      </div>
+      <div class="mvis" id="mvis">
+        <div class="mv v0"><img src="img/fruit/strawberry.webp" alt="A whole ripe strawberry"><img class="lf" src="img/fruit/mint.webp" alt=""></div>
+        <div class="mv v1"><img class="h1" src="img/fruit/strawhalf.webp" alt="Strawberries cut in half"><img class="h2" src="img/fruit/strawhalf.webp" alt=""><img class="h3" src="img/fruit/strawhalf.webp" alt=""></div>
+        <div class="mv v2"><div class="bottle mb"><img src="img/b/straw.webp" alt="A bottled Strawberry Rose smoothie"></div></div>
+      </div>
+      <span class="bignum" id="bignum" aria-hidden="true">01</span>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE: fridge fills -->
+  <section class="sub" id="subscribe">
+    <div class="head"><span class="eb">Subscribe</span><h2 class="rv">A fridge that <em>fills itself.</em></h2><p class="rv">Pick a box size. Change flavours, skip or pause whenever you like.</p></div>
+    <div class="subgrid">
+      <div class="plans" id="plans" role="radiogroup" aria-label="Box size"></div>
+      <div class="fridge" aria-hidden="true">
+        <div class="fdoor"><span class="fh"></span></div>
+        <div class="fin"><div class="shelf" id="sh0"></div><div class="shelf" id="sh1"></div><div class="shelf" id="sh2"></div><span class="fglow"></span></div>
+        <div class="fcount"><b id="fcount">12</b> bottles a week</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="head"><span class="eb">Reviews</span><h2 class="rv">People keep <em>coming back.</em></h2></div>
+    <div class="rows"><div class="row" id="row1"></div><div class="row rev" id="row2"></div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="head"><span class="eb">FAQ</span><h2 class="rv">Questions, <em>answered.</em></h2><p class="rv">Anything else? Write to us. A person reads every email.</p></div>
+    <div class="qs" id="qs"></div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="news">
+    <h3>New flavours first.</h3><p>One email a month. A free bottle now and then.</p>
+    <form class="nf" id="nf"><input type="email" required placeholder="you@email.com" aria-label="Email address"><button>Sign up</button></form>
+  </div>
+  <div class="flinks"><a href="#shop">All flavours</a><a href="#subscribe">Subscribe</a><a href="#faq">FAQ</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Contact</a></div>
+  <div class="mega" id="mega"><span class="mw">brim</span><div class="drops" id="drops"></div></div>
+  <div class="fbot"><small>© 2026 brim drinks co.</small><small>Keep cold. Shake well. Recycle the bottle.</small></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="lenis.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

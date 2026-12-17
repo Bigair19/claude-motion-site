@@ -14,10 +14,14 @@
   const vw = () => document.documentElement.clientWidth || innerWidth;
   let VW = vw(), VH = innerHeight;
   document.body.classList.add('intro');
+  /* cached section geometry: scroll handlers never force layout */
+  const GEO = new Map(); let SY = 0;
+  const remeasure = () => { const y = scrollY; GEO.forEach((v, el) => { const r = el.getBoundingClientRect(); v.t = r.top + y; v.h = r.height; }); };
+  const box = el => { let v = GEO.get(el); if (!v) { const r = el.getBoundingClientRect(); v = { t: r.top + scrollY, h: r.height }; GEO.set(el, v); } return { top: v.t - SY, bottom: v.t - SY + v.h, height: v.h }; };
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
-  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .085, smoothWheel: true, syncTouch: true, syncTouchLerp: .08, touchInertiaMultiplier: 26 });
+  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: true, syncTouchLerp: .075, touchInertiaMultiplier: 26 });
   const goTo = h => { const t = $(h); if (!t) return; lenis ? lenis.scrollTo(h === '#top' ? 0 : t, { duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) }) : t.scrollIntoView({ behavior: 'smooth' }); };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length < 2) return; e.preventDefault(); closeMenu(); goTo(h); }));
 
@@ -94,7 +98,7 @@
   let mx = 0, my = 0, smx = 0, smy = 0;
   if (fine) addEventListener('pointermove', e => { mx = e.clientX / VW - .5; my = e.clientY / VH - .5; }, { passive: true });
   function heroFrame() {
-    const r = hero.getBoundingClientRect(); if (r.bottom < -50 || r.top > VH) return;
+    const r = box(hero); if (r.bottom < -50 || r.top > VH) return;
     const now = performance.now(); smx = lerp(smx, mx, .05); smy = lerp(smy, my, .05);
     const p = clamp(-r.top / (r.height - VH));
     const m = VW < 641;
@@ -252,7 +256,7 @@
     G = { col, ex: ex.map(v => v * sp), colTop: top0 + (box - colH) / 2, exTop: top0 + (box - exH * sp) / 2 };
   }
   function decFrame() {
-    const r = dec.getBoundingClientRect(); if (r.bottom < 0 || r.top > VH || !G) return;
+    const r = box(dec); if (r.bottom < 0 || r.top > VH || !G) return;
     const p = clamp(-r.top / (r.height - VH)), e = io4(seg(p, .08, .55));
     layers.forEach((l, i) => {
       const y = lerp(G.colTop + G.col[i], G.exTop + G.ex[i], e);
@@ -289,14 +293,15 @@
     { a: [250, 204, 176], b: [233, 225, 218], sun: [255, 130, 70, .5], sx: 72, sy: 64 },
     { a: [196, 200, 220], b: [222, 222, 228], sun: [150, 165, 230, .4], sx: 90, sy: 18 }
   ];
-  let dayTot = 0, maxX = 0;
+  let dayTot = 0, maxX = 0, MC = [];
   function dayLayout() {
     const cw = meals[0].offsetWidth, pad = (VW - cw) / 2;
     track.style.paddingLeft = pad + 'px'; track.style.paddingRight = pad + 'px';
     maxX = Math.max(0, track.scrollWidth - VW); stackBurger();
+    MC = meals.map(m => m.offsetLeft + m.offsetWidth / 2);
   }
   function dayFrame() {
-    const r = day.getBoundingClientRect(); if (r.bottom < 0 || r.top > VH) return;
+    const r = box(day); if (r.bottom < 0 || r.top > VH) return;
     const p = clamp(-r.top / (r.height - VH)), e = io4(seg(p, .04, .96)) * .5 + seg(p, .04, .96) * .5;
     track.style.transform = `translateX(${-maxX * e}px)`;
     dprog.style.width = e * 100 + '%';
@@ -306,7 +311,7 @@
     sky.style.setProperty('--sky', `linear-gradient(180deg,rgb(${ca.map(Math.round)}),rgb(${cb.map(Math.round)}) 75%)`);
     sky.style.setProperty('--sun', `rgba(${cs.slice(0, 3).map(Math.round)},${cs[3].toFixed(2)})`);
     sky.style.setProperty('--sx', lerp(A.sx, B.sx, t) + '%'); sky.style.setProperty('--sy', lerp(A.sy, B.sy, t) + '%');
-    let tot = 0; meals.forEach(m => { const rr = m.getBoundingClientRect(); if (rr.left + rr.width * .5 < VW * .56) tot += +m.dataset.k; });
+    let tot = 0; const tx = -maxX * e; meals.forEach((m, k) => { if (MC[k] + tx < VW * .56) tot += +m.dataset.k; });
     dayTot = lerp(dayTot, tot, .1); if (Math.abs(dayTot - tot) < .5) dayTot = tot;
     dtotal.textContent = fmt(dayTot); dring.style.strokeDashoffset = 264 * (1 - Math.min(1, dayTot / 2000));
   }
@@ -402,19 +407,20 @@
   const secIds = ['swipe', 'decode', 'day', 'chef', 'pricing'].map(id => $('#' + id));
   function frame(t) {
     if (lenis) lenis.raf(t);
-    const y = lenis ? lenis.scroll : scrollY, dt = Math.min(64, t - lastT); lastT = t;
+    const y = lenis ? lenis.scroll : scrollY, dt = Math.min(64, t - lastT); lastT = t; SY = y;
     if (!sheet.classList.contains('on')) {
       if (y > lastY + 3 && y > VH * .5) nav.classList.add('hide');
       else if (y < lastY - 3 || y < VH * .5) nav.classList.remove('hide');
     }
     lastY = y;
-    let act = -1; secIds.forEach((s, i) => { if (s.getBoundingClientRect().top < VH * .5) act = i; });
+    let act = -1; secIds.forEach((s, i) => { if (box(s).top < VH * .5) act = i; });
     navLinks.forEach((a, i) => a.classList.toggle('on', i === act));
     heroFrame(); decFrame(); dayFrame(); mqFrame(dt);
     requestAnimationFrame(frame);
   }
-  function layout() { VW = vw(); VH = innerHeight; heroLayout(); decLayout(); dayLayout(); setMetric(metric); placeSeg(billEl, bbs, bpill); }
+  function layout() { VW = vw(); VH = innerHeight; remeasure(); heroLayout(); decLayout(); dayLayout(); setMetric(metric); placeSeg(billEl, bbs, bpill); }
   addEventListener('resize', layout);
+  new ResizeObserver(() => remeasure()).observe(document.body);
   layout();
   addEventListener('load', layout);
   const f0 = $('img', layers[0].el); if (!f0.complete) f0.addEventListener('load', () => { decLayout(); stackBurger(); });

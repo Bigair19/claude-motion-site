@@ -6,7 +6,7 @@
   /* smooth scroll (wheel + touch) */
   let lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ lerp: .09, smoothWheel: true, syncTouch: true, syncTouchLerp: .09, touchInertiaMultiplier: 22 });
+    lenis = new Lenis({ lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: true, syncTouchLerp: .075, touchInertiaMultiplier: 24 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
@@ -131,16 +131,24 @@
     blob.style.transform = `translateX(${a.offsetLeft - links[0].offsetLeft}px)`;
     blob.classList.remove('st'); void blob.offsetWidth; blob.classList.add('st');
   }
+  // cache section offsets so the scroll handler never forces layout
+  let OFF = {};
+  const measure = () => {
+    const y = scrollY, g = el => { const r = el.getBoundingClientRect(); return { t: r.top + y, h: r.height }; };
+    OFF = { desk: desk && g(desk.parentElement), cta: ctaimg && g(ctaimg.parentElement), secs: secs.map(s => s ? g(s).t : 1e9), max: document.documentElement.scrollHeight };
+  };
   function frame() {
-    const vh = innerHeight, y = scrollY;
-    if (ph) ph.style.transform = `scale(1.06) translateY(${Math.min(y * .06, 40)}px)`;
-    if (desk) { const r = desk.parentElement.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) desk.style.transform = `scale(1.08) translateY(${(r.top + r.height / 2 - vh / 2) * -.05}px)`; }
-    if (ctaimg) { const r = ctaimg.parentElement.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) ctaimg.style.transform = `translateY(${(r.top + r.height / 2 - vh / 2) * -.06}px) scale(1.08)`; }
+    const vh = innerHeight, y = lenis ? lenis.scroll : scrollY;
+    if (ph) ph.style.transform = `translate3d(0,${Math.min(y * .06, 40)}px,0) scale(1.06)`;
+    if (OFF.desk) { const top = OFF.desk.t - y; if (top < vh && top + OFF.desk.h > 0) desk.style.transform = `translate3d(0,${(top + OFF.desk.h / 2 - vh / 2) * -.05}px,0) scale(1.08)`; }
+    if (OFF.cta) { const top = OFF.cta.t - y; if (top < vh && top + OFF.cta.h > 0) ctaimg.style.transform = `translate3d(0,${(top + OFF.cta.h / 2 - vh / 2) * -.06}px,0) scale(1.08)`; }
     let id = 'home';
-    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * .45) id = links[i].dataset.s; });
-    if (innerHeight + y >= document.documentElement.scrollHeight - 4) id = 'contact';
+    OFF.secs.forEach((t, i) => { if (t - y < vh * .45) id = links[i].dataset.s; });
+    if (vh + y >= OFF.max - 4) id = 'contact';
     setOn(id);
   }
+  measure(); addEventListener('load', measure); addEventListener('resize', measure);
+  new ResizeObserver(() => measure()).observe(document.body);
   lenis ? lenis.on('scroll', frame) : addEventListener('scroll', frame, { passive: true });
   addEventListener('resize', () => { const a = links.find(l => l.dataset.s === cur); blob.style.transform = `translateX(${a.offsetLeft - links[0].offsetLeft}px)`; });
   frame();
