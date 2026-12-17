@@ -3,6 +3,41 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "kova-template",
+    "title": "KOVA · Money app for freelancers",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fintech",
+      "SaaS",
+      "Dark",
+      "Glassmorphism"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/kova-template.mp4?v=1",
+    "poster": "media/kova-template.jpg?v=1",
+    "card": "media/cards/kova-template-hd.mp4?v=1",
+    "card_poster": "media/cards/kova-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A dark, refined fintech site. A frosted glass card leaves a hand and splits into four vault cards, glass tool tiles gather into a phone that comes alive on scroll, and a live engine splits every payment across vaults with editable rules.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hand-held glass card that splits into four vaults on scroll",
+        "Glass tool tiles that gather into an animated phone",
+        "Live split engine with editable rule sliders",
+        "Vault card switcher with rolling balances",
+        "Scroll-driven safe-to-spend receipt and income calculator",
+        "Capability comparison table with drawn ticks"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/kova/index.html"
+  },
+  {
     "id": "maren-template",
     "title": "MAREN · Interior architecture studio",
     "kind": "template",
