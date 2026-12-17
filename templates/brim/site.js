@@ -15,7 +15,7 @@
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
-  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: true, syncTouchLerp: .075, touchInertiaMultiplier: 26 });
+  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: false });
   const goTo = h => { const t = $(h); if (!t) return; lenis ? lenis.scrollTo(h === '#top' ? 0 : t, { duration: 1.5, easing: t => 1 - Math.pow(1 - t, 4) }) : t.scrollIntoView({ behavior: 'smooth' }); };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length < 2) return; e.preventDefault(); closeMenu(); goTo(h); }));
   const nav = $('#nav'), menu = $('.menu'), sheet = $('.sheet');
@@ -105,12 +105,14 @@
   hero.addEventListener('pointerenter', () => clearInterval(auto)); hero.addEventListener('pointerleave', resetAuto);
   let mx = 0, my = 0, smx = 0, smy = 0;
   if (fine) addEventListener('pointermove', e => { mx = e.clientX / VW - .5; my = e.clientY / VH - .5; }, { passive: true });
+  let stageEl;
   function heroFrame(now) {
+    stageEl = stageEl || $('.stage');
     const r = box(hero); if (r.bottom < 0) return;
     smx = lerp(smx, mx, .06); smy = lerp(smy, my, .06);
     const p = clamp(-r.top / r.height);
     FR.forEach((im, k) => { const z = +im.dataset.z; im.style.translate = `${smx * 50 * z}px ${smy * 36 * z - p * 300 * z + Math.sin(now / 1500 + k) * 8}px`; im.style.rotate = `${+im.dataset.r + Math.sin(now / 2000 + k) * 6}deg`; });
-    $('.stage').style.transform = `translate3d(${smx * -14}px,${p * 120}px,0) rotate(${smx * 4}deg)`;
+    stageEl.style.transform = `translate3d(${smx * -14}px,${p * 120}px,0) rotate(${smx * 4}deg)`;
     word.style.transform = `translate(-50%,-50%) translate3d(${smx * 20}px,${p * 60}px,0)`;
   }
 
@@ -139,7 +141,7 @@
   }
   function insideFrame(now) {
     const r = box(inside); if (r.bottom < 0 || r.top > VH) return;
-    const p = clamp(-r.top / (r.height - VH)), fill = oc(seg(p, .05, .8));
+    const p = mob() ? clamp((VH * .85 - r.top) / (r.height * .8)) : clamp(-r.top / (r.height - VH)), fill = oc(seg(p, .05, .8));
     let acc = 0;
     MIX.forEach((m, i) => {
       const a = acc / 100, b = (acc + m.pct) / 100; acc += m.pct;
@@ -155,8 +157,18 @@
   const made = $('#made'), mpin = $('#mpin'), mst = $('#msteps'), mvs = $$('.mv'), mbar = $('#mbar'), bignum = $('#bignum');
   mst.innerHTML = B.steps.map(s => `<div class="ms"><small>STEP ${s.n}</small><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
   const mss = $$('.ms', mst); styleBottle($('.mb'), F[3]);
+  const mvisEl = $('#mvis');
+  /* mobile: three stacked step cards, each with its own picture */
+  const mcards = document.createElement('div'); mcards.className = 'mcards'; mcards.id = 'mcards';
+  B.steps.forEach((s, i) => { const c = document.createElement('div'); c.className = 'mcard'; c.style.setProperty('--cbg', s.bg);
+    c.innerHTML = `<small>STEP ${s.n}</small><h3>${s.t}</h3><p>${s.d}</p><span class="cnum" aria-hidden="true">${s.n}</span>`;
+    const v = mvs[i].cloneNode(true); v.className = 'mv cv v' + i; c.append(v); mcards.append(c); });
+  mpin.append(mcards);
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); cio.unobserve(e.target); } }), { threshold: .25 });
+  $$('.mcard', mcards).forEach(c => cio.observe(c));
   let mk = -1;
   function madeFrame() {
+    if (mob()) return;
     const r = box(made); if (r.bottom < 0 || r.top > VH) return;
     const p = clamp(-r.top / (r.height - VH)), k = Math.min(2, Math.floor(p * 3 + 1e-4));
     mbar.style.width = p * 100 + '%';
@@ -167,7 +179,7 @@
       bignum.textContent = B.steps[k].n; bignum.animate([{ transform: 'translateY(30%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 800, easing: 'cubic-bezier(.16,1,.3,1)' });
       mk = k;
     }
-    $('.mvis').style.transform = `translate3d(0,${(p * 3 % 1 - .5) * -30}px,0)`;
+    mvisEl.style.transform = `translate3d(0,${(p * 3 % 1 - .5) * -30}px,0)`;
   }
 
   /* ================= SUBSCRIBE ================= */
@@ -194,9 +206,11 @@
   fillRow(r1, B.reviews.slice(0, half).concat(B.reviews.slice(half))); fillRow(r2, B.reviews.slice(half).concat(B.reviews.slice(0, half)));
   const rows = [{ el: r1, x: 0, d: -1, hov: false }, { el: r2, x: 0, d: 1, hov: false }];
   rows.forEach(o => { o.el.addEventListener('pointerenter', () => o.hov = true); o.el.addEventListener('pointerleave', () => o.hov = false); });
+  const revSec = $('#reviews');
   function rowsFrame(dt) {
+    const rr = box(revSec); if (rr.bottom < 0 || rr.top > VH) return;
     const v = lenis ? Math.abs(lenis.velocity || 0) : 0;
-    rows.forEach(o => { const w = o.el.scrollWidth / 3; o.x += o.d * (o.hov ? .15 : .7 + v * .12) * dt / 16; if (o.x < -w) o.x += w; if (o.x > 0) o.x -= w; o.el.style.transform = `translate3d(${o.x}px,0,0)`; });
+    rows.forEach(o => { const w = o.w || (o.w = o.el.scrollWidth / 3); o.x += o.d * (o.hov ? .15 : .7 + v * .12) * dt / 16; if (o.x < -w) o.x += w; if (o.x > 0) o.x -= w; o.el.style.transform = `translate3d(${o.x}px,0,0)`; });
   }
   rows[1].x = -400;
 
@@ -210,7 +224,7 @@
   /* ================= FOOTER: fruit drops onto the logo ================= */
   const mega = $('#mega'), drops = $('#drops'), mw = $('.mw');
   const DF = ['strawberry', 'kiwi', 'banana', 'raspberry', 'mango', 'lime', 'blueberry'];
-  let bodies = [], dropped = false;
+  let bodies = [], dropped = false; const PD = {};
   function drop() {
     if (dropped) return; dropped = true;
     const W = mega.clientWidth, s = mob() ? 64 : 110;
@@ -225,7 +239,9 @@
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { drop(); o.disconnect(); } }), { threshold: .3 }).observe(mega);
   function physics(dt) {
     if (!bodies.length) return;
-    const W = mega.clientWidth, H = mega.clientHeight, floor = H - mw.offsetHeight * .62, k = Math.min(2, dt / 16);
+    const mr = box(mega); if (mr.bottom < 0 || mr.top > VH) return;
+    if (!PD.W) { PD.W = mega.clientWidth; PD.H = mega.clientHeight; PD.m = mw.offsetHeight; }
+    const W = PD.W, H = PD.H, floor = H - PD.m * .62, k = Math.min(2, dt / 16);
     bodies.forEach(b => {
       if (!b.drag) { b.vy += .55 * k; b.x += b.vx * k; b.y += b.vy * k; b.a += b.va * k; }
       if (b.y + b.r > floor) { b.y = floor - b.r; b.vy *= -.42; b.vx *= .9; b.va = b.vx * 2; if (Math.abs(b.vy) < 1) b.vy = 0; }
@@ -249,7 +265,7 @@
     heroFrame(t); insideFrame(t); madeFrame(); rowsFrame(dt); physics(dt);
     requestAnimationFrame(frame);
   }
-  function layout() { VW = vw(); VH = innerHeight; remeasure(); }
+  function layout() { VW = vw(); VH = innerHeight; remeasure(); rows.forEach(o => o.w = 0); PD.W = 0; }
   addEventListener('resize', layout); new ResizeObserver(remeasure).observe(document.body);
   first(); resetAuto(); layout(); addEventListener('load', layout);
   requestAnimationFrame(frame);

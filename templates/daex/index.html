@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>daex | Electric motorcycles</title>
+<meta name="description" content="daex builds quiet, fast electric motorcycles for the city and beyond.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav glass" id="nav">
+  <a href="#top" class="logo" aria-label="daex home">daex</a>
+  <nav class="links" aria-label="Main">
+    <a href="#ride">Ride</a><a href="#build">Build</a><a href="#range">Range</a><a href="#models">Models</a>
+  </nav>
+  <a href="#reserve" class="pill">Reserve</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="sheet" aria-hidden="true">
+  <a href="#ride">Ride</a><a href="#build">Build</a><a href="#range">Range</a><a href="#models">Models</a><a href="#reserve">Reserve</a>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="ride">
+   <div class="hpin">
+    <div class="beam" aria-hidden="true"></div>
+    <h1 class="hword" aria-label="Ride the current."><span class="l1">Ride the</span><span class="l2">current.</span></h1>
+    <div class="stage" id="stage">
+      <div class="moto" id="hmoto">
+        <img src="img/m/ice.webp" alt="daex One electric motorcycle in Glacier ice blue, side view" fetchpriority="high">
+        <div class="spots" id="spots"></div>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
+    </div>
+    <div class="specs glass" id="specs"></div>
+    <p class="scrollcue" aria-hidden="true"><span></span>Scroll</p>
+   </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="impact" id="impact">
+    <div class="ray" aria-hidden="true"></div>
+    <div class="head">
+      <span class="eb">Why electric</span>
+      <h2 class="rv">Quiet is the <em>new loud.</em></h2>
+      <p class="rv">No fuel stops, no oil changes, no noise. Just a twist of the wrist and the whole city opens up. Riding a daex costs less, asks less and gives back more.</p>
+    </div>
+    <div class="bigstats" id="bigstats"></div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="build" id="build">
+    <div class="head">
+      <span class="eb">The build</span>
+      <h2 class="rv">Made from <em>fewer, better</em> parts.</h2>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <!-- RANGE -->
+  <section class="range" id="range">
+    <div class="head">
+      <span class="eb">Range planner</span>
+      <h2 class="rv">How far <em>today?</em></h2>
+      <p class="rv">Pick a ride mode and your charge. Watch where it takes you.</p>
+    </div>
+    <div class="planner">
+      <svg class="topo" id="topo" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <svg class="route" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path id="rbase" d=""/>
+        <path id="rlive" d=""/>
+        <circle id="rdot" r="9"/>
+        <g id="rplaces"></g>
+      </svg>
+      <div class="ctrl glass">
+        <div class="seg" id="modes" role="radiogroup" aria-label="Ride mode"></div>
+        <label class="bat">
+          <span>Charge <b id="pct">80%</b></span>
+          <input type="range" id="charge" min="10" max="100" value="80" step="1" aria-label="Battery charge">
+        </label>
+        <div class="out"><b id="km">0</b><span>km of riding</span></div>
+        <p class="reach" id="reach"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="models" id="models">
+    <svg class="lines" id="lines" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="head">
+      <span class="eb">The range</span>
+      <h2 class="rv">Three moods. <em>One current.</em></h2>
+    </div>
+    <div class="mstage" id="mstage">
+      <span class="mword" id="mword" aria-hidden="true">Glacier</span>
+    </div>
+    <div class="mbar">
+      <button class="arw glass" id="mprev" aria-label="Previous model"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="minfo glass">
+        <div><b id="mname">One</b><span id="mnote"></span></div>
+        <div class="sw" id="swatches" role="radiogroup" aria-label="Colour"></div>
+        <b class="mp" id="mprice"></b>
+      </div>
+      <button class="arw glass" id="mnext" aria-label="Next model"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="review" id="review">
+    <div class="rimg"><img src="img/s/city.webp" alt="A rider on a daex motorcycle on a city street at dusk" loading="lazy"></div>
+    <figure class="rcard glass" id="rcard">
+      <span class="stars" aria-label="5 out of 5">★★★★★</span>
+      <blockquote id="rq"></blockquote>
+      <figcaption><b id="rwho"></b><span id="rwhere"></span></figcaption>
+    </figure>
+  </section>
+
+  <!-- RESERVE -->
+  <section class="reserve" id="reserve">
+    <div class="cimg"><img src="img/s/cta.webp" alt="" loading="lazy"></div>
+    <div class="head">
+      <span class="eb">Reserve</span>
+      <h2 class="rv">Join the <em>current.</em></h2>
+      <p class="rv">Leave your email and be first to book a test ride when we come to your city.</p>
+      <form class="join glass" id="join">
+        <input type="email" required placeholder="you@email.com" aria-label="Email address">
+        <button type="submit">Notify me</button>
+      </form>
+      <p class="ok" id="ok" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="fword" aria-hidden="true">daex</div>
+  <div class="fbot">
+    <nav class="flinks" aria-label="Footer"><a href="#ride">Ride</a><a href="#build">Build</a><a href="#range">Range</a><a href="#models">Models</a><a href="#reserve">Reserve</a></nav>
+    <p>© 2026 daex motorcycles. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="lenis.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

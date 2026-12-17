@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "daex-template",
+    "title": "daex · Electric motorcycle brand",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Automotive",
+      "Product",
+      "Dark",
+      "Glassmorphism"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/daex-template.mp4?v=1",
+    "poster": "media/daex-template.jpg?v=1",
+    "card": "media/cards/daex-template-hd.mp4?v=1",
+    "card_poster": "media/cards/daex-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-17",
+    "summary": "A dark, premium electric motorcycle site. A 4K bike with glass hotspots rides off on scroll to reveal the headline, then giant counting stats, torch-lit 4K close-ups, an interactive range planner that draws a route on a contour map, a three-colour model switcher and a city ride review.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "4K motorcycle renders in three colourways with daex livery",
+        "Hero bike rides away on scroll to reveal the headline",
+        "Glass hotspots on the dash, battery, motor and brakes",
+        "Counting spec strip and giant impact stats",
+        "Torch-lit 4K close-ups with glass captions",
+        "Range planner: ride mode and charge draw a route on a contour map",
+        "Model switcher with swipe and colour swatches",
+        "Glass review card over a 4K city ride",
+        "Smooth scroll, native momentum on phones",
+        "Centred, fully responsive layout"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/daex/index.html"
+  },
+  {
     "id": "brim-template",
     "title": "brim · Cold-pressed smoothie shop",
     "kind": "template",
