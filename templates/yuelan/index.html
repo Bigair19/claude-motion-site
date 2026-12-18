@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yuelan 月兰 | Chinese dining by lantern light</title>
+<meta name="description" content="Yuelan is a modern Chinese restaurant: lacquered duck, hand-pulled noodles, weekend dim sum and private banquets.">
+<meta name="theme-color" content="#141110">
+<link rel="preload" href="fonts/cg-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="ruyi" clipPathUnits="objectBoundingBox">
+      <path d="M.5 .04C.58 .04 .63 .1 .64 .16 .7 .08 .82 .08 .86 .17 .95 .17 1 .26 .97 .35 1.01 .42 1 .52 .95 .57 .99 .66 .95 .78 .86 .8 .83 .9 .72 .95 .64 .89 .6 .96 .5 .98 .42 .93 .34 .99 .22 .95 .18 .86 .08 .85 .02 .75 .05 .65 0 .58 0 .46 .05 .4 .02 .3 .08 .2 .17 .18 .2 .09 .32 .06 .38 .13 .4 .07 .45 .04 .5 .04Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Yuelan home"><span class="seal" aria-hidden="true">月兰</span><span class="wm">Yuelan<small>Chinese kitchen</small></span></a>
+  <nav class="links" aria-label="Main"><a href="#story">Story</a><a href="#signature">Signature</a><a href="#menu">Menu</a><a href="#gather">Gather</a></nav>
+  <a href="#reserve" class="btn red sm">Book a table</a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="sheet" aria-hidden="true"><a href="#story">Story</a><a href="#signature">Signature</a><a href="#menu">Menu</a><a href="#gather">Gather</a><a href="#reserve">Reserve</a></div>
+
+<main id="top">
+  <!-- HERO: paper-cut layers -->
+  <section class="hero" id="hero">
+    <div class="layer sky" id="lsky"><img src="img/sky.webp" alt="" fetchpriority="high"></div>
+    <div class="moonglow" aria-hidden="true"></div>
+    <div class="hcopy" id="hcopy">
+      <span class="eb">Modern Chinese cuisine · since 2019</span>
+      <h1><span class="hl"><span>Dinner by</span></span><span class="hl"><span><em>lantern</em> light.</span></span></h1>
+      <p>Hand-pulled noodles, lacquered duck and dim sum folded to order, served around the round table the way it should be.</p>
+      <div class="hbtn"><a href="#menu" class="btn red">See the menu</a><a href="#reserve" class="btn line">Book a table</a></div>
+    </div>
+    <div class="layer mtn" id="lmtn"><img src="img/mtn.webp" alt="Paper-cut karst mountains with a red pagoda"></div>
+    <div class="layer branch" id="lbr"><img src="img/branch.webp" alt=""></div>
+    <div class="edge cream-top" aria-hidden="true"></div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story paper" id="story">
+    <div class="head">
+      <span class="eb red">Our story</span>
+      <h2 class="rv">Three generations, <em>one round table.</em></h2>
+      <p class="rv">Yuelan began with a grandmother's recipe book and a single wok. Today our kitchen still folds every dumpling by hand, roasts duck over lychee wood and pulls noodles to order, while the dining room glows with a hundred silk lanterns.</p>
+    </div>
+    <figure class="cloud" id="cloud">
+      <div class="cin"><img src="img/story.webp" alt="Yuelan dining room with red silk lanterns, round tables and a moon gate" loading="lazy"></div>
+      <svg class="crim" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M.5 .04C.58 .04 .63 .1 .64 .16 .7 .08 .82 .08 .86 .17 .95 .17 1 .26 .97 .35 1.01 .42 1 .52 .95 .57 .99 .66 .95 .78 .86 .8 .83 .9 .72 .95 .64 .89 .6 .96 .5 .98 .42 .93 .34 .99 .22 .95 .18 .86 .08 .85 .02 .75 .05 .65 0 .58 0 .46 .05 .4 .02 .3 .08 .2 .17 .18 .2 .09 .32 .06 .38 .13 .4 .07 .45 .04 .5 .04Z"/></svg>
+    </figure>
+    <ul class="facts" id="facts"></ul>
+    <div class="edge dark-bot" aria-hidden="true"></div>
+  </section>
+
+  <!-- SIGNATURE: lazy Susan -->
+  <section class="sig dark" id="signature">
+    <div class="head">
+      <span class="eb">Signature dishes</span>
+      <h2 class="rv">Give the table <em>a spin.</em></h2>
+      <p class="rv">Drag, swipe or tap the arrows. Whatever stops in front of you is tonight's recommendation.</p>
+    </div>
+    <div class="susan" id="susan">
+      <div class="table" id="table" aria-hidden="true"><div class="glass"></div><div class="spin" id="spin"></div></div>
+    </div>
+    <div class="dinfo">
+      <button class="arw" id="sprev" aria-label="Previous dish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="dcard" aria-live="polite"><div class="dtop"><h3 id="dname"></h3><b id="dprice"></b></div><p id="ddesc"></p></div>
+      <button class="arw" id="snext" aria-label="Next dish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="words paper" id="words">
+    <div class="edge dark-top" aria-hidden="true"></div>
+    <span class="eb red">At our table</span>
+    <div class="quote">
+      <span class="stamp" aria-hidden="true">好</span>
+      <blockquote id="rq"></blockquote>
+      <cite id="rwho"></cite>
+    </div>
+    <div class="dots" id="rdots" role="tablist" aria-label="Reviews"></div>
+    <div class="edge dark-bot" aria-hidden="true"></div>
+  </section>
+
+  <!-- MENU -->
+  <section class="mnu dark" id="menu">
+    <div class="head">
+      <span class="eb">Explore the menu</span>
+      <h2 class="rv">A taste of <em>Yuelan.</em></h2>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Menu sections"><i id="tabi"></i></div>
+    <div class="steamer" id="steamer">
+      <p class="msub" id="msub"></p>
+      <ul class="mlist" id="mlist"></ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES -->
+  <section class="gather dark" id="gather">
+    <div class="head"><span class="eb">Experiences</span><h2 class="rv">More ways <em>to gather.</em></h2></div>
+    <div class="xgrid" id="xgrid"></div>
+  </section>
+
+  <!-- RESERVE -->
+  <section class="reserve paper" id="reserve">
+    <div class="edge dark-top" aria-hidden="true"></div>
+    <div class="head">
+      <span class="eb red">Reservations</span>
+      <h2 class="rv">Save us <em>a seat.</em></h2>
+      <p class="rv">Pick a night, a time and how many of you. We will confirm by email within the hour.</p>
+    </div>
+    <form class="book" id="book" novalidate>
+      <fieldset><legend>Date</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend>Time · pm</legend><div class="chips" id="times"></div></fieldset>
+      <fieldset class="row"><legend>Guests</legend>
+        <div class="step"><button type="button" id="gm" aria-label="Fewer guests">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="More guests">+</button></div>
+      </fieldset>
+      <div class="fields"><label><span>Name</span><input id="fname" required autocomplete="name" placeholder="Your name"></label><label><span>Email</span><input id="femail" type="email" required autocomplete="email" placeholder="you@email.com"></label></div>
+      <button class="btn red big" type="submit">Request a table</button>
+      <p class="err" id="err" role="alert"></p>
+      <div class="booked" id="booked" aria-live="polite"><span class="bstamp">已订</span><p id="bmsg"></p></div>
+    </form>
+    <div class="mtnband" aria-hidden="true"><img src="img/mtn.webp" alt="" loading="lazy"></div>
+  </section>
+</main>
+
+<footer class="foot dark">
+  <div class="fcols">
+    <div class="fbrand"><span class="seal big" aria-hidden="true">月兰</span><b>Yuelan</b><p>Modern Chinese cuisine.<br>Made for the round table.</p></div>
+    <div><h4>Find us</h4><p id="addr"></p><p><a id="phone"></a></p><p><a id="email"></a></p></div>
+    <div><h4>Opening hours</h4><dl id="hours"></dl></div>
+  </div>
+  <nav class="fnav" aria-label="Footer"><a href="#story">Story</a><a href="#signature">Signature</a><a href="#menu">Menu</a><a href="#gather">Gather</a><a href="#reserve">Reserve</a></nav>
+  <p class="copy">© 2026 Yuelan. All rights reserved.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="lenis.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

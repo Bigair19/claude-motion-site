@@ -3,6 +3,45 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "yuelan-template",
+    "title": "Yuelan · Chinese restaurant",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Restaurant",
+      "Food & drink",
+      "Illustrated",
+      "Booking"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/yuelan-template.mp4?v=1",
+    "poster": "media/yuelan-template.jpg?v=1",
+    "card": "media/cards/yuelan-template-hd.mp4?v=1",
+    "card_poster": "media/cards/yuelan-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A paper-cut Chinese restaurant site. 4K layered hero (red moon, karst mountains, plum branch with lanterns) moving in parallax, a cloud-framed story, a lazy Susan of signature dishes you can spin, a tabbed menu, arched experience photos and a booking form with date and time chips.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "4K paper-cut hero in parallax layers",
+        "Swaying plum branch with red lanterns",
+        "Cloud-shaped photo frame with a gold outline that draws itself",
+        "Spinnable lazy Susan of 4K signature dishes",
+        "Review slider with a red seal stamp",
+        "Five-section menu with a sliding red tab",
+        "Arched 4K experience cards",
+        "Booking form with date chips, time chips, guest stepper and stamp confirmation",
+        "Torn paper edges between sections",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/yuelan/index.html"
+  },
+  {
     "id": "silq-template",
     "title": "silq · Independent creative studio",
     "kind": "template",
