@@ -3,6 +3,48 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "tallgrass-template",
+    "title": "Tallgrass · AI money app",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fintech",
+      "SaaS",
+      "Landing page",
+      "Glass"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/tallgrass-template.mp4?v=1",
+    "poster": "media/tallgrass-template.jpg?v=1",
+    "card": "media/cards/tallgrass-template-hd.mp4?v=1",
+    "card_poster": "media/cards/tallgrass-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A calm AI finance landing page. A 4K meadow hero whose hill rises like a chart, a live dashboard that tilts flat as you scroll, cluttered notes that fly into order, feature cards with working widgets, a clickable AI chat, an auto-playing setup walkthrough, rolling yearly pricing and opening persona cards.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "4K meadow hero with a self-drawing chart chip in the headline",
+        "Working dashboard that tilts flat on scroll, with range toggles and a hover crosshair",
+        "Before and after lever: messy notes fly into a tidy grid",
+        "Risk radar with a sweeping scan",
+        "Allocation donut you can hover",
+        "AI notes that type themselves",
+        "Fanned holding cards and a cycling alert stack",
+        "Ask Tallgrass: clickable AI chat with animated answer bars",
+        "Three-scene how-it-works player",
+        "Security badges orbiting a lock",
+        "Opening 4K persona cards",
+        "Monthly and yearly pricing that rolls",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/tallgrass/index.html"
+  },
+  {
     "id": "yuelan-template",
     "title": "Yuelan · Chinese restaurant",
     "kind": "template",
