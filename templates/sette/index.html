@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>sette · Seven formulas. Made once.</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<canvas id="swarm" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mk" href="#top">sette</a>
+  <button class="menu" id="menu" type="button" aria-label="Menu"><i></i><i></i></button>
+</header>
+<nav class="ov" id="ov"><a href="#premise">Premise</a><a href="#edition">The edition</a><a href="#lab">The laboratory</a><a href="#ritual">The ritual</a><a href="#reserve">Reserve a number</a></nav>
+
+<main id="top">
+  <section class="hero" data-shape="bottle">
+    <div class="hw">
+      <div class="meta mono"><span>EDITION 01 · AUTUMN 2026</span><span>1,200 NUMBERED SETS · NO RESTOCKS</span></div>
+      <h1 class="word"><b>set</b>te</h1>
+      <div class="rule"></div>
+      <div class="hb">
+        <div><p class="open">Now open.</p><h2>Seven formulas.<br>Made once.</h2></div>
+        <div class="hr"><p>sette is a limited edition of seven skincare formulas, produced in a single batch, numbered by hand and retired when the last set is gone.</p><p class="mono cue">↓ SCROLL TO ASSEMBLE</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="premise" id="premise" data-shape="seven">
+    <p class="lab mono">01 · PREMISE</p>
+    <h2>Most skincare is made to be restocked forever.<br><span>sette is made once.</span></h2>
+    <p class="pp">Seven formulas at the strength, ratio and pH we would choose if there were no second batch. Produced in a single run, sealed under nitrogen and numbered from 0001 to 1200.</p>
+    <div class="stats">
+      <div><b data-n="7" data-pad="2">00</b><span class="mono">FORMULAS, ONE RITUAL</span></div>
+      <div><b data-n="1200" data-c="1">0</b><span class="mono">NUMBERED SETS</span></div>
+      <div><b data-n="0">0</b><span class="mono">RESTOCKS, EVER</span></div>
+      <div><b>21.11</b><span class="mono">RELEASE, 2026</span></div>
+    </div>
+  </section>
+
+  <section class="edition" id="edition" data-shape="ring">
+    <div class="eh"><div><p class="lab mono">02 · THE EDITION</p><h2>Seven formulas,<br>one ritual.</h2></div><p class="mono cnt"><span id="eidx">01</span> / 07</p></div>
+    <div class="deck-wrap">
+      <div class="deck" id="deck" tabindex="0" aria-label="The seven formulas. Swipe, drag or use the arrow keys"></div>
+      <div class="dinfo" id="dinfo" aria-live="polite">
+        <p class="mono dn" id="dn"></p>
+        <div class="dr1"><h3 id="dname"></h3><span class="pr" id="dprice"></span></div>
+        <p class="mono ac" id="dact"></p>
+        <div class="dr2 mono"><span id="dstep"></span><span id="duse"></span></div>
+        <ol class="dlist mono" id="dlist"></ol>
+        <div class="dnav"><button type="button" id="dprev" aria-label="Previous formula">←</button><button type="button" id="dnext" aria-label="Next formula">→</button></div>
+      </div>
+    </div>
+    <div class="rbar"><span class="mono">SWIPE, DRAG OR USE ARROW KEYS</span><i><b id="rprog"></b></i><span class="mono">1,200 OF EACH</span></div>
+  </section>
+
+  <section class="lab-s" id="lab" data-shape="flask">
+    <div class="lh"><p class="lab mono">03 · THE LABORATORY</p><h2>Manufactured once.<br>Engineered to hold.</h2></div>
+    <p class="lp">Making a formula once changes how it can be made. With no restock schedule to protect, every process step is chosen for the active ingredient, not for the factory line.</p>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="ritual" id="ritual" data-shape="sun">
+    <div class="rh"><p class="lab mono">04 · THE RITUAL</p><h2 id="rt">Morning, in four steps.</h2>
+      <div class="tog" id="tog"><button class="on" type="button" data-m="am">AM</button><button type="button" data-m="pm">PM</button><i></i></div>
+    </div>
+    <div class="table" id="table">
+      <div class="tr th mono"><span>STEP</span><span>FORMULA</span><span>ACTIVES</span><span>USE</span></div>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve" data-shape="number">
+    <p class="lab mono">05 · RESERVATIONS</p>
+    <h2>1,200 numbered sets.<br>Then the formulas retire.</h2>
+    <div class="rv">
+      <div class="cnts"><div><b id="res">0482</b><span class="mono">RESERVED</span></div><div><b id="rem">718</b><span class="mono">REMAINING</span></div></div>
+      <form class="rf" id="rf"><label class="mono" for="em">EMAIL ADDRESS</label><div class="row"><input id="em" type="email" required placeholder="you@example.com"><button type="submit">Reserve my number</button></div><p class="fn">Nothing is charged until release on 21 November 2026. You receive your number and a 48-hour checkout window by email.</p></form>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h2>Seven formulas. Made once.</h2>
+    <div class="fr mono"><span>sette laboratory · Edition 01 of 01</span><span>Formulated, filled and numbered in a single batch</span><span>© 2026</span></div>
+  </footer>
+</main>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

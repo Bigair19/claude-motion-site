@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DEWLINE · Skin, at its signature</title>
+<meta name="theme-color" content="#F2F1EF">
+<link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/serum.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nl"><a href="#top">Home</a><a href="#about">About</a><a href="#shop">Shop</a><a href="#ritual">Ritual</a></div>
+  <a class="logo" href="#top"><span class="dl"></span>DEWLINE</a>
+  <div class="nr"><button class="cart" id="cartb" type="button" aria-label="Bag"><span>Bag</span><b id="cartn">0</b></button><a class="btn" href="#shop">Shop now</a></div>
+</nav>
+
+<main id="top">
+  <header class="hero" id="hero">
+    <div class="hl">
+      <p class="dot">Premium skincare</p>
+      <h1>Your skin,<br>your <em>signature</em></h1>
+      <p class="sub">Find the essentials your skin asks for and a simple ritual that makes every day feel considered.</p>
+      <div class="ctas"><a class="btn" href="#shop">Shop the edit</a><a class="btn ghost" href="#ritual">Find your ritual</a></div>
+    </div>
+    <div class="hc" id="hc">
+      <img class="bottle" id="bottle" src="img/serum.webp" alt="Radiance serum bottle with its glass dropper">
+      <canvas id="drops" aria-hidden="true"></canvas>
+      <p class="tap" id="tap">Tap for a drop</p>
+    </div>
+    <div class="hcard">
+      <img src="img/tex-serum.webp" alt="">
+      <div><b>RADIANCE SERUM</b><p>A weightless brightening serum for a smoother, glowing complexion.</p></div>
+      <button class="add" type="button" data-add="Radiance Serum" aria-label="Add Radiance Serum">+</button>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <p class="dot">About</p>
+    <h2 class="split" id="aboutH">The art of beautiful skin, in bloom</h2>
+    <p class="lead">Dewline brings together refined essentials made to hydrate, restore and bring out the skin you already have.</p>
+    <div class="stats">
+      <div><b data-n="24" data-s="+">0</b><span>Skincare essentials</span></div>
+      <div><b data-n="97" data-s="%">0</b><span>Would buy again</span></div>
+      <div><b data-n="18" data-s="K+">0</b><span>Glowing reviews</span></div>
+      <div><b data-n="12" data-s="+">0</b><span>Beauty awards</span></div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="sh"><p class="dot">Arrivals</p><h2>The quiet luxury<br>of perfect skin</h2><p id="hovr">Hover a product to feel its texture.</p></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="ritual" id="ritual">
+    <div class="rq">
+      <p class="dot">Find your ritual</p>
+      <h2 id="qh">Three questions.<br>One ritual.</h2>
+      <div class="quiz" id="quiz"></div>
+    </div>
+    <div class="rimg"><img src="img/apply.webp" alt="Applying serum to the cheek" loading="lazy"></div>
+  </section>
+
+  <section class="serv" id="serv">
+    <div class="sh"><p class="dot">Services</p><h2>The art of<br>personalised skincare</h2></div>
+    <div class="acc" id="acc"></div>
+  </section>
+
+  <section class="res">
+    <div class="sh"><p class="dot">Results</p><h2>Visible results<br>you can truly see</h2><p>Drag the line. Eight weeks of the Radiance ritual.</p></div>
+    <div class="ba" id="ba"><img class="aft" src="img/after.webp" alt="After eight weeks" loading="lazy"><div class="bef"><img src="img/before.webp" alt="Before" loading="lazy"></div><span class="t l">Before</span><span class="t r">After</span><div class="hd"><span>⟷</span></div></div>
+  </section>
+
+  <section class="best">
+    <div class="sh"><p class="dot">Best sellers</p><h2>Loved,<br>then loved again</h2></div>
+    <div class="brail" id="brail"></div>
+  </section>
+
+  <section class="voice">
+    <img src="img/model.webp" alt="Portrait with dewy, glowing skin" loading="lazy">
+    <blockquote><p>“My skin finally looks like mine again, only brighter.”</p><cite>Elena V., Radiance ritual for 12 weeks</cite></blockquote>
+  </section>
+
+  <section class="news">
+    <h2>Join the dew list</h2>
+    <p>Early access to new formulas and one thoughtful email a month.</p>
+    <form id="nf"><input type="email" required placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Subscribe</button></form>
+  </section>
+
+  <footer class="foot">
+    <div class="fl"><a href="#about">About</a><a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#serv">Services</a></div>
+    <div class="fbig">DEWLINE</div>
+    <div class="fb"><span>© 2026 Dewline Skincare</span><span>Privacy · Terms</span></div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

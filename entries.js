@@ -3,6 +3,114 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "sette-template",
+    "title": "Sette · Limited skincare edition",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Beauty",
+      "E-commerce",
+      "Light",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/sette-template.mp4?v=1",
+    "poster": "media/sette-template.jpg?v=1",
+    "card": "media/cards/sette-template-hd.mp4?v=1",
+    "card_poster": "media/cards/sette-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A white, Swiss-minimal launch site for a numbered, made-once skincare edition in Geist and Geist Mono. Thousands of cyan particles follow the scroll and assemble into a bottle, the number seven, a ring, a flask, the sun or moon and finally your reserved set number. Seven branded bottles sit in a swipeable stacked deck, an AM/PM ritual table renumbers itself, and a reservation form hands out the next numbered set.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Scroll-driven particle swarm that forms a new shape per section",
+        "Stacked product deck: swipe, drag, tap or use arrow keys",
+        "Seven branded, labelled bottle photos",
+        "AM / PM ritual table that renumbers its steps",
+        "Reservation form that assigns a set number and draws it in particles",
+        "Counting stats and a release date",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/sette/index.html"
+  },
+  {
+    "id": "alba-template",
+    "title": "Alba · Dental clinic with a glass tooth",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Health",
+      "Clinic",
+      "Light",
+      "3D"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/alba-template.mp4?v=1",
+    "poster": "media/alba-template.jpg?v=1",
+    "card": "media/cards/alba-template-hd.mp4?v=1",
+    "card_poster": "media/cards/alba-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A calm blue dental clinic site in Onest with frosted glass cards. A live 3D liquid-glass tooth refracts the page in the hero, turns into an implant, an aligner or a whitened crown as you move through the treatments, and takes on any of 16 shades from a slider. Plus a working booking flow across five clinics, an implants explainer, the team, a reviews marquee and an FAQ.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Real-time 3D liquid-glass tooth that refracts the page",
+        "Tooth morphs per treatment: implant, aligner, whitening",
+        "16-shade whitening slider that tints the tooth",
+        "Booking flow: clinic, day and time with confirmation",
+        "Five clinic locations, team and reviews marquee",
+        "Glass cards and soft blue gradients",
+        "Smooth scroll, tuned for phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/alba/index.html"
+  },
+  {
+    "id": "dewline-template",
+    "title": "Dewline · Skincare store",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Beauty",
+      "E-commerce",
+      "Light",
+      "Elegant"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/dewline-template.mp4?v=1",
+    "poster": "media/dewline-template.jpg?v=1",
+    "card": "media/cards/dewline-template-hd.mp4?v=1",
+    "card_poster": "media/cards/dewline-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A soft grey skincare store in Instrument Serif and Inter. Golden serum drops form at the dropper, fall and ripple in the bottle neck in the hero. Products reveal their texture in a circle that follows the cursor, a three-question quiz builds a ritual you can add to the bag in one tap, and there are treatments, a before and after slider, best sellers and a newsletter. All bottles carry the Dewline label.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hero serum drops that fall and ripple in the bottle",
+        "Texture reveal that follows the cursor on products",
+        "Three-question ritual quiz with one-tap add to bag",
+        "Working bag counter and toasts",
+        "Treatments accordion with booking",
+        "Drag before and after slider",
+        "Branded, labelled bottle photos"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/dewline/index.html"
+  },
+  {
     "id": "lunae-template",
     "title": "Lunae · Nail studio",
     "kind": "template",

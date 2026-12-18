@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alba · Modern dental care</title>
+<meta name="theme-color" content="#3A68A0">
+<link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="nav g" id="nav">
+  <a class="logo" href="#top"><span class="lt"></span>alba</a>
+  <div class="links"><a href="#treat">Treatments</a><a href="#shade">Shade finder</a><a href="#clinics">Clinics</a><a href="#team">Team</a><a href="#faq">FAQ</a></div>
+  <a class="btn light sm" href="#book">Book an appointment</a>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="word" aria-hidden="true">ALBA</div>
+    <div class="tooth" id="t1" data-mode="0"><canvas></canvas><p class="hint">Drag to turn the tooth</p></div>
+    <div class="hb">
+      <h1><span>Modern dental care.</span><span>Personal attention.</span><span>Lasting confidence.</span></h1>
+      <div class="hr"><p>Expert dental care, shaped around you. Find your clinic and take the first step towards a healthier, more confident smile.</p><div class="cta"><a class="btn light" href="#book">Book an appointment <i>→</i></a><a class="btn ghost" href="#clinics">Find a clinic</a></div></div>
+    </div>
+  </header>
+
+  <section class="treat" id="treat">
+    <div class="word2" aria-hidden="true">TREATMENTS</div>
+    <div class="tooth t2" id="t2" data-mode="0"><canvas></canvas></div>
+    <div class="carousel" id="car"></div>
+    <div class="dots" id="dots"></div>
+    <p class="tcap" id="tcap"></p>
+  </section>
+
+  <section class="approach">
+    <div class="ah"><p class="kick">Our approach</p><h2>Care that feels personal.</h2><p>We take time to listen, explain your options and help you feel at ease, from your first visit through every stage of treatment.</p></div>
+    <div class="steps">
+      <div class="g st tilt"><span>01</span><h3>A clear plan, together</h3><p>Understand your options, what we recommend and what happens next.</p></div>
+      <div class="g st tilt"><span>02</span><h3>Comfort at every visit</h3><p>Calm rooms, gentle hands and time to ask anything you like.</p></div>
+      <div class="g st tilt"><span>03</span><h3>Care that continues</h3><p>Reminders, check-ins and aftercare that fit around your life.</p></div>
+    </div>
+    <div class="aimg"><img src="img/chair.webp" alt="A dentist talking a patient through a treatment plan" loading="lazy"><div class="g chip">★ 4.9 · 2,300+ reviews</div></div>
+  </section>
+
+  <section class="shade" id="shade">
+    <div class="sl">
+      <p class="kick">Shade finder</p>
+      <h2>Find your shade.<br>See where it could go.</h2>
+      <p>Slide to the shade closest to your teeth today. We'll show a realistic whitening goal and how many sessions it usually takes.</p>
+      <div class="g sbox">
+        <div class="srow"><span>Your shade</span><b id="sname">A3</b></div>
+        <input type="range" id="srange" min="0" max="15" value="10" aria-label="Your current tooth shade">
+        <div class="sscale" id="sscale"></div>
+        <div class="sres"><div><span>Realistic goal</span><b id="sgoal">A1</b></div><div><span>Sessions</span><b id="ssess">2</b></div><div><span>Brighter by</span><b id="sstep">5 shades</b></div></div>
+      </div>
+    </div>
+    <div class="tooth t3" id="t3" data-mode="3"><canvas></canvas></div>
+  </section>
+
+  <section class="clinics" id="clinics">
+    <div class="ch"><div><p class="kick">Find your clinic</p><h2>Dental care close to home.</h2></div><p><b>5</b> clinics across Scotland, from Edinburgh to Inverness.</p></div>
+    <div class="cgrid" id="cgrid"></div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="g bk">
+      <div class="bl"><p class="kick">Book a visit</p><h2>Pick a time that suits you.</h2><p id="bclinic" class="bsel">Choose a clinic above, or pick one here.</p><div class="bcl" id="bcl"></div></div>
+      <div class="br">
+        <p class="lbl">Day</p><div class="days" id="days"></div>
+        <p class="lbl">Time</p><div class="times" id="times"></div>
+        <div class="bsum" id="bsum"><span>Select a day and time</span><button class="btn light" id="bconf" type="button" disabled>Confirm booking</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impl">
+    <div class="ii"><img src="img/smile.webp" alt="A woman smiling with confidence" loading="lazy"></div>
+    <div class="it"><p class="kick">Dental implants</p><h2>A complete smile.<br>Everyday confidence.</h2><p>Missing a tooth? A lasting replacement designed to look natural and help you eat, speak and smile comfortably.</p>
+      <ul><li>Planned around your needs</li><li>Designed to blend with your smile</li><li>Clear guidance from consultation to aftercare</li></ul>
+      <div class="cta"><a class="btn light" href="#book">Book a consultation <i>→</i></a></div></div>
+  </section>
+
+  <section class="team" id="team">
+    <div class="ch"><div><p class="kick">Meet our care team</p><h2>Gentle hands, clear answers.</h2></div></div>
+    <div class="tgrid">
+      <figure class="g tm tilt"><img src="img/dr1.webp" alt="" loading="lazy"><figcaption><b>Dr. Isla Morven</b><span>Clinical lead, Edinburgh</span></figcaption></figure>
+      <figure class="g tm tilt"><img src="img/dr2.webp" alt="" loading="lazy"><figcaption><b>Dr. Callum Reid</b><span>Implant surgeon, Glasgow</span></figcaption></figure>
+      <figure class="g tm tilt"><img src="img/dr3.webp" alt="" loading="lazy"><figcaption><b>Freya Lindsay</b><span>Hygienist, Aberdeen</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="revs"><div class="rv" id="rv"></div></section>
+
+  <section class="faq" id="faq">
+    <div class="ch"><div><p class="kick">FAQ</p><h2>Good questions.</h2></div></div>
+    <div class="qa" id="qa"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="fbig" aria-hidden="true">alba</div>
+    <div class="fr"><span>© 2026 Alba Dental</span><span>Edinburgh · Glasgow · Aberdeen · Dundee · Inverness</span><span>Privacy · Terms</span></div>
+  </footer>
+</main>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
