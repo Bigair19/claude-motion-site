@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quarry · The SaaS starter your agents build inside</title>
+<meta name="description" content="Quarry is a production SaaS starter: auth, billing, emails, i18n, admin and deploys decided once, with AGENTS.md and skills so coding agents build inside the decisions.">
+<link rel="preload" as="font" href="assets/fonts/geist.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/fonts/geistmono.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' fill='%23EEEBE4' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav glass3d gdk" id="nav">
+ <div class="nrow">
+  <a class="logo" href="#top" aria-label="Quarry home"><i>Q</i><span>quarry</span></a>
+  <nav class="links" aria-label="Main"><a href="#features">Features</a><a href="#repo">The repo</a><a href="#work">Work</a><a href="#pricing">Pricing<b></b></a><a href="#faq">FAQ</a></nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+ </div>
+ <div class="tick" aria-hidden="true"><div class="tickt" id="tick"></div></div>
+</header>
+<div class="sheet" id="sheet"><a href="#features">Features</a><a href="#repo">The repo</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+ <div class="hx">
+  <p class="eye mono rv">Full-stack SaaS starter · agent-ready</p>
+  <h1 class="h1"><span class="ln"><span>Ship the product,</span></span><span class="ln"><span>not the plumbing.</span></span></h1>
+  <p class="sub rv d1">Auth, billing, emails, i18n, admin and deploys: six years of decisions, committed. AGENTS.md and fourteen skills load before your first prompt, so your agent builds inside them.</p>
+  <div class="cta rv d2"><a class="btn dk" href="#pricing">Get Quarry <i class="ar"></i></a><a class="btn ln2" href="#repo">Open the repo</a></div>
+ </div>
+ <div class="orb" id="orbwrap"><canvas id="orb" aria-label="A slowly turning sphere made of the words auth, billing, emails and more. Drag to spin it." role="img"></canvas><span class="drag mono">Drag to spin</span>
+  <div class="chips" aria-hidden="true"><span class="gc glass3d glt c1"><b>14</b><i class="mono">agent skills</i></span><span class="gc glass3d glt c2"><b>AGENTS.md</b><i class="mono">loads first</i></span><span class="gc glass3d glt c3"><b>0 hrs</b><i class="mono">setup lost</i></span></div></div>
+ <a class="dig mono" href="#cost"><i></i>Scroll to dig in</a>
+</section>
+
+<!-- RECEIPT -->
+<section class="cost" id="cost">
+ <div class="cl">
+  <h2 class="h2 rv">Auth, billing and emails<br>cost you a week.<br><span class="mut">Every single project.</span></h2>
+  <p class="lede rv d1">This is the part nobody quotes for and everybody rebuilds. Days gone before the real work starts.</p>
+  <div class="big"><b id="hrs">~0</b><span class="mono">hours lost per project <em>5 full days</em></span></div>
+ </div>
+ <div class="cr"><div class="paper" id="paper"><div class="pin" id="pin">
+  <div class="rhead mono"><span>ESTIMATE · NEW PROJECT</span><span>NEVER QUOTED</span></div>
+  <div id="rlines"></div>
+  <div class="rtot mono"><span>TOTAL</span><span id="rtot">~38 HRS</span></div>
+  <div class="stamp" id="stamp"><b>VOID</b><span class="mono">with quarry · 0 hrs</span></div>
+ </div><i class="tear"></i></div></div>
+</section>
+
+<!-- GLYPH SAND -->
+<section class="sand" id="decided">
+ <canvas id="sandc" aria-hidden="true"></canvas>
+ <h2 class="sr">Every decision, already made.</h2>
+ <p class="lede rv">The production foundation under hundreds of launches. Clone it, rename it, ship it. Committed decisions are also why agents work well here: inside them an agent ships, without them it redesigns.</p>
+</section>
+
+<!-- FEATURES -->
+<section class="feat" id="features">
+ <div class="fl" id="flist"></div>
+ <div class="fr"><div class="aw2"><i class="blob b1"></i><i class="blob b2"></i><div class="art glass3d gdk"><canvas id="art" aria-hidden="true"></canvas><div class="artcap mono"><span id="artn">001</span><span id="artt">Agent-native</span></div></div></div></div>
+</section>
+
+<!-- REPO -->
+<section class="repo" id="repo">
+ <div class="head c"><p class="eye mono rv">No screenshots</p><h2 class="h2 rv">This is the actual repo.</h2><p class="lede rv d1">Open any file. Type in the terminal. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search.</p></div>
+ <div class="win rv" id="win">
+  <div class="wbar"><div class="dots"><i></i><i></i><i></i></div><span class="mono wt">~/quarry-saas</span><div class="keys mono"><button id="kbtn"><kbd>Ctrl</kbd><kbd>K</kbd> Search</button><button id="jbtn"><kbd>Ctrl</kbd><kbd>J</kbd> Terminal</button></div></div>
+  <div class="wbody">
+   <aside class="tree mono" id="tree" aria-label="Files"></aside>
+   <div class="code"><div class="ctab mono" id="ctab">README.md</div><pre class="mono" id="code" tabindex="0"></pre></div>
+  </div>
+  <div class="term mono" id="term"><div class="tlog" id="tlog"></div><label class="tin"><span class="pr">~/quarry-saas &gt;</span><input id="tinp" autocomplete="off" spellcheck="false" placeholder="try: help, ls, tree, cat AGENTS.md, git log" aria-label="Terminal input"></label></div>
+  <div class="wstat mono"><span><i class="br"></i>main</span><span><i class="ok"></i>updated today</span><span class="r">312 commits</span></div>
+  <div class="pal" id="pal" role="dialog" aria-label="Search files" aria-hidden="true"><div class="pbox glass3d gdk"><input id="pin2" class="mono" placeholder="Search files..." autocomplete="off"><ul id="plist" class="mono"></ul></div></div>
+ </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+ <div class="head c"><p class="eye mono rv">Shipped on Quarry</p><h2 class="h2 rv">The work that gets remembered.</h2></div>
+ <ol class="wl" id="wl"></ol>
+ <div class="peek glass3d glt" id="peek" aria-hidden="true"><div class="pf"><img alt="" id="peekimg"></div></div>
+</section>
+
+<!-- GIT LOG -->
+<section class="log" id="log">
+ <div class="head c"><p class="eye mono rv">git log --reviews</p><h2 class="h2 rv">What builders commit to.</h2><p class="lede rv d1">Trusted by 900+ developers and 60 studios.</p></div>
+ <div class="glog mono" id="glog"></div>
+</section>
+
+<!-- PRICING -->
+<section class="price" id="pricing">
+ <div class="head c"><p class="eye mono rv">Pricing</p><h2 class="h2 rv">One price. Yours forever.</h2></div>
+ <div class="ed mono glass3d glt" id="ed" role="group" aria-label="Edition"><button class="on" data-e="solo">Solo</button><button data-e="team">Team</button><i></i></div>
+ <div class="tw"><i class="blob b3"></i><i class="blob b4"></i><div class="ticket rv" id="ticket">
+  <div class="tk1"><span class="mono tkn" id="tkn">Solo edition</span><div class="amt"><b>€<span class="num"><span id="pnow">249</span></span></b><s class="mono" id="pwas">€415</s></div><span class="mono once">one-time · lifetime updates</span></div>
+  <i class="perf"></i>
+  <div class="tk2"><ul id="pfeat"></ul><a class="btn dk" href="#">Get access <i class="ar"></i></a><p class="mono fine">Sales are final because you can read the whole repo first. Students get 50% off: write to <a id="mail"></a></p></div>
+ </div></div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+ <div class="head c"><p class="eye mono rv">Before you buy</p><h2 class="h2 rv">Questions, answered.</h2></div>
+ <div class="qa" id="qa"></div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="fbig mono" id="fbig" aria-label="Quarry"></div>
+ <div class="frow"><a class="logo" href="#top"><i>Q</i><span>quarry</span></a><nav class="flinks"><a href="#features">Features</a><a href="#repo">The repo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#">Privacy</a><a href="#">Terms</a></nav><span class="mono cp">© 2026 Quarry</span></div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

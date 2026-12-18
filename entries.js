@@ -3,6 +3,46 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "quarry-template",
+    "title": "Quarry · SaaS starter kit",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Developer",
+      "SaaS",
+      "Landing page",
+      "Typographic"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/quarry-template.mp4?v=1",
+    "poster": "media/quarry-template.jpg?v=1",
+    "card": "media/cards/quarry-template-hd.mp4?v=1",
+    "card_poster": "media/cards/quarry-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A typographic developer-kit landing page. A draggable sphere of words with 3D glass chips, a receipt that prints as you scroll and gets stamped VOID, a headline built from falling letters, feature art that morphs letter by letter, a working repo browser with terminal and file search, a git-log review wall and a perforated pricing ticket.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Draggable sphere made of words, letters turn blue near the cursor",
+        "3D glass chips, nav, search palette and pricing toggle",
+        "Receipt that prints on scroll, then a VOID stamp",
+        "Headline built from falling letters",
+        "Ten features with morphing letter art",
+        "Working repo browser: file tree, highlighted code, real terminal commands, Ctrl+K search",
+        "Work list with a glass preview that follows the cursor",
+        "Reviews written as a git log",
+        "Perforated pricing ticket with an edition switch",
+        "Footer wordmark drawn in characters",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/quarry/index.html"
+  },
+  {
     "id": "tallgrass-template",
     "title": "Tallgrass · AI money app",
     "kind": "template",
