@@ -3,6 +3,43 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "bimble-template",
+    "title": "Bimble · delivery robot",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Robotics",
+      "Startup",
+      "Product",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/bimble-template.mp4?v=1",
+    "poster": "media/bimble-template.jpg?v=1",
+    "card": "media/cards/bimble-template-hd.mp4?v=1",
+    "card_poster": "media/cards/bimble-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A warm sand site for a six-wheeled sidewalk delivery robot. A robot face whose eyes follow the cursor and blink, then zoom into the screen as you scroll until the eyes become light, plus product hotspots, a live delivery map, a values rail with a sliding robot, how-it-works cards and an impact counter.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Robot face hero with eyes that follow the cursor, blink and smile",
+        "Scroll zoom into the screen with a letter-by-letter headline",
+        "Product shot with glass hotspot notes that cycle on their own",
+        "Live city map with robots delivering from kitchens to homes",
+        "Values rail with a sliding robot face and switching photos",
+        "How-it-works cards with a typing unlock code",
+        "Impact counter and comparison bars",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/bimble/index.html"
+  },
+  {
     "id": "plinth-template",
     "title": "Plinth · branding studio",
     "kind": "template",

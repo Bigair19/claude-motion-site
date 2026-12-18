@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bimble · sidewalk delivery robots</title>
+<meta name="description" content="Bimble is a six-wheeled, zero-emission sidewalk robot that rolls lunch, groceries and parcels to the door.">
+<meta name="theme-color" content="#EFE6DA">
+<link rel="preload" href="assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+ <a class="logo" href="#top" aria-label="Bimble home"><span class="lg-eyes" aria-hidden="true"><i></i><i></i></span>Bimble</a>
+ <nav class="links" aria-label="Sections">
+  <a href="#robot">Robot</a><a href="#street">Street</a><a href="#live">Live map</a><a href="#values">Values</a><a href="#impact">Impact</a>
+ </nav>
+ <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+ <a href="#robot">Robot</a><a href="#street">Street</a><a href="#live">Live map</a><a href="#values">Values</a><a href="#impact">Impact</a>
+</div>
+
+<main>
+<!-- HERO: the robot's face. Scroll zooms into the screen until the eyes become light. -->
+<section class="hero" id="top">
+ <div class="stage">
+  <div class="dim" id="dim"></div>
+  <div class="body" id="face">
+   <div class="screen">
+    <div class="eyes" id="eyes">
+     <span class="eye"><b class="halo"></b></span><span class="eye"><b class="halo"></b></span>
+    </div>
+    <span class="gloss" aria-hidden="true"></span>
+   </div>
+  </div>
+  <div class="hcopy" id="hcopy">
+   <p class="eyebrow">Sidewalk delivery robot</p>
+   <h1>Say hi to Bimble.</h1>
+   <p>The six-wheeled courier that rolls lunch to your door. Electric, polite and very patient at crossings.</p>
+   <span class="scroll"><i></i>Scroll to meet it</span>
+  </div>
+  <h2 class="reveal" id="reveal" aria-label="Meet the friendliest zero-emission courier on your street.">Meet the friendliest zero-emission courier on your street.</h2>
+ </div>
+</section>
+
+<!-- ROBOT with hotspots -->
+<section class="robot" id="robot">
+ <div class="wrap center">
+  <p class="eyebrow rv">The robot</p>
+  <h2 class="h2 rv">A zero-emission answer<br>to the last mile.</h2>
+  <p class="lead rv">Bimble carries up to four grocery bags at walking pace, keeps hot food hot and cold food cold, and only opens for the person who ordered.</p>
+ </div>
+ <div class="shot rv" id="shot">
+  <img src="img/studio.webp" alt="Bimble delivery robot, cream body with an orange lid and two glowing ring eyes" width="1920" height="1080">
+  <button class="hs" style="--x:40%;--y:11%" data-k="0" type="button" aria-label="Sensor mast"><i></i></button>
+  <button class="hs" style="--x:52%;--y:39%" data-k="1" type="button" aria-label="Cargo lid"><i></i></button>
+  <button class="hs" style="--x:42%;--y:61%" data-k="2" type="button" aria-label="Face screen"><i></i></button>
+  <button class="hs" style="--x:61.6%;--y:81%" data-k="3" type="button" aria-label="Wheels"><i></i></button>
+  <div class="tip" id="tip" role="status" aria-live="polite"><b></b><span></span></div>
+ </div>
+ <div class="specs wrap" id="specs"></div>
+</section>
+
+<!-- STREET -->
+<section class="street" id="street">
+ <div class="wrap center">
+  <p class="eyebrow rv">Out in the world</p>
+  <h2 class="h2 rv">We build robots that<br>share the sidewalk.</h2>
+  <p class="lead rv">Bimble moves at the pace of the people around it, waits its turn at crossings and gives way to dogs, prams and anyone in a hurry.</p>
+ </div>
+ <div class="pan" id="pan">
+  <div class="pan-img"><img src="img/street.webp" alt="Bimble rolling along a city sidewalk at golden hour" loading="lazy" width="1920" height="1080"></div>
+  <div class="pan-cap"><span class="dot"></span><b>Dependably, we roll along.</b><span class="sep"></span><span id="clock">Live · 0 m travelled</span></div>
+ </div>
+</section>
+
+<!-- LIVE MAP -->
+<section class="live" id="live">
+ <div class="live-in">
+  <div class="live-head">
+   <p class="eyebrow light">Live map</p>
+   <h2 class="h2">Reliable delivery,<br>delivered.</h2>
+   <p class="lead">A slice of a Tuesday lunchtime. Kitchens light up orange when an order lands, and the nearest Bimble rolls out to meet it.</p>
+  </div>
+  <div class="map" id="map"><canvas id="mapc" aria-label="Animated map of robots delivering orders across a city grid" role="img"></canvas>
+   <div class="legend"><span><i class="k"></i>Kitchen</span><span><i class="h"></i>Home</span><span><i class="r"></i>Bimble</span></div>
+  </div>
+  <div class="kpis">
+   <div><b id="k1">1,284</b><span>Deliveries today</span></div>
+   <div><b id="k2">14 min</b><span>Average arrival</span></div>
+   <div><b id="k3">312 kg</b><span>CO₂ kept off the road</span></div>
+   <div><b id="k4">99.4%</b><span>On-time rate</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- VALUES with rail -->
+<section class="values" id="values">
+ <div class="wrap center">
+  <div class="frame rv"><h2 class="h2">Small team,<br>big manners.</h2></div>
+ </div>
+ <div class="vgrid wrap">
+  <div class="rail" aria-hidden="true"><span class="fill" id="rfill"></span><span class="bot" id="rbot"><i></i><i></i></span></div>
+  <div class="vlist" id="vlist"></div>
+  <div class="vpic" id="vpic"></div>
+ </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+ <div class="wrap center">
+  <p class="eyebrow rv">How it works</p>
+  <h2 class="h2 rv">Four steps from<br>kitchen to doorstep.</h2>
+ </div>
+ <div class="steps wrap" id="steps"></div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+ <div class="wrap center">
+  <p class="eyebrow rv">Impact</p>
+  <h2 class="h2 rv">One short trip at a time.</h2>
+  <p class="lead rv">Most deliveries are under two miles. Sending a car for a burrito is a lot of metal for a little lunch.</p>
+  <div class="big rv"><b id="big" data-to="94">0</b><span>% less CO₂ per delivery<br>than a car trip</span></div>
+  <div class="bars" id="bars">
+   <div class="bar"><span>Car</span><i style="--w:100%"></i><em>410 g</em></div>
+   <div class="bar"><span>Scooter</span><i style="--w:38%"></i><em>156 g</em></div>
+   <div class="bar me"><span>Bimble</span><i style="--w:6%"></i><em>24 g</em></div>
+  </div>
+ </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners">
+ <div class="wrap center"><p class="eyebrow rv">Partners</p><h2 class="h3 rv">Kitchens and shops already rolling with us.</h2></div>
+ <div class="marq" id="marq"></div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+ <div class="wrap center"><p class="eyebrow rv">In the wild</p><h2 class="h2 rv">Bimble is already<br>a neighbourhood celebrity.</h2></div>
+ <div class="quotes wrap" id="quotes"></div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="fgrid">
+   <div><p class="flead">Electric, polite and always on time. Bimble builds sidewalk robots for kitchens, grocers and the people who love them.</p></div>
+   <div><h4>Explore</h4><a href="#robot">Robot</a><a href="#street">Street</a><a href="#live">Live map</a><a href="#values">Values</a></div>
+   <div><h4>Company</h4><a href="#impact">Impact</a><a href="#top">Careers</a><a href="#top">Press kit</a><a href="#top">Safety report</a></div>
+   <div><h4>Say hello</h4><a href="#top">hello@bimble.example</a><a href="#top">Market Street 12, Bayview</a></div>
+  </div>
+  <div class="word" aria-hidden="true"><span>Bimble</span><span class="we"><i></i><i></i></span></div>
+  <div class="fbot"><span>© 2026 Bimble Robotics</span><span>Privacy · Terms · Accessibility</span></div>
+ </div>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
