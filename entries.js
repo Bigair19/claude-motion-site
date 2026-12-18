@@ -3,6 +3,43 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "tachyon-template",
+    "title": "tachyon · exchange waitlist",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Fintech",
+      "Crypto",
+      "Waitlist",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/tachyon-template.mp4?v=1",
+    "poster": "media/tachyon-template.jpg?v=1",
+    "card": "media/cards/tachyon-template-hd.mp4?v=1",
+    "card_poster": "media/cards/tachyon-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A grainy, warm-grey waitlist page for a fast exchange. Live orbits with racing order packets, a launch countdown and glass waitlist form, four stat cards with live pictures, a slow-motion order race and a pinned how-it-works journey along an orbit.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hero orbits with racing order packets that tilt with the mouse",
+        "Live launch countdown",
+        "Waitlist form with position confirmation",
+        "Count-up stat cards with live fiber, chain and 24-hour pictures",
+        "Slow-motion order race, cloud versus tachyon",
+        "Pinned how-it-works journey along an orbit with centred step cards",
+        "Film grain and soft glows, no images needed",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/tachyon/index.html"
+  },
+  {
     "id": "quarry-template",
     "title": "Quarry · SaaS starter kit",
     "kind": "template",
