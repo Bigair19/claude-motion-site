@@ -3,6 +3,117 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "zinnia-template",
+    "title": "Zinnia · colourful homeware",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "E-commerce",
+      "Homeware",
+      "Colourful",
+      "Playful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/zinnia-template.mp4?v=1",
+    "poster": "media/zinnia-template.jpg?v=1",
+    "card": "media/cards/zinnia-template-hd.mp4?v=1",
+    "card_poster": "media/cards/zinnia-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A loud, happy shop for colourful homeware. A jelly-shaped spotlight that morphs and wobbles as products swap, candy-disc products orbiting it on a tilted ring, bouncy headline letters, a shop-the-room photo with tap-to-build looks, colour scoops that re-theme the whole site and a tilting gift card.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Jelly spotlight hero that morphs and swaps products",
+        "Products orbit as candy discs on a 3D ring, tap to feature",
+        "Headline letters bounce and change colour on hover",
+        "Quick add with a dot that flies to the bag",
+        "Shop the room with tags that build a look and total",
+        "Five colour scoops that re-theme the whole shop",
+        "3D gift card with an amount slider and tilt",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/zinnia/index.html"
+  },
+  {
+    "id": "marisol-template",
+    "title": "Marisol · residential tower",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Real Estate",
+      "Architecture",
+      "Luxury",
+      "Glass"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/marisol-template.mp4?v=1",
+    "poster": "media/marisol-template.jpg?v=1",
+    "card": "media/cards/marisol-template-hd.mp4?v=1",
+    "card_poster": "media/cards/marisol-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A calm launch site for a luxury residential tower. The hero starts on the crown above the clouds, parts the cloud banks on scroll and lands on an aerial of the tower on its island. Floor plans that draw themselves, a 52-floor tower picker with availability, sticky amenities, a travel-time map and 3D liquid glass panels.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Cloud-parting hero from the crown to an aerial view",
+        "Huge wordmark that sinks away as you scroll",
+        "Statement that lights up word by word, count-up stats",
+        "Four residence tabs with self-drawing floor plans",
+        "Interactive 52-floor tower picker with availability and prices",
+        "Sticky amenities with parallax photos",
+        "Location map with hover routes and travel times",
+        "3D liquid glass panels, smooth scroll"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/marisol/index.html"
+  },
+  {
+    "id": "noctis-template",
+    "title": "Noctis · AI agents",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Dark",
+      "Glass"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/noctis-template.mp4?v=1",
+    "poster": "media/noctis-template.jpg?v=1",
+    "card": "media/cards/noctis-template-hd.mp4?v=1",
+    "card_poster": "media/cards/noctis-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A dark, warm landing page for an AI agents product. Glowing light streaks form a head that reacts to the cursor, a prompt box types tasks and ticks off agent steps, an app window tilts up over an orange dune, and 3D liquid glass runs through cards, pricing and floating lenses.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Light-streak head hero that reacts to the cursor",
+        "Prompt box that types tasks and ticks off steps",
+        "App window that tilts flat on scroll over a dune",
+        "Sticky numbered features with swapping images",
+        "Animated capability cards, count-up benefits",
+        "Use-case tabs with run timelines",
+        "Testimonial marquee, monthly or yearly pricing, FAQ",
+        "3D liquid glass with floating glass lenses"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/noctis/index.html"
+  },
+  {
     "id": "hollin-template",
     "title": "Hollin · handmade furniture",
     "kind": "template",

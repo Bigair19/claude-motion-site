@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marisol · Residences above the bay</title>
+<meta name="theme-color" content="#F4EFE8">
+<link rel="preload" href="assets/fonts/host.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav glass3d gstill" id="nav">
+  <a class="logo" href="#top">marisol</a>
+  <div class="links">
+    <a href="#residences">Residences</a>
+    <a href="#floors">Floors</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#location">Location</a>
+  </div>
+  <a class="nbtn" href="#enquire">Enquire</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage">
+    <div class="shot crown"><img src="img/crown.webp" alt="The Marisol crown above a sea of cloud at sunrise"></div>
+    <div class="shot aerial"><img src="img/aerial.webp" alt="Marisol tower on its island in the bay"></div>
+    <div class="clouds" id="clouds"></div>
+    <div class="veil"></div>
+    <div class="hcopy">
+      <p class="eyebrow">Fifty-two floors on Isla Clara</p>
+      <h1 class="htitle">Live above<br>the weather.</h1>
+    </div>
+    <div class="hmeta glass3d gdk">
+      <span>108 residences</span>
+      <span class="dot"></span>
+      <span>Handover 2028</span>
+    </div>
+    <div class="word" id="word" aria-hidden="true"></div>
+    <div class="scrollhint"><i></i>Scroll</div>
+  </div>
+</header>
+
+<section class="statement">
+  <p class="eyebrow">The idea</p>
+  <p class="big" id="stmt">A slender white tower that rises out of the bay and through the morning cloud. Every home wraps a curved garden terrace, every floor faces water on three sides, and the top six levels belong to the sky.</p>
+  <div class="stats" id="stats">
+    <div><b data-n="52">0</b><span>Floors</span></div>
+    <div><b data-n="108">0</b><span>Residences</span></div>
+    <div><b data-n="212" data-s=" m">0</b><span>Height</span></div>
+    <div><b data-n="2028" data-plain>0</b><span>Handover</span></div>
+  </div>
+</section>
+
+<section class="res" id="residences">
+  <div class="head">
+    <p class="eyebrow">Residences</p>
+    <h2>Four ways to<br>live in the cloud.</h2>
+  </div>
+  <div class="tabs glass3d gstill" id="tabs" role="tablist"></div>
+  <div class="resbody">
+    <div class="plan glass glass3d gstill">
+      <svg id="plan" viewBox="0 0 600 420" aria-label="Floor plan"></svg>
+      <div class="plantip" id="ptip">Tap a room</div>
+    </div>
+    <div class="spec glass glass3d gstill">
+      <h3 id="rname"></h3>
+      <p class="rdesc" id="rdesc"></p>
+      <dl id="rspec"></dl>
+      <p class="from" id="rfrom"></p>
+    </div>
+  </div>
+</section>
+
+<section class="floors" id="floors">
+  <div class="head">
+    <p class="eyebrow">Choose a floor</p>
+    <h2>Pick your height.</h2>
+    <p class="sub">Hover or tap the tower. Sand floors still have homes available.</p>
+  </div>
+  <div class="fwrap">
+    <svg id="tower" viewBox="0 0 260 640" aria-label="Tower elevation"></svg>
+    <div class="fpanel glass glass3d gstill" id="fpanel">
+      <p class="eyebrow">Level</p>
+      <div class="fnum" id="fnum">38</div>
+      <dl>
+        <div><dt>Type</dt><dd id="ftype"></dd></div>
+        <div><dt>Available</dt><dd id="favail"></dd></div>
+        <div><dt>View</dt><dd id="fview"></dd></div>
+        <div><dt>From</dt><dd id="fprice"></dd></div>
+      </dl>
+      <div class="fbar"><i id="fbar"></i></div>
+      <p class="fnote" id="fnote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="amen" id="amenities">
+  <div class="amenin">
+    <div class="alist">
+      <p class="eyebrow">Amenities</p>
+      <h2>Six levels<br>of slow living.</h2>
+      <ol id="alist"></ol>
+    </div>
+    <div class="aimgs" id="aimgs"></div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="head">
+    <p class="eyebrow">Location</p>
+    <h2>An island, ten<br>minutes from everything.</h2>
+  </div>
+  <div class="locin">
+    <svg id="map" viewBox="0 0 520 420" aria-label="Map"></svg>
+    <ul class="times" id="times"></ul>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="qbg"><img src="img/crown.webp" alt=""></div>
+  <blockquote class="glass3d gdk">
+    <p>“We wanted the tower to feel like it was poured, not built. Soft edges, deep shade, and a garden on every floor.”</p>
+    <cite>Elena Varga · Founding partner, Studio Varga</cite>
+  </blockquote>
+</section>
+
+<section class="enq" id="enquire">
+  <div class="enqcard glass glass3d gstill">
+    <p class="eyebrow">Sales gallery</p>
+    <h2>Visit the gallery<br>on the waterfront.</h2>
+    <p>Open daily from ten until six. Private viewings of the full-scale sky villa by appointment.</p>
+    <div class="enqrow">
+      <span>14 Harbour Walk, Isla Clara</span>
+      <span>sales@marisol.example</span>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="fword">marisol</div>
+  <div class="fcols">
+    <div><h4>Residences</h4><a href="#residences">Two bedroom</a><a href="#residences">Three bedroom</a><a href="#residences">Sky villa</a><a href="#residences">Penthouse</a></div>
+    <div><h4>Tower</h4><a href="#floors">Floors</a><a href="#amenities">Amenities</a><a href="#location">Location</a></div>
+    <div><h4>Contact</h4><a href="#enquire">Sales gallery</a><a href="#enquire">sales@marisol.example</a></div>
+  </div>
+  <div class="fbase"><span>© 2026 Marisol Residences</span><span>Images are artist impressions</span></div>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

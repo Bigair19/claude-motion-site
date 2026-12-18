@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noctis · AI agents that execute work</title>
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="assets/fonts/iserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav glass3d gstill" id="nav">
+  <a class="logo" href="#top"><i></i>noctis</a>
+  <div class="links">
+    <a href="#product">Product</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#journal">Journal</a>
+  </div>
+  <a class="nbtn" href="#pricing">Get started</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="streaks"></canvas>
+  <div class="hglow"></div>
+  <i class="lens l1 glass3d" aria-hidden="true"></i><i class="lens l2 glass3d" aria-hidden="true"></i><i class="lens l3 glass3d" aria-hidden="true"></i><i class="lens l4 glass3d" aria-hidden="true"></i>
+  <div class="hin">
+    <a class="pill glass3d" href="#product"><b>New</b>Agents now run on a schedule</a>
+    <h1 class="serif">Launch AI agents<br>that <em>execute</em> work.</h1>
+    <p class="lead">Describe the job once. Noctis plans it, works through your tools and reports back when it is done.</p>
+    <div class="prompt glass glass3d hot" id="prompt">
+      <div class="ptop"><span class="pdot"></span><span id="ptext"></span><i class="caret"></i></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="pfoot"><span>Agent · Atlas</span><button type="button" id="prun" aria-label="Run">Run<svg viewBox="0 0 16 16"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    </div>
+  </div>
+</header>
+
+<section class="app" id="product">
+  <div class="appstage">
+    <div class="dune"><img src="img/dune.webp" alt=""></div>
+    <div class="appcap">
+      <p class="eyebrow">The workspace</p>
+      <h2 class="serif">Every agent, every run,<br><em>one quiet screen.</em></h2>
+    </div>
+    <div class="win glass3d" id="win">
+      <div class="wbar"><i></i><i></i><i></i><span>app.noctis.example</span></div>
+      <div class="wbody">
+        <aside class="wside">
+          <div class="wlogo"><i></i>noctis</div>
+          <a class="on">Agents</a><a>Runs</a><a>Schedules</a><a>Approvals <b>3</b></a><a>Connections</a><a>Settings</a>
+        </aside>
+        <div class="wmain">
+          <div class="whead"><h4>Runs today</h4><span class="wchip">Live</span></div>
+          <div class="wrows" id="wrows"></div>
+        </div>
+        <div class="wchat">
+          <div class="wmsg me">Chase every unpaid invoice over 30 days and draft reminders.</div>
+          <div class="wmsg ai">Found 14 invoices. Drafted 14 reminders in your tone. 2 need a look because the client has a dispute open.</div>
+          <div class="wmsg ai think"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <p class="eyebrow">About</p>
+  <p class="big serif" id="about">Noctis is built for the work nobody wants to do twice. Agents read, write, file and follow up across the tools you already use, and they ask before anything leaves the building.</p>
+</section>
+
+<section class="feat" id="features">
+  <div class="featin">
+    <div class="flist">
+      <p class="eyebrow">How it works</p>
+      <div class="fitem" data-i="0"><span class="fn">01</span><div><h3 class="serif">Conversational AI</h3><p>Brief an agent the way you would brief a colleague. It asks the right questions, then gets on with it.</p></div></div>
+      <div class="fitem" data-i="1"><span class="fn">02</span><div><h3 class="serif">Seamless integration</h3><p>Mail, calendars, docs, CRMs and ticket queues. Agents work inside them with the access you grant and nothing more.</p></div></div>
+      <div class="fitem" data-i="2"><span class="fn">03</span><div><h3 class="serif">Privacy first</h3><p>Your data stays in your workspace, is never used for training and every action lands in a log you can read.</p></div></div>
+    </div>
+    <div class="fvis">
+      <div class="fimg on"><img src="img/head1.webp" alt="Dark head with an orange rim light"></div>
+      <div class="fimg"><img src="img/head2.webp" alt="Head dissolving into orange light"></div>
+      <div class="fimg"><img src="img/ribbon.webp" alt="Orange glass ribbon"></div>
+      <div class="fcount glass3d"><b id="fcur">01</b> / 03</div>
+    </div>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="head">
+    <p class="eyebrow">Capabilities</p>
+    <h2 class="serif">Small tools, <em>serious work.</em></h2>
+  </div>
+  <div class="grid" id="grid">
+    <article class="card glass glass3d gstill" data-k="clock"><div class="cv"><div class="clock"><i></i><b></b></div></div><h4>Runs while you sleep</h4><p>Schedule agents nightly, hourly or the moment a form lands.</p></article>
+    <article class="card glass glass3d gstill" data-k="orbit"><div class="cv"><div class="orbit"><i></i><i></i><i></i><i></i><i></i><span></span></div></div><h4>Works in your stack</h4><p>Connect once. Agents reuse the same access across every run.</p></article>
+    <article class="card glass glass3d gstill" data-k="tone"><div class="cv"><div class="tone"><span>Hi Maya,</span><span>Quick nudge on the</span><span>invoice from March.</span></div></div><h4>Writes like you</h4><p>Learns your tone from sent mail so drafts need fewer edits.</p></article>
+    <article class="card glass glass3d gstill" data-k="approve"><div class="cv"><button type="button" class="tog" id="tog"><i></i></button><span class="togl" id="togl">Ask before sending</span></div><h4>Human in the loop</h4><p>Choose which steps an agent may take alone and which wait for you.</p></article>
+    <article class="card glass glass3d gstill" data-k="log"><div class="cv"><div class="log" id="log"></div></div><h4>Full audit trail</h4><p>Every read, write and send is stamped, searchable and exportable.</p></article>
+    <article class="card glass glass3d gstill" data-k="team"><div class="cv"><div class="team"><img src="img/p1.webp" alt=""><img src="img/p2.webp" alt=""><img src="img/p3.webp" alt=""><span>+8</span></div></div><h4>Shared workspaces</h4><p>Hand an agent to a teammate with its memory and settings intact.</p></article>
+  </div>
+</section>
+
+<section class="ben">
+  <div class="benin">
+    <div><b data-n="12" data-s=" hrs">0</b><p>saved per person every week</p></div>
+    <div><b data-n="3" data-s="×">0</b><p>faster first reply on support tickets</p></div>
+    <div><b data-n="94" data-s="%">0</b><p>of runs finished without a handoff</p></div>
+  </div>
+</section>
+
+<section class="uses">
+  <div class="head">
+    <p class="eyebrow">Use cases</p>
+    <h2 class="serif">One agent per <em>job to be done.</em></h2>
+  </div>
+  <div class="utabs glass3d gstill" id="utabs"></div>
+  <div class="urun glass glass3d gstill">
+    <div class="uhead"><span class="pdot"></span><b id="utitle"></b><span class="utime" id="utime"></span></div>
+    <ol class="utl" id="utl"></ol>
+  </div>
+</section>
+
+<section class="quotes">
+  <div class="head">
+    <p class="eyebrow">Teams on Noctis</p>
+    <h2 class="serif">Quietly <em>indispensable.</em></h2>
+  </div>
+  <div class="qtrack"><div class="qrow" id="qrow"></div></div>
+</section>
+
+<section class="price" id="pricing">
+  <div class="head">
+    <p class="eyebrow">Pricing</p>
+    <h2 class="serif">Start small. <em>Scale quietly.</em></h2>
+    <div class="bill glass3d gstill" id="bill"><button class="on" data-y="0">Monthly</button><button data-y="1">Yearly <span>save 20%</span></button><i></i></div>
+  </div>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section class="journal" id="journal">
+  <div class="head">
+    <p class="eyebrow">Journal</p>
+    <h2 class="serif">Notes from <em>the night shift.</em></h2>
+  </div>
+  <div class="posts">
+    <a class="post" href="#journal"><div class="pimg"><img src="img/dune.webp" alt="" loading="lazy"></div><span>Guides · 6 min</span><h4>Writing a brief an agent can actually follow</h4></a>
+    <a class="post" href="#journal"><div class="pimg"><img src="img/ribbon.webp" alt="" loading="lazy"></div><span>Product · 4 min</span><h4>Schedules, approvals and the art of letting go</h4></a>
+    <a class="post" href="#journal"><div class="pimg"><img src="img/head2.webp" alt="" loading="lazy"></div><span>Security · 8 min</span><h4>What an agent can see, and how to check</h4></a>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="head">
+    <p class="eyebrow">Questions</p>
+    <h2 class="serif">Asked <em>often.</em></h2>
+  </div>
+  <div class="qa" id="qa"></div>
+</section>
+
+<footer class="foot">
+  <div class="fword serif">noctis</div>
+  <div class="fcols">
+    <div><h5>Product</h5><a href="#product">Workspace</a><a href="#features">Features</a><a href="#pricing">Pricing</a></div>
+    <div><h5>Company</h5><a href="#journal">Journal</a><a href="#top">About</a><a href="#top">Careers</a></div>
+    <div><h5>Legal</h5><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Security</a></div>
+  </div>
+  <div class="fbase"><span>© 2026 Noctis Labs</span><span>hello@noctis.example</span></div>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zinnia · objects in full colour</title>
+<meta name="description" content="Zinnia makes small-batch lamps, vases, glassware and seating in loud, happy colour.">
+<meta name="theme-color" content="#EE3B26">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+ <a class="logo" href="#top">Zinnia</a>
+ <nav class="links" aria-label="Sections"><a href="#drop">Shop</a><a href="#room">The room</a><a href="#flavour">Flavours</a><a href="#gift">Gift cards</a></nav>
+ <button class="bag" id="bag" type="button">Bag <b>0</b></button>
+</header>
+
+<main>
+<section class="hero" id="top">
+ <h1 class="ht"><span class="l1" id="l1">Objects in</span><span class="l2" id="l2">full colour.</span></h1>
+ <div class="stage" id="stage">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="orbit" id="orbit"></div>
+  <div class="blob" id="blob"><img id="bimg" alt=""><img id="bimg2" alt=""></div>
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#circ">New drop · New drop · New drop · </textPath></text></svg><span>07</span></div>
+  <div class="sticker" id="sticker"><b id="sname"></b><i id="stype"></i><div class="srow"><span id="sprice"></span><button type="button" id="sadd" aria-label="Add to bag">Add +</button></div></div>
+ </div>
+ <p class="hint">Tap a candy to swap the spotlight</p>
+</section>
+
+<div class="band"><div class="bt" id="band"></div></div>
+
+<section class="drop" id="drop">
+ <p class="kick">Drop 07 · Six new objects</p>
+ <h2 class="h2 blurin"><span>Fresh</span> <span>out</span> <em><span>of</span> <span>the</span></em> <span>oven.</span></h2>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="room" id="room">
+ <div class="rimg" id="rimg"><img src="img/room.webp" alt="A living room with an orange sofa, a tub chair and a gallery wall" loading="lazy" width="2200" height="1238"></div>
+ <div class="rpanel">
+  <p class="kick">Shop the room</p>
+  <h2 class="h2 blurin"><span>Turn</span> <span>the</span> <em><span>volume</span></em> <span>up.</span></h2>
+  <p class="rp">Every piece in this room is in the shop. Tap a tag to add it to your look, then take the whole room home.</p>
+  <div class="look" id="look"><div class="lrows" id="lrows"><p class="empty">Your look is empty. Tap a tag.</p></div><div class="ltot"><span>Look total</span><b id="ltot">$0</b></div><button class="btn" id="lookAdd" type="button">Add the look to bag</button></div>
+ </div>
+</section>
+
+<section class="flavour" id="flavour">
+ <p class="kick">Pick a flavour</p>
+ <h2 class="h2">The whole shop,<br><em>in your colour.</em></h2>
+ <p class="fp">Tap a scoop and the store changes with you. Same objects, different mood.</p>
+ <div class="scoops" id="scoops"></div>
+</section>
+
+<section class="gift" id="gift">
+ <div class="gcard">
+  <div class="gtext">
+   <p class="kick">Gift cards</p>
+   <h2 class="h2"><span>A scoop</span> <em>of colour.</em></h2>
+   <p>Send any amount from $25. They pick the piece, we pack it in our pink box with a handwritten note.</p>
+   <label class="amt"><span>Amount</span><input type="range" id="amt" min="25" max="500" step="25" value="75" aria-label="Gift card amount"><b id="amtv">$75</b></label>
+  </div>
+  <div class="gstage" id="gstage"><div class="card3d" id="card3d"><span class="cl">Zinnia</span><span class="cv" id="cv">$75</span><span class="cs">A scoop of colour</span><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div></div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <h2 class="fbig"><span>More colour,</span> <em>less beige.</em></h2>
+ <div class="fcols">
+  <div><h4>Shop</h4><a href="#drop">Lamps</a><a href="#drop">Vases</a><a href="#drop">Glassware</a><a href="#drop">Seating</a></div>
+  <div><h4>Help</h4><a href="#top">Shipping</a><a href="#top">Returns</a><a href="#top">Care guide</a></div>
+  <div><h4>Studio</h4><a href="#top">About</a><a href="#top">Journal</a><a href="#top">hello@zinnia.example</a></div>
+  <div><h4>Social</h4><a href="#top">Instagram</a><a href="#top">Pinterest</a><a href="#top">TikTok</a></div>
+ </div>
+ <div class="fbot"><span>© 2026 Zinnia Objects</span><span>Made in small batches</span></div>
+</footer>
+<div class="fly" id="fly" aria-hidden="true"></div>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
