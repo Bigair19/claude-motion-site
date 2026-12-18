@@ -3,6 +3,152 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "calla-template",
+    "title": "Calla · AI agents SaaS",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Light",
+      "Glass"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/calla-template.mp4?v=1",
+    "poster": "media/calla-template.jpg?v=1",
+    "card": "media/cards/calla-template-hd.mp4?v=1",
+    "card_poster": "media/cards/calla-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A light, airy SaaS site for AI agents in Hedvig Letters Serif. A school of liquid glass fish swims over a blurred poppy photo behind a full-size dashboard, following the cursor and scattering on a click. Working agent and approval cards, a live activity feed, a one-sentence agent builder, an animated banner where agents report back along glowing wires, pricing and FAQ.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "School of WebGL liquid glass fish that follow the cursor and scatter on click",
+        "Full-size glass dashboard with charts, approvals and an agents table",
+        "New agent card that types itself and steps through setup",
+        "Approve or decline card and a live activity feed",
+        "Build an agent in one sentence: type a task, get apps and steps",
+        "Animated banner with drifting sky and agents reporting along glowing wires",
+        "Monthly and yearly pricing switch, FAQ",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/calla/index.html"
+  },
+  {
+    "id": "vorta-template",
+    "title": "Vorta · AI automation agency",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "AI",
+      "Dark",
+      "Bold"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/vorta-template.mp4?v=1",
+    "poster": "media/vorta-template.jpg?v=1",
+    "card": "media/cards/vorta-template-hd.mp4?v=1",
+    "card_poster": "media/cards/vorta-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A loud black, cream and lime site for an AI automation agency in TASA Orbiter and Roboto Mono. In the hero a glowing line sorts scattered busywork cards into a neat automated grid as you drag it, counting the hours won back. Then a scroll-driven shredder that crumbles tasks into lime pixels, service rows with cursor previews, a savings calculator, process, story and contact.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Drag-the-line hero that sorts messy task cards into an automated grid",
+        "Live counters for hours won back and tasks automated",
+        "Scroll shredder that crumbles tasks into lime pixels",
+        "Service rows with an image preview that follows the cursor",
+        "Savings calculator with four sliders",
+        "Intro wipe, drawer menu and a live local clock",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/vorta/index.html"
+  },
+  {
+    "id": "umbra-template",
+    "title": "Umbra · AI agent fleet",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Dark",
+      "3D"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/umbra-template.mp4?v=1",
+    "poster": "media/umbra-template.jpg?v=1",
+    "card": "media/cards/umbra-template-hd.mp4?v=1",
+    "card_poster": "media/cards/umbra-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A dark, cinematic site for an AI agent platform in Geist. The hero is a real-time WebGL black hole with a lensed accretion disk and starfield; drag to tilt it, click an orbiting agent to send it in, and scroll to fall through the horizon. Then a fleet orbit with a gravity slider, a console that routes typed requests, hold-to-approve, a replayable trace timeline, pricing and FAQ.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Real-time WebGL black hole with lensed disk and starfield",
+        "Drag to tilt the disk, click agents to send them in",
+        "Scroll-driven dive through the event horizon",
+        "Fleet orbit with a gravity slider",
+        "Console that routes typed requests to agents",
+        "Hold-to-approve and a scrubbable trace timeline",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/umbra/index.html"
+  },
+  {
+    "id": "ledra-template",
+    "title": "Ledra · AI ops for online stores",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "E-commerce",
+      "Dark",
+      "Glass"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/ledra-template.mp4?v=1",
+    "poster": "media/ledra-template.jpg?v=1",
+    "card": "media/cards/ledra-template-hd.mp4?v=1",
+    "card_poster": "media/cards/ledra-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A dark and orange site for an AI operations layer for online stores, built in 3D liquid glass. A full-size command center dashboard whose glass tiles float in depth under the cursor, a word-by-word statement, a sticky approach list with glass renders, a workflow you can run with a test order, an Ask box, agent cards, pricing and FAQ.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Full-size command center with glass tiles that move in depth",
+        "Orders chart, stock ring and live updates",
+        "Word-by-word statement reveal",
+        "Sticky approach list that swaps glass renders",
+        "Run a test order through the workflow and watch the feed",
+        "Ask box with suggestions, tilting agent cards",
+        "Monthly and yearly pricing switch, FAQ",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/ledra/index.html"
+  },
+  {
     "id": "glace-template",
     "title": "Glacé · liquid glass UI kit",
     "kind": "template",

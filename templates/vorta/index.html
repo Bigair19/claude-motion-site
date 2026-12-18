@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VORTA · AI automation specialists</title>
+<meta name="theme-color" content="#0C0C0C">
+<link rel="preload" href="assets/fonts/tasa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><i></i><i></i><i></i><i></i><b>VORTA<sup>®</sup></b></div>
+
+<header class="bar mono" id="bar">
+  <a class="logo" href="#top">VORTA<sup>®</sup></a>
+  <span class="hide-m">AI automation specialists</span>
+  <span class="hide-m" id="clock">LISBON, PT --:--</span>
+  <button class="menu" id="menu" type="button"><i></i>MENU</button>
+</header>
+<nav class="drawer" id="drawer"><a href="#top">Home</a><a href="#problem">The problem</a><a href="#services">Services</a><a href="#roi">Savings</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+
+<section class="hero" id="top">
+  <div class="hbg" aria-hidden="true"><img class="hb0" src="img/suit.webp" width="2000" height="1112" alt=""><img class="hb1" id="hb1" src="img/suit.webp" width="2000" height="1112" alt=""></div>
+  <div class="htop">
+    <p class="kick mono">[01] Automation studio_</p>
+    <h1>Busywork,<br><em>sorted.</em></h1>
+    <p class="hsub mono">Drag the line across. Every task it passes, we automate for good.</p>
+  </div>
+  <div class="field" id="field" aria-hidden="true"></div>
+  <div class="scan" id="scan"><span class="slb mono l">Manual</span><span class="slb mono r">Automated</span><button class="knob" id="knob" type="button" aria-label="Drag to automate">⇆</button></div>
+  <div class="hfoot mono"><div><span>Hours back each week</span><b id="hhrs">0</b></div><div><span>Tasks automated</span><b id="tdone">0</b></div><a class="cta" href="#services">Our services <span>↘</span></a></div>
+</section>
+
+<section class="logos mono"><span>◆ Boltline</span><span>▲ Northpeak</span><span>● Command+Q</span><span>■ Sisyfos</span><span>◐ Halfmoon</span></section>
+
+<section class="stats" id="stats">
+  <div class="st"><b data-n="60" data-s="+">0</b><span class="mono">Successful deployments</span><div class="bars" data-k="6"></div></div>
+  <div class="st"><b data-n="83" data-s="%">0</b><span class="mono">Less processing time</span><div class="bars" data-k="9"></div></div>
+  <div class="st"><b data-n="12" data-s="k">0</b><span class="mono">Hours returned a year</span><div class="bars" data-k="11"></div></div>
+  <div class="st"><b data-n="24" data-s="/7">0</b><span class="mono">Systems running</span><div class="bars" data-k="13"></div></div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="pstick">
+    <canvas id="shred" aria-hidden="true"></canvas>
+    <h2 class="pa" id="pa">Your team is drowning in work<br>that shouldn’t exist.</h2>
+    <h2 class="pb" id="pb">AI automation<br>shreds it all.</h2>
+    <p class="mono ph" id="ph">Keep scrolling ↓</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <p class="kick mono">[02] What we offer_</p>
+  <h2 class="h2">The services that<br>remove manual work.</h2>
+  <div class="thead mono"><span>[ID]</span><span>[Service]</span><span>[What we do]</span></div>
+  <div class="srows" id="srows"></div>
+  <img class="peek" id="peek" alt="">
+</section>
+
+<section class="roi" id="roi">
+  <div class="rin">
+    <div>
+      <p class="kick mono">[03] Run the numbers_</p>
+      <h2 class="h2">What manual work<br>costs you.</h2>
+      <div class="sl"><label class="mono" for="r1">Team members doing it <b id="v1">8</b></label><input type="range" id="r1" min="1" max="60" value="8"></div>
+      <div class="sl"><label class="mono" for="r2">Hours each, per week <b id="v2">10</b></label><input type="range" id="r2" min="1" max="30" value="10"></div>
+      <div class="sl"><label class="mono" for="r3">Cost per hour <b id="v3">$40</b></label><input type="range" id="r3" min="15" max="150" value="40"></div>
+      <div class="sl"><label class="mono" for="r4">Share we can automate <b id="v4">70%</b></label><input type="range" id="r4" min="20" max="95" value="70"></div>
+    </div>
+    <div class="out">
+      <p class="mono">Back in your pocket every year</p>
+      <b class="money" id="money">$0</b>
+      <div class="og"><div><span class="mono">Hours returned</span><b id="hrs">0</b></div><div><span class="mono">Work days</span><b id="days">0</b></div><div><span class="mono">Payback</span><b id="pay">0 wk</b></div></div>
+      <div class="meter"><i id="meter"></i></div>
+      <a class="cta mono" href="#contact">Book a teardown call <span>↘</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <p class="kick mono">[04] How we work_</p>
+  <h2 class="h2">Four weeks to<br>your first system.</h2>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section class="story">
+  <div class="sin">
+    <div><p class="kick mono">[05] Featured story_</p><h2 class="h2">How Boltline cut<br>support costs by 62%.</h2><p class="mono sd">Ticket triage, refunds and order lookups now run end to end. Average first reply went from 9 hours to 4 minutes.</p></div>
+    <div class="simg"><img src="img/arm.webp" width="2000" height="1124" alt="White robotic arm sorting documents" loading="lazy"></div>
+  </div>
+  <blockquote>“We stopped hiring for the backlog. The backlog stopped existing.”<cite class="mono">Ines Calder · COO, Boltline</cite></blockquote>
+</section>
+
+<section class="faq">
+  <p class="kick mono">[06] Questions_</p>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section class="contact" id="contact">
+  <img class="cimg" src="img/rack.webp" width="2000" height="1112" alt="" loading="lazy">
+  <div class="cin"><p class="kick mono">[07] Start_</p><h2>Find the work<br>that shouldn’t exist.</h2><a class="big mono" href="mailto:hello@vorta.example">hello@vorta.example <span>↗</span></a></div>
+</section>
+
+<footer class="foot mono"><span>VORTA® 2026</span><span>Lisbon · Remote</span><span><a href="#services">Services</a> · <a href="#roi">Savings</a> · <a href="#contact">Contact</a></span></footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

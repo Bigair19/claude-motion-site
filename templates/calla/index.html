@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calla · AI agents that run the work</title>
+<meta name="theme-color" content="#F6F5F2">
+<link rel="preload" href="assets/fonts/hedvig.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="ann" id="ann"><b>New</b>Calla agents now work inside your inbox and team chat <span>→</span><button type="button" id="annx" aria-label="Close">×</button></div>
+
+<nav class="nav glass3d" id="nav">
+  <a class="logo" href="#top"><span class="mk"><i></i><i></i><i></i><i></i></span>Calla</a>
+  <div class="links"><a href="#agents">Agents</a><a href="#control">Control</a><a href="#build">Build one</a><a href="#pricing">Pricing</a></div>
+  <div class="nr"><a class="lin" href="#pricing">Log in</a><a class="nbtn" href="#pricing">Start for free</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="serif">AI agents that run<br>the work, end to end.</h1>
+  <p class="lead">Calla gives every team a crew of AI agents that handle the repetitive work across your tools, from request to done.</p>
+  <div class="ctas"><a class="btn" href="#pricing">Start for free</a><a class="btn2 glass3d" href="#build">Build an agent</a></div>
+  <p class="rate">★★★★★ <span>4.9 from 2,000+ teams</span></p>
+  <div class="panel" id="panel">
+    <canvas id="lens" aria-hidden="true"></canvas>
+    <img class="fallback" src="img/poppy.webp" width="2000" height="1098" alt="">
+    <div class="app glass3d">
+      <aside><p class="al"><span class="mk sm"><i></i><i></i><i></i><i></i></span>Calla</p><p class="ah">Workspace</p><a class="on">▦ Overview</a><a>◷ Activity</a><a>✓ Approvals <b>3</b></a><a>◎ Agents</a><a>⌁ Reports</a><a>⚙ Settings</a><p class="ah ah2">Agents</p><span class="ag"><i></i>Invoice follow-ups</span><span class="ag"><i></i>Contract renewals</span><span class="ag"><i></i>Churn alerts</span><span class="ag off"><i></i>Vendor onboarding</span><div class="upg"><b>Team plan</b><small>4,120 of 5,000 runs</small><span><i></i></span></div></aside>
+      <div class="am">
+        <div class="atop"><b>Overview ⌄</b><span class="srch">⌕ Search… <kbd>⌘K</kbd></span><span class="who"><i></i>Rhea S.</span></div>
+        <h3 class="serif">This month</h3>
+        <div class="kpis"><div><small>Hours saved</small><b data-n="184" data-s="h">0</b><em>↑ 22%</em></div><div><small>Tasks completed</small><b data-n="1284">0</b><em>↑ 31%</em></div><div><small>Avg. run time</small><b data-n="42" data-s="s">0</b><em>↓ 12%</em></div><div><small>Cost saved</small><b data-n="18" data-p="$" data-s="k">0</b><em>↑ 18%</em></div></div>
+        <div class="mid"><div class="chartc"><div class="cth"><b>Runs over time</b><span class="seg"><i class="on">7d</i><i>30d</i><i>90d</i></span></div><svg class="chart" viewBox="0 0 600 170" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0683A" stop-opacity=".35"/><stop offset="1" stop-color="#F0683A" stop-opacity="0"/></linearGradient></defs><path d="M0 140 C50 130 80 100 130 108 S210 70 260 80 340 50 390 58 480 26 530 34 580 18 600 16 V170 H0Z" fill="url(#cg)"/><path class="cl" d="M0 140 C50 130 80 100 130 108 S210 70 260 80 340 50 390 58 480 26 530 34 580 18 600 16"/><path class="cl2" d="M0 150 C60 148 100 136 150 138 S240 124 300 126 400 112 460 114 560 100 600 98"/></svg><div class="cx"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+          <div class="apc"><div class="cth"><b>Waiting for you</b><em>3</em></div><div class="ap"><i>✉</i><div><b>Reminder over $5,000</b><small>Northwind Ltd · #1042</small></div><button type="button">Approve</button></div><div class="ap"><i>✎</i><div><b>Renewal draft</b><small>Brightline · 12 months</small></div><button type="button">Approve</button></div><div class="ap"><i>⚑</i><div><b>Refund request</b><small>Order 8821 · $240</small></div><button type="button">Approve</button></div></div></div>
+        <div class="tbl"><div class="th"><span>Agent</span><span>Runs</span><span>Success</span><span>Saved</span></div><div id="rows"></div></div>
+      </div>
+    </div>
+    <p class="hint"><span>◐</span> Move to lead the glass fish · click to scatter them</p>
+  </div>
+</header>
+
+<section class="logos"><span>✦ Lumen Labs</span><span>▲ Aerix</span><span>◆ Flare</span><span>⬡ Vaultline</span><span>☁ Driftwave</span><span>◎ Orbitly</span></section>
+
+<section class="meet" id="meet">
+  <div class="mpanel" id="mpanel"><img class="mimg" id="mimg" src="img/clouds.webp" width="2000" height="1098" alt="" loading="lazy"><div class="sun" aria-hidden="true"></div>
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="mcopy"><h2 class="serif"><span class="mw">Meet</span> <span class="mk lg" id="mmk"><i></i><i></i><i></i><i></i></span> <span class="mw">Calla.</span></h2><p class="mw">One workspace where agents take the busywork and people keep the judgment.</p></div>
+    <div class="chip glass3d still c1"><span class="ci">✓</span><span class="ct">14 invoices chased</span></div><div class="chip glass3d still c2"><span class="ci">◷</span><span class="ct">Weekly report ready</span></div><div class="chip glass3d still c3"><span class="ci">✉</span><span class="ct">9 replies drafted</span></div>
+  </div>
+</section>
+
+<section class="feat" id="agents">
+  <div class="ft"><p class="tag">◎ Agents</p><h2 class="serif">Agents that finish the job, not just the first step.</h2><p class="sub">Describe the task in plain words. Calla does it end to end and hands off with full context when needed.</p></div>
+  <div class="fv"><img src="img/poppy.webp" alt="" loading="lazy"><div class="card glass3d" id="newagent"><div class="ch"><b class="serif">New agent</b><span class="dots"><i class="on"></i><i></i><i></i></span></div><label>Name</label><div class="fld" id="nm">Invoice follow-ups</div><label>What should it do?</label><div class="fld big" id="wd"></div><div class="uses">Uses <span>◆ Payments</span><span>✉ Mail</span></div><div class="cf"><span id="nstep">Next: connect apps</span><button type="button" id="cont">Continue →</button></div></div></div>
+</section>
+
+<section class="feat rev" id="control">
+  <div class="ft"><p class="tag">◇ Control</p><h2 class="serif">Nothing goes out without a yes from your team.</h2><p class="sub">Set limits, approve sensitive actions in one click and review every step in a full, searchable audit log.</p></div>
+  <div class="fv"><img src="img/tulip.webp" alt="" loading="lazy"><div class="card glass3d" id="appr"><p class="cm">✉ Invoice follow-ups · 2m ago</p><b class="serif">Approve reminder?</b><p class="cs">Wants to chase an invoice above your $5,000 limit.</p><div class="kv"><div><span>Customer</span><b>Northwind Ltd</b></div><div><span>Invoice</span><b>#1042</b></div><div><span>Amount</span><b>$7,200</b></div></div><div class="cb"><button type="button" class="dec">Decline</button><button type="button" class="okb">Approve ✓</button></div><p class="res" id="res"></p></div></div>
+</section>
+
+<section class="feat" id="activity">
+  <div class="ft"><p class="tag">◷ Activity</p><h2 class="serif">See the work happen, step by step.</h2><p class="sub">A live feed of every run, with the reason behind each step and the time it saved.</p></div>
+  <div class="fv"><img src="img/haze.webp" alt="" loading="lazy"><div class="card glass3d"><div class="ch"><b class="serif">Activity</b><span class="live">● Live</span></div><ul class="feed" id="feed"></ul></div></div>
+</section>
+
+<section class="build" id="build">
+  <p class="tag">✦ Try it</p>
+  <h2 class="serif">Build an agent<br>in one sentence.</h2>
+  <p class="sub">Type what you want done. Calla sketches the agent, the apps it needs and the steps it will take.</p>
+  <form class="bform glass3d" id="bform"><input id="bin" placeholder="e.g. Every Friday, send the sales numbers to the team" autocomplete="off"><button type="submit">Build →</button></form>
+  <div class="bsugg" id="bsugg"></div>
+  <div class="bout glass3d" id="bout"><p class="bempty">Your agent will appear here.</p></div>
+</section>
+
+<section class="quotes">
+  <h2 class="serif">Teams that hand<br>off the busywork.</h2>
+  <div class="qg" id="qg"></div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2 class="serif">Simple pricing.<br>Start free.</h2>
+  <div class="bill glass3d" id="bill"><button class="on" type="button" data-y="0">Monthly</button><button type="button" data-y="1">Yearly <em>−20%</em></button><i></i></div>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section class="faq">
+  <h2 class="serif">Questions.</h2>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section class="cta">
+  <img src="img/haze.webp" alt="" loading="lazy">
+  <div class="ctac glass3d"><h2 class="serif">Hand the busywork<br>to Calla.</h2><div class="ctas"><a class="btn" href="#pricing">Start for free</a><a class="btn2 glass3d" href="#pricing">Book a demo</a></div></div>
+</section>
+
+<footer class="foot">
+  <div class="fc"><a class="logo" href="#top"><span class="mk"><i></i><i></i><i></i><i></i></span>Calla</a><p>AI agents that run the work, end to end.</p></div>
+  <div class="fl"><div><h5>Product</h5><a href="#agents">Agents</a><a href="#control">Control</a><a href="#pricing">Pricing</a></div><div><h5>Company</h5><a href="#top">About</a><a href="#top">Careers</a><a href="mailto:hello@calla.example">hello@calla.example</a></div></div>
+  <div class="fb"><span>© 2026 Calla Inc.</span><span>Terms · Privacy</span></div>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

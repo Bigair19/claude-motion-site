@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umbra · The center of gravity for AI agents</title>
+<meta name="theme-color" content="#050403">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top"><i></i>Umbra</a>
+  <div class="links"><a href="#fleet">Fleet</a><a href="#console">Console</a><a href="#guard">Guardrails</a><a href="#traces">Traces</a><a href="#pricing">Pricing</a></div>
+  <a class="nbtn" href="#pricing">Start free <span>→</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="orbits" aria-hidden="true"></canvas>
+    <div class="hud mono" id="hud"><span>Distance to the core</span><b id="dist">r = 24.00 r<sub>s</sub></b><span id="incl">tilt 14°</span></div>
+    <h1 class="h1a">Every agent.</h1>
+    <h1 class="h1b">One center<br>of gravity.</h1>
+    <div class="hl">
+      <p>The orchestration layer for AI agents. Every task falls to the right agent, and every run stays inside your guardrails.</p>
+      <div class="ctas"><a class="btn" href="#pricing">Start free <span>↗</span></a><a class="btn2" href="#console">Talk to the fleet →</a></div>
+    </div>
+    <p class="drag mono" id="drag">Drag to tilt the disk · click an agent to send it in</p>
+    <p class="cue mono">Scroll to cross the horizon</p>
+    <div class="flash" id="flash"></div>
+    <div class="inside" id="inside"><p class="mono">You are past the horizon</p><h2>Nothing escapes.<br>Not even a dropped task.</h2></div>
+  </div>
+</header>
+
+<section class="pitch" id="fleet">
+  <div class="pin mono"><i></i><span id="pinline">Support is drafting a reply</span></div>
+  <p class="big" id="big"><span class="dim">Your agents are brilliant alone and chaotic together.</span> Umbra pulls a fleet into one team you can talk to.</p>
+  <div class="orbit" id="orbit">
+    <div class="core"><span>Umbra</span></div>
+    <svg class="rings" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="130"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="270"/></svg>
+    <div class="sats" id="sats"></div>
+  </div>
+  <div class="grav"><label class="mono" for="gv">Gravity</label><input type="range" id="gv" min="0" max="100" value="55"><span class="mono" id="gvv">55%</span></div>
+  <p class="orbhint mono">Raise gravity and the fleet pulls tighter around the work. Hover an agent to see what it is doing.</p>
+</section>
+
+<section class="console" id="console">
+  <div class="cin">
+    <div class="ctext">
+      <p class="tag mono">Console</p>
+      <h2>Talk to the whole fleet<br>like it is one person.</h2>
+      <p class="sub">Type anything. Umbra plans it, picks the agents, and shows you the time and cost before a single tool runs.</p>
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="term">
+      <div class="ttabs" id="ttabs"><button class="on" type="button">Route</button><button type="button">Approve</button><button type="button">Trace</button><button type="button">Replay</button></div>
+      <div class="tbody">
+        <p class="mono you">You</p>
+        <p class="q" id="q">Send the refund backlog to whoever is free</p>
+        <p class="mono plan">UMBRA · <em id="pstate">planning</em></p>
+        <ol class="routes mono" id="routes"></ol>
+        <p class="mono eta" id="eta"></p>
+      </div>
+      <form class="ask" id="ask"><input id="askin" placeholder="Ask the fleet anything…" autocomplete="off"><button type="submit" aria-label="Send">↑</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="guard" id="guard">
+  <div class="gin">
+    <div class="gcard">
+      <p class="mono gh"><i></i>Billing wants to act</p>
+      <h3>Refund $1,240 to 14 customers</h3>
+      <div class="rows mono"><div><span>Policy</span><b>Refunds over $500 need a human</b></div><div><span>Largest refund</span><b>$310</b></div><div><span>Customers</span><b>14 verified</b></div></div>
+      <button class="hold" id="hold" type="button"><span class="fill" id="hfill"></span><span class="ht" id="ht">Hold to approve</span></button>
+      <button class="rej" type="button" id="rej">Reject</button>
+    </div>
+    <div class="gtext">
+      <p class="tag mono">Guardrails</p>
+      <h2>Agents move fast.<br>You keep the brakes.</h2>
+      <p class="sub">Spend limits, approval rules and blocked actions live in one place. Anything risky waits for a human, and a long press is all it takes.</p>
+      <ul class="gl mono"><li>Spend and refund limits</li><li>Approval by role</li><li>Blocked tools per agent</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="traces" id="traces">
+  <div class="trin">
+    <div class="trtext">
+      <p class="tag mono">Traces</p>
+      <h2>See every step,<br>then replay it.</h2>
+      <p class="sub">Every run is a trace: prompts, tool calls, tokens, cost and the checks in between. Drag the scrubber to move through time.</p>
+    </div>
+    <div class="trace">
+      <div class="trh mono"><span>run_8f2c · refund escalation</span><button type="button" id="replay">↻ Replay</button></div>
+      <div class="trm mono"><div><span>Elapsed</span><b id="tel">0.00s</b></div><div><span>Tokens</span><b id="ttok">0</b></div><div><span>Cost</span><b id="tcost">$0.000</b></div></div>
+      <div class="wf" id="wf"></div>
+      <div class="scrub"><span class="mono">drag</span><input type="range" id="scrub" min="0" max="1000" value="0"></div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers">
+  <div><b data-n="38">0</b><span>agents in the average fleet</span></div>
+  <div><b data-n="91" data-s="%">0</b><span>of runs finish without a human</span></div>
+  <div><b data-n="4" data-s="×">0</b><span>faster from request to done</span></div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="phead"><p class="tag mono">Pricing</p><h2>Pick your orbit.</h2></div>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section class="faq">
+  <div class="phead"><p class="tag mono">Questions</p><h2>Asked often.</h2></div>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section class="final">
+  <canvas id="fin" aria-hidden="true"></canvas>
+  <div class="fcopy"><h2>Bring your fleet<br>into orbit.</h2><a class="btn" href="#pricing">Start free <span>↗</span></a></div>
+</section>
+
+<footer class="foot mono">
+  <span class="logo"><i></i>Umbra</span>
+  <span>© 2026 Umbra Systems</span>
+  <span><a href="#console">Console</a> · <a href="#pricing">Pricing</a> · <a href="mailto:hello@umbra.example">hello@umbra.example</a></span>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
