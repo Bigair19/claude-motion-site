@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hollin · handmade chairs and lounges</title>
+<meta name="description" content="Hollin builds leather chairs, lounges and stools by hand, to last long enough to be inherited.">
+<meta name="theme-color" content="#F4F0E9">
+<link rel="preload" href="assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+ <a class="logo" href="#top">HOLLIN</a>
+ <nav class="mid" aria-label="Sections"><a href="#season">Shop</a><a href="#story">Studio</a><a href="#workshop">Workshop</a></nav>
+ <div class="right"><a href="#config" class="hide-m">Configure</a><span class="cart" id="cart">Cart (<b>0</b>)</span></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+ <div class="word" id="word" aria-hidden="true"><span>H</span><span>O</span><span>L</span><span>L</span><span>I</span><span>N</span></div>
+ <h1 class="sr">Hollin, handmade chairs and lounges</h1>
+ <div class="chair" id="chair"><img id="chairImg" src="img/fold.webp" alt="Fold Reader chair, cognac leather on a faceted walnut frame" width="1008" height="1151"></div>
+ <div class="hbar">
+  <span>(01) Handmade chairs since 1987</span>
+  <span class="now" id="now"><b>Fold Reader</b><i></i><em>$1,480</em></span>
+  <span class="dots" id="hdots"></span>
+ </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+ <div class="split">
+  <div class="olive rv">
+   <span class="tag">(02) The studio</span>
+   <p>Every piece starts with a material and a question: how will it feel in ten years? We work in solid walnut, aniline leather, brushed steel and wool, joined by hand in a small riverside workshop. Honest materials, quiet precision, nothing that needs replacing.</p>
+  </div>
+  <div class="ph rv"><img src="img/room.webp" alt="A chair alone in a dark room, lit by a window" loading="lazy" width="1600" height="1200"></div>
+ </div>
+</section>
+
+<!-- MANIFESTO (pinned, chairs swap with scroll) -->
+<section class="mani" id="mani">
+ <div class="mstage">
+  <p class="q q1">Home is where comfort meets style, and every piece tells your story.</p>
+  <p class="q q2">A house becomes a home when it is filled with warmth and the right chair.</p>
+  <h2 class="mh">Crafted with a balance of<br>elegance and function</h2>
+  <div class="mchair" id="mchair"></div>
+  <p class="q q3">Good furniture is the foundation of a cosy home, where every seat says stay a while.</p>
+  <p class="q q4">The best rooms have something to say. The furniture holds them together.</p>
+  <div class="mcount"><b id="mnum">01</b>/04 <span id="mname">Fold Reader</span></div>
+ </div>
+</section>
+
+<!-- SEASON -->
+<section class="season" id="season">
+ <div class="shead wrap"><span class="tag">(03) New this season</span><h2 class="bh">Four chairs, one workshop</h2><span class="drag">Drag <i></i></span></div>
+ <div class="rail" id="rail"><div class="track" id="track"></div></div>
+</section>
+
+<!-- WORKSHOP BENTO -->
+<section class="workshop" id="workshop">
+ <div class="bento wrap">
+  <div class="b img rv"><img src="img/maker.webp" alt="A maker shaping wood in the workshop" loading="lazy" width="1600" height="1065"><span class="cap">The workshop, 6:40 on a Tuesday</span></div>
+  <div class="b st rv"><span>No. 01</span><b data-n="1987">0</b><p>Two friends, one rented garage and a borrowed table saw. The saw was never returned.</p></div>
+  <div class="b st dk rv"><span>No. 02</span><b data-t="6:40">0:00</b><p>Weekday start. Nobody touches a tool before the second coffee. House rule since day one.</p></div>
+  <div class="b img sm rv"><img src="img/tools.webp" alt="Hand tools hanging on a wooden wall" loading="lazy" width="1400" height="1050"></div>
+  <div class="b st rv"><span>No. 03</span><b data-n="412">0</b><p>Records on the workshop shelf. First one in picks the album. No skipping tracks.</p></div>
+ </div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section class="config" id="config">
+ <div class="cgrid wrap">
+  <div class="cstage" id="cstage">
+   <img id="cimg" src="img/loop.webp" alt="" width="1104" height="964">
+   <button class="hp" id="hp1" type="button"><i></i><span></span></button>
+   <button class="hp" id="hp2" type="button"><i></i><span></span></button>
+  </div>
+  <div class="cside">
+   <div class="ctop"><div class="thumbs" id="thumbs"></div><div class="cnum"><b id="cnum">01</b><sup>/04</sup><div class="arr"><button id="prev" type="button" aria-label="Previous chair">‹</button><button id="next" type="button" aria-label="Next chair">›</button></div></div></div>
+   <div class="cinfo" id="cinfo">
+    <span class="tag" id="ccol">Collection / Lounge</span>
+    <h2 id="cname">The Loop Lounge</h2>
+    <div class="meta"><div><span>Designer</span><b id="cdes">Marta Lind</b></div><div><span>Maker</span><b>Hollin Workshop</b></div></div>
+    <p id="cdesc"></p>
+    <div class="swatch" id="sw"></div>
+    <div class="buy"><b id="cprice">$1,280</b><button class="add" id="add" type="button">Add to cart</button><button class="fav" id="fav" type="button" aria-label="Save to favourites">♡</button></div>
+   </div>
+   <div class="prog"><i id="cprog"></i></div>
+  </div>
+ </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+ <span class="tag">(05) Made to order by hand</span>
+ <h2 class="bh big">Built to be inherited</h2>
+ <p>Every piece is drawn, cut and upholstered in our workshop. Six to ten weeks from order to your door, and a lifetime of repairs on us.</p>
+ <div class="mats" aria-hidden="true"><div class="mt" id="mats"></div></div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="fcols">
+   <div><h4>Shop</h4><a href="#season">Armchairs</a><a href="#season">Lounge</a><a href="#season">Dining</a><a href="#season">Stools</a></div>
+   <div><h4>Studio</h4><a href="#story">About</a><a href="#workshop">Workshop</a><a href="#config">Configure</a></div>
+   <div><h4>Care</h4><a href="#top">Leather care</a><a href="#top">Repairs</a><a href="#top">Shipping</a></div>
+   <div><h4>Visit</h4><a href="#top">River Yard 4, Northbank</a><a href="#top">Thu to Sat, 10 to 6</a></div>
+  </div>
+  <div class="fword" aria-hidden="true">HOLLIN</div>
+  <div class="fbot"><span>© 2026 Hollin Workshop</span><span>Privacy · Terms</span></div>
+ </div>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brume · calm, clinical skincare</title>
+<meta name="description" content="Brume makes six quiet skincare formulas, each built around one proven active.">
+<meta name="theme-color" content="#FBFAF8">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+ <a class="logo" href="#top">Brume</a>
+ <nav class="links" aria-label="Sections"><a href="#top" class="on">Home</a><a href="#formulas">Collection</a><a href="#ritual">Ritual</a><a href="#journal">Journal</a></nav>
+ <span class="bag" id="bag">Bag <b>0</b></span>
+</header>
+
+<main>
+<section class="hero" id="top">
+ <canvas class="mist" id="mist" aria-hidden="true"></canvas>
+ <div class="hgrid">
+  <h1 class="ht"><span class="l1">Calm skin,</span><span class="l2"><i>slow science.</i></span></h1>
+  <div class="deck" id="deck" aria-label="Featured formulas"></div>
+  <div class="hside"><p>Clinical actives, poured into formulas that do almost nothing at all. Fewer steps, more certainty.</p><a class="lnk" href="#formulas">Explore the collection <i>→</i></a></div>
+ </div>
+ <div class="hfoot"><span>Formulated in Brittany</span><span class="sc">Scroll</span></div>
+</section>
+
+<section class="grow" id="grow">
+ <div class="gframe" id="gframe"><img src="img/face.webp" alt="A woman with soft leaf shadows across her face" width="2000" height="1334">
+  <div class="gcap"><b>Renewal Serum</b><span>Peptide and marine serum · 30 ml · $68</span></div>
+ </div>
+</section>
+
+<section class="say">
+ <p class="words" id="words">We make fewer things, with more care. Six formulas, each built around one proven active and nothing your skin does not need. No fragrance, no filler, no fourteen-step routine. Just the result.</p>
+ <div class="stats">
+  <div><b data-n="6">0</b><span>formulas, no more</span></div>
+  <div><b data-n="0">0</b><span>fragrance, ever</span></div>
+  <div><b data-n="100" data-s="%">0</b><span>published clinicals</span></div>
+ </div>
+</section>
+
+<section class="spot" id="spot">
+ <div class="spgrid">
+  <div class="sppic"><img src="img/serum.webp" alt="Brume No.01 Renewal Serum, amber dropper bottle" loading="lazy" width="1300" height="1300"><span class="drop" aria-hidden="true"></span></div>
+  <div class="sptext">
+   <h2 class="h2">Renewal<br><i>Serum.</i></h2>
+   <p class="lead">A weightless peptide and marine serum that melts into skin like water and leaves it visibly fuller, smoother and quietly luminous.</p>
+   <div class="acc" id="acc"></div>
+   <div class="spbuy"><b>$68</b><span>30 ml · 3 month supply</span><button class="btn" type="button" data-add>Add to bag</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="formulas" id="formulas">
+ <div class="wrap"><h2 class="h2">Six formulas. <i>Nothing more.</i></h2>
+  <div class="tbl" id="tbl"><div class="th"><span>No</span><span>Formula</span><span>Type</span><span>Size</span><span>Price</span></div></div>
+ </div>
+ <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+</section>
+
+<section class="best">
+ <div class="wrap">
+  <div class="bhead"><h2 class="h2">Quiet <i>bestsellers.</i></h2><div class="tabs" id="tabs"></div></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="ritual" id="ritual">
+ <div class="wrap">
+  <div class="bhead"><h2 class="h2">The ritual, <i>in three.</i></h2><p class="lead">Morning and evening. Under four minutes, start to finish.</p></div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="water">
+ <div class="wrap wgrid">
+  <h2 class="h2">Water first.<br><i>Then science.</i></h2>
+  <p class="lead">Every formula starts with mineral water from the Breton coast, then adds one active at the dose that clinical studies actually used. Nothing for show.</p>
+ </div>
+ <div class="rev"><div class="rhead wrap"><span class="stars" aria-hidden="true">★★★★★</span><b>12,400 reviews, 4.9 out of 5.</b></div><div class="rtrack" id="rtrack"></div></div>
+</section>
+
+<section class="journal" id="journal">
+ <div class="wrap"><div class="bhead"><h2 class="h2">Slow reads <i>on skin.</i></h2></div><div class="jgrid" id="jgrid"></div></div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="fgrid">
+   <p class="fl">Calm, clinical skincare from the Breton coast. Six formulas, one ritual, no noise.</p>
+   <div><h4>Shop</h4><a href="#formulas">Serums</a><a href="#formulas">Moisturisers</a><a href="#formulas">Cleansers</a><a href="#formulas">SPF</a></div>
+   <div><h4>Brume</h4><a href="#ritual">Ritual</a><a href="#journal">Journal</a><a href="#top">Ingredients</a></div>
+   <div><h4>Help</h4><a href="#top">Shipping</a><a href="#top">Returns</a><a href="#top">hello@brume.example</a></div>
+  </div>
+  <div class="fword" aria-hidden="true">Brume<i>.</i></div>
+  <div class="fbot"><span>© 2026 Brume Laboratoire</span><span>Privacy · Terms</span></div>
+ </div>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

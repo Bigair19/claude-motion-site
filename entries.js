@@ -3,6 +3,117 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "hollin-template",
+    "title": "Hollin · handmade furniture",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Furniture",
+      "E-commerce",
+      "Interior",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/hollin-template.mp4?v=1",
+    "poster": "media/hollin-template.jpg?v=1",
+    "card": "media/cards/hollin-template-hd.mp4?v=1",
+    "card_poster": "media/cards/hollin-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A warm paper-toned shop for a handmade furniture workshop. A giant wordmark with original chairs that turn in and tilt with the cursor, a pinned statement where chairs swap as you scroll, a draggable new-season rail, a workshop bento with count-up stats and a chair configurator with hotspots and leather colours.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Giant wordmark hero with chairs that swap and tilt with the cursor",
+        "Letters spread apart as you scroll",
+        "Pinned statement with chairs changing on scroll",
+        "Draggable new-season carousel with add to cart",
+        "Workshop grid with count-up stats",
+        "Configurator with hotspots, thumbnails and three leather colours",
+        "Working cart counter",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/hollin/index.html"
+  },
+  {
+    "id": "brume-template",
+    "title": "Brume · clinical skincare",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Beauty",
+      "Skincare",
+      "E-commerce",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/brume-template.mp4?v=1",
+    "poster": "media/brume-template.jpg?v=1",
+    "card": "media/cards/brume-template-hd.mp4?v=1",
+    "card_poster": "media/cards/brume-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A calm editorial skincare shop. A serif hero with a tilting product card deck and drifting mist that parts around the cursor, a portrait that grows to full screen, a paragraph that darkens word by word, a serum spotlight, a formula table with cursor previews, filtered bestsellers, timed ritual cards and a reviews marquee.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Serif hero with a tilting product card deck",
+        "Drifting mist that parts around the cursor",
+        "Portrait that grows from a frame to full screen",
+        "Word-by-word paragraph reveal and count-up stats",
+        "Serum spotlight with ingredient accordion",
+        "Formula table with an image that follows the cursor",
+        "Bestsellers with category filters and a working bag",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/brume/index.html"
+  },
+  {
+    "id": "juno-template",
+    "title": "Juno · designer portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Personal",
+      "Creative",
+      "Playful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/juno-template.mp4?v=1",
+    "poster": "media/juno-template.jpg?v=1",
+    "card": "media/cards/juno-template-hd.mp4?v=1",
+    "card_poster": "media/cards/juno-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A playful portfolio for a product designer. A wildflower hero with draggable skill stickers, a glass availability card with profile photo and a Mac-style dock that magnifies, grid-paper sections with pinned notes and a polaroid, tilted project windows with paperclips, colourful service bars, testimonial notes and sticky-note FAQs.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hero with draggable stickers that wobble when let go",
+        "Glass profile card and rotating latest-work stack",
+        "Mac-style dock that magnifies and stays on screen",
+        "Grid-paper sections with pinned stat cards and a polaroid",
+        "Tilted project windows that straighten on hover",
+        "Expanding colourful service bars",
+        "Pinned testimonial notes and sticky-note FAQs",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/juno/index.html"
+  },
+  {
     "id": "bimble-template",
     "title": "Bimble · delivery robot",
     "kind": "template",
