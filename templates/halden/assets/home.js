@@ -12,18 +12,54 @@ for(let f=F;f>=1;f--){const y=(T.y0+(F-f)*fh)*VH,h=fh*VH;svg+=`<rect class="b" d
 svg+=`<rect class="scan" id="scan" x="${T.x0*VW}" width="${((T.x1-T.x0)*VW).toFixed(1)}" height="${(fh*VH*4).toFixed(1)}"/>`;
 fl.innerHTML=svg;$('#avail').textContent=`${avail.length} of ${U.length} residences available`;
 $('#scale').innerHTML=Array.from({length:F},(_,i)=>`<span data-f="${F-i}">${String(F-i).padStart(2,'0')}</span>`).join('');
-const fc=$('#fcard'),hero=$('#hero');if(!matchMedia('(pointer:fine)').matches)$('.hero .tx p').textContent='Thirty-two storeys of residences on the water. Tap the tower to see what is available on every floor.';
+const fc=$('#fcard'),hero=$('#hero');if(!matchMedia('(pointer:fine)').matches)$('.hero .tx p').textContent='Thirty-two storeys of residences on the water. Tap a floor to see what is on it, then tap again to step inside.';
 const info=f=>{const us=U.filter(u=>u.floor===f),av=us.filter(u=>u.status==='Available');return {us,av}};
 const pick=f=>{$$('#fl .b').forEach(b=>b.classList.toggle('on',+b.dataset.f===f));$$('#scale span').forEach(s=>s.classList.toggle('on',+s.dataset.f===f));
  const {us,av}=info(f),types=[...new Set(us.map(u=>D.type(u.type).name))];
- fc.innerHTML=f<3?`<div class="fn">${String(f).padStart(2,'0')}<small>Floor</small></div><div class="row"><span>Lobby, wellness and gardens</span></div>`:`<div class="fn">${String(f).padStart(2,'0')}<small>Floor</small></div>
+ fc.innerHTML=f<3?`<div class="fn">${String(f).padStart(2,'0')}<small>Floor</small></div><div class="row"><span>${f==1?'The lobby':'Wellness floor'}</span></div><div class="hint">${(matchMedia('(pointer:fine)').matches?'Click':'Tap the floor again')+' to step inside'}</div>`:`<div class="fn">${String(f).padStart(2,'0')}<small>Floor</small></div>
  <div class="row"><span>Residences</span><span>${(hero.offsetWidth<820?types.map(t=>t.replace(' Bedroom','-bed').replace('Sky ','')):types).join(', ')||'—'}</span></div><div class="row"><span>Available</span><span>${av.length} of ${us.length}</span></div>
- <div class="row"><span>From</span><span>${av.length?D.short(Math.min(...av.map(u=>u.price))):'Sold out'}</span></div><div class="row"><span>View</span><span>${us[0]?us[0].view:'Garden'}</span></div><div class="hint">${av.length?(matchMedia('(pointer:fine)').matches?'Click':'Tap the floor again')+' to see these homes':'Join the list for resales'}</div>`;
+ <div class="row"><span>From</span><span>${av.length?D.short(Math.min(...av.map(u=>u.price))):'Sold out'}</span></div><div class="row"><span>View</span><span>${us[0]?us[0].view:'Garden'}</span></div><div class="hint">${(matchMedia('(pointer:fine)').matches?'Click':'Tap the floor again')+' to step inside'}</div>`;
  const b=$(`#fl .b[data-f="${f}"]`).getBoundingClientRect(),r=hero.getBoundingClientRect();const dk=r.width<820;fc.classList.toggle('dock',dk);if(dk){fc.style.left='';fc.style.top='';fc.classList.add('on');return}const right=b.right-r.left+24;fc.style.left=(right+270>r.width?b.left-r.left-294:right)+'px';fc.style.top=clamp(b.top-r.top-70,70,r.height-260)+'px';fc.classList.add('on')};
 let user=0,auto=F;
 fl.addEventListener('pointerover',e=>{const b=e.target.closest('.b');if(b){user=performance.now();pick(+b.dataset.f)}});
 fl.addEventListener('pointerleave',()=>{user=performance.now()-4000});
-fl.addEventListener('click',e=>{const b=e.target.closest('.b');if(!b)return;const f=+b.dataset.f;if(!matchMedia('(pointer:fine)').matches&&!b.classList.contains('on')){user=performance.now();pick(f);return}if(f>=3)location.href='residences.html?floor='+f});
+fl.addEventListener('click',e=>{const b=e.target.closest('.b');if(!b)return;const f=+b.dataset.f;if(!matchMedia('(pointer:fine)').matches&&!b.classList.contains('on')){user=performance.now();pick(f);return}enter(f)});
+
+/* ---------- step inside: the camera flies into the floor and opens a home on it ---------- */
+const IMG={one:'img/i1.webp',two:'img/i2.webp',three:'img/i3.webp',pent:'img/i4.webp'};
+const room=$('#room'),rpan=$('#rpan'),ri=[$('#ri0'),$('#ri1')],rbox=$('#rbox'),rfn=$('#rfn'),rdesc=$('#rdesc'),rhint=$('#rhint'),rbi=$('#rbi'),himg=$('#himg');
+const fine=matchMedia('(pointer:fine)').matches;rhint.querySelector('span').textContent=fine?'Drag to look around':'Swipe to look around';
+let cur=0,rf=0,ru=null,open=false;
+const pre=()=>Object.values(IMG).forEach(u=>{const i=new Image();i.decoding='async';i.src=u});setTimeout(pre,4000);
+const homes=f=>U.filter(u=>u.floor===f);
+const show=(src)=>{const a=ri[cur],b=ri[1-cur];if(a.getAttribute('src')===src)return;if(!a.getAttribute('src')){a.src=src;return}b.src=src;const sw=()=>{b.classList.remove('nx');a.classList.add('nx');cur=1-cur};b.decode?b.decode().then(sw,sw):sw()};
+const H=f=>Math.round(f*3.4+6);
+const fillUnit=u=>{ru=u;$$('.rtabs button',rbox).forEach(b=>b.classList.toggle('on',b.dataset.u===u.id));const t=D.type(u.type);show(IMG[u.type]);const nr=u.type==='pent'?16/9:21/9;if(nr!==rat){rat=nr;if(open)lay()}
+ $('#rinfo').innerHTML=`<div class="row"><span>${t.name}</span><span>${u.size} m²</span></div><div class="row"><span>View</span><span>${u.view}</span></div><div class="row"><span>${u.status}</span><span>${u.status==='Sold'?'Join the resale list':D.short(u.price)}</span></div>`;
+ $('#rgo2').href='residence.html?u='+u.id;$('#rgo2').textContent='Residence '+u.id+' details'};
+const fill=f=>{rf=f;const us=homes(f);rfn.innerHTML=`${String(f).padStart(2,'0')}<small>Floor · ${H(f)} m up</small>`;
+ $('#rdn').disabled=f<=1;$('#rup').disabled=f>=F;
+ if(f<3){const a=D.amen[f==1?1:2];rdesc.textContent=a[1];rat=16/9;if(open)lay();show(a[2]);rbox.innerHTML=`<div class="row"><span>${a[0]}</span><span>Residents only</span></div><div class="row"><span>Open</span><span>${f==1?'24 hours':'6am to 11pm'}</span></div>`;return}
+ rdesc.textContent=f>=29?'The sky penthouses: one home to a floor, glass on every side.':f>20?'High above the bay, with the city lights across the water at night.':f>10?'Halfway up, level with the boats and the open bay.':'Low enough to hear the palms, high enough to see the bay.';
+ rbox.innerHTML=`<div class="rtabs">${us.map(u=>`<button data-u="${u.id}">${u.id} · ${D.type(u.type).name.replace(' Bedroom','-bed').replace('Sky ','')}</button>`).join('')}</div><div id="rinfo"></div><a class="go" id="rgo2" href="#"></a>`;
+ $$('.rtabs button',rbox).forEach(b=>b.onclick=()=>fillUnit(us.find(u=>u.id===b.dataset.u)));
+ fillUnit(us.find(u=>u.status==='Available')||us[0])};
+/* look around: drag on desktop, auto drift + swipe on touch */
+let px=0,tx2=0,span=0,dg=null,last=0;
+let rat=21/9;const lay=()=>{const vh=room.offsetHeight,vw=room.offsetWidth,w=Math.max(vw*1.25,vh*rat);rpan.style.width=w+'px';span=w-vw;tx2=px=clamp(px,-span,0)};
+const pan=t=>{if(!open)return;requestAnimationFrame(pan);if(!dg&&!fine&&t-last>2500)tx2=-span/2-span/2*.9*Math.sin(t/5200);px+=(tx2-px)*.09;rpan.style.transform=`translate3d(${px.toFixed(1)}px,0,0)`;const k=span?-px/span:0;rbi.style.left=(k*70).toFixed(1)+'%'};
+rpan.addEventListener('pointerdown',e=>{dg=[e.clientX,tx2];last=performance.now();rpan.setPointerCapture(e.pointerId);rpan.classList.add('dg');rhint.classList.remove('show')});
+rpan.addEventListener('pointermove',e=>{if(!dg)return;tx2=clamp(dg[1]+(e.clientX-dg[0])*1.3,-span,0)});
+const up=()=>{dg=null;last=performance.now();rpan.classList.remove('dg')};rpan.addEventListener('pointerup',up);rpan.addEventListener('pointercancel',up);
+addEventListener('resize',()=>{if(open)lay()});
+function enter(f){if(open)return;const b=$(`#fl .b[data-f="${f}"]`).getBoundingClientRect(),r=hero.getBoundingClientRect(),ox=(b.left+b.width/2-r.left)/r.width*100,oy=(b.top+b.height/2-r.top)/r.height*100;
+ const go=()=>{open=true;fill(f);room.classList.add('on');room.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';lay();px=tx2=-span/2;rhint.classList.add('show');setTimeout(()=>rhint.classList.remove('show'),3200);requestAnimationFrame(pan);$('#rback').focus({preventScroll:true})};
+ if(RM){go();return}
+ himg.style.transformOrigin=`${ox}% ${oy}%`;hero.classList.add('dive');himg.style.transform='scale(7)';setTimeout(go,820)}
+const leave=()=>{if(!open)return;open=false;room.classList.remove('on');room.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';
+ himg.style.transform='scale(3)';requestAnimationFrame(()=>requestAnimationFrame(()=>{himg.style.transform='';setTimeout(()=>{hero.classList.remove('dive');himg.style.transformOrigin=''},1150)}))};
+$('#rback').onclick=leave;addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape')leave();if(e.key==='ArrowLeft')tx2=clamp(tx2+200,-span,0);if(e.key==='ArrowRight')tx2=clamp(tx2-200,-span,0);if(e.key==='ArrowUp'&&rf<F)fill(rf+1);if(e.key==='ArrowDown'&&rf>1)fill(rf-1)});
+$('#rup').onclick=()=>{if(rf<F)fill(rf+1)};$('#rdn').onclick=()=>{if(rf>1)fill(rf-1)};
 /* until someone hovers, a light scan runs down the tower and lands on a few floors */
 const scan=$('#scan');let sy=0;
 (function sc(now){const idle=now-user>6000;scan.style.opacity=idle?1:0;if(idle){sy=(sy+.0022)%1;const y=(T.y0+sy*(T.y1-T.y0))*VH-fh*VH*2;scan.setAttribute('y',y.toFixed(1))}requestAnimationFrame(sc)})(0);
