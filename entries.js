@@ -3,6 +3,43 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "plinth-template",
+    "title": "Plinth · branding studio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Branding",
+      "Portfolio",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/plinth-template.mp4?v=1",
+    "poster": "media/plinth-template.jpg?v=1",
+    "card": "media/cards/plinth-template-hd.mp4?v=1",
+    "card_poster": "media/cards/plinth-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A clean white studio site for a branding and packaging agency. A marble goddess drawn in flowing ASCII characters that ripple around the cursor, count-up stats, services, an orange industries band, stacking approach cards, an awards table with image previews and a review slider with 3D glass.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Flowing ASCII hero that ripples around the cursor or finger",
+        "Count-up studio stats",
+        "Services with live product art",
+        "Orange industries band with hover previews",
+        "Stacking approach cards",
+        "Awards table with cursor image preview",
+        "Review slider in 3D glass",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/plinth/index.html"
+  },
+  {
     "id": "tachyon-template",
     "title": "tachyon · exchange waitlist",
     "kind": "template",
