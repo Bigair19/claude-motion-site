@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glacé · Liquid glass UI kit</title>
+<meta name="theme-color" content="#EEF0FA">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="mesh" id="mesh" aria-hidden="true"></div>
+
+<nav class="nav lg" id="nav">
+  <a class="logo" href="#top"><span class="mark"></span>Glacé</a>
+  <div class="links"><a href="#recipe">Recipe</a><a href="#components">Components</a><a href="#code">Code</a><a href="#screens">Screens</a><a href="#faq">FAQ</a></div>
+  <a class="nbtn tint" href="#buy">Get the kit <b>$89</b></a>
+</nav>
+
+<header class="hero" id="top">
+  <a class="pill lgi" href="#screens"><b>New</b>48 desktop and mobile screens <span>›</span></a>
+  <div class="hstage" id="hstage">
+    <h1 class="ht" id="ht">Liquid glass,<br>ready to ship.</h1>
+    <div class="lens lg" id="lens" aria-hidden="true"><div class="lin" id="lin"><h1 class="ht">Liquid glass,<br>ready to ship.</h1></div></div>
+  </div>
+  <p class="lead">Glacé is a glass design system for AI tools and dashboards. Frosted components, real content and finished screens, in Figma and in code.</p>
+  <div class="ctas"><a class="btn lg tint" href="#buy">Get Glacé <span>→</span></a><a class="btn2 lgi" href="#components">Play with components</a></div>
+  <p class="hint">Drag the lens across the headline · drag the floating chips</p>
+  <div class="chip lg c1" data-drag><span class="ci">◐</span><div><b>4 themes</b><small>One click to switch</small></div></div>
+  <div class="chip lg c2" data-drag><span class="ci">✦</span><div><b>640 icons</b><small>Line and duotone</small></div></div>
+  <div class="chip lg c3" data-drag><span class="ci">{ }</span><div><b>React + CSS</b><small>Typed, copy and go</small></div></div>
+  <div class="chip lg c4" data-drag><span class="ci">▦</span><div><b>Figma variables</b><small>Graphite · Iris · Lagoon · Coral</small></div></div>
+</header>
+
+<section class="show" id="show">
+  <div class="dwrap" id="dwrap">
+    <div class="dash lg" id="dash">
+      <aside class="dside"><span class="mark"></span><i title="New chat">＋</i><i title="History">◷</i><i title="Images">▣</i><i title="Voice">◉</i><i title="Library">▤</i><i class="on" title="Agents">✦</i><span class="dsp"></span><i title="Settings">⚙</i></aside>
+      <div class="dbody">
+        <div class="dtop"><div class="crumb"><span>Agents</span>›<span>Inbox triage</span>›<b id="runno">Run #2051</b></div><div class="dtr"><span class="chipx lgi"><i class="spark">✦</i><b id="credits">7,200</b> credits</span><span class="chipx lgi user"><i class="av a1"></i>Rhea<em>⌄</em></span></div></div>
+        <div class="dcols">
+          <div class="dmain">
+            <div class="runhead lgi">
+              <span class="rico">✉</span>
+              <div class="rtx"><h4>Inbox triage <span class="live" id="rstate">Running</span></h4><small id="rmeta">Started 9:41 by new mail · <b id="relapsed">0m 00s</b> elapsed · step <b id="rstep">3</b> of 5</small></div>
+              <div class="dact"><button class="sm lgi" type="button" id="pause">Pause</button><button class="sm ghost" type="button" id="stop">Stop run</button></div>
+            </div>
+            <div class="steps" id="steps">
+              <div class="st lgi done"><button class="sh" type="button"><span class="si"></span><b>Read 214 new messages</b><span class="tagx">Mail</span><em>2.1s</em><span class="chev">⌄</span></button><div class="sbody"><p>Pulled from 3 inboxes since 6:00. 12 threads had new replies.</p></div></div>
+              <div class="st lgi done open"><button class="sh" type="button"><span class="si"></span><b>Classified by priority</b><span class="tagx">Aster 2 Pro</span><em>0.4s</em><span class="chev">⌄</span></button><div class="sbody"><div class="pills"><span class="pg">4 need a reply</span><span class="pb2">7 FYI</span><span>12 newsletters and receipts</span></div></div></div>
+              <div class="st lgi go open"><button class="sh" type="button"><span class="si"></span><b>Drafting 4 replies</b><span class="tagx">Aster 2 Pro</span><em id="dtime">34s</em><span class="chev">⌄</span></button><div class="sbody"><div class="people" id="people"></div></div></div>
+              <div class="st lgi"><button class="sh" type="button"><span class="si"></span><b>File and label the other 19 messages</b><span class="tagx">Mail</span><em>Queued</em><span class="chev">⌄</span></button><div class="sbody"><p>Receipts to Finance, newsletters to Read later, the rest archived with labels.</p></div></div>
+              <div class="st lgi"><button class="sh" type="button"><span class="si"></span><b>Send the morning summary</b><span class="tagx">Chat</span><em>Queued</em><span class="chev">⌄</span></button><div class="sbody"><p>A five-line summary posted to your team channel at 9:00.</p></div></div>
+            </div>
+          </div>
+          <div class="dright">
+            <div class="apbox lgi">
+              <div class="aph"><span class="pdot"></span><b>Needs your approval</b><span class="pager"><em id="apn">1 of 3</em><button type="button" id="apprev" aria-label="Previous">‹</button><button type="button" id="apnext" aria-label="Next">›</button></span></div>
+              <div id="apcontent"></div>
+              <div class="apfoot"><button class="sm lgi" type="button" id="apedit">Edit</button><button class="sm dk tint" type="button" id="apok">Approve and send</button></div>
+            </div>
+            <div class="rdet lgi"><b>Run details</b><dl><div><dt>Trigger</dt><dd>New email</dd></div><div><dt>Model</dt><dd id="rmodel">Aster 2 Pro</dd></div><div><dt>Tokens</dt><dd id="rtok">18,240</dd></div><div><dt>Cost so far</dt><dd id="rcost">$0.42</dd></div></dl></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone lg" id="phone">
+      <div class="pscr">
+        <div class="pstat"><b>9:41</b><span>▂▄▆ ◔</span></div>
+        <div class="phead"><div><h5>Agents</h5><small id="psub">3 running · 1 needs you</small></div><span class="pbtn tint">＋</span></div>
+        <div class="ptabs lgi" id="ptabs"><button class="on" type="button">Active <em>4</em></button><button type="button">Scheduled</button><button type="button">Done <em>23</em></button></div>
+        <div class="plist" id="plist"></div>
+        <div class="pdock"><i class="on">✦</i><i>◷</i><i>◉</i><i>⚙</i></div>
+      </div>
+    </div>
+    <div class="flo think lg" data-drag><span class="ci">◎</span><div><b>Think first</b><small>Deeper reasoning</small></div><label class="tg"><input type="checkbox" checked id="thinkt"><i></i></label></div>
+    <div class="flo badge lg" data-drag><i class="av a2"></i>Approved by Rhea <span class="okc">✓</span></div>
+    <div class="mag" id="mag" aria-hidden="true"><div class="magin" id="magin"></div></div>
+  </div>
+  <p class="hint">Hover the screen to magnify · drag the floating cards · everything here works</p>
+</section>
+
+<section class="tools"><p>Fits the tools your team already ships with</p><div class="mq"><div class="mqi" id="mq"></div></div></section>
+
+<section class="recipe" id="recipe">
+  <div class="head"><p class="kick lgi">Why Glacé</p><h2>Glass that stays<br>readable.</h2><p class="sub">One recipe for every surface, every colour in a variable, every component on auto layout. The cards below are live.</p></div>
+  <div class="bento">
+    <div class="bx b1 lgi"><h3>One recipe, five layers</h3><p>Hover to pull the layers apart.</p>
+      <div class="stack" id="stack"><div class="ly" style="--i:0"><span>1 · Pastel backdrop</span></div><div class="ly" style="--i:1"><span>2 · Background blur 32</span></div><div class="ly" style="--i:2"><span>3 · Fill 60% → 30%</span></div><div class="ly" style="--i:3"><span>4 · Hairline stroke</span></div><div class="ly" style="--i:4"><span>5 · Inner highlight</span></div></div>
+    </div>
+    <div class="bx b2 lgi"><h3>One variable, four moods</h3><p>Pick a colour. The whole page follows.</p>
+      <div class="themes" id="themes"><button class="lgi on" data-c="#1F2330" data-name="Graphite"><i></i>Graphite</button><button class="lgi" data-c="#6B5CF6" data-name="Iris"><i></i>Iris</button><button class="lgi" data-c="#1C9AD6" data-name="Lagoon"><i></i>Lagoon</button><button class="lgi" data-c="#F2643D" data-name="Coral"><i></i>Coral</button></div>
+      <div class="tdemo"><button class="sm dk acc tint" type="button" id="runag">Run agent</button><label class="tg"><input type="checkbox" checked><i></i></label><span class="tl">Auto-approve drafts</span></div>
+    </div>
+    <div class="bx b3 lgi"><h3>Auto layout everywhere</h3><p>Drag the corner. Chips wrap, padding holds.</p>
+      <div class="rsw"><div class="rs lgi" id="rs"><span>Dashboard</span><span>Agents</span><span>Inbox</span><span>Billing</span><span>Team</span><span>Reports</span><span>Voice</span><span>Library</span><span>Settings</span><b class="grip" id="grip" aria-label="Drag to resize">↘</b></div></div>
+    </div>
+    <div class="bx b4 lgi"><h3>Made for AI products</h3><p>Composer, reasoning, approvals and voice states, already designed.</p>
+      <div class="comp lgi"><span class="typed" id="typed"></span><div class="cfx" id="cfx"></div><div class="crow"><button class="sm lgi" type="button" id="cadd">＋</button><button class="sm lg tgl" type="button">Think</button><button class="sm lg tgl" type="button">Search</button><button class="send tint" type="button" id="csend" aria-label="Send">↑</button></div><p class="creply" id="creply"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="components" id="components">
+  <div class="head"><p class="kick lgi">Components</p><h2>Every piece,<br>ready to use.</h2><p class="sub">Variants, states and docs on one page. These all work.</p>
+    <div class="stats"><div class="lgi"><b data-n="64">0</b><span>Components</span></div><div class="lgi"><b data-n="420">0</b><span>Variants</span></div><div class="lgi"><b data-n="180">0</b><span>Variables</span></div><div class="lgi"><b data-n="640">0</b><span>Icons</span></div></div>
+  </div>
+  <div class="cgrid">
+    <div class="cc lgi"><small>Model picker</small><div class="sel" id="sel"><button class="sb lgi" type="button"><span id="selv">Aster 2 Pro</span><i>⌄</i></button><ul class="lg"><li data-v="Aster 2 Pro"><b>Aster 2 Pro</b><span>Best for complex work</span></li><li data-v="Aster 2"><b>Aster 2</b><span>Fast everyday answers</span></li><li data-v="Aster Mini"><b>Aster Mini</b><span>Lightest and quickest</span></li></ul></div></div>
+    <div class="cc lgi"><small>Agent run</small><ol class="run" id="run"><li>Read 3 revenue sheets</li><li class="lgi">Compare against targets</li><li class="lgi">Write the summary</li><li class="lgi">Build the Monday deck</li></ol></div>
+    <div class="cc lgi"><small>Settings</small><div class="set"><span>Email digest</span><label class="tg"><input type="checkbox" checked><i></i></label></div><div class="set"><span>Voice replies</span><label class="tg"><input type="checkbox"><i></i></label></div><div class="set col"><span>Creativity <b id="crv">64%</b></span><input type="range" min="0" max="100" value="64" id="cr"></div></div>
+    <div class="cc lgi"><small>Approval</small><p class="ap"><b>Send 12 follow-up emails</b><span>Inbox triage · drafted 2 min ago</span></p><div class="appr" id="appr"><button class="sm lgi" type="button">Deny</button><button class="sm dk tint" type="button">Approve</button></div></div>
+    <div class="cc lgi"><small>Verification code</small><div class="otp" id="otp"><input class="lgi" maxlength="1" inputmode="numeric"><input class="lgi" maxlength="1" inputmode="numeric"><input class="lgi" maxlength="1" inputmode="numeric"><input class="lgi" maxlength="1" inputmode="numeric"><input class="lgi" maxlength="1" inputmode="numeric"><input class="lgi" maxlength="1" inputmode="numeric"></div><p class="otpm" id="otpm">Type any 6 digits</p></div>
+    <div class="cc lgi"><small>Credits</small><div class="cred"><b id="credv">72%</b><span>7,200 of 10,000 · resets Jan 1</span></div><div class="bar big"><i id="credb" style="width:72%"></i></div><button class="sm dk tint" type="button" id="topup">Top up</button></div>
+    <div class="cc lgi"><small>Tags</small><div class="tags lgi" id="tags"><span>Dashboard<i>×</i></span><span>AI<i>×</i></span><span>Glass<i>×</i></span><input placeholder="Add and press Enter" id="tagin"></div></div>
+    <div class="cc lgi"><small>Rate this reply</small><div class="stars" id="stars"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div><p class="otpm" id="starm">Tap a star</p></div>
+    <div class="cc lgi"><small>Voice</small><button class="mic tint" id="mic" type="button"><span></span><span></span><span></span><span></span><span></span></button><p class="otpm">“Book a call with Lena on Thursday.”</p></div>
+  </div>
+</section>
+
+<section class="code" id="code">
+  <div class="codein">
+    <div class="ctext"><p class="kick lgi">Code</p><h2>From Figma<br>to React in minutes.</h2><p class="sub">Every component ships as a typed React component with the same props, themes and icons. Plain CSS if you prefer.</p>
+      <div class="steps3"><button class="lgi on" data-k="0"><b>1</b>Install</button><button class="lgi" data-k="1"><b>2</b>Add styles</button><button class="lgi" data-k="2"><b>3</b>Use it</button></div>
+    </div>
+    <div class="term lg dark"><div class="tbar"><i></i><i></i><i></i><span id="tname">terminal</span><button type="button" id="copy">Copy</button></div><pre id="codepre"></pre></div>
+  </div>
+</section>
+
+<section class="screens" id="screens">
+  <div class="head"><p class="kick lgi">Screens</p><h2>48 screens.<br>Desktop and mobile.</h2><p class="sub">A full AI workspace built only from the kit. Drag the row.</p></div>
+  <div class="srow" id="srow"></div>
+</section>
+
+<section class="quotes">
+  <div class="head"><p class="kick lgi">Kind words</p><h2>Teams that<br>switched to glass.</h2></div>
+  <div class="qgrid" id="qgrid"></div>
+</section>
+
+<section class="buy" id="buy">
+  <div class="card lg">
+    <p class="kick lgi">One payment</p>
+    <h2>Yours to keep,<br>$89.</h2>
+    <p class="sub">The full Figma kit with all 48 screens, the React and CSS library, and every future update.</p>
+    <ul class="incl"><li class="lgi">Figma file</li><li class="lgi">React + CSS code</li><li class="lgi">Lifetime licence</li><li class="lgi">Free updates</li></ul>
+    <div class="ctas"><a class="btn lg tint" href="#buy">Get it for $89 <span>→</span></a><a class="btn2 lgi" href="#faq">Read the FAQ</a></div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="head"><p class="kick lgi">FAQ</p><h2>Questions,<br>answered.</h2></div>
+  <div class="qa" id="qa"></div>
+</section>
+
+<footer class="foot"><div class="fglass lg">
+  <div class="fword">Glacé</div>
+  <div class="fcols">
+    <div><h5>Product</h5><a href="#recipe">Recipe</a><a href="#components">Components</a><a href="#screens">Screens</a></div>
+    <div><h5>Resources</h5><a href="#code">Docs</a><a href="#faq">FAQ</a><a href="#buy">Licence</a></div>
+    <div><h5>Contact</h5><a href="mailto:hello@glace.example">hello@glace.example</a><a href="#top">Changelog</a></div>
+  </div>
+  <div class="fbase"><span>© 2026 Glacé Studio</span><span>Terms · Privacy · Refunds</span></div>
+</div></footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

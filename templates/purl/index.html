@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Purl · A crew of AI agents</title>
+<meta name="theme-color" content="#ECEAE6">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="stitch" aria-hidden="true"><i id="stitch"></i></div>
+<nav class="nav" id="nav">
+  <a class="logo" href="#top"><b>PURL</b>crew</a>
+  <div class="links"><a href="#work">How it works</a><a href="#try">Try it</a><a href="#apps">Apps</a><a href="#crew">The crew</a><a href="#pricing">Pricing</a></div>
+  <a class="nbtn" href="#pricing">Try free</a>
+  <button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</nav>
+
+<main>
+<section class="sheet hero" id="top">
+  <div class="hcopy">
+    <h1 class="ht rv">A crew of agents<br>that <span class="pill">finish</span> the job.</h1>
+    <p class="lead rv">Tell your lead what you need. It hands the work to the right agents and brings back the finished thing.</p>
+    <a class="btn rv" href="#pricing">Meet your crew <i>→</i></a>
+  </div>
+  <div class="scene" id="scene">
+    <img class="cushion" src="img/cushion.webp" width="2560" height="1440" fetchpriority="high" alt="">
+    <div class="bodies" id="bodies"></div>
+    <div class="hbub" id="hbub"></div>
+    <p class="hhint" id="hhint"><span>⇡</span> Pick up a crew member and toss them</p>
+    <button class="reset" id="reset" type="button">Put everyone back</button>
+  </div>
+</section>
+
+<section class="logos rv">
+  <p>Teams at 300+ small companies work this way</p>
+  <div class="lrow"><span>◍ Loomly</span><span>⌇ Tensil</span><span>▦ Skein &amp; Co</span><span>◇ Warpwell</span><span>✣ Purlhouse</span><span>◐ Fernknit</span><span>≋ Twillo</span></div>
+</section>
+
+<section class="sheet work" id="work">
+  <div class="head rv"><h2>Now let’s put<br>them to work.</h2><p class="sub">Give your lead a goal, then watch the crew plan, split the work and stitch it back together.</p></div>
+  <div class="win rv">
+    <div class="wbar"><i></i><i></i><i></i><span class="ls"><b></b>Live session</span></div>
+    <div class="wgrid">
+      <aside class="wside">
+        <p class="wl"><b>PURL</b> crew</p>
+        <a class="on">◎ Chats</a><a>◉ Crew</a><a>▤ Tasks</a><a>⌘ Knowledge</a>
+        <p class="wh">Recent chats</p>
+        <a class="sm">Spring launch plan</a><a class="sm">Churn deep dive</a><a class="sm">Hiring pipeline</a>
+        <div class="me"><i></i>Rosa</div>
+      </aside>
+      <div class="wchat">
+        <div class="wtop"><b>New task</b><span>⌄</span></div>
+        <div class="msgs">
+          <div class="msg me">Plan the launch for our spring range and draft the announcement.</div>
+          <div class="msg ai"><img src="img/marlo-cut.webp" width="597" height="772" alt=""><div><p>Got it. I’ll split this between Tilly, Sprout and Bram, and check with you before anything goes out.</p><span class="think"><i></i>Planning the work…</span></div></div>
+          <div class="team">
+            <p>Crew is working</p>
+            <div class="ag"><img src="img/tilly-cut.webp" width="586" height="760" alt=""><b>Tilly</b><span>Scanning last year’s launches</span><div class="bar"><i style="--c:#3E8BA8;--d:6s"></i></div></div>
+            <div class="ag"><img src="img/sprout-cut.webp" width="587" height="531" alt=""><b>Sprout</b><span>Sizing demand by region</span><div class="bar"><i style="--c:#8DB33A;--d:7.5s"></i></div></div>
+            <div class="ag"><img src="img/bram-cut.webp" width="607" height="651" alt=""><b>Bram</b><span>Drafting the announcement</span><div class="bar"><i style="--c:#D45A2C;--d:9s"></i></div></div>
+          </div>
+        </div>
+        <div class="ask"><span>＋</span><p>Ask anything…</p><b>↑</b></div>
+      </div>
+      <aside class="wright">
+        <p class="wh">Spring launch plan</p>
+        <p class="sh2">Team <em>3 agents</em></p>
+        <div class="mem"><img src="img/tilly-cut.webp" width="586" height="760" alt=""><div><b>Tilly</b><small>Research</small></div><i class="dot"></i></div>
+        <div class="mem"><img src="img/sprout-cut.webp" width="587" height="531" alt=""><div><b>Sprout</b><small>Analysis</small></div><i class="dot"></i></div>
+        <div class="mem"><img src="img/bram-cut.webp" width="607" height="651" alt=""><div><b>Bram</b><small>Writing</small></div><i class="dot"></i></div>
+        <p class="sh2">Deliverables</p>
+        <div class="dv"><i>▤</i>Launch timeline<span class="spin"></span></div>
+        <div class="dv"><i>▦</i>Demand forecast<span class="spin"></span></div>
+        <div class="dv"><i>✎</i>Announcement draft<span class="spin"></span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sheet deleg" id="try">
+  <div class="head rv"><h2>Hand out<br>the work.</h2><p class="sub">Drag a task onto the agent you think should do it. Get it wrong and Marlo passes it to the right one. On a phone, tap a task, then an agent.</p></div>
+  <div class="board rv">
+    <div class="tasks" id="tasks"></div>
+    <div class="agents" id="agents"></div>
+    <div class="tray"><div class="trh"><b>Deliverables</b><span id="tcount">0 of 5 done</span><button type="button" id="treset">Start over</button></div><div class="tlist" id="tlist"><p class="tempty">Finished work lands here.</p></div></div>
+  </div>
+  <div class="ghost" id="ghost"></div>
+</section>
+
+<section class="sheet apps" id="apps">
+  <svg class="threads" id="threads" aria-hidden="true"></svg>
+  <div class="tiles" id="tiles">
+    <span class="tile t1" data-c="#D45A2C"><b>M</b>Mail</span><span class="tile t2" data-c="#3E8BA8"><b>D</b>Docs</span><span class="tile t3" data-c="#8DB33A"><b>C</b>Chat</span><span class="tile t4" data-c="#D9A21F"><b>N</b>Notes</span>
+    <span class="tile t5" data-c="#2e8b57"><b>S</b>Sheets</span><span class="tile t6" data-c="#E07A92"><b>K</b>Calendar</span><span class="tile t7" data-c="#6a5acd"><b>F</b>Files</span><span class="tile t8" data-c="#191816"><b>&lt;/&gt;</b>Code</span>
+    <span class="tile t9" data-c="#c0392b"><b>R</b>CRM</span><span class="tile t10" data-c="#9b59b6"><b>◆</b>Design</span>
+  </div>
+  <div class="head rv"><h2>Your apps,<br>all tied in.</h2><p class="sub">Connect the tools you already use. Hover an app to pull its thread tight.</p></div>
+  <img class="yarn rv" src="img/yarn-cut.webp" width="719" height="709" alt="Ball of yarn with knitting needles">
+</section>
+
+<section class="sheet cases">
+  <div class="head rv"><h2>Ask for anything.<br>Get the finished thing.</h2><p class="sub">See how the crew turns everyday requests into finished work, right where it belongs.</p></div>
+  <div class="ctabs rv" id="ctabs" role="tablist"></div>
+  <div class="cstack rv" id="cstack"></div>
+</section>
+
+<section class="sheet crew" id="crew">
+  <div class="head rv"><h2>More done,<br>with less effort.</h2><p class="sub">Five specialists, one lead. Hover or tap a character to see what they take off your plate.</p></div>
+  <div class="row" id="row"></div>
+</section>
+
+<section class="sheet voices">
+  <div class="head rv"><h2>Real work,<br>in their words.</h2></div>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+
+<section class="sheet pricing" id="pricing">
+  <div class="head rv"><h2>A step away<br>from extra work.</h2><p class="sub">Start with a free week. Move up when the crew gets busy.</p></div>
+  <div class="plans rv" id="plans"></div>
+  <div class="compare rv" id="compare"></div>
+</section>
+
+<section class="sheet faq">
+  <div class="head rv"><h2>Have questions?</h2></div>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section class="sheet cta">
+  <p class="kick rv">Meet your multiplier</p>
+  <h2 class="rv">One lead.<br>A whole crew behind you.</h2>
+  <a class="btn rv" href="#pricing">Try free for a week <i>→</i></a>
+  <img src="img/crew.webp" width="2560" height="1440" alt="" loading="lazy">
+</section>
+</main>
+
+<footer class="foot">
+  <div class="fcols">
+    <div><h5>Pages</h5><a href="#top">Home</a><a href="#crew">The crew</a><a href="#pricing">Pricing</a></div>
+    <div><h5>Company</h5><a href="#top">About</a><a href="#top">Careers</a><a href="mailto:hello@purl.example">hello@purl.example</a></div>
+    <div><h5>Social</h5><a href="#top">Instagram</a><a href="#top">X</a><a href="#top">LinkedIn</a></div>
+  </div>
+  <div class="fword">PURL</div>
+  <div class="fbase"><span>© 2026 Purl Labs</span><span>Terms · Privacy</span></div>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

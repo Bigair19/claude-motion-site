@@ -3,6 +3,117 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "glace-template",
+    "title": "Glacé · liquid glass UI kit",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "UI Kit",
+      "Glass",
+      "Pastel"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/glace-template.mp4?v=1",
+    "poster": "media/glace-template.jpg?v=1",
+    "card": "media/cards/glace-template-hd.mp4?v=1",
+    "card_poster": "media/cards/glace-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A liquid glass landing page for a UI kit, where every surface is glass. A draggable lens magnifies the headline, a full-size agent dashboard with a phone mock that really works (pause, approve, edit, switch tabs) and a hover magnifier, plus nine working components, a theme switch that recolours the page, a code panel and a screens row.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Every surface in liquid glass over a colourful scrolling backdrop",
+        "Draggable lens that magnifies the headline",
+        "Full-size dashboard with working run, approvals and phone tabs",
+        "Hover magnifier over the dashboard, draggable floating cards",
+        "Nine working components: picker, OTP, tags, stars, sliders and more",
+        "Theme switch that recolours the whole page",
+        "Code panel with copy, draggable screens row",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/glace/index.html"
+  },
+  {
+    "id": "nodal-template",
+    "title": "Nodal · AI agency",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "AI",
+      "Dark",
+      "Monochrome"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/nodal-template.mp4?v=1",
+    "poster": "media/nodal-template.jpg?v=1",
+    "card": "media/cards/nodal-template-hd.mp4?v=1",
+    "card_poster": "media/cards/nodal-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A monochrome grid site for an AI agency in Geist and Geist Pixel. A 3D dot lattice hero that turns toward the cursor, headings that decode from pixel glyphs, flow diagrams that change on scroll, a live agent trace that runs and types its answer, dithered case-study art drawn in code and a pixel wordmark footer that scatters around the cursor.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "3D dot lattice hero that follows the cursor",
+        "Headings that decode from pixel glyphs",
+        "Service line drawings that draw themselves",
+        "Sticky AI-in-action list with animated flow diagrams",
+        "Live agent trace with run inspector and typed answer",
+        "Process accordion, dithered case-study art made in code",
+        "Pixel wordmark footer that scatters around the cursor",
+        "No images, smooth scroll"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/nodal/index.html"
+  },
+  {
+    "id": "purl-template",
+    "title": "Purl · AI agent crew",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Playful",
+      "3D Characters"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/purl-template.mp4?v=1",
+    "poster": "media/purl-template.jpg?v=1",
+    "card": "media/cards/purl-template-hd.mp4?v=1",
+    "card_poster": "media/cards/purl-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A playful site for an AI agent team with five original knitted characters. Pick up and toss the crew in the hero with real physics, drag tasks onto the right agent in a hand-out-the-work game, watch yarn threads pull tight to each app, and scroll past use cases, a lineup that hops, pricing and FAQ.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Hero crew you can pick up and toss with physics",
+        "Hand out the work: drag tasks onto agents, wrong picks get re-routed",
+        "Live session app window demo",
+        "Yarn threads from the ball to every app",
+        "Use-case tabs with steps that tick",
+        "Character lineup that hops on hover",
+        "Stitched scroll progress, phone menu",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/purl/index.html"
+  },
+  {
     "id": "zinnia-template",
     "title": "Zinnia · colourful homeware",
     "kind": "template",
