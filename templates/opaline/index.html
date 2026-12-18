@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Opaline Institute · The art of refinement</title>
+<meta name="theme-color" content="#0D0B0A">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/portrait.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"><canvas id="bgc"></canvas></div>
+
+<header class="top">
+  <a class="logo" href="#top"><span class="om"></span><span>OPALINE<small>INSTITUTE</small></span></a>
+  <div class="tr"><a class="pill g fixed" href="#consult">PRIVATE CONSULTATION <span>→</span></a><button class="menu g fixed" id="menu" type="button" aria-label="Menu"><i></i><i></i></button></div>
+</header>
+<nav class="drawer g fixed" id="drawer"><a href="#refine">Refinement</a><a href="#treat">Treatments</a><a href="#method">Skin intelligence</a><a href="#results">Results</a><a href="#expert">The doctor</a><a href="#consult">Consultation</a></nav>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hpic" id="hpic" data-paint="portrait"><canvas id="lens"></canvas><img class="fallback" src="img/portrait.webp" alt="Portrait with luminous skin in warm light"><div class="hfade"></div></div>
+    <div class="hl">
+      <p class="lab">01 / ARRIVAL</p>
+      <h1><em class="sm">A study in</em><span>LIGHT, SKIN,</span><span>&amp; <em>RESTRAINT.</em></span></h1>
+      <div class="svc">
+        <a class="g sv tilt" href="#treat"><img src="img/touch.webp" alt="" loading="lazy"><span class="n">01</span><b>Skin <br>Rejuvenation</b><small>GLOW · TEXTURE · HYDRATION</small></a>
+        <a class="g sv tilt" href="#treat"><img src="img/portrait.webp" alt="" loading="lazy"><span class="n">02</span><b>Facial <br>Balance</b><small>REFINEMENT · CONTOUR · HARMONY</small></a>
+        <a class="g sv tilt" href="#treat"><img src="img/macro.webp" alt="" loading="lazy"><span class="n">03</span><b>Laser <br>Clarity</b><small>TONE · PIGMENT · RESURFACING</small></a>
+      </div>
+      <a class="g begin" href="#consult">Begin with a private skin assessment <span>→</span></a>
+    </div>
+    <p class="hint" id="hint">Move across the portrait to look through the glass</p>
+    <p class="scroll">SCROLL<i></i></p>
+  </section>
+
+  <section class="refine" id="refine">
+    <p class="lab">02 / REFINEMENT</p>
+    <h2 class="words" id="words">Where <em>precision</em> meets radiance. Skin in its most <em>luminous</em> form. Beauty in its <em>quietest</em> voice.</h2>
+    <div class="pillars">
+      <div class="g pl tilt"><span class="n">I</span><h3>Doctor-led <em>planning</em></h3><p>Every plan is drawn by a physician who reads your face as a whole, never a list of fixes.</p></div>
+      <div class="g pl tilt"><span class="n">II</span><h3>Bespoke <em>protocols</em></h3><p>Treatments layered and timed for your skin, your season and the way you live.</p></div>
+      <div class="g pl tilt"><span class="n">III</span><h3>Natural-looking <em>outcomes</em></h3><p>You, rested and luminous. Nobody should be able to say what was done.</p></div>
+    </div>
+  </section>
+
+  <section class="philo">
+    <div class="pimg"><img src="img/room.webp" alt="A calm treatment room in travertine and warm light" loading="lazy"></div>
+    <div class="g pq">
+      <p class="lab">PHILOSOPHY</p>
+      <h2>Restraint is <em>the luxury.</em></h2>
+      <p>We don't chase trends. We design timeless results, in fewer, better-chosen steps.</p>
+      <p class="sig"><em>Restraint is not absence. It is intention.</em></p>
+    </div>
+  </section>
+
+  <section class="treat" id="treat">
+    <div class="th"><div><p class="lab">03 / TREATMENTS</p><h2>A curated library <em>of refinement.</em></h2></div><div class="sets g" id="sets"><button class="on" type="button" data-s="0">SET I</button><button type="button" data-s="1">SET II</button><i></i></div></div>
+    <div class="lib" id="lib"></div>
+  </section>
+
+  <section class="method" id="method">
+    <div class="mh"><p class="lab">04 / SKIN INTELLIGENCE</p><h2>The method before <em>the treatment.</em></h2><p class="mp">We read the face as a system before we touch it. Three steps, always in this order.</p>
+      <div class="msteps" id="msteps"><button class="on" type="button" data-i="0"><span>01</span>Analyze</button><button type="button" data-i="1"><span>02</span>Architect</button><button type="button" data-i="2"><span>03</span>Preserve</button></div>
+      <p class="mdesc" id="mdesc"></p>
+    </div>
+    <div class="g dossier" id="dossier">
+      <div class="dtop"><span>PRIVATE SKIN DOSSIER</span><span id="dcase">CASE 0418</span></div>
+      <div class="dimg"><img src="img/macro.webp" alt="Close-up of luminous skin" loading="lazy"><i class="scan"></i><span class="pin p1">Hydration</span><span class="pin p2">Tone</span><span class="pin p3">Texture</span></div>
+      <div class="dread" id="dread"></div>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <p class="lab">05 / RESULT ARCHIVE</p>
+    <h2>Visible results. <em>Never obvious work.</em></h2>
+    <div class="chips g" id="chips"></div>
+    <div class="ba g" id="ba">
+      <div class="bimg"><img class="aft" src="img/after.webp" alt="After treatment" loading="lazy"><div class="bef" id="bef"><img src="img/before.webp" alt="Before treatment" loading="lazy"></div>
+        <span class="tag l">BEFORE</span><span class="tag r">AFTER</span>
+        <div class="handle" id="handle"><span class="g knob">⟷</span></div>
+      </div>
+      <div class="bcap"><b id="bcase">Pigment softening, light restored</b><span id="bmeta">Tone · 3 sessions over 10 weeks</span></div>
+    </div>
+    <p class="disc">Illustrative case. Individual results vary.</p>
+  </section>
+
+  <section class="expert" id="expert">
+    <div class="eimg"><img src="img/doctor.webp" alt="Dr. Céline Moreau in the clinic" loading="lazy"></div>
+    <div class="g ecard">
+      <p class="lab">06 / EXPERT AUTHORITY</p>
+      <h2>Behind <em>the method.</em></h2>
+      <p class="en">Dr. Céline Moreau<small>Aesthetic physician &amp; skin architect</small></p>
+      <ul><li><b>Anatomy-led planning</b><span>Every plan begins with structure, not symptoms.</span></li><li><b>Clinical protocols</b><span>Evidence-based, medically supervised, carefully documented.</span></li><li><b>Natural outcomes</b><span>Fifteen years of results that look like nobody's work.</span></li></ul>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <p class="lab">FAQ</p>
+    <h2>Expert answers. <em>Elite care.</em></h2>
+    <div class="qa g" id="qa"></div>
+  </section>
+
+  <section class="consult" id="consult" data-paint="serum">
+    <div class="cimg"><img src="img/serum.webp" alt="" loading="lazy"></div>
+    <div class="cl"><p class="lab">PRIVATE CONSULTATION</p><h2>Begin with <em>a conversation.</em></h2>
+      <ul class="rs"><li>Doctor-led recommendations</li><li>Complete confidentiality</li><li>A plan made only for you</li></ul></div>
+    <form class="g form" id="form">
+      <label>Full name<input required placeholder="Your name"></label>
+      <label>Phone or WhatsApp<span class="ph"><em>+44</em><input required inputmode="tel" placeholder="7700 900000"></span></label>
+      <label>Treatment interest<span class="sel"><select id="tsel"></select></span></label>
+      <label>Your goals <small>(optional)</small><textarea rows="3" placeholder="What would you like to feel when you look in the mirror?"></textarea></label>
+      <button class="sub" type="submit">REQUEST PRIVATE CONSULTATION <span>→</span></button>
+      <p class="fn">Your information is confidential and only seen by our medical team.</p>
+    </form>
+  </section>
+
+  <footer class="foot"><a class="logo" href="#top"><span class="om"></span><span>OPALINE<small>INSTITUTE</small></span></a><p>Mayfair, London · By appointment</p><p>© 2026 Opaline Institute</p></footer>
+</main>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

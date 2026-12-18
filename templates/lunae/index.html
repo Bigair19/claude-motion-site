@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUNAE · Nail studio in Porto</title>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preload" href="assets/fonts/cabinet-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="nav" id="nav">
+  <a class="logo" href="#top">L<span>N</span></a>
+  <div class="links"><a href="#top">Home</a><a href="#studio">Design a set</a><a href="#looks">Looks</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
+  <a class="book" href="#studio">Book appointment <span>→</span></a>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="himg"><img src="img/hero.webp" alt="Portrait with hands framing the face, mirror chrome nails"></div>
+    <p class="tag" id="htag">Your next treat<br>starts with your hands</p>
+    <h1 class="mark" id="mark" aria-label="LUNAE"></h1>
+  </header>
+
+  <section class="promise" id="promise">
+    <div class="pw" id="pw">
+      <h2 data-i="0">Unique designs</h2>
+      <h2 data-i="1">Skin care</h2>
+      <h2 data-i="2">Refined technique</h2>
+      <h2 data-i="3">Strong, healthy nails</h2>
+    </div>
+    <div class="pfloat" id="pfloat"><img src="img/butterfly.webp" alt=""><img src="img/pearl.webp" alt=""><img src="img/cherry.webp" alt=""><img src="img/tortoise.webp" alt=""></div>
+  </section>
+
+  <section class="studio" id="studio">
+    <div class="sh"><p class="kick">( Design your set )</p><h2>Build it here.<br>Book it in one tap.</h2></div>
+    <div class="sbox">
+      <div class="stage" id="stage">
+        <svg id="nails" viewBox="92 92 336 246" aria-label="Preview of your nail set"></svg>
+        <p class="sum" id="sum"></p>
+      </div>
+      <div class="ctrl">
+        <div class="grp"><p>Shape</p><div class="seg" id="shape"></div></div>
+        <div class="grp"><p>Length <span id="lenv">Medium</span></p><input type="range" id="len" min="0" max="2" step="1" value="1"></div>
+        <div class="grp"><p>Finish</p><div class="seg" id="finish"></div></div>
+        <div class="grp"><p>Colour</p><div class="sw" id="col"></div></div>
+        <div class="grp"><p>Art</p><div class="seg" id="art"></div></div>
+        <div class="est"><div><span>Estimate</span><b id="price">€0</b></div><div><span>Time</span><b id="time">0 min</b></div><a class="book big" id="wa" href="#" target="_blank" rel="noopener">Book this set <span>→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="looks" id="looks">
+    <div class="lh"><h2>Recent sets</h2><p>Drag to browse. Tap a set to load it into the studio.</p></div>
+    <div class="track" id="track"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="aimg"><img src="img/artist.webp" alt="Nail artist holding up a sculpted acrylic nail" loading="lazy"></div>
+    <div class="atx">
+      <p class="kick">( The hands behind every design )</p>
+      <h2>The mind behind the nails.</h2>
+      <p>I'm Lena. I specialise in Russian manicure and sculpted acrylic, and every appointment starts with skin and cuticle care, because the best set sits on healthy nails.</p>
+      <div class="nums"><div><b data-n="6">0</b><span>years in the chair</span></div><div><b data-n="2400" data-s="+">0</b><span>sets finished</span></div><div><b data-n="1">0</b><span>client at a time</span></div></div>
+      <a class="book" href="#studio">Design your set <span>→</span></a>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="mimg"><img src="img/studio.webp" alt="A white marble manicure table by a large window" loading="lazy"></div>
+    <div class="mlist"><h2>Menu</h2><ul id="mlist"></ul><p class="note">Every service includes skin and cuticle care. Deposits secure your slot.</p></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Ask us anything</h2>
+    <div class="qa" id="qa"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="fr"><a href="#about">My story</a><a href="#studio">Design a set</a><a href="#looks">Looks</a><a href="#faq">FAQ</a><a href="#top">Instagram</a></div>
+    <div class="fbig" aria-hidden="true">LUNAE</div>
+    <div class="fb"><span>© 2026 Lunae Nails, Porto</span><span>Privacy · Cookies</span></div>
+  </footer>
+</main>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

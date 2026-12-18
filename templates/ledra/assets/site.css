@@ -263,3 +263,6 @@ input{font:inherit;color:inherit}
 .tile .ring svg{width:100%;height:100%;margin:0}
 @media (max-width:640px){.tile svg.area{height:120px}}
 .tile .ring b{display:grid;position:absolute;inset:0;place-items:center;margin:0}
+/* centre the device on the viewport, independent of the hero's side padding */
+.dev{--dw:min(1480px,calc(100vw - 32px));width:var(--dw);margin-left:calc(50% - var(--dw) / 2);margin-right:0}
+@media (max-width:640px){.dev{--dw:calc(100vw - 16px)}}

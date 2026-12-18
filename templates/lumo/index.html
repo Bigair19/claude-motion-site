@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noor Ahlberg · Design engineer</title>
+<meta name="description" content="Noor Ahlberg designs and builds interfaces you can almost touch.">
+<meta name="theme-color" content="#F3EEE8">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"><canvas id="bgc"></canvas></div>
+
+<header class="top">
+  <a class="chip g" href="#top" data-perch><span class="orb"></span>Noor Ahlberg</a>
+  <span class="chip g live" data-perch><i></i>Booking February</span>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="g card hcard tilt" data-perch="hero">
+      <p class="eyebrow">Design engineer · Copenhagen</p>
+      <h1>I design interfaces you can <em>almost</em> touch.</h1>
+      <p class="lede">Nine years of drawing, prototyping and shipping product UI. I sit between the design file and the pull request, so the thing you approved is the thing that ships.</p>
+      <div class="ctas"><a class="btn dark" href="#contact">Start a project <span>→</span></a><a class="btn g" href="#work">See the work</a></div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="g obj o1" data-perch><span class="tg on"><i></i></span><b>Glass mode</b></div>
+      <div class="g obj o2" data-perch><span class="sl"><i></i></span><small>Depth 72%</small></div>
+      <div class="g obj o3"><span class="ring"></span></div>
+      <div class="g obj o4" data-perch><b>Aa</b><small>Bricolage</small></div>
+      <div class="g obj o5"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+    <p class="pipnote"><span class="mini"></span>That little glass person is Pip. He follows your cursor, sits on cards when you stop, and jumps if you click him. You can pick him up, too.</p>
+  </section>
+
+  <section class="wrap stats">
+    <div class="g card st sun tilt" data-perch>
+      <div class="lbl"><span>Local time</span><span id="dayl">Daylight</span></div>
+      <svg class="arc" viewBox="0 0 200 80"><path d="M10 74 Q100 -14 190 74" /><circle id="sunp" r="6" cx="100" cy="30"/></svg>
+      <div class="big"><b id="clock">14:32</b><span>Copenhagen</span></div>
+    </div>
+    <div class="g card st tilt" data-perch><div class="lbl"><span>Experience</span></div><div class="big"><b class="count" data-to="9">0</b><span>years</span></div><div class="dots" aria-hidden="true"></div></div>
+    <div class="g card st tilt" data-perch><div class="lbl"><span>Shipped</span></div><div class="big"><b class="count" data-to="64">0</b><span>releases</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="g card st now tilt" data-perch><div class="lbl"><span>Currently</span><i class="pulse"></i></div><p>Design engineer at Frostline, three days a week</p></div>
+  </section>
+
+  <section class="wrap">
+    <div class="g card teams" data-perch>
+      <span class="tl">Teams I've shipped with</span>
+      <div class="mq"><div class="mqi" id="mq"></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <div class="sh"><h2>Selected <em>work</em></h2><p>Four products from the last few years. I led the design on each and wrote most of the front end.</p></div>
+    <div class="works">
+      <article class="g card wk tilt" data-perch style="--t1:#CBB8FF;--t2:#FFC9DE">
+        <div class="mock">
+          <div class="g ui player"><div class="cover"></div><div class="pt"><b>Low tide, slowly</b><small>Halvard Sound</small></div><div class="prog"><i></i></div><div class="pc"><span>⏮</span><span class="pp">❚❚</span><span>⏭</span></div></div>
+          <div class="g ui fl q1">Up next · 3 songs</div>
+        </div>
+        <div class="meta"><div><h3>Tidesong <span>2025</span></h3><p>A calm music player that fades with the room's light.</p></div><div class="tags"><span>iOS</span><span>SwiftUI</span><span>Motion</span></div></div>
+      </article>
+      <article class="g card wk tilt" data-perch style="--t1:#AEE6D3;--t2:#CDE3FF">
+        <div class="mock">
+          <div class="g ui dash"><small>Saved this month</small><b>€4,820</b><div class="ch"><i style="--h:35%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:68%"></i><i style="--h:60%"></i><i style="--h:88%" class="hi"></i><i style="--h:72%"></i></div></div>
+          <div class="g ui fl q2"><b>+ €320</b><small>Rounded up this week</small></div>
+        </div>
+        <div class="meta"><div><h3>Pennyleaf <span>2024</span></h3><p>Saving made visible, one rounded-up coffee at a time.</p></div><div class="tags"><span>Web app</span><span>TypeScript</span><span>Data viz</span></div></div>
+      </article>
+      <article class="g card wk tilt" data-perch style="--t1:#FFD3B5;--t2:#FFF0B8">
+        <div class="mock">
+          <div class="g ui notes"><b>Studio notes</b><p><i></i><i></i><i class="s"></i></p><p><i></i><i class="s"></i></p><span class="tagc">#research</span></div>
+          <div class="g ui fl q3">✓ Synced on 3 devices</div>
+        </div>
+        <div class="meta"><div><h3>Quillroom <span>2024</span></h3><p>A notes app for design teams that keeps sketches and words together.</p></div><div class="tags"><span>Electron</span><span>React</span><span>Sync</span></div></div>
+      </article>
+      <article class="g card wk tilt" data-perch style="--t1:#B8D4FF;--t2:#D8C8FF">
+        <div class="mock kit">
+          <span class="g ui k1"><span class="tg on"><i></i></span></span>
+          <span class="g ui k2">Continue</span>
+          <span class="g ui k3"><span class="ring sm"></span></span>
+          <span class="g ui k4">Aa</span>
+        </div>
+        <div class="meta"><div><h3>Prism UI <span>2023</span></h3><p>A glass design system with 140 components and one rule: everything catches light.</p></div><div class="tags"><span>Design system</span><span>Figma</span><span>CSS</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap play" id="pip">
+    <div class="g card pcard" data-perch="play">
+      <div class="pl"><p class="eyebrow">Playground</p><h2>Say hi to <em>Pip</em>.</h2><p>He's made of the same glass as everything else on this page. Give him something to do.</p></div>
+      <div class="pbtns" id="pbtns">
+        <button class="btn g" data-act="wave" type="button">✋ Wave</button>
+        <button class="btn g" data-act="jump" type="button">↑ Jump</button>
+        <button class="btn g" data-act="dance" type="button">♪ Dance</button>
+        <button class="btn g" data-act="flip" type="button">↻ Backflip</button>
+        <button class="btn g" data-act="sit" type="button">⌂ Sit here</button>
+        <button class="btn g" data-act="follow" type="button" aria-pressed="true">◎ Follow me</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="process">
+    <div class="sh"><h2>How I <em>work</em></h2><p>Small loops, real code early, and no hand-off gap.</p></div>
+    <div class="steps">
+      <div class="g card step tilt" data-perch><span class="n">01</span><h3>Listen</h3><p>A week with your team, your users and your numbers before any pixels.</p></div>
+      <div class="g card step tilt" data-perch><span class="n">02</span><h3>Sketch</h3><p>Rough ideas on paper and in code, tested with real people by Friday.</p></div>
+      <div class="g card step tilt" data-perch><span class="n">03</span><h3>Build</h3><p>Production front end, in your repo, reviewed like any other engineer.</p></div>
+      <div class="g card step tilt" data-perch><span class="n">04</span><h3>Polish</h3><p>Motion, sound and the last 10% that makes it feel finished.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap xp">
+    <div class="sh"><h2>Where I've <em>been</em></h2></div>
+    <div class="g card tline" data-perch>
+      <div class="row"><span>2023 – now</span><b>Frostline</b><em>Design engineer</em></div>
+      <div class="row"><span>2020 – 2023</span><b>Halvard Sound</b><em>Lead product designer</em></div>
+      <div class="row"><span>2018 – 2020</span><b>Pennyleaf</b><em>Product designer</em></div>
+      <div class="row"><span>2016 – 2018</span><b>Studio Brisk</b><em>Front-end developer</em></div>
+    </div>
+  </section>
+
+  <section class="wrap words">
+    <div class="sh"><h2>Kind <em>words</em></h2></div>
+    <div class="qs">
+      <figure class="g card q tilt" data-perch><blockquote>Noor shipped in six weeks what we had been designing for six months.</blockquote><figcaption><span class="av a1"></span>Mara Lind<small>CPO, Frostline</small></figcaption></figure>
+      <figure class="g card q tilt" data-perch><blockquote>The rare designer whose pull requests get approved on the first pass.</blockquote><figcaption><span class="av a2"></span>Tom Okafor<small>Staff engineer, Halvard</small></figcaption></figure>
+      <figure class="g card q tilt" data-perch><blockquote>Everything Noor touches feels a little more alive.</blockquote><figcaption><span class="av a3"></span>Ines Calder<small>Founder, Quillroom</small></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="g card cta" data-perch>
+      <p class="eyebrow">Two spots open from February</p>
+      <h2>Let's make something you can <em>almost</em> touch.</h2>
+      <div class="ctas"><button class="btn dark" id="copy" type="button">hello@noorahlberg.example <span>⧉</span></button><a class="btn g" href="#top">Back to top ↑</a></div>
+    </div>
+  </section>
+
+  <footer class="wrap foot"><span>© 2026 Noor Ahlberg</span><span>Made of glass in Copenhagen</span></footer>
+</main>
+
+<nav class="dock g" id="dock">
+  <a href="#top" class="on">Home</a><a href="#work">Work</a><a href="#pip">Pip</a><a href="#process">Process</a><a href="#contact">Contact</a>
+</nav>
+
+<div class="pip" id="pipwrap"><canvas id="pipc"></canvas></div>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

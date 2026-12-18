@@ -3,6 +3,152 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "lunae-template",
+    "title": "Lunae · Nail studio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Beauty",
+      "Studio",
+      "Dark",
+      "Bold"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/lunae-template.mp4?v=1",
+    "poster": "media/lunae-template.jpg?v=1",
+    "card": "media/cards/lunae-template-hd.mp4?v=1",
+    "card_poster": "media/cards/lunae-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A bold black and lime site for a nail studio in Cabinet Grotesk and General Sans. Its centrepiece is a live set designer: pick shape, length, finish, colour and art, watch a fan of nails update with chrome sheen, pearl shimmer and cat-eye light that follow the cursor, get a price and time estimate, then book that exact set on WhatsApp. Plus a scroll-told promise, draggable recent sets, about, menu and FAQ.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Live nail set designer: shape, length, finish, colour and art",
+        "Chrome, pearl, jelly, cat-eye and matte finishes with moving light",
+        "Price and time estimate, one-tap booking with the set prefilled",
+        "Pinned preview and swipeable options on phones",
+        "Scroll-told promise with floating sets",
+        "Draggable recent sets that load into the designer",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/lunae/index.html"
+  },
+  {
+    "id": "opaline-template",
+    "title": "Opaline · Aesthetic clinic",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Beauty",
+      "Clinic",
+      "Dark",
+      "Glass"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/opaline-template.mp4?v=1",
+    "poster": "media/opaline-template.jpg?v=1",
+    "card": "media/cards/opaline-template-hd.mp4?v=1",
+    "card_poster": "media/cards/opaline-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A dark, gold-lit site for a doctor-led aesthetic clinic in Cormorant Garamond and Jost, built in warm liquid glass. A liquid-glass droplet follows the cursor across the hero portrait and bends the light through it. Then a word-by-word statement, a twelve-treatment library, a skin dossier with a scanning readout, a before-and-after slider with a glass handle, the doctor, FAQ and a consultation form.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "WebGL liquid-glass droplet that refracts the hero portrait",
+        "Every panel in frosted liquid glass",
+        "Statement that lights up word by word on scroll",
+        "Twelve-treatment library in two sets",
+        "Skin dossier with an animated scan and readouts",
+        "Before and after slider with category filters",
+        "Working consultation form",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/opaline/index.html"
+  },
+  {
+    "id": "lucent-template",
+    "title": "Lucent · AI copilot",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Dark",
+      "Glass"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/lucent-template.mp4?v=1",
+    "poster": "media/lucent-template.jpg?v=1",
+    "card": "media/cards/lucent-template-hd.mp4?v=1",
+    "card_poster": "media/cards/lucent-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A dusk-lit SaaS site for an AI copilot that shows its work, in Newsreader and Geist, built entirely in 3D liquid glass over misty landscapes. The assistant answers questions while it reads, shows its reasoning and links every claim to the exact clause in its sources. Plus integrations that connect live, an approval feed, a request flow you can approve, a platform bento, a working command palette, stats, trust, FAQ tabs and a final call to action.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Every surface in frosted liquid glass over misty landscapes",
+        "Assistant that reads, shows its reasoning and cites its sources",
+        "Hover a citation to light up the exact clause",
+        "Request flow with a live approve or decline card",
+        "Integrations that connect one by one, live approval feed",
+        "Working command palette on Cmd K",
+        "FAQ tabs, counters and a moving strip of results",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/lucent/index.html"
+  },
+  {
+    "id": "lumo-template",
+    "title": "Lumo · Glass portfolio with Pip",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Personal",
+      "Glass",
+      "Pastel"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/lumo-template.mp4?v=1",
+    "poster": "media/lumo-template.jpg?v=1",
+    "card": "media/cards/lumo-template-hd.mp4?v=1",
+    "card_poster": "media/cards/lumo-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-18",
+    "summary": "A design engineer's portfolio where every surface is 3D liquid glass over a drifting pastel field, in Bricolage Grotesque, Inter and Instrument Serif. It stars Pip, a tiny person made of frosted glass and rendered live in WebGL: he runs after the cursor, sits on the edge of cards when you stop, jumps or backflips when clicked, and can be picked up and dropped. Plus stats, work, a Pip playground, process, timeline, kind words and contact.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Pip: a tiny WebGL glass person who runs, sits, jumps and backflips",
+        "Pick Pip up and drop him onto any card",
+        "Playground buttons: wave, jump, dance, backflip, sit, follow",
+        "Every surface in frosted 3D liquid glass with cursor highlights",
+        "Live local time with a sun arc, counters and project mockups",
+        "Tap to send Pip anywhere on phones",
+        "Smooth scroll, native momentum on phones"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/lumo/index.html"
+  },
+  {
     "id": "calla-template",
     "title": "Calla · AI agents SaaS",
     "kind": "template",

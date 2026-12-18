@@ -88,7 +88,19 @@ void main(){
     ['R', 'T', 'Z', 'INC', 'SPIN', 'M'].forEach(k => U[k] = gl.getUniformLocation(pg, k));
   }
   let SC = 1, QS = 1, slow = 0;
-  const sizeGL = () => { VW = innerWidth; VH = innerHeight; const cap = 1100; SC = Math.min(1, cap / Math.max(cv.clientWidth, 1)) * Math.min(devicePixelRatio, 1.25) * QS; cv.width = Math.round(cv.clientWidth * SC); cv.height = Math.round(cv.clientHeight * SC); if (gl) gl.viewport(0, 0, cv.width, cv.height); sizeO(); };
+  const TOUCH = matchMedia('(hover: none)').matches;
+  let lastW = 0;
+  const sizeGL = force => {
+    VW = innerWidth; VH = innerHeight;
+    // phones: the address bar changes the height while scrolling; re-creating the canvas then makes it flash, so only react to width changes
+    if (!force && TOUCH && lastW === cv.clientWidth && cv.width) return;
+    lastW = cv.clientWidth;
+    const cap = TOUCH ? 720 : 1100;
+    SC = Math.min(1, cap / Math.max(cv.clientWidth, 1)) * Math.min(devicePixelRatio, TOUCH ? 1 : 1.25) * QS;
+    cv.width = Math.round(cv.clientWidth * SC); cv.height = Math.round(cv.clientHeight * SC);
+    if (gl) gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    sizeO();
+  };
 
   // interaction: drag to tilt and spin, cursor bends the stars
   let inc = .24, tInc = .24, spin = 0, tSpin = 0, mx = -9999, my = -9999, dragging = false, sx = 0, sy = 0, si0 = 0, ss0 = 0;
@@ -114,9 +126,9 @@ void main(){
   let zoom = 1, lt = performance.now();
   const frame = now => {
     const raw = now - lt, dt = Math.min(.05, raw / 1000); lt = now;
-    if (heroOn && raw > 24) { if (++slow > 20 && QS > .45) { QS *= .8; slow = 0; sizeGL(); } } else slow = Math.max(0, slow - 1);
+    if (!TOUCH && heroOn && raw > 24) { if (++slow > 20 && QS > .45) { QS *= .8; slow = 0; sizeGL(true); } } else slow = Math.max(0, slow - 1);
     if (heroOn) {
-      const r = hero.getBoundingClientRect(), p = clamp(-r.top / (hero.offsetHeight - VH));
+      const r = hero.getBoundingClientRect(), SH = stage.clientHeight, p = clamp(-r.top / (hero.offsetHeight - SH));
       const tz = 1 + Math.pow(smooth(0, .82, p), 2.2) * 26; zoom += (tz - zoom) * .12;
       inc += (tInc - inc) * .08; spin += (tSpin - spin) * .08;
       h1a.style.transform = `translate3d(${-p * 30}vw,0,0)`; h1b.style.transform = `translate3d(${p * 30}vw,0,0)`;
@@ -127,8 +139,8 @@ void main(){
       dist.innerHTML = `r = ${(24 / zoom).toFixed(2)} r<sub>s</sub>`;
       incl.textContent = `tilt ${Math.round(inc / .62 * 45)}°`;
       if (glOK && p < .9) {
-        gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, now / 1000); gl.uniform1f(U.Z, zoom); gl.uniform1f(U.INC, inc); gl.uniform1f(U.SPIN, spin);
-        const rr = cv.getBoundingClientRect(); gl.uniform2f(U.M, (mx - rr.left) * SC, (rr.bottom - my) * SC);
+        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.uniform2f(U.R, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.uniform1f(U.T, now / 1000); gl.uniform1f(U.Z, zoom); gl.uniform1f(U.INC, inc); gl.uniform1f(U.SPIN, spin);
+        const rr = cv.getBoundingClientRect(); gl.uniform2f(U.M, (mx - rr.left) * gl.drawingBufferWidth / rr.width, (rr.bottom - my) * gl.drawingBufferHeight / rr.height);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       // orbiting agents
@@ -155,7 +167,7 @@ void main(){
     }
     requestAnimationFrame(frame);
   };
-  sizeGL(); addEventListener('resize', sizeGL);
+  sizeGL(true); addEventListener('resize', () => sizeGL());
   if (!glOK) stage.style.background = 'radial-gradient(circle at 50% 50%,#000 12%,#ff8a3d 13%,#3a1404 22%,#000 40%)';
   requestAnimationFrame(frame);
 

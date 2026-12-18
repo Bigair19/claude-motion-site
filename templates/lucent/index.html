@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lucent · The AI copilot that shows its work</title>
+<meta name="theme-color" content="#14161B">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/fog.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"><canvas id="bgc"></canvas></div>
+
+<nav class="nav g fixed" id="nav">
+  <a class="logo" href="#top"><span class="lm"></span>Lucent</a>
+  <div class="links"><a href="#how">How it works</a><a href="#team">Platform</a><a href="#trust">Security</a><a href="#faq">FAQ</a></div>
+  <div class="nr"><button class="kbtn" id="kopen" type="button">⌘K</button><a class="btn light" href="#start">Book a demo <span>→</span></a></div>
+</nav>
+
+<main id="top">
+  <header class="hero" data-bg="fog">
+    <h1 class="ht"><span>The AI copilot</span><br><span>that <em>shows its work.</em></span></h1>
+    <p class="sub">Lucent reads every page, cites every answer and keeps a person in charge of every decision that matters.</p>
+    <form class="mail g" id="mail"><input type="email" placeholder="Work email" aria-label="Work email" required><button class="btn light" type="submit">Book a demo <span>→</span></button></form>
+    <p class="tour"><span>▷</span> Watch the two-minute tour</p>
+
+    <div class="app g" id="app">
+      <aside class="aside">
+        <p class="al"><span class="lm"></span>Lucent <i>⌄</i></p>
+        <button class="ask" type="button" data-k>⌕ Ask anything… <kbd>⌘K</kbd></button>
+        <a>▦ Overview</a><a>✉ Inbox <b>4</b></a><a>▤ Records</a><a>⇢ Pipeline</a><a>⟳ Workflows</a><a class="on">✦ Assistant</a>
+        <p class="ah">Your agents</p>
+        <span class="ag"><i></i>Research<em>Live</em></span><span class="ag"><i></i>Support<em>Live</em></span><span class="ag"><i></i>Finance<em>Live</em></span><span class="ag off"><i></i>Operations<em>Paused</em></span>
+        <p class="me"><span class="av"></span>Maya Kerr</p>
+      </aside>
+      <section class="chat">
+        <div class="ctop"><b>Assistant</b><span class="sw"><label><input type="checkbox" id="showwork" checked><i></i>Show its work</label></span><span class="pill">● Live</span></div>
+        <div class="thread" id="thread"></div>
+        <div class="sugg" id="sugg"></div>
+        <form class="cin g" id="cin"><input id="cq" placeholder="Ask a follow-up…" autocomplete="off"><button type="submit" aria-label="Send">↑</button></form>
+      </section>
+      <section class="src">
+        <div class="sh2"><b>Sources</b><span id="srcn">0 reading</span></div>
+        <div class="docs" id="docs"></div>
+      </section>
+    </div>
+  </header>
+
+  <section class="logos">
+    <p>Trusted by risk, legal and finance teams at 400+ companies</p>
+    <div class="lg" id="lg"></div>
+  </section>
+
+  <section class="sec" id="how" data-bg="valley">
+    <div class="sh"><h2>Clears the routine.<br><em>Asks about the rest.</em></h2><p>Lucent works through your team's review queue the way a careful colleague would, and stops for anything that needs a person.</p></div>
+    <div class="bento g">
+      <div class="bcell">
+        <div class="ints" id="ints"></div>
+        <p class="conn" id="conn">◐ Connecting…</p>
+      </div>
+      <div class="bcell mid">
+        <p class="by"><span class="lm sm"></span>Lucent</p>
+        <h3 class="ans">Renewals rose <mark id="mk">from 66% to 74%</mark> after the March pricing change.</h3>
+        <span class="cite">▢ Q3 report.pdf · p.4</span>
+      </div>
+      <div class="bcell feedc">
+        <div class="fh"><span>Today</span><b><span id="handled">129</span> handled on their own</b></div>
+        <ul class="feed" id="feed"></ul>
+      </div>
+      <div class="fx"><b>⌁ Learns your workspace</b><p>Connects to the tools, files and data you already use. Everything stays private to your team.</p></div>
+      <div class="fx"><b>◎ Shows its work</b><p>Every answer links back to the source behind it, so anyone can check it in seconds.</p></div>
+      <div class="fx"><b>⚑ Keeps you in charge</b><p>Routine work runs on its own. Anything that needs judgement comes to you first.</p></div>
+    </div>
+  </section>
+
+  <section class="sec flow" data-bg="lake">
+    <div class="sh"><h2>Work that <em>moves on its own.</em></h2><p>Follow one access request from the moment it lands to the moment someone says yes.</p></div>
+    <div class="flw g" id="flw">
+      <ol class="fsteps" id="fsteps">
+        <li><i>✉</i><div><b>Request arrives</b><small>“Can I get admin on the billing dashboard?” from Theo in team chat</small></div></li>
+        <li><i>☺</i><div><b>Owner found</b><small>Billing dashboard is owned by Priya Nair, Finance</small></div></li>
+        <li><i>§</i><div><b>Policy matched</b><small>Access policy 4.2: admin roles expire after 30 days</small></div></li>
+        <li><i>✎</i><div><b>Reply drafted</b><small>96% confidence · grant for 30 days</small></div></li>
+      </ol>
+      <div class="dec g" id="dec">
+        <p class="dt">Needs your approval</p>
+        <h3>Grant admin access to Theo?</h3>
+        <dl><div><dt>Role</dt><dd>Admin</dd></div><div><dt>Duration</dt><dd>30 days</dd></div><div><dt>Policy</dt><dd>4.2 · Access</dd></div></dl>
+        <div class="db"><button class="btn ghost" type="button" id="decl">Decline</button><button class="btn light" type="button" id="appr">Approve</button></div>
+        <p class="dres" id="dres"><span id="clk">0</span>s since the request arrived</p>
+      </div>
+      <button class="replay" id="replay" type="button">↺ Replay</button>
+    </div>
+  </section>
+
+  <section class="sec feats">
+    <div class="ft"><figure class="g fimg"><img src="img/valley.webp" alt="" loading="lazy"></figure><div><p class="num">01</p><h3>Every request, <em>understood.</em></h3><p>Lucent reads the message, the thread and the files behind it before it does anything.</p></div></div>
+    <div class="ft rev"><figure class="g fimg"><img src="img/lake.webp" alt="" loading="lazy"></figure><div><p class="num">02</p><h3>The work, <em>already drafted.</em></h3><p>Replies, renewals and reconciliations arrive ready to send, with sources attached.</p></div></div>
+    <div class="ft"><figure class="g fimg"><img src="img/hills.webp" alt="" loading="lazy"></figure><div><p class="num">03</p><h3>You make <em>the call.</em></h3><p>Approve, edit or decline in one place. Lucent learns from every decision you make.</p></div></div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="sh"><h2>Everything <em>your team needs.</em></h2><p>One calm workspace for the people who sign off.</p></div>
+    <div class="grid6">
+      <div class="g c tilt"><p class="ct">Comments and mentions</p><div class="cmt"><span class="av a2"></span><p><b>Priya</b> <mark>@Theo</mark> can you confirm the cap on Northwind?</p></div><div class="cmt r"><span class="av a3"></span><p><b>Theo</b> Confirmed, 8% per the MSA. Approving now.</p></div></div>
+      <div class="g c tilt"><p class="ct">Active users</p><b class="bn" data-n="12480">0</b><span class="up">↑ 18.2%</span><svg class="spark" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 C20 46 30 40 50 42 S80 30 100 28 130 22 150 18 180 8 200 6"/></svg></div>
+      <div class="g c tilt"><p class="ct">Members</p><ul class="mem" id="mem"></ul></div>
+      <div class="g c tilt"><p class="ct">Automations</p><div class="auto"><span>Form submitted</span><i>↓</i><span>Wait 1 day</span><i>↓</i><span class="on">Send welcome email</span></div></div>
+      <div class="g c tilt"><p class="ct">Inbox</p><ul class="inb"><li><b>Northwind</b><span>Renewal ready for sign-off</span><em>2m</em></li><li><b>Halcyon</b><span>Auto-renews in 21 days</span><em>1h</em></li><li><b>Brightline</b><span>Invoice matched to PO</span><em>3h</em></li></ul></div>
+      <div class="g c tilt kc" data-k><p class="ct">Search everything</p><div class="kfake"><span>⌕ Find a contract, policy or person</span><kbd>⌘K</kbd></div><p class="kh">Click or press ⌘K</p></div>
+    </div>
+  </section>
+
+  <section class="sec stats" data-bg="lake">
+    <div class="sbig"><b data-n="2.4" data-d="1" data-s="M">0</b><p>documents read, checked and cited by Lucent this year</p></div>
+    <div class="sts">
+      <div class="g s"><b data-n="400" data-s="+">0</b><span>regulated teams</span></div>
+      <div class="g s"><b data-n="31">0</b><span>hours back per team, every week</span></div>
+      <div class="g s"><b data-n="99.2" data-d="1" data-s="%">0</b><span>of answers linked to a source</span></div>
+      <div class="g s"><b data-n="4" data-s=" min">0</b><span>average first response</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="trust">
+    <div class="sh"><h2>Built for teams <em>that get audited.</em></h2></div>
+    <div class="trust">
+      <div class="g t tilt"><i>◈</i><b>SOC 2 Type II</b><p>Independently audited every year.</p></div>
+      <div class="g t tilt"><i>⊘</i><b>Never trained on your data</b><p>Your files stay yours, full stop.</p></div>
+      <div class="g t tilt"><i>☺</i><b>A person on every exception</b><p>Nothing unusual leaves without a yes.</p></div>
+      <div class="g t tilt"><i>≡</i><b>A complete audit trail</b><p>Every step, source and decision, kept.</p></div>
+    </div>
+  </section>
+
+  <section class="sec words">
+    <div class="sh"><h2>In <em>their words.</em></h2></div>
+    <div class="out" id="out"></div>
+  </section>
+
+  <section class="sec" id="blog">
+    <div class="sh"><h2>From the <em>journal.</em></h2></div>
+    <div class="posts">
+      <article class="g post big tilt"><img src="img/fog.webp" alt="" loading="lazy"><div><small>Product · Nov 12, 2026</small><h3>Why every answer shows its sources</h3><p>Trust is a feature you can see. How we built citations into the core of Lucent.</p></div></article>
+      <article class="g post tilt"><img src="img/valley.webp" alt="" loading="lazy"><div><small>Changelog · Nov 4</small><h3>Approvals now work in team chat</h3></div></article>
+      <article class="g post tilt"><img src="img/hills.webp" alt="" loading="lazy"><div><small>Field notes · Oct 21</small><h3>What 400 audit teams taught us</h3></div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sh"><h2>Before <em>you ask.</em></h2></div>
+    <div class="faq g">
+      <div class="tabs" id="tabs"></div>
+      <div class="qa" id="qa"></div>
+    </div>
+  </section>
+
+  <section class="sec cta" id="start" data-bg="hills">
+    <div class="ctac g">
+      <h2>The work is ready.<br><em>The decision is yours.</em></h2>
+      <p>Start a free 14-day pilot. No credit card.</p>
+      <div class="cb"><a class="btn light" href="#top">Get started <span>→</span></a><a class="btn ghost" href="#top">Talk to sales</a></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><a class="logo" href="#top"><span class="lm"></span>Lucent</a><p>The AI copilot that shows its work.</p></div>
+    <div class="fl"><div><h5>Product</h5><a href="#how">How it works</a><a href="#team">Platform</a><a href="#trust">Security</a></div><div><h5>Company</h5><a href="#blog">Journal</a><a href="#top">Careers</a><a href="#top">Contact</a></div><div><h5>Legal</h5><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">DPA</a></div></div>
+    <p class="fb">© 2026 Lucent Labs</p>
+  </footer>
+</main>
+
+<div class="kpal" id="kpal" aria-hidden="true">
+  <div class="kbox g fixed"><input id="kin" placeholder="Search contracts, policies, people…" autocomplete="off"><ul id="kres"></ul><p class="kf">↑↓ to move · Enter to open · Esc to close</p></div>
+</div>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
