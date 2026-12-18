@@ -119,10 +119,10 @@ em{font-style:normal}
 .dbtns span{height:42px;border-radius:14px;display:grid;place-items:center;font-size:14px;font-weight:500;background:rgba(0,0,0,.06)}
 .dbtns .add{background:#1A1714;color:#fff}
 .rings{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;pointer-events:none;opacity:0;will-change:transform,opacity}
-.rings svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.rings svg{position:absolute;inset:0;transform:rotate(-90deg);will-change:transform}
 .rings circle{fill:none;stroke-width:9;stroke-linecap:round}
 .rings .tr{stroke:rgba(21,20,19,.06)}
-.rings .ar1{stroke:var(--c);filter:drop-shadow(0 0 8px var(--c));stroke-dasharray:var(--L) var(--L);stroke-dashoffset:var(--L)}
+.rings .ar1{stroke:var(--c);stroke-dasharray:var(--L) var(--L);stroke-dashoffset:var(--L)}
 .rl{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;font-size:13px;color:var(--ink2);white-space:nowrap;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);opacity:0;transform:scale(.8);transition:opacity .5s,transform .7s var(--spring)}
 .rl i{width:8px;height:8px;border-radius:50%}
 .rl b{color:var(--ink);font-weight:700}
@@ -204,8 +204,9 @@ em{font-style:normal}
 /* ================= DAY (horizontal) ================= */
 .day{position:relative;height:420vh}
 .hpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.sky{position:absolute;inset:0;background:var(--sky,linear-gradient(180deg,#F1E4D8,#E6E5E1))}
-.sky::after{content:"";position:absolute;left:var(--sx,10%);top:var(--sy,70%);width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,var(--sun,rgba(255,180,110,.45)),transparent 62%);filter:blur(10px)}
+.sky{position:absolute;inset:0;background:#E6E5E1}
+.sky .skl{position:absolute;inset:0;will-change:opacity}
+
 .dayhead{position:absolute;left:max(22px,calc((100% - var(--w))/2));top:max(100px,13vh);z-index:3}
 .dayhead h2{font-size:clamp(38px,4.4vw,64px);margin-top:16px}
 .dayring{position:absolute;right:max(22px,calc((100% - var(--w))/2));top:max(100px,13vh);display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;border-radius:99px;z-index:3}
@@ -235,7 +236,7 @@ em{font-style:normal}
 .nudge{flex:none;align-self:center;width:230px;padding:18px;border-radius:24px;font-size:15px;line-height:1.4}
 .nudge small{display:block;font-weight:600;font-size:12px;color:var(--per);margin-bottom:6px}
 .dprog{position:absolute;left:max(22px,calc((100% - var(--w))/2));right:max(22px,calc((100% - var(--w))/2));bottom:max(36px,5vh);height:2px;background:rgba(21,20,19,.08);border-radius:1px}
-.dprog i{display:block;height:100%;width:0;background:var(--per);border-radius:1px}
+.dprog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:var(--per);border-radius:1px}
 
 /* ================= TOOLS ================= */
 section.tools,section.chef,section.stories,section.pricing,section.faq{padding-top:170px}
@@ -592,3 +593,10 @@ p.rv.in{opacity:1;transform:none;filter:none}
   .cres{margin-top:-30px;padding:6px 16px 14px}
   .fl1{font-size:16px;gap:8px 20px}
 }
+
+/* performance: frosted look without live blur (the page behind is a calm flat grey); only the nav keeps real blur */
+.glass:not(.nav),.card,.rl,.dsheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
+.glass:not(.nav){background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.66))}
+.card{background:linear-gradient(165deg,#FFFFFF,#F6F5F2 60%)}
+.rl{background:rgba(255,255,255,.9)}
+.dsheet{background:rgba(252,250,246,.97)}

@@ -123,3 +123,5 @@ details.qa .fa>div{overflow:hidden}
 details.qa .fa p{color:var(--mut);font-size:15px;padding:0 22px 22px;max-width:62ch}
 @media(max-width:700px){.sec{padding:90px 0}.wrap{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}

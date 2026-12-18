@@ -2,23 +2,20 @@
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(180deg,#1E7F98 0%,#3FA2B7 45%,#8BCAD3 100%);color:#fff;user-select:none;-webkit-user-select:none}
 .hero .ttl{position:absolute;left:0;right:0;top:9vh;text-align:center;font-weight:600;font-size:min(38vw,54vh);letter-spacing:-.07em;line-height:.8;text-transform:uppercase;color:#fff;transform:translateY(30px);opacity:0;transition:transform 1.6s var(--e),opacity 1.2s}
 .ready .hero .ttl{transform:none;opacity:1}
-.subj{position:absolute;left:50%;bottom:0;height:88%;aspect-ratio:1403/2400;transform:translate(-50%,40px);opacity:0;transition:transform 1.6s .2s var(--e),opacity 1.2s .2s;filter:drop-shadow(0 30px 60px rgba(0,30,40,.25))}
+.subj{position:absolute;left:50%;bottom:0;height:90%;aspect-ratio:2/3;transform:translate(-50%,40px);opacity:0;transition:transform 1.6s .2s var(--e),opacity 1.2s .2s;}
 .ready .subj{transform:translate(-50%,0);opacity:1}
-.subj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
-.subj .scan{filter:grayscale(1) contrast(1.4) brightness(1.05) sepia(1) hue-rotate(150deg) saturate(4);clip-path:circle(0 at 50% 30%);mix-blend-mode:normal}
-#grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;clip-path:circle(0 at 50% 30%)}
-.vfo{position:absolute;inset:0;pointer-events:none;z-index:5}
-.vfo .br{position:absolute;width:44px;height:44px;border:1.5px solid rgba(255,255,255,.9)}
-.vfo .br:nth-child(1){left:7%;top:13%;border-right:0;border-bottom:0}
-.vfo .br:nth-child(2){right:7%;top:13%;border-left:0;border-bottom:0}
-.vfo .br:nth-child(3){left:7%;bottom:12%;border-right:0;border-top:0}
-.vfo .br:nth-child(4){right:7%;bottom:12%;border-left:0;border-top:0}
-.lens{position:absolute;left:0;top:0;width:clamp(150px,15vw,210px);aspect-ratio:1;z-index:6;pointer-events:none;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .5s,transform .6s var(--e)}
-.lens.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.subj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(to top,transparent 0,rgba(0,0,0,.35) 14%,#000 38%),linear-gradient(to right,transparent 6%,#000 30%,#000 70%,transparent 94%);-webkit-mask-composite:source-over;mask-image:linear-gradient(to top,transparent 0,rgba(0,0,0,.35) 14%,#000 38%),linear-gradient(to right,transparent 6%,#000 30%,#000 70%,transparent 94%);mask-composite:intersect}
+.subj::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(110,190,200,.35),transparent 45%);mix-blend-mode:soft-light;pointer-events:none}
+.lens{position:absolute;left:0;top:0;width:clamp(118px,10vw,150px);aspect-ratio:1;margin:calc(clamp(118px,10vw,150px)/-2) 0 0 calc(clamp(118px,10vw,150px)/-2);z-index:6;pointer-events:none;touch-action:none;opacity:0;transition:opacity .6s;will-change:transform}
+.lens.on{opacity:1}
+.lwin{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 20px 50px rgba(0,30,40,.35),inset 0 0 0 1px rgba(255,255,255,.4);transform:translateZ(0)}
+.lwin img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.lwin::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),transparent 45%);pointer-events:none}
+.ltag{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:4px 10px;border-radius:99px;background:rgba(11,11,12,.55)}
 .lens svg{position:absolute;inset:0;width:100%;height:100%;animation:rot 14s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 .read{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;white-space:nowrap}
-.read span{font-size:12px;letter-spacing:.04em;padding:5px 10px;border-radius:8px;background:rgba(11,11,12,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.read span{font-size:12px;letter-spacing:.04em;padding:5px 10px;border-radius:8px;background:rgba(11,11,12,.5)}
 .read b{font-weight:600;font-variant-numeric:tabular-nums;margin-right:4px;color:#fff}
 .lens.flip .read{left:auto;right:calc(100% + 14px);align-items:flex-end}
 .hintro{position:absolute;right:7%;top:auto;bottom:calc(12% + 22px);z-index:6;font-size:15px;max-width:250px;text-align:right;line-height:1.35;text-shadow:0 1px 10px rgba(0,30,40,.25)}
@@ -27,7 +24,7 @@
 .hud .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px;animation:bl 1.4s steps(2) infinite}
 @keyframes bl{50%{opacity:.2}}
 .hcta{position:absolute;left:7%;bottom:calc(12% + 22px);z-index:6;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-@media(max-width:800px){.hero{min-height:620px}.hero .ttl{top:13vh;font-size:29vw}.subj{height:66%}.hintro{display:none}.vfo .br:nth-child(1),.vfo .br:nth-child(2){top:22%}.hcta{top:auto;bottom:70px;left:50%;transform:translateX(-50%);flex-direction:row;z-index:7}.hcta .btn{height:44px;padding:0 16px;font-size:14px}.hud{bottom:22px}.hud .r span:not(:last-child){display:none}.read span{font-size:11px}}
+@media(max-width:800px){.hero{min-height:620px}.hero .ttl{top:13vh;font-size:29vw}.subj{height:66%}.hintro{display:none}.hcta{top:auto;bottom:70px;left:50%;transform:translateX(-50%);flex-direction:row;z-index:7}.hcta .btn{height:44px;padding:0 16px;font-size:14px}.hud{bottom:22px}.hud .r span:not(:last-child){display:none}.read span{font-size:11px}}
 @media(max-width:420px){.hcta{left:16px;right:16px;transform:none}.hcta .btn{flex:1;padding:0 10px}}
 /* ---------- trust ---------- */
 .trust{padding:90px 0 30px;text-align:center}
@@ -167,3 +164,6 @@
 .ctb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ctt{position:relative;z-index:1;padding:clamp(22px,4vw,48px);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;width:100%;gap:20px;flex-wrap:wrap;background:linear-gradient(0deg,rgba(11,40,50,.45),transparent)}
 .ctt h2{font-size:clamp(40px,5vw,72px)}
+@media(max-width:800px){.lens .read{display:none}.lens{width:112px;height:112px;margin:-56px 0 0 -56px}}
+@media(pointer:fine){.lens{pointer-events:auto;cursor:grab}.lens.drag{cursor:grabbing}.lens.drag .lwin{box-shadow:0 26px 60px rgba(0,30,40,.45),inset 0 0 0 2px rgba(255,255,255,.7)}.subj{cursor:crosshair}}
+.ltag{font-size:10px;padding:3px 9px}.read span{font-size:11px;padding:4px 9px}

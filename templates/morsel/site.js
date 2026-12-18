@@ -21,7 +21,7 @@
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
-  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: true, syncTouchLerp: .075, touchInertiaMultiplier: 26 });
+  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .075, wheelMultiplier: .9, smoothWheel: true, syncTouch: false });
   const goTo = h => { const t = $(h); if (!t) return; lenis ? lenis.scrollTo(h === '#top' ? 0 : t, { duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) }) : t.scrollIntoView({ behavior: 'smooth' }); };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length < 2) return; e.preventDefault(); closeMenu(); goTo(h); }));
 
@@ -59,6 +59,7 @@
     el.innerHTML = `<span class="ln2"></span><span class="dot"></span><span class="lab glass"><b>${t.kcal} kcal</b><small>${t.name}</small></span>`;
     arEl.append(el); return { el, t, ln: $('.ln2', el), lab: $('.lab', el) };
   });
+  const ringSvg = $('svg', rings);
   const arcs = $$('.ar1', rings).map(c => { const L = 2 * Math.PI * +c.getAttribute('r'); c.style.setProperty('--L', L); return { c, L, v: parseFloat(c.style.getPropertyValue('--v')) }; });
   function coverZ(w, h) { return Math.max(w / H.W0, h / H.H0); }
   function heroLayout() {
@@ -104,7 +105,7 @@
     const m = VW < 641;
     const a = oc(seg(p, 0, .14));
     htxt.style.transform = `translateY(${-a * 120}px) scale(${1 - a * .06})`; htxt.style.opacity = 1 - seg(p, 0, .1);
-    fzs.forEach((f, i) => { const k = +f.dataset.z; f.style.transform = `translate(${smx * 46 * k}px,${smy * 34 * k - p * VH * 1.1 * k}px) rotate(${(i % 2 ? 1 : -1) * p * 70 * k + Math.sin(now / 1700 + i * 1.3) * 6}deg) translateY(${Math.sin(now / 1300 + i) * 10}px)`; f.style.opacity = (1 - seg(p, .02, .2)); }); htxt.style.filter = `blur(${seg(p, .02, .12) * 10}px)`;
+    fzs.forEach((f, i) => { const k = +f.dataset.z; f.style.transform = `translate(${smx * 46 * k}px,${smy * 34 * k - p * VH * 1.1 * k}px) rotate(${(i % 2 ? 1 : -1) * p * 70 * k + Math.sin(now / 1700 + i * 1.3) * 6}deg) translateY(${Math.sin(now / 1300 + i) * 10}px)`; f.style.opacity = (1 - seg(p, .02, .2)); }); 
     htxt.style.pointerEvents = p > .05 ? 'none' : '';
     cue.style.opacity = 1 - seg(p, 0, .05);
     shade.style.opacity = lerp(.25, .15, a) + seg(p, .44, .6) * .6;
@@ -113,9 +114,9 @@
     const P0 = { x: lerp(PS.x, PF.x, gr), y: lerp(PS.y, PF.y, gr), w: lerp(PS.w, PF.w, gr), h: lerp(PS.h, PF.h, gr), r: lerp(PS.r, PF.r, gr) };
     const z = lerp(lerp(H.zS, H.z0, gr) * zoom, H.zP, mo), cx = lerp(lerp(H.cxS, H.cx0, gr), H.cxP, mo), cy = lerp(lerp(H.cyS, H.cy0, gr), H.cyP, mo);
     const ox = cx - VW / 2 - (FX - .5) * H.W0 * z, oy = cy - VH / 2 - (FY - .5) * H.H0 * z;
-    pimg.style.transform = `translate(calc(-50% + ${ox}px),calc(-50% + ${oy}px)) scale(${z})`;
+    const ptf = `translate(calc(-50% + ${ox.toFixed(1)}px),calc(-50% + ${oy.toFixed(1)}px)) scale(${z.toFixed(4)})`; if (pimg._t !== ptf) { pimg._t = ptf; pimg.style.transform = ptf; }
     const X = lerp(P0.x, P1.x, mo), Y = lerp(P0.y, P1.y, mo), W = lerp(P0.w, P1.w, mo), Hh = lerp(P0.h, P1.h, mo), R = lerp(P0.r, P1.r, mo);
-    photo.style.clipPath = `inset(${Y}px ${VW - X - W}px ${VH - Y - Hh}px ${X}px round ${R}px)`;
+    const cpv = `inset(${Y.toFixed(1)}px ${(VW - X - W).toFixed(1)}px ${(VH - Y - Hh).toFixed(1)}px ${X.toFixed(1)}px round ${R.toFixed(1)}px)`; if (photo._c !== cpv) { photo._c = cpv; photo.style.clipPath = cpv; }
     device.style.opacity = seg(p, .56, .64);
     device.style.transform = `scale(${lerp(1.06, 1, seg(p, .56, .66))})`;
     const sl = seg(p, .12, .3);
@@ -131,14 +132,16 @@
       el.style.transform = `translate(${VW / 2 + ox + (t.x - .5) * H.W0 * z}px,${VH / 2 + oy + (t.y - .5) * H.H0 * z}px)`;
     });
     const cur = +arn.dataset.v || 0, nx = lerp(cur, sum, .15);
-    arn.dataset.v = Math.abs(nx - sum) < .5 ? sum : nx; arn.textContent = Math.round(+arn.dataset.v);
+    arn.dataset.v = Math.abs(nx - sum) < .5 ? sum : nx; const av = Math.round(+arn.dataset.v); if (arn._v !== av) { arn._v = av; arn.textContent = av; }
     const sh = oc(seg(p, .66, .78));
     dsheet.style.setProperty('--y', (1 - sh) * 120 + '%');
-    dk.textContent = Math.round(412 * oc(seg(p, .68, .8)));
-    rings.style.opacity = seg(p, .74, .76);
+    const dkv = Math.round(412 * oc(seg(p, .68, .8))); if (dk._v !== dkv) { dk._v = dkv; dk.textContent = dkv; }
+    const rop = seg(p, .74, .76); if (rings._o !== rop) { rings._o = rop; rings.style.opacity = rop; }
     rings.classList.toggle('on', p > .82);
-    arcs.forEach((o, i) => { const f = oc(seg(p, .74 + i * .02, .9 + i * .02)); o.c.style.strokeDashoffset = o.L * (1 - o.v * f); });
-    $('svg', rings).style.transform = `rotate(${-90 + p * 40}deg)`;
+    if (p > .72) {
+      arcs.forEach((o, i) => { const f = oc(seg(p, .74 + i * .02, .9 + i * .02)); const d = (o.L * (1 - o.v * f)).toFixed(1); if (o._d !== d) { o._d = d; o.c.style.strokeDashoffset = d; } });
+      const rr = `rotate(${(-90 + p * 40).toFixed(2)}deg)`; if (ringSvg._r !== rr) { ringSvg._r = rr; ringSvg.style.transform = rr; }
+    }
   }
 
   /* ================= SWIPE DECK ================= */
@@ -294,6 +297,7 @@
     { a: [196, 200, 220], b: [222, 222, 228], sun: [150, 165, 230, .4], sx: 90, sy: 18 }
   ];
   let dayTot = 0, maxX = 0, MC = [];
+  const skyL = skies.map(s => { const d = document.createElement('i'); d.className = 'skl'; d.style.background = `radial-gradient(420px 420px at ${s.sx}% ${s.sy}%,rgba(${s.sun.join(',')}),transparent 62%),linear-gradient(180deg,rgb(${s.a}),rgb(${s.b}) 75%)`; d.style.opacity = 0; sky.append(d); return d; });
   function dayLayout() {
     const cw = meals[0].offsetWidth, pad = (VW - cw) / 2;
     track.style.paddingLeft = pad + 'px'; track.style.paddingRight = pad + 'px';
@@ -304,16 +308,14 @@
     const r = box(day); if (r.bottom < 0 || r.top > VH) return;
     const p = clamp(-r.top / (r.height - VH)), e = io4(seg(p, .04, .96)) * .5 + seg(p, .04, .96) * .5;
     track.style.transform = `translateX(${-maxX * e}px)`;
-    dprog.style.width = e * 100 + '%';
+    dprog.style.transform = `scaleX(${e})`;
     const f = e * 3, i = Math.min(2, Math.floor(f)), t = f - i, A = skies[i], B = skies[i + 1];
     const mix = (x, y) => x.map((v, k) => lerp(v, y[k], t));
     const ca = mix(A.a, B.a), cb = mix(A.b, B.b), cs = mix(A.sun, B.sun);
-    sky.style.setProperty('--sky', `linear-gradient(180deg,rgb(${ca.map(Math.round)}),rgb(${cb.map(Math.round)}) 75%)`);
-    sky.style.setProperty('--sun', `rgba(${cs.slice(0, 3).map(Math.round)},${cs[3].toFixed(2)})`);
-    sky.style.setProperty('--sx', lerp(A.sx, B.sx, t) + '%'); sky.style.setProperty('--sy', lerp(A.sy, B.sy, t) + '%');
+    skyL.forEach((L, k) => { const o = Math.round(clamp(1 - Math.abs(f - k)) * 100) / 100; if (L._o !== o) { L._o = o; L.style.opacity = o; } });
     let tot = 0; const tx = -maxX * e; meals.forEach((m, k) => { if (MC[k] + tx < VW * .56) tot += +m.dataset.k; });
     dayTot = lerp(dayTot, tot, .1); if (Math.abs(dayTot - tot) < .5) dayTot = tot;
-    dtotal.textContent = fmt(dayTot); dring.style.strokeDashoffset = 264 * (1 - Math.min(1, dayTot / 2000));
+    const dtv = Math.round(dayTot); if (dtotal._v !== dtv) { dtotal._v = dtv; dtotal.textContent = fmt(dayTot); } dring.style.strokeDashoffset = 264 * (1 - Math.min(1, dayTot / 2000));
   }
 
   /* ================= TOOLS ================= */
@@ -394,11 +396,12 @@
   }); });
 
   /* ================= MARQUEE ================= */
-  const mqi = $('#mqi'); let mqx = 0;
+  const mqi = $('#mqi'); let mqx = 0, mqHalf = 0;
   function mqFrame(dt) {
     const v = lenis ? Math.abs(lenis.velocity || 0) : 0;
+    const mr = box(mqi); if (mr.bottom < -50 || mr.top > VH + 50) return;
     mqx -= (0.6 + v * .25) * dt / 16;
-    const half = mqi.scrollWidth / 2; if (-mqx > half) mqx += half;
+    const half = mqHalf || (mqHalf = mqi.scrollWidth / 2); if (-mqx > half) mqx += half;
     mqi.style.transform = `translateX(${mqx}px)`;
   }
 
@@ -414,11 +417,11 @@
     }
     lastY = y;
     let act = -1; secIds.forEach((s, i) => { if (box(s).top < VH * .5) act = i; });
-    navLinks.forEach((a, i) => a.classList.toggle('on', i === act));
+    if (act !== frame._a) { frame._a = act; navLinks.forEach((a, i) => a.classList.toggle('on', i === act)); }
     heroFrame(); decFrame(); dayFrame(); mqFrame(dt);
     requestAnimationFrame(frame);
   }
-  function layout() { VW = vw(); VH = innerHeight; remeasure(); heroLayout(); decLayout(); dayLayout(); setMetric(metric); placeSeg(billEl, bbs, bpill); }
+  function layout() { VW = vw(); VH = innerHeight; mqHalf = 0; remeasure(); heroLayout(); decLayout(); dayLayout(); setMetric(metric); placeSeg(billEl, bbs, bpill); }
   addEventListener('resize', layout);
   new ResizeObserver(() => remeasure()).observe(document.body);
   layout();

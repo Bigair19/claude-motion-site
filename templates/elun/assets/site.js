@@ -50,3 +50,6 @@ D.counters=()=>$$('[data-count]').forEach(e=>cio.observe(e));
 D.qa=root=>$$('details.qa',root).forEach(d=>{$('summary',d).addEventListener('click',e=>{e.preventDefault();if(d.open){d.classList.remove('op');setTimeout(()=>d.open=false,550)}else{d.open=true;requestAnimationFrame(()=>d.classList.add('op'))}})});
 document.body.classList.add('ready');requestAnimationFrame(()=>{D.observe();D.counters()});
 })();
+
+/* smooth wheel scrolling; phones keep native momentum */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.Lenis)return;document.querySelectorAll('.items,[data-scroll]').forEach(e=>e.setAttribute('data-lenis-prevent',''));const l=new Lenis({lerp:.085,wheelMultiplier:.9,smoothWheel:true,syncTouch:false});window.__lenis=l;(function r(t){l.raf(t);requestAnimationFrame(r)})(0)})();

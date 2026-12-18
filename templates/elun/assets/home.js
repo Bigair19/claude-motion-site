@@ -1,23 +1,32 @@
 (function(){
 const D=window.EL,{$,$$}=D,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fine=matchMedia('(pointer:fine)').matches;
-/* ---------- hero scan */
-const hero=$('#hero'),subj=$('#subj'),scan=$('#scanimg'),lens=$('#lens'),gcv=$('#grid');
-const g=gcv.getContext('2d');const drawGrid=()=>{const r=subj.getBoundingClientRect();gcv.width=r.width;gcv.height=r.height;g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;for(let x=0;x<r.width;x+=14){g.beginPath();g.moveTo(x,0);g.lineTo(x,r.height);g.stroke()}for(let y=0;y<r.height;y+=14){g.beginPath();g.moveTo(0,y);g.lineTo(r.width,y);g.stroke()}};drawGrid();addEventListener('resize',drawGrid);
-let tx=innerWidth*.5,ty=innerHeight*.4,cx=tx,cy=ty,user=false,lastMove=0;
-if(fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;user=true;lastMove=performance.now()});hero.addEventListener('pointerleave',()=>{user=false})}
-hero.addEventListener('touchmove',e=>{const r=hero.getBoundingClientRect(),t=e.touches[0];tx=t.clientX-r.left;ty=t.clientY-r.top;user=true;lastMove=performance.now()},{passive:true});
-const zones=[[.5,.08,'forehead'],[.38,.17,'left cheek'],[.66,.15,'right cheek'],[.58,.16,'nose'],[.58,.25,'chin'],[.48,.33,'neck'],[.66,.34,'hand']];
-const rh=$('#rh'),rb=$('#rb'),rt=$('#rt'),zone=$('#zone');let vh=72,vb=.86,vt=31.8;
-(function lp(t){if(!user||t-lastMove>4000){const r=subj.getBoundingClientRect(),hr=hero.getBoundingClientRect(),a=t/2600;tx=r.left-hr.left+r.width*(.53+.14*Math.sin(a));ty=r.top-hr.top+r.height*(.19+.07*Math.sin(a*1.7))}
- cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;
- lens.style.left=cx+'px';lens.style.top=cy+'px';lens.classList.add('on');lens.classList.toggle('flip',cx>hero.offsetWidth*.62);
- const r=subj.getBoundingClientRect(),hr=hero.getBoundingClientRect(),lx=cx-(r.left-hr.left),ly=cy-(r.top-hr.top),rad=lens.offsetWidth/2;
- const cp=`circle(${rad}px at ${lx}px ${ly}px)`;scan.style.clipPath=cp;gcv.style.clipPath=cp;
- // readouts drift with position
- const nx=lx/r.width,ny=ly/r.height;let best=zones[0],bd=9;zones.forEach(z=>{const d=Math.hypot(z[0]-nx,z[1]-ny);if(d<bd){bd=d;best=z}});
- const th=bd<.12?60+Math.round(30*Math.abs(Math.sin(nx*7+ny*5))):0,tb=bd<.12?.7+.25*Math.abs(Math.cos(nx*9)):0,tt=bd<.12?31+Math.abs(Math.sin(ny*6))*2.4:0;
- vh+=(th-vh)*.08;vb+=(tb-vb)*.08;vt+=(tt-vt)*.08;rh.textContent=Math.round(vh);rb.textContent=vb.toFixed(2);rt.textContent=vt.toFixed(1);zone.textContent='Zone · '+(bd<.12?best[2]:'searching');
- requestAnimationFrame(lp)})(0);
+/* ---------- hero: wrinkle lens (desktop follows the pointer, touch screens scan on their own) */
+const hero=$('#hero'),subj=$('#subj'),lens=$('#lens'),aged=$('#aged'),hint=$('#hintro');
+const MAG=1.32;let G=null,tx=0,ty=0,cx=0,cy=0,started=false,inView=true,ptr=false;
+const geo=()=>{const hr=hero.getBoundingClientRect(),r=subj.getBoundingClientRect();G={sx:r.left-hr.left,sy:r.top-hr.top,sw:r.width,sh:r.height,rad:lens.offsetWidth/2,hw:hero.offsetWidth};aged.style.width=G.sw*MAG+'px';aged.style.height=G.sh*MAG+'px';if(!started){cx=tx=G.sx+G.sw*.46;cy=ty=G.sy+G.sh*.36}};
+addEventListener('resize',geo);addEventListener('load',geo);requestAnimationFrame(geo);setTimeout(geo,1900);subj.addEventListener('transitionend',geo);
+const keep=()=>{tx=clamp(tx,G.sx+G.rad*.4,G.sx+G.sw-G.rad*.4);ty=clamp(ty,G.sy+G.rad*.4,G.sy+G.sh-G.rad*.4)};
+if(fine){let dg=null;const at=e=>{const hr=hero.getBoundingClientRect();return[e.clientX-hr.left,e.clientY-hr.top]};
+ lens.addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=at(e);dg=[x-cx,y-cy];lens.setPointerCapture(e.pointerId);lens.classList.add('drag');started=true});
+ lens.addEventListener('pointermove',e=>{if(!dg)return;const[x,y]=at(e);tx=x-dg[0];ty=y-dg[1];keep()});
+ const up=()=>{dg=null;lens.classList.remove('drag')};lens.addEventListener('pointerup',up);lens.addEventListener('pointercancel',up);
+ subj.addEventListener('pointerdown',e=>{const[x,y]=at(e);tx=x;ty=y;keep();started=true});
+ if(hint)hint.textContent='Drag the lens across her skin to see the lines ELUN is made for.'}
+else if(hint)hint.textContent='ELUN scans her skin for the lines it is made to soften.';
+new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe(hero);
+const ZN=[[.3,'Forehead',62,'−41'],[.41,'Crow\'s feet',84,'−38'],[.49,'Cheeks',47,'−29'],[.59,'Smile lines',91,'−35'],[2,'Neck',53,'−24']];
+const rz=$('#rz'),rd=$('#rd'),ra=$('#ra'),zone=$('#zone');let zi=-1,dv=60,lastF='';
+(function lp(t){requestAnimationFrame(lp);if(!inView||!G)return;
+ if(!fine){const a=t/2300;tx=G.sx+G.sw*(.45+.11*Math.sin(a));ty=G.sy+G.sh*(.37+.13*Math.sin(a*1.6+.6))}
+ const k=fine?.22:.08;cx+=(tx-cx)*k;cy+=(ty-cy)*k;
+ const tf=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;if(tf===lastF&&zi>=0)return;lastF=tf;
+ lens.style.transform=tf;if(!lens.classList.contains('on'))lens.classList.add('on');
+ const lx=(cx-G.sx)*MAG,ly=(cy-G.sy)*MAG;aged.style.transform=`translate3d(${(G.rad-lx).toFixed(1)}px,${(G.rad-ly).toFixed(1)}px,0)`;
+ const fl=cx>G.hw*.6;if(fl!==lens._f){lens._f=fl;lens.classList.toggle('flip',fl)}
+ const ny=(cy-G.sy)/G.sh;let z=ZN.findIndex(q=>ny<q[0]);if(z<0)z=ZN.length-1;
+ if(z!==zi){zi=z;rz.textContent=ZN[z][1];ra.textContent=ZN[z][3];zone.textContent='Zone · '+ZN[z][1].toLowerCase()}
+ const tgt=ZN[z][2]+Math.round(6*Math.sin(cx*.05)),nd=Math.round(dv+(tgt-dv)*.1);if(nd!==dv){dv=nd;rd.textContent=dv}
+})(0);
 const clk=$('#clock');setInterval(()=>{clk.textContent=new Date().toLocaleTimeString('en-GB')},1000);
 /* ---------- trust */
 const ic='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
@@ -72,7 +81,7 @@ const h=D.reviews.map(rc).join('');$('#rrow .rtr').innerHTML=h+h;
 $('#jg').innerHTML=D.posts.slice(0,3).map((p,i)=>`<a class="jc rv d${i}" href="post.html?id=${p.id}"><div class="im"><img src="${p.img}" alt="" loading="lazy"></div><div class="m"><span class="pill">${p.cat}</span><span>${D.date(p.d)}</span></div><h3>${p.t}</h3></a>`).join('');
 $('#fq').innerHTML=D.faq.map(f=>`<details class="qa"><summary>${f[0]}<i>+</i></summary><div class="fa"><div><p>${f[1]}</p></div></div></details>`).join('');D.qa($('#fq'));
 /* ---------- scroll */
-const onS=()=>{const r=big.getBoundingClientRect(),k=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35),0,1),n=Math.round(k*bw.length);bw.forEach((w,i)=>w.classList.toggle('on',i<n))};
-addEventListener('scroll',onS,{passive:true});onS();
+let lastN=-1,tk=false;const onS=()=>{tk=false;const r=big.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;const k=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35),0,1),n=Math.round(k*bw.length);if(n===lastN)return;lastN=n;bw.forEach((w,i)=>w.classList.toggle('on',i<n))};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 D.observe();D.counters();
 })();
