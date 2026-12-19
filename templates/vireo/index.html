@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vireo Estates · Homes designed to be lived in</title>
+<meta name="description" content="Vireo designs and builds modern homes in extraordinary places.">
+<link rel="preload" href="assets/fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Vireo<sup>*</sup></a>
+  <nav class="links"><a href="#homes">Homes</a><a href="#map">Locations</a><a href="#details">Approach</a><a href="#journal">Journal</a></nav>
+  <a class="pill dark sm" href="#visit">Book a viewing</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hstage">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="hgrid">
+        <div class="hcopy">
+          <p class="kick">Vireo Estates · Homes for sale</p>
+          <h1>Extraordinary living begins here.</h1>
+          <p>Timeless architecture, exceptional locations and homes designed for your next chapter. Drag the sun to see this home at any hour.</p>
+          <div class="dial g" id="dial">
+            <span class="dl" id="dlabel">Morning</span>
+            <div class="track" id="dtrack" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="sun" id="dsun"></i></div>
+            <span class="dt" id="dtime">09:00</span>
+          </div>
+        </div>
+        <div class="house" id="house">
+          <img class="t0" src="img/day.webp" alt="The Larkspur, a modern white villa">
+          <img class="t1" src="img/gold.webp" alt="" aria-hidden="true">
+          <img class="t2" src="img/night.webp" alt="" aria-hidden="true">
+          <div class="htag g"><b>The Larkspur</b><span>North Shore · €1,150,000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision">
+    <h2 class="vh">Where your vision<br>finds its <span class="pillimg" tabindex="0"><img src="img/stone.webp" alt=""></span> home.</h2>
+    <p>Vireo is more than a place to live. Each home is drawn around the people who will live in it, built with care and meant to last for generations.</p>
+    <form class="mail g" id="mailf" novalidate><input type="email" placeholder="Your email address" aria-label="Your email address"><button class="pill dark" type="submit">Stay updated</button></form>
+    <p class="msg" id="mailmsg" aria-live="polite"></p>
+  </section>
+
+  <section class="homes" id="homes">
+    <div class="sh"><h2>Discover homes<br>designed to inspire.</h2><p>Handpicked residences where design, light and comfort meet.</p></div>
+    <div class="filters" id="filters">
+      <div class="fg"><span>Budget up to</span><b id="budv">€3.5M</b><input type="range" id="bud" min="1" max="3.5" step=".1" value="3.5" aria-label="Budget"></div>
+      <div class="fg"><span>Bedrooms</span><div class="chips" id="beds"><button type="button" data-b="0" class="on">Any</button><button type="button" data-b="3">3+</button><button type="button" data-b="4">4+</button><button type="button" data-b="5">5+</button></div></div>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="car" id="car">
+      <button class="arr l" id="prev" type="button" aria-label="Previous home">‹</button>
+      <div class="cards" id="cards"></div>
+      <button class="arr r" id="next" type="button" aria-label="Next home">›</button>
+    </div>
+  </section>
+
+  <section class="map" id="map">
+    <div class="mt"><h2>Five homes,<br>one coastline.</h2><p>Hover a pin to see the home. Tap it to jump to the listing.</p></div>
+    <div class="mbox" id="mbox">
+      <svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><path class="sea" d="M0 0h1000v560H0z"/><path class="land" d="M0 0h1000v120c-70 30-110 90-190 100s-140-40-220-10-90 120-180 140-160-20-230 30-120 120-180 120V0Z"/><path class="land" d="M0 560V440c70-10 140-60 230-30s120 90 210 70 150-90 250-80 160 70 310 40v120Z"/><path class="road" d="M40 90c140 40 260-10 380 30s200 110 340 70 160-40 210-10"/></svg>
+      <div id="pins"></div>
+      <div class="mcard g" id="mcard"><img alt=""><div><b></b><small></small></div></div>
+    </div>
+  </section>
+
+  <section class="details" id="details">
+    <div class="dh"><h2>The art of exceptional living<br>begins in the details.</h2><p>What makes every Vireo home feel like it was always meant to be there.</p></div>
+    <div class="dgrid">
+      <ol class="dlist" id="dlist"></ol>
+      <div class="dimg" id="dimg"><img src="img/living.webp" alt=""></div>
+    </div>
+  </section>
+
+  <section class="journal" id="journal">
+    <div class="sh row"><h2>Insights, trends<br>and inspiration.</h2><a class="pill dark arrow" href="#journal">View all <i>↗</i></a></div>
+    <div id="jfeat"></div>
+    <div class="jgrid" id="jgrid"></div>
+  </section>
+
+  <section class="faq">
+    <div class="sh row"><h2>Frequently<br>asked questions.</h2><p>Answers for every step of the way.</p></div>
+    <div id="acc"></div>
+  </section>
+
+  <section class="visit" id="visit">
+    <canvas id="sky2" aria-hidden="true"></canvas>
+    <div class="vin">
+      <h2>Your dream<br>home awaits.</h2>
+      <p>Book a private viewing of a finished Vireo home with one of our architects.</p>
+      <form class="book g" id="book" novalidate>
+        <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+        <div class="bin"><input type="text" placeholder="Your name" aria-label="Your name"><input type="email" placeholder="Email" aria-label="Email"><button class="pill dark" type="submit">Request viewing</button></div>
+        <p class="msg" id="bmsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="#top">Vireo<sup>*</sup></a>
+  <div class="fl"><a href="#homes">Homes</a><a href="#details">Approach</a><a href="#journal">Journal</a><a href="#visit">Contact</a></div>
+  <span>© 2026 Vireo Estates</span>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

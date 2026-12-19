@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines Brandt · Cut, copied and glued</title>
+<meta name="description" content="Ines Brandt is an independent designer making brands, books and screens with scissors, glue and a photocopier.">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Ines Brandt, home"><span class="lg" id="logo"></span></a>
+  <nav class="links"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></nav>
+  <a class="talk" href="#contact">Send a note</a>
+</header>
+
+<main id="top">
+  <!-- HERO: ransom note made of draggable cut-outs -->
+  <section class="hero" id="hero">
+    <div class="board" id="board">
+      <div class="ransom" id="ransom" aria-label="Ines makes odd little things."></div>
+      <i class="tape h1"></i><i class="tape h2"></i>
+      <p class="hand hnote">brands, books and screens,<br>cut + glued by Ines Brandt</p>
+      <div class="tools">
+        <button type="button" class="tool" id="recut"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg><span>Re-cut</span></button>
+        <button type="button" class="tool" id="glue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="13" rx="2"/><path d="M9 8V5h6v3M11 2h2"/></svg><span>Glue it straight</span></button>
+        <p class="mono thint" id="thint">drag any letter</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK: photocopier -->
+  <section class="work" id="work">
+    <div class="shead"><p class="mono">( 01 ) Selected work</p><h2 class="cut" data-cut="THE COPY ROOM"></h2><p class="lead">Pick a job, press copy. Every project comes out as a fresh two-colour riso print.</p></div>
+    <div class="copyroom">
+      <div class="copier" id="copier">
+        <div class="glass"><span class="scan" id="scan"></span><span class="mono glbl">A4 · 2 INK · 600 DPI</span></div>
+        <div class="panel">
+          <div class="lcd mono"><span>COPIES</span><b id="count">000</b><span id="jobn">JOB 01</span></div>
+          <div class="jobs" id="jobs" role="tablist" aria-label="Projects"></div>
+          <div class="pbtns">
+            <button type="button" class="mode mono" id="mode" aria-pressed="false">RISO</button>
+            <button type="button" class="copyb" id="copyb"><span>COPY</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="tray" id="tray" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS: one line, three stages -->
+  <section class="process" id="process">
+    <div class="pstick">
+      <div class="ptext">
+        <p class="mono">( 02 ) Process</p>
+        <ol class="plist" id="plist"></ol>
+        <p class="pdesc" id="pdesc"></p>
+      </div>
+      <div class="pfig"><svg viewBox="0 0 400 400" aria-hidden="true"><path id="morph" d=""/><g id="pstamp" class="pstamp"><rect x="232" y="240" width="120" height="54" rx="6"/><text x="292" y="275" text-anchor="middle">SHIPPED</text></g></svg><p class="mono pprog"><span id="pnum">01</span> / 03</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT: label maker -->
+  <section class="about" id="about">
+    <figure class="polaroid"><img src="img/desk.webp" alt="Ines's desk with sketches, swatches, tape and scissors" loading="lazy"><figcaption class="hand">the desk, on a tidy day</figcaption></figure>
+    <div class="atext">
+      <p class="mono">( 03 ) About</p>
+      <h2 class="cut" data-cut="HI, I'M INES."></h2>
+      <p>I make brands, books and screens with a little mischief in them. Most projects start on paper, get photocopied far too many times, and only then go into the computer.</p>
+      <div class="labels" id="labels"></div>
+      <button type="button" class="mono reprint" id="reprint">↻ print labels again</button>
+    </div>
+  </section>
+
+  <!-- NOTES: receipt -->
+  <section class="notes" id="notes">
+    <div class="shead"><p class="mono">( 04 ) Kind words</p><h2 class="cut" data-cut="THE RECEIPT"></h2></div>
+    <div class="printer"><div class="slot"></div><div class="receipt mono" id="receipt"></div></div>
+  </section>
+
+  <!-- CONTACT: ransom note maker -->
+  <section class="contact" id="contact">
+    <div class="shead"><p class="mono">( 05 ) Say hello</p><h2 class="cut" data-cut="SEND ME A RANSOM NOTE"></h2><p class="lead">Type a message. It gets cut out of magazines while you type.</p></div>
+    <div class="maker">
+      <label class="mono" for="msg">Your note</label>
+      <textarea id="msg" maxlength="90" rows="2">LET'S MAKE SOMETHING ODD</textarea>
+      <div class="sheet" id="sheet" aria-live="polite"></div>
+      <div class="mbtns">
+        <a class="send" id="send" href="#">Send the note ↗</a>
+        <button type="button" class="mono copym" id="copym">copy email</button>
+      </div>
+      <p class="mono copied" id="copied" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="hand">cut, copied and glued in Rotterdam</p>
+  <nav><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <p class="mono">© 2026 Ines Brandt</p>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

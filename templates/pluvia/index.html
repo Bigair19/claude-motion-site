@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluvia · A little rain for your skin</title>
+<meta name="description" content="Pluvia hyaluronic serum. Lightweight hydration for soft, comfortable skin.">
+<link rel="preload" href="assets/fonts/italiana.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">pluvia</a>
+  <nav class="links"><a href="#inside">Inside</a><a href="#forecast">Forecast</a><a href="#ritual">Ritual</a><a href="#shop">Shop</a></nav>
+  <button class="bag" id="bagb" type="button" aria-label="Open bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="bagn">0</b></button>
+</header>
+
+<main id="top">
+  <!-- hero: a fogged pane you can wipe -->
+  <section class="hero" id="hero">
+    <div class="under" aria-hidden="true">
+      <img class="hb" src="img/bottle.webp" alt="">
+    </div>
+    <canvas id="fog" aria-hidden="true"></canvas>
+    <div class="hcopy">
+      <p class="eyebrow">Hyaluronic serum · 30 ml</p>
+      <h1>A little rain<br>for your skin</h1>
+    </div>
+    <p class="hint" id="hint"><span class="dotp"></span><span id="hintt">Wipe the glass</span></p>
+    <div class="hfoot">
+      <p>Weightless hydration for skin that feels soft, smooth and comfortable all day.</p>
+      <a class="btn" href="#shop">Shop the serum · €29</a>
+    </div>
+  </section>
+
+  <!-- inside the bottle -->
+  <section class="inside" id="inside">
+    <div class="pin">
+      <canvas id="bub" aria-hidden="true"></canvas>
+      <p class="eyebrow ihd">What's inside</p>
+      <h2 class="ih">Three ingredients.<br>One job: water.</h2>
+      <div class="stage" id="stage">
+        <img class="ib" src="img/bottle.webp" alt="Pluvia hyaluronic serum bottle">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <div id="calls"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- buy band -->
+  <section class="buy" id="shop">
+    <div class="card g">
+      <div class="ph"><img src="img/float.webp" alt="Pluvia serum floating among water bubbles" loading="lazy"></div>
+      <div class="info">
+        <p class="eyebrow">The serum</p>
+        <h2>Hyaluronic Serum</h2>
+        <p class="lead">A daily drink of water for your skin. Softer to the touch, smoother to look at, comfortable from morning to night.</p>
+        <ul class="ticks"><li>Hydrates and softens</li><li>Smooths dehydration lines</li><li>Supports the moisture barrier</li></ul>
+        <div class="size" role="radiogroup" aria-label="Size">
+          <button type="button" role="radio" aria-checked="false" data-s="15">15 ml</button>
+          <button type="button" role="radio" aria-checked="true" data-s="30" class="on">30 ml</button>
+        </div>
+        <div class="row">
+          <span class="price" id="price">€29.00</span>
+          <div class="qty"><button type="button" id="qm" aria-label="Less">−</button><b id="qv">1</b><button type="button" id="qp" aria-label="More">+</button></div>
+        </div>
+        <button class="btn wide" id="add" type="button">Add to bag</button>
+        <p class="ship">Delivery in 3 to 5 working days. Free shipping over €50.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- concerns -->
+  <section class="concerns" id="concerns">
+    <div class="sh"><p class="eyebrow">For everyday skin</p><h2>Made for the days<br>skin feels thirsty</h2></div>
+    <div class="cols" id="cols"></div>
+  </section>
+
+  <!-- forecast -->
+  <section class="forecast" id="forecast">
+    <div class="fwrap">
+      <div class="fl">
+        <p class="eyebrow">Hydration forecast</p>
+        <h2>What's the weather<br>on your skin today?</h2>
+        <div class="fbtns" id="fbtns" role="tablist" aria-label="Your day"></div>
+        <div class="fout g" aria-live="polite">
+          <p class="fnum"><b id="fdrops">3</b><span>drops</span></p>
+          <p id="fwhy"></p>
+          <p class="fwhen"><i>When</i> <span id="fwhen"></span></p>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="palm"><img src="img/hand.webp" alt="A dropper releasing serum into an open palm" loading="lazy"><canvas id="drip" aria-hidden="true"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ritual -->
+  <section class="ritual" id="ritual">
+    <div class="rl">
+      <p class="eyebrow">Daily ritual</p>
+      <h2>Four steps,<br>one minute</h2>
+      <p class="lead">A few drops, morning and evening. Nothing else in your routine has to change.</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="rr"><img id="rimg" src="img/ripple.webp" alt="Water ripples" loading="lazy"><span class="rnum" id="rnum">01</span></div>
+  </section>
+
+  <!-- reviews -->
+  <section class="reviews" id="reviews">
+    <h2 class="big">Soft as<br>a rainy<br>morning</h2>
+    <div class="float" id="float"></div>
+    <p class="drag-hint">Drag the notes around</p>
+  </section>
+
+  <!-- faq -->
+  <section class="faq" id="faq">
+    <h2>A little more clarity</h2>
+    <div class="acc" id="acc"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="fgrid">
+    <div class="news">
+      <h3>Join the forecast</h3>
+      <p>Skin notes, new launches and the occasional offer. Twice a month at most.</p>
+      <form id="nf" novalidate><input type="email" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+      <p class="nmsg" id="nmsg" aria-live="polite"></p>
+    </div>
+    <div class="fcols">
+      <div><p>Shop</p><a href="#shop">Hyaluronic Serum</a><a href="#ritual">Daily ritual</a><a href="#concerns">Skin concerns</a></div>
+      <div><p>Help</p><a href="#faq">FAQ</a><a href="#faq">Shipping and returns</a><a href="mailto:hello@pluvia.example">Contact</a></div>
+      <div><p>Follow</p><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">Pinterest</a></div>
+    </div>
+  </div>
+  <p class="word" id="word" aria-hidden="true">pluvia</p>
+  <div class="legal"><span>© 2026 Pluvia</span><span><a href="#top">Privacy</a> · <a href="#top">Terms</a></span></div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Your bag">
+  <div class="dh"><h3>Your bag</h3><button type="button" id="dclose" aria-label="Close bag">×</button></div>
+  <div id="dlist" class="dl"></div>
+  <div class="dt"><span>Total</span><b id="dtot">€0.00</b></div>
+  <p class="dship" id="dship"></p>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

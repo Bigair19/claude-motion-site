@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hesper Studio · The notebook</title>
+<meta name="description" content="Hesper is a Brussels studio for brand identity, packaging and art direction. Our selected work, kept in a notebook you can leaf through.">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/caveat-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#" data-go="0">Hesper<i>Studio</i></a>
+  <nav class="links" aria-label="Chapters"><button type="button" data-go="0">Index</button><button type="button" data-go="1">Work</button><button type="button" data-go="5">Services</button><button type="button" data-go="6">Contact</button></nav>
+  <p class="mono pc" id="pc" aria-live="polite">Closed</p>
+</header>
+
+<main class="desk" id="desk">
+  <h1 class="sr">Hesper Studio, a design studio in Brussels. Selected work 2024 to 2026.</h1>
+  <div class="book closed" id="book">
+    <div class="side left"><div class="pg" id="pL"></div></div>
+    <div class="side right" id="right">
+      <div class="pg" id="under"></div>
+      <div class="shade" id="shade"></div>
+      <div class="pg" id="front"></div>
+      <div class="flapw" id="flapw"><div class="pg" id="flap"></div></div>
+      <span class="peel" aria-hidden="true"></span>
+    </div>
+    <div class="cover" id="cover">
+      <div class="cf face"><span class="deb">Hesper</span><span class="cs">Studio</span><span class="mono yrs">Selected work · 2024 to 2026</span><span class="moon" aria-hidden="true"></span></div>
+      <div class="cb face"></div>
+      <button type="button" class="strap" id="strap" aria-label="Open the notebook"><span class="hand">pull to open</span></button>
+    </div>
+    <span class="ribbon" id="ribbon" aria-hidden="true"></span>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="ctrl">
+    <button type="button" id="prev" aria-label="Previous page">←</button>
+    <p class="hand" id="tip">drag a page corner, or use the arrows</p>
+    <button type="button" id="next" aria-label="Next page">→</button>
+  </div>
+</main>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

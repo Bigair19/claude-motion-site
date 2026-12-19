@@ -3,6 +3,329 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "pluvia-template",
+    "title": "Pluvia · Hydration serum with a fogged-glass hero",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Beauty",
+      "E-commerce",
+      "Light",
+      "Interactive"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/pluvia-template.mp4?v=1",
+    "poster": "media/pluvia-template.jpg?v=1",
+    "card": "media/cards/pluvia-template-hd.mp4?v=1",
+    "card_poster": "media/cards/pluvia-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A calm, sea-glass launch site for a hyaluronic serum in Italiana and Montserrat. The hero is a sheet of fogged glass you wipe clear with your cursor or finger, with drops that run and fog that grows back. The bottle pins in place with glass callouts, a buy card handles size, quantity and a bag drawer, and a hydration forecast drips while ritual steps, reviews and an FAQ follow.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Fogged-glass hero you wipe clear, with running drops",
+        "Pinned bottle with glass callouts",
+        "Buy card with sizes, quantity and a bag drawer",
+        "Hydration forecast with a drip animation",
+        "Auto-cycling ritual steps",
+        "Draggable floating review notes",
+        "FAQ and footer",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/pluvia/index.html"
+  },
+  {
+    "id": "hesper-template",
+    "title": "Hesper · Notebook studio portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Agency",
+      "Interactive",
+      "Light"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/hesper-template.mp4?v=1",
+    "poster": "media/hesper-template.jpg?v=1",
+    "card": "media/cards/hesper-template-hd.mp4?v=1",
+    "card_poster": "media/cards/hesper-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A Brussels design studio presented as a real notebook. A cloth-bound cover with a gold-foil title and elastic strap swings open in 3D, then every page can be turned by grabbing its corner: the paper bends and folds under your cursor or finger, with a shadow on the fold and the next spread printed on its back. Index tabs and a ribbon bookmark jump between chapters, and inside are taped photos, typewriter labels, stamps, handwriting that writes itself and a tear-out contact page.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "3D cover that opens when you unhook the strap",
+        "Real page curl: drag any corner, the page folds and turns",
+        "Single-page swipe turning on phones",
+        "Chapter tabs, ribbon bookmark, arrow keys and buttons",
+        "Index page with clickable entries",
+        "Taped photos, typewriter labels and stamps",
+        "Handwritten notes that write themselves",
+        "Tear-out contact form with a sent stamp"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/hesper/index.html"
+  },
+  {
+    "id": "vireo-template",
+    "title": "Vireo · Coastal real estate by time of day",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Real Estate",
+      "Interactive",
+      "Light"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/vireo-template.mp4?v=1",
+    "poster": "media/vireo-template.jpg?v=1",
+    "card": "media/cards/vireo-template-hd.mp4?v=1",
+    "card_poster": "media/cards/vireo-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A coastal real estate site in Manrope where the hero changes with the time of day. Drag the sun dial or scroll to move from morning to golden hour to night, with the sky and the house photo shifting together. Below sit a filterable listings carousel, an illustrated coast map with pins and hover cards, home details, a journal, FAQ and a viewing booking panel on a dusk sky.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Time-of-day hero driven by a sun dial and scroll",
+        "Listings carousel with budget and bedroom filters",
+        "Coast map with pins and hover cards",
+        "Home details with gallery",
+        "Journal and FAQ",
+        "Viewing booking with day chips",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/vireo/index.html"
+  },
+  {
+    "id": "pinboard-template",
+    "title": "Pinboard · Cork link board",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Personal",
+      "Interactive",
+      "Playful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/pinboard-template.mp4?v=1",
+    "poster": "media/pinboard-template.jpg?v=1",
+    "card": "media/cards/pinboard-template-hd.mp4?v=1",
+    "card_poster": "media/cards/pinboard-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A link-in-bio page pinned to a real cork board. Every link is a paper object: polaroids for work, ticket stubs for side projects, sticky notes for experiments, business cards and an envelope for contact, all joined by coloured yarn that sags between push pins. Drag anything and its yarn follows live, tidy the board into columns or mess it all up, and switch the yarn off when you want it clean.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Cork board where every link is a pinned paper object",
+        "Coloured yarn between push pins that follows every drag",
+        "Drag any card with tilt and a re-pin bounce",
+        "Tidy up and Mess it up buttons",
+        "Yarn on and off",
+        "Items drop onto the board on load",
+        "Long-press dragging on phones so scrolling still works"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/pinboard/index.html"
+  },
+  {
+    "id": "brandt-template",
+    "title": "Brandt · Cut-and-paste designer portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Interactive",
+      "Playful",
+      "Colourful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/brandt-template.mp4?v=1",
+    "poster": "media/brandt-template.jpg?v=1",
+    "card": "media/cards/brandt-template-hd.mp4?v=1",
+    "card_poster": "media/cards/brandt-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A scrappy collage portfolio where every section is a tool on the desk. The hero headline is a ransom note of cut-out magazine letters you can drag around, re-cut or glue straight. A working photocopier prints each project as a two-colour riso copy, one line morphs from scribble to shape to a shipped parcel as you scroll, label-maker tapes print the facts, a till receipt prints the client notes and a ransom-note maker turns your message into cut-out letters.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Ransom-note hero: drag, re-cut or glue the letters",
+        "Photocopier that prints projects as riso copies",
+        "Scroll-driven process line: scribble, shape, shipped",
+        "Label-maker facts that print out",
+        "Receipt of client notes that prints as you scroll",
+        "Ransom-note maker contact with email hand-off",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/brandt/index.html"
+  },
+  {
+    "id": "lenz-template",
+    "title": "Lenz · Glass bento portfolio with an AI prompt",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "AI",
+      "Glass",
+      "Interactive"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/lenz-template.mp4?v=1",
+    "poster": "media/lenz-template.jpg?v=1",
+    "card": "media/cards/lenz-template-hd.mp4?v=1",
+    "card_poster": "media/cards/lenz-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A glass bento portfolio for an AI design engineer in Geist. Her name is made of particles that scatter from your cursor, and an Ask the portfolio card streams answers word by word, then acts on them: opening the portfolio, switching to dark mode, shuffling the bento or highlighting the stack. A seed slider morphs her portrait, glare follows the pointer, cards drag to swap and every card grows into a full panel.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Ask-the-portfolio prompt with streamed replies that act on the page",
+        "Particle name that scatters from the cursor",
+        "Seed slider that morphs the portrait",
+        "Drag-to-swap bento with shuffle and reset",
+        "Cards grow into full panels",
+        "Light and dark theme, remembered",
+        "Pointer glare on glass cards",
+        "Real portfolio photos"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/lenz/index.html"
+  },
+  {
+    "id": "odette-template",
+    "title": "Odette · Pink designer portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Interactive",
+      "Pastel"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/odette-template.mp4?v=1",
+    "poster": "media/odette-template.jpg?v=1",
+    "card": "media/cards/odette-template-hd.mp4?v=1",
+    "card_poster": "media/cards/odette-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A pink portfolio in General Sans where a designer sits on the last letter of her giant name, legs hanging off the edge. A curtain opens the site, the letters spring on hover and her laptop opens a current-projects window. A cursor-following preview peeks at each service, a showreel plays from stills, work cards tilt, and an experience accordion, quotes slider and copy-email footer finish it.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Figure perched on the hero lettering with a landing animation",
+        "Curtain intro and springy hover letters",
+        "Laptop hotspot that opens a projects window",
+        "Cursor-following service previews",
+        "Showreel from stills",
+        "Tilting work cards, experience accordion and quotes slider",
+        "Copy-email footer"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/odette/index.html"
+  },
+  {
+    "id": "koma-template",
+    "title": "KOMA · Manga designer portfolio with a Chinese hero",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Interactive",
+      "Playful",
+      "Illustrated"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/koma-template.mp4?v=1",
+    "poster": "media/koma-template.jpg?v=1",
+    "card": "media/cards/koma-template-hd.mp4?v=1",
+    "card_poster": "media/cards/koma-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A loud manga portfolio with a Chinese-style hero: brush calligraphy down the side, a red seal stamp, lanterns that swing with your cursor, lattice corners and plum blossoms that scatter as you move. Clicks burst into brush sound effects, a mascot reacts to every section, project panels pop with sound effects, a sticker drawer lets you decorate and a bouncing ball rides the footer.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Chinese hero: calligraphy column, seal stamp and swinging lanterns",
+        "Plum blossom petals that scatter from the cursor",
+        "Brush sound-effect bursts on click",
+        "Mascot with six poses that reacts per section",
+        "Project panels with pop-up sound effects",
+        "Draggable sticker drawer",
+        "Bouncing footer ball"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/koma/index.html"
+  },
+  {
+    "id": "basalt-template",
+    "title": "Basalt · Architecture studio with x-ray drawings",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Architecture",
+      "Interactive",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/basalt-template.mp4?v=1",
+    "poster": "media/basalt-template.jpg?v=1",
+    "card": "media/cards/basalt-template-hd.mp4?v=1",
+    "card_poster": "media/cards/basalt-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A concrete-grey architecture studio site in Geist. The giant name sits behind the building in the hero, measured from its roofline. A split slider turns each project from blueprint to built photo, an x-ray lens reveals the drawing beneath the photograph, stats count up, and services, works, quotes, insights and FAQ lead to a blueprint contact panel that draws itself.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Giant wordmark placed behind the building",
+        "Drawing-to-built split slider",
+        "X-ray lens that reveals the blueprint",
+        "Counting stats",
+        "Works, quotes slider, insights and FAQ",
+        "Self-drawing blueprint contact panel",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/basalt/index.html"
+  },
+  {
     "id": "sette-template",
     "title": "Sette · Limited skincare edition",
     "kind": "template",

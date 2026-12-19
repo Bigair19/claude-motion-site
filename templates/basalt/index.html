@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basalt · Architecture, interiors and urban planning</title>
+<meta name="description" content="Basalt is an architecture studio designing houses, interiors and neighbourhoods that answer their site.">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">BASALT</a>
+  <nav class="links"><a href="#about">Studio</a><a href="#services">Services</a><a href="#works">Works</a><a href="#insights">Journal</a></nav>
+  <a class="btn light" href="#contact">Get in touch</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <h1 class="word" id="word">BASALT</h1>
+    <img class="house" id="house" src="img/box-cut.webp" alt="A black timber box house standing on snow">
+    <p class="hnote">Architecture · Interiors · Urban planning</p>
+  </section>
+
+  <section class="about" id="about">
+    <p class="tag">About us</p>
+    <p class="statement" id="statement">From quiet houses on the edge of a lake to whole neighbourhoods by the river, our work is driven by precision, patience and a deep respect for the place it stands in.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="d2b" id="d2b">
+    <div class="dh"><p class="tag">Drawing to built</p><h2>Every building starts<br>as a line on paper.</h2><p class="sub">Drag the line to see the drawing become the house.</p></div>
+    <div class="split" id="split" tabindex="0" role="slider" aria-label="Drawing or photograph" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img src="img/stilts.webp" alt="Lakeside Stilt House at dusk">
+      <div class="bp" id="bpside"><img src="img/stilts-bp.webp" alt=""></div>
+      <div class="handle" id="handle"><span>DRAWING</span><i>⇆</i><span>BUILT</span></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="sh"><div><p class="tag">Services</p><h2>Designing spaces that<br>define the future.</h2></div><p class="sub">We design spaces that balance form, function and a little bit of wonder.</p></div>
+    <div class="sgrid">
+      <div class="simg lens" id="simg"><img class="ph" src="img/ribs.webp" alt=""><img class="bpl" src="img/ribs-bp.webp" alt=""><span class="lhint">Hover to x-ray</span></div>
+      <ol class="slist" id="slist"></ol>
+    </div>
+  </section>
+
+  <section class="works" id="works">
+    <div class="sh"><div><p class="tag">Selected works</p><h2>Bringing ideas<br>into built form.</h2></div><p class="sub">Move over any project to see the drawing underneath.</p></div>
+    <div class="wgrid" id="wgrid"></div>
+  </section>
+
+  <section class="quotes">
+    <div class="sh"><div><p class="tag">Testimonials</p><h2>Client experiences.</h2></div><div class="qnav"><button type="button" id="qp" aria-label="Previous">←</button><button type="button" id="qn" aria-label="Next">→</button></div></div>
+    <div class="qtrack-wrap"><div class="qtrack" id="qtrack"></div></div>
+  </section>
+
+  <section class="insights" id="insights">
+    <div class="sh"><div><p class="tag">Journal</p><h2>Insights, trends and<br>architectural perspectives.</h2></div></div>
+    <div class="igrid" id="igrid"></div>
+  </section>
+
+  <section class="faq">
+    <div class="sh center"><div><p class="tag">FAQ</p><h2>Frequently asked questions</h2></div></div>
+    <div class="acc" id="acc"></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <svg class="draw" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g id="lines"><path d="M120 420H1080"/><path d="M300 420V200h360v220"/><path d="M260 200h440"/><path d="M660 260h220v160"/><path d="M340 240h120v90H340zM500 240h120v90H500z"/><path d="M700 300h140v120"/><path d="M150 420l40-40h40l40 40"/><path d="M960 420c0-60 30-90 60-90s60 30 60 90"/></g>
+    </svg>
+    <div class="cin">
+      <p class="tag light">Start a project</p>
+      <h2>Design your perfect<br>architectural vision.</h2>
+      <form class="cf" id="cf" novalidate>
+        <input type="text" placeholder="Your name" aria-label="Your name">
+        <input type="email" placeholder="Email" aria-label="Email">
+        <select aria-label="Project type"><option>House</option><option>Interior</option><option>Housing or public building</option><option>Masterplan</option></select>
+        <button class="btn light" type="submit">Send brief</button>
+      </form>
+      <p class="msg" id="cmsg" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="logo">BASALT</span>
+  <span>Oslo · Lisbon · Seoul</span>
+  <span>© 2026 Basalt Architects</span>
+</footer>
+
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

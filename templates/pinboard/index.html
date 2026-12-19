@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ezra · designer &amp; builder</title>
+<meta name="description" content="Ezra Holm is a designer and builder in Copenhagen. Everything worth clicking, pinned to one cork board.">
+<link rel="preload" href="assets/fonts/delicioushandrawn-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top">ezra<span>.</span></a>
+  <div class="tools" role="toolbar" aria-label="Board tools">
+    <button type="button" id="tidy">Tidy up</button>
+    <button type="button" id="mess">Mess it up</button>
+    <button type="button" id="yarn" aria-pressed="true">Yarn on</button>
+  </div>
+</header>
+<main id="top">
+  <div class="frame">
+    <div class="board" id="board">
+      <svg class="threads" id="threads" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <p class="hint hand" id="hint">drag anything around. click to open.</p>
+</main>
+<footer class="foot"><p>© 2026 Ezra Holm</p><p class="hand">pinned in Copenhagen</p></footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
