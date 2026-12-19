@@ -73,7 +73,7 @@
 
   /* ---------- the mascot */
   const buddy = $('#buddy'), bubble = $('#bubble'), bpose = $('#bpose'), bimg = $('#bimg');
-  const POSES = ['wave', 'point', 'pencil', 'frame', 'shock', 'sleep'];
+  const POSES = ['wave', 'point', 'pencil', 'fan', 'shock', 'sleep'];
   POSES.forEach(p => { const i = new Image(); i.src = `img/${p}.webp`; });
   let zone = 'top', bt = null, idle = null;
   const say = (line, pose) => {

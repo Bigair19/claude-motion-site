@@ -10,7 +10,9 @@
   /* ---------- the name as a living particle field, seen through the glass */
   const field = $('#field'), fc = field.getContext('2d');
   let P = [], FW = 0, FH = 0, D = 1, mx = -1e4, my = -1e4, fieldOn = true;
-  const buildField = () => {
+  const lockVh = () => document.documentElement.style.setProperty('--vh', innerHeight + 'px');
+  lockVh();
+  const buildField = (keep) => {
     D = Math.min(devicePixelRatio, 1.5); FW = field.width = field.clientWidth * D; FH = field.height = field.clientHeight * D;
     const o = document.createElement('canvas'); o.width = FW; o.height = FH; const c = o.getContext('2d');
     let fs = FH * 1.02; c.font = `500 ${fs}px Geist, sans-serif`;
@@ -19,7 +21,7 @@
     c.fillText(LZ.name, FW / 2, FH * .86);
     const d = c.getImageData(0, 0, FW, FH).data, step = Math.max(3, Math.round(FW / (innerWidth < 860 ? 190 : 280)));
     P = []; wake();
-    for (let y = 0; y < FH; y += step) for (let x = 0; x < FW; x += step) if (d[(y * FW + x) * 4 + 3] > 128) { const jx = x + (Math.random() - .5) * step * .7, jy = y + (Math.random() - .5) * step * .7; P.push({ hx: jx, hy: jy, x: RM ? jx : Math.random() * FW, y: RM ? jy : Math.random() * FH * 1.6 - FH * .3, vx: 0, vy: 0, r: step * (.32 + Math.random() * .2) }); }
+    for (let y = 0; y < FH; y += step) for (let x = 0; x < FW; x += step) if (d[(y * FW + x) * 4 + 3] > 128) { const jx = x + (Math.random() - .5) * step * .7, jy = y + (Math.random() - .5) * step * .7; P.push({ hx: jx, hy: jy, x: RM || keep ? jx : Math.random() * FW, y: RM || keep ? jy : Math.random() * FH * 1.6 - FH * .3, vx: 0, vy: 0, r: step * (.32 + Math.random() * .2) }); }
   };
   let still = 0;
   const fieldLoop = () => {
@@ -40,7 +42,10 @@
     requestAnimationFrame(fieldLoop);
   };
   const wake = () => { still = 0; };
-  addEventListener('pointermove', e => { const r = field.getBoundingClientRect(); mx = (e.clientX - r.left) * D; my = (e.clientY - r.top) * D; if (e.clientY < r.bottom + 160) wake(); });
+  let pcx = -1e4, pcy = -1e4;
+  const aim = () => { const r = field.getBoundingClientRect(); mx = (pcx - r.left) * D; my = (pcy - r.top) * D; };
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; pcx = e.clientX; pcy = e.clientY; aim(); const r = field.getBoundingClientRect(); if (e.clientY < r.bottom + 160) wake(); });
+  addEventListener('scroll', () => { if (pcx > -1e3) aim(); }, { passive: true });
   document.addEventListener('pointerleave', () => { mx = my = -1e4; wake(); });
   new IntersectionObserver(es => es.forEach(e => fieldOn = e.isIntersecting)).observe(field);
 
@@ -151,6 +156,7 @@
   if (TOUCH) $('#tip').textContent = 'Tap a card to open it, or ask the portfolio';
   /* ---------- go */
   let lw = innerWidth;
-  addEventListener('resize', () => { if (TOUCH && Math.abs(innerWidth - lw) < 2) return; lw = innerWidth; buildField(); });
+  let lh = innerHeight;
+  addEventListener('resize', () => { const wc = Math.abs(innerWidth - lw) >= 2, hc = !TOUCH && Math.abs(innerHeight - lh) > 120; if (!wc && !hc) return; lw = innerWidth; lh = innerHeight; lockVh(); if (wc) buildField(true); });
   document.fonts.ready.then(() => { buildField(); requestAnimationFrame(fieldLoop); });
 })();

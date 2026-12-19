@@ -6,13 +6,13 @@ window.KM = {
     { n: '04', t: 'FIVE PEAKS', k: 'Graphic study', y: '2024', d: 'Five takes on one mountain, one colour each. The red one won.', img: 'peaks', sfx: 'BOOM!', bg: '#001E25' }
   ],
   more: [['05', 'SPECIMEN 08', 'Experimental', '2026', 'type'], ['06', 'SILT PRESS', 'Branding', '2025', 'peaks'], ['07', 'SLEEPY CLOUD', 'Characters', '2025', 'train'], ['08', 'CHROME CLUB', 'Motion', '2024', 'chrome']],
-  facts: [['BASED', 'Osaka, remote worldwide'], ['TOOLS', 'Pencil, Figma, too many brushes'], ['CURRENTLY', 'Booking projects for spring 2027'], ['FUEL', 'Iced coffee, onigiri']],
+  facts: [['BASED', 'Chengdu, remote worldwide'], ['TOOLS', 'Pencil, Figma, too many brushes'], ['CURRENTLY', 'Booking projects for spring 2027'], ['FUEL', 'Jasmine tea, dumplings']],
   band: ['BRANDING', 'ILLUSTRATION', 'POSTERS', 'TYPE PLAY', 'CHARACTERS', 'APPS', 'ZINES'],
   // what she says in each part of the page
   talk: {
     top: { pose: 'wave', lines: ['Hi! I\u2019m Koma.', 'Scroll down, it gets loud.', 'Click me. Go on.'] },
     work: { pose: 'point', lines: ['This one\u2019s my favourite.', 'Hover a panel. Hear that?', 'Made all of these. Mostly awake.'] },
-    margins: { pose: 'frame', lines: ['Stickers! Move them anywhere.', 'Perfect framing.', 'I collect these.'] },
+    margins: { pose: 'fan', lines: ['Stickers! Move them anywhere.', 'A fan for every sticker.', 'I collect these.'] },
     about: { pose: 'pencil', lines: ['That\u2019s me, working.', 'Ten years of doodles.', 'Pencil first, always.'] },
     contact: { pose: 'point', lines: ['Your turn!', 'Let\u2019s make something loud.', 'I reply fast. Promise.'] },
     poke: { pose: 'shock', lines: ['Hey!', 'That tickles!', 'Rude. But fair.', 'OK OK I\u2019m awake.'] },

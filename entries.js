@@ -21,11 +21,11 @@ window.ENTRIES = [
     "card_poster": "media/cards/pluvia-template-hd.jpg?v=1",
     "creator": "Claude Motion",
     "added": "2026-12-19",
-    "summary": "A calm, sea-glass launch site for a hyaluronic serum in Italiana and Montserrat. The hero is a sheet of fogged glass you wipe clear with your cursor or finger, with drops that run and fog that grows back. The bottle pins in place with glass callouts, a buy card handles size, quantity and a bag drawer, and a hydration forecast drips while ritual steps, reviews and an FAQ follow.",
+    "summary": "A calm, sea-glass launch site for a hyaluronic serum in Italiana and Montserrat. The hero is a sheet of frosted glass with raindrops running slowly down it over a softly blurred bottle. The bottle pins in place with glass callouts, a buy card handles size, quantity and a bag drawer, and a hydration forecast drips while ritual steps, reviews and an FAQ follow.",
     "preview_label": "Live site",
     "skill": {
       "features": [
-        "Fogged-glass hero you wipe clear, with running drops",
+        "Frosted-glass hero with raindrops running down it",
         "Pinned bottle with glass callouts",
         "Buy card with sizes, quantity and a bag drawer",
         "Hydration forecast with a drip animation",
@@ -256,7 +256,7 @@ window.ENTRIES = [
   },
   {
     "id": "koma-template",
-    "title": "KOMA · Manga designer portfolio with a Chinese hero",
+    "title": "KOMA · Ink-brush manhua designer portfolio",
     "kind": "template",
     "price": "[YOUR PRICE]",
     "categories": [
@@ -273,14 +273,14 @@ window.ENTRIES = [
     "card_poster": "media/cards/koma-template-hd.jpg?v=1",
     "creator": "Claude Motion",
     "added": "2026-12-19",
-    "summary": "A loud manga portfolio with a Chinese-style hero: brush calligraphy down the side, a red seal stamp, lanterns that swing with your cursor, lattice corners and plum blossoms that scatter as you move. Clicks burst into brush sound effects, a mascot reacts to every section, project panels pop with sound effects, a sticker drawer lets you decorate and a bouncing ball rides the footer.",
+    "summary": "A loud manga portfolio starring a Chinese ink-brush character with double buns and a giant calligraphy brush. The hero has brush calligraphy down the side, a red seal stamp, lanterns that swing with your cursor, lattice corners and plum blossoms that scatter as you move. Clicks burst into brush sound effects, a mascot reacts to every section, project panels pop with sound effects, a sticker drawer lets you decorate and a bouncing ball rides the footer.",
     "preview_label": "Live site",
     "skill": {
       "features": [
         "Chinese hero: calligraphy column, seal stamp and swinging lanterns",
         "Plum blossom petals that scatter from the cursor",
         "Brush sound-effect bursts on click",
-        "Mascot with six poses that reacts per section",
+        "Ink-brush mascot with six poses that reacts per section",
         "Project panels with pop-up sound effects",
         "Draggable sticker drawer",
         "Bouncing footer ball"

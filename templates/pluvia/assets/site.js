@@ -8,7 +8,7 @@
   if (window.Lenis && !RM) { lenis = new Lenis({ lerp: .1, syncTouch: false }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2) return; const t = $(id); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, { offset: 0 }) : t.scrollIntoView({ behavior: 'smooth' }); }));
 
-  /* ---------- hero: a fogged pane you wipe clear */
+  /* ---------- hero: a fogged pane with rain running down it */
   const hero = $('#hero'), fog = $('#fog'), fx = fog.getContext('2d'), hb = $('.hb');
   const dcv = document.createElement('canvas'); dcv.setAttribute('aria-hidden', 'true'); dcv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; fog.after(dcv);
   const dx = dcv.getContext('2d');
@@ -35,15 +35,10 @@
     if (last) { const d = Math.hypot(x - last[0], y - last[1]), n = Math.ceil(d / (R * .3)); for (let i = 1; i <= n; i++) brush(last[0] + (x - last[0]) * i / n, last[1] + (y - last[1]) * i / n, R); wiped += d / FS; if (Math.random() < d / 220) drops.push(mkDrop(x + (Math.random() - .5) * R * 1.6, y + R * .7)); }
     else brush(x, y, R);
     last = [x, y];
-    if (wiped > 700) { $('#hint').classList.add('off'); }
+    
   };
   const mkDrop = (x, y) => ({ x, y, r: (2.2 + Math.random() * 3.2) * FS, vy: 0, hold: Math.random() * 40, wob: Math.random() * 7 });
   const pt = e => { const r = fog.getBoundingClientRect(); return [(e.clientX - r.left) * FS, (e.clientY - r.top) * FS]; };
-  fog.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) wipe(...pt(e)); });
-  fog.addEventListener('pointerdown', e => { last = null; wipe(...pt(e)); });
-  fog.addEventListener('pointerleave', () => last = null);
-  fog.addEventListener('pointerup', () => last = null);
-  if (TOUCH) $('#hintt').textContent = 'Swipe the glass';
   let spawnT = 0;
   const heroLoop = () => {
     if (heroOn && tex) {
@@ -269,7 +264,7 @@
   };
   addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 120); });
   addEventListener('scroll', onInside, { passive: true });
-  addEventListener('load', () => { resize(); demoWipe(); });
+  addEventListener('load', () => { resize(); });
   resize();
   requestAnimationFrame(insideLoop); requestAnimationFrame(dripLoop);
 })();

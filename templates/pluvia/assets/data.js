@@ -25,7 +25,7 @@ window.PV = {
   reviews: [
     ['Hannah K.', 5, 'Feels like water, sinks in like water. My cream sits better on top of it.'],
     ['Lucie M.', 4.8, 'Three drops after cleansing and my skin stops feeling tight by ten in the morning.'],
-    ['Ingrid S.', 5, 'I wiped the fog on the website for far too long. The serum is just as good.'],
+    ['Ingrid S.', 5, 'I watched the rain on the website for far too long. The serum is just as good.'],
     ['Margot T.', 4.7, 'No sticky layer at all. Makeup goes on smooth.'],
     ['Freya A.', 4.9, 'My cheeks used to sting in winter. Not this year.'],
     ['Clara D.', 5, 'The dropper gives exactly the right amount every time.'],
