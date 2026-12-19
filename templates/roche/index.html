@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilan Roche · Portrait photographer</title>
+<meta name="description" content="Ilan Roche makes portraits, weddings and brand images with one soft light and a lot of patience.">
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="ap" aria-hidden="true"></span><span><b>Ilan Roche</b><small>Photographer</small></span></a>
+  <nav class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#words">Clients</a><a href="#faq">FAQ</a></nav>
+  <a class="book" href="#contact">Book a session</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="htext">
+      <p class="mono kick"><span class="rec"></span>Portraits · Weddings · Brands · Lisbon</p>
+      <h1><span class="ln"><span>One soft light.</span></span><span class="ln"><span>A lot of patience.</span></span></h1>
+      <p class="sub">I make calm, honest photographs of people and the things they make. Fewer frames, more care.</p>
+      <div class="ctas"><a class="cta" href="#contact">Book a session</a><a class="cta ghost" href="#work">See the work</a></div>
+      <dl class="facts"><div><dt class="mono">Years</dt><dd>12</dd></div><div><dt class="mono">Weddings</dt><dd>340</dd></div><div><dt class="mono">Film rolls</dt><dd>1.2k</dd></div></dl>
+    </div>
+    <div class="vf" id="vf">
+      <div class="vfwin" id="vfwin" aria-live="polite"></div>
+      <div class="curtain" aria-hidden="true"><i></i><i></i></div>
+      <span class="br tl" aria-hidden="true"></span><span class="br tr" aria-hidden="true"></span><span class="br bl" aria-hidden="true"></span><span class="br brr" aria-hidden="true"></span>
+      <span class="focus" aria-hidden="true"></span>
+      <div class="read mono" aria-hidden="true"><span id="vfl">Late Light</span><span>f/2.8 · 1/125 · ISO 100</span><span><b id="frame">01</b>/36</span></div>
+      <button type="button" class="shutter" id="shutter" aria-label="Next frame"><span class="sb"></span></button>
+    </div>
+    <div class="strip" id="strip" role="tablist" aria-label="Frames"></div>
+  </section>
+  <p class="giant" aria-hidden="true">ILAN ROCHE</p>
+
+  <section class="intro" id="intro">
+    <p class="mono label">Introduction</p>
+    <p class="big" id="big">I don't just take pictures. I wait for the quiet second when someone stops performing for the camera, then I make sure the light is already there.</p>
+    <div class="mv">
+      <div><p class="mono label">My mission</p><p>To make honest portraits that still feel true in twenty years.</p></div>
+      <div><p class="mono label">My vision</p><p>Fewer, better photographs. Printed, framed and looked at often.</p></div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="shead"><p class="mono label">Work</p><h2>Light I have<br>been lucky with</h2></div>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="shead"><p class="mono label">Services</p><h2>Three ways<br>to work together</h2><p class="mono trust">Trusted by 120+ clients</p></div>
+    <div class="svx"><div class="svl" id="svl" role="tablist" aria-label="Services"></div><div class="svp" id="svp" role="tabpanel"></div></div>
+  </section>
+
+  <section class="words" id="words">
+    <p class="mono label">Kind words</p>
+    <div class="qs" id="qs" aria-live="polite"></div>
+    <div class="qnav"><button type="button" id="qp" aria-label="Previous">←</button><span class="mono" id="qn">01 / 05</span><button type="button" id="qx" aria-label="Next">→</button></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="shead"><p class="mono label">Questions</p><h2>Before you book</h2></div>
+    <div class="qa" id="qa"></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="shead"><p class="mono label">Contact</p><h2>Let's make<br>your picture</h2><p class="ilan"><img src="img/ilan.webp" alt="Ilan Roche holding a medium-format film camera" loading="lazy" width="1500" height="1492"></p></div>
+    <form class="form" id="form" novalidate>
+      <label><span class="mono">Full name</span><input name="n" autocomplete="name"></label>
+      <label><span class="mono">Email address</span><input name="e" type="email" autocomplete="email"></label>
+      <label><span class="mono">Phone number</span><input name="p" type="tel" autocomplete="tel"></label>
+      <label><span class="mono">Service</span><select name="s"><option>Portrait session</option><option>Wedding story</option><option>Brand visuals</option></select></label>
+      <label class="wide"><span class="mono">Message</span><textarea name="m" rows="4"></textarea></label>
+      <button class="send" type="submit">Send request</button>
+      <p class="mono msg" id="msg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="fcols">
+    <div><p class="mono label">Navigation</p><a href="#top">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div><p class="mono label">Socials</p><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Vimeo</a></div>
+    <div><p class="mono label">Say hello</p><a href="mailto:hello@ilanroche.example">hello@ilanroche.example</a><span>Lisbon, Portugal</span></div>
+  </div>
+  <p class="fname" id="fname" aria-hidden="true">ROCHE</p>
+  <p class="mono legal">© 2026 Ilan Roche Photography</p>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

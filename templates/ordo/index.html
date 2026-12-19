@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordo · AI automation agency</title>
+<meta name="description" content="Ordo designs and runs AI automations for sales, support and operations teams. See a workflow run live, then calculate your savings.">
+<link rel="preload" href="img/logo-g.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><img src="img/logo-g.webp" alt="" width="34" height="34">Ordo</a>
+  <nav class="links"><a href="#flow">Live flow</a><a href="#services">Services</a><a href="#roi">ROI</a><a href="#pricing">Pricing</a></nav>
+  <a class="btn sm" href="#cta">Book an audit</a>
+</header>
+
+<main id="top">
+  <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section class="hero" id="hero">
+    <div class="floaters" aria-hidden="true"><img class="fl f1" data-d="28" src="img/logo-g.webp" alt=""><img class="fl f2" data-d="-22" src="img/cursor-g.webp" alt=""><img class="fl f3" data-d="18" src="img/chat-g.webp" alt=""><img class="fl f4" data-d="-30" src="img/gear-g.webp" alt=""></div>
+    <p class="pill mono"><i></i>Automation agency · 40+ live workflows</p>
+    <h1 class="rise"><span class="w">Your</span> <span class="w">busywork,</span> <span class="hl w">running itself.</span></h1>
+    <p class="sub">We map the tasks your team repeats every day, then build AI workflows that do them. Press run to watch one.</p>
+  </section>
+
+  <section class="flow" id="flow">
+    <div class="board">
+      <div class="btop mono"><span class="dots"><i></i><i></i><i></i></span><span>lead-qualifier.flow</span><span class="ok" id="fstate">idle</span><button class="run" id="run" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Run</button></div>
+      <div class="canvas" id="canvas">
+        <svg class="edges" id="edges" aria-hidden="true"></svg>
+        <div id="nodes"></div>
+        <p class="dhint mono" id="dragHint">Drag nodes to rearrange</p>
+      </div>
+      <aside class="logs">
+        <div class="lh mono"><span>Run log</span><span id="runs">runs today 1,284</span></div>
+        <ol id="log" aria-live="polite"></ol>
+        <div class="lstats"><div><b id="tsaved">0.0</b><span class="mono">min saved this run</span></div><div><b id="tcost">$0.000</b><span class="mono">model cost</span></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="logos mono" aria-label="Teams we work with"><span>Fieldnote</span><span>Corva</span><span>Heliot</span><span>Brightmill</span><span>Nuvo Labs</span><span>Tessera</span></section>
+
+  <section class="about">
+    <div class="glass" id="glass"><span class="slab" aria-hidden="true"></span><img src="img/logo-g.webp" alt="The Ordo mark: two interlocking rings in lime and smoked glass" width="1500" height="1486"></div>
+    <div>
+      <p class="eyebrow mono">Why Ordo</p>
+      <h2>Two rings: <span class="soft">your people and your machines,</span> locked together.</h2>
+      <p class="lead">We are not a software vendor. We are four engineers and an operator who sit with your team, find the boring loops and close them. Then we stay on call.</p>
+      <div class="nums" id="nums"></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="shead"><p class="eyebrow mono">Services</p><h2>Five things <span class="soft">we automate most.</span></h2></div>
+    <div class="sgrid" id="sgrid"></div>
+  </section>
+
+  <section class="roi" id="roi">
+    <div class="shead"><p class="eyebrow mono">ROI calculator</p><h2>What is the busywork <span class="soft">costing you?</span></h2></div>
+    <div class="calc">
+      <div class="inputs" id="inputs"></div>
+      <div class="out">
+        <p class="mono">Estimated yearly savings</p>
+        <p class="big" id="save">$0</p>
+        <div class="bars"><div><span class="mono">Today</span><i id="b1"></i><b id="h1">0 h</b></div><div><span class="mono">With Ordo</span><i id="b2" class="lime"></i><b id="h2">0 h</b></div></div>
+        <div class="ofoot"><div><b id="pay">0</b><span class="mono">weeks to pay back</span></div><div><b id="hrs">0</b><span class="mono">hours back a year</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="shead"><p class="eyebrow mono">How we work</p><h2>Audit, build, <span class="soft">babysit.</span></h2></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="shead"><p class="eyebrow mono">Pricing</p><h2>Flat fees. <span class="soft">No seat licences.</span></h2></div>
+    <div class="plans" id="plans"></div>
+  </section>
+
+  <section class="faq"><div class="shead"><p class="eyebrow mono">FAQ</p><h2>Questions <span class="soft">we hear first.</span></h2></div><div id="faq"></div></section>
+
+  <section class="cta" id="cta">
+    <h2>Book a free <span class="hl">30-minute audit.</span></h2>
+    <p class="sub">Bring one annoying task. We will sketch the workflow live on the call.</p>
+    <form class="cform" id="cform" novalidate><input name="e" type="email" placeholder="work@email.example" aria-label="Work email" autocomplete="email"><button class="btn" type="submit">Book my audit</button></form>
+    <p class="msg mono" id="cmsg" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="foot"><p class="fw">ordo</p><div class="fr mono"><span>© 2026 Ordo Automation</span><a href="mailto:hello@ordo.example">hello@ordo.example</a><span>Remote, worldwide</span></div></footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

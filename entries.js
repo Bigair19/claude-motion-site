@@ -182,6 +182,225 @@ window.ENTRIES = [
     "live": "templates/lumet/index.html"
   },
   {
+    "id": "roche-template",
+    "title": "Ilan Roche · Portrait photographer with a viewfinder hero",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Photography",
+      "Light",
+      "Interactive"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/roche-template.mp4?v=1",
+    "poster": "media/roche-template.jpg?v=1",
+    "card": "media/cards/roche-template-hd.mp4?v=1",
+    "card_poster": "media/cards/roche-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A calm photographer portfolio in IBM Plex Sans, Host Grotesk and IBM Plex Mono. The hero pairs a big headline with a camera viewfinder that cycles through his photos behind a shutter-curtain transition, with focus brackets, exposure readout, a working shutter button and a film strip of frames. Words light up as you read the intro, projects open with an aperture on scroll, and services sit in a tabbed panel with photo, inclusions, length and price.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Viewfinder hero with shutter-curtain slideshow",
+        "Shutter button and clickable film strip",
+        "Intro text that lights up as you scroll",
+        "Projects that open like an aperture",
+        "Tabbed services with photo, inclusions and price",
+        "Quotes slider, FAQ and booking form",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/roche/index.html"
+  },
+  {
+    "id": "ordo-template",
+    "title": "Ordo · AI automation agency with a live workflow",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Agency",
+      "Glass",
+      "Interactive"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/ordo-template.mp4?v=1",
+    "poster": "media/ordo-template.jpg?v=1",
+    "card": "media/cards/ordo-template-hd.mp4?v=1",
+    "card_poster": "media/cards/ordo-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A light glassmorphism site for an AI automation agency in Satoshi and Roboto Mono, with floating 3D glass icons. The hero holds a live workflow canvas: drag the nodes, press Run and watch each step light up while data packets travel the edges and a run log streams real-looking output. An ROI calculator prices your busywork, and glass service cards, process, pricing, FAQ and an audit form follow.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Live workflow canvas with Run, packets and a streaming log",
+        "Draggable nodes with live-updating edges",
+        "Floating 3D glass icons with pointer parallax",
+        "ROI calculator with savings and payback",
+        "Glass service cards with transparent 3D icons",
+        "Pricing, FAQ and audit form",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/ordo/index.html"
+  },
+  {
+    "id": "fenna-template",
+    "title": "Fenna · Daily immune supplement, editorial",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Health",
+      "E-commerce",
+      "Interactive",
+      "Light",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/fenna-template.mp4?v=1",
+    "poster": "media/fenna-template.jpg?v=1",
+    "card": "media/cards/fenna-template-hd.mp4?v=1",
+    "card_poster": "media/cards/fenna-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A clean editorial supplement site in Manrope with no gimmicks. A dose ruler shows each ingredient against its daily value, and a pinned capsule fills layer by layer as you scroll, with each layer's source and purpose. A 30-morning habit tracker counts your streak, a family planner works out bottles and price, and a shop with pack sizes, subscribe toggle and bag counter closes it.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Dose ruler against daily value with hover details",
+        "Scroll-built capsule, one ingredient per layer",
+        "30-morning habit tracker with streak",
+        "Family plan calculator with half-dose kids",
+        "Shop with pack sizes, subscribe toggle and bag",
+        "FAQ and supplement disclaimer",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/fenna/index.html"
+  },
+  {
+    "id": "nils-template",
+    "title": "Nils Arden · AI art director portfolio",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "AI",
+      "Dark",
+      "Interactive"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/nils-template.mp4?v=1",
+    "poster": "media/nils-template.jpg?v=1",
+    "card": "media/cards/nils-template-hd.mp4?v=1",
+    "card_poster": "media/cards/nils-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A dark portfolio in Geist for an AI art director who takes commissions. The hero is a draggable 3D ring of his work, and every image opens a case study with the brief, what was delivered and the result. Case studies also run in a pinned horizontal rail, one image moves from brief to sketch to light to final as you scroll, and a commission builder prices the job live.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Draggable 3D ring of work that opens case studies",
+        "Pinned horizontal case study rail",
+        "Brief-to-final process on one image",
+        "Live commission quote builder",
+        "Case study modal with keyboard navigation",
+        "FAQ and brief form",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/nils/index.html"
+  },
+  {
+    "id": "moko-template",
+    "title": "Moko · AI home device with a day-long scroll story",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Product",
+      "AI",
+      "Interactive",
+      "Light"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/moko-template.mp4?v=1",
+    "poster": "media/moko-template.jpg?v=1",
+    "card": "media/cards/moko-template-hd.mp4?v=1",
+    "card_poster": "media/cards/moko-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A product site in General Sans and Instrument Serif for a small AI home companion with a face. The hero is a pinned scroll story through one day: the device wakes, shows a timer, plays music, checks the weather and falls asleep while the room colour moves from dawn to night and its eyes follow your cursor. A live chat demo, a 3D shell carousel, parallax lifestyle rows and a privacy switch that cuts a mic circuit follow.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Pinned six-chapter day story with an acting face",
+        "Eyes that follow the cursor and blink",
+        "Live chat demo where the face reacts",
+        "3D shell colour carousel",
+        "Parallax lifestyle rows",
+        "Privacy switch with an animated mic circuit",
+        "Pre-order with countdown, smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/moko/index.html"
+  },
+  {
+    "id": "torva-template",
+    "title": "Torva · Bold studio with a rippling name",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Agency",
+      "Portfolio",
+      "Dark",
+      "Interactive",
+      "Bold"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/torva-template.mp4?v=1",
+    "poster": "media/torva-template.jpg?v=1",
+    "card": "media/cards/torva-template-hd.mp4?v=1",
+    "card_poster": "media/cards/torva-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A loud black-and-red studio site in Syne and Inter. The giant name is sliced into strips that ripple and smear red as you drag across it. A red aperture opens onto the founder portrait as you scroll, projects sit in a card stack you flick away, the studio manifesto lights up word by word, and a three-word brief builder writes your project in one tap before the contact form.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Sliced name that ripples and smears red under the cursor",
+        "Scroll-driven aperture reveal of the founder",
+        "Flickable project card stack with results",
+        "Manifesto that lights up as you read",
+        "Counting stats and team parallax",
+        "Tap-to-change three-word brief builder",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/torva/index.html"
+  },
+  {
     "id": "pluvia-template",
     "title": "Pluvia · Hydration serum with a fogged-glass hero",
     "kind": "template",

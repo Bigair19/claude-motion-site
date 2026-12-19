@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torva · Brand, campaign and web studio</title>
+<meta name="description" content="Torva is a small Rotterdam studio for brands that would rather be remembered than liked. Identity, campaigns and websites.">
+<link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">TORVA®</a>
+  <nav class="links"><a href="#work">Work</a><a href="#manifesto">Studio</a><a href="#brief">Contact</a></nav>
+  <a class="btn sm" href="#brief">Start a project</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hmeta">
+      <p>Brand, campaign and web studio for brands that would rather be <b>remembered</b> than liked.</p>
+      <p class="mono">Rotterdam · Est. 2019<br>Booking Q2 2027</p>
+    </div>
+    <canvas id="slab" aria-label="TORVA"></canvas>
+    <p class="hint mono" id="hint">Drag across the name</p>
+    <div class="tick mono" aria-hidden="true"><div class="track" id="tick"></div></div>
+  </section>
+
+  <section class="aper" id="aper">
+    <div class="ast">
+      <div class="aimg" id="aimg"><img src="img/founder.webp" alt="Studio founder Leo Varga in a dark silk shirt under hard red light" loading="lazy" width="1500" height="1482"></div>
+      <h2 class="aline" id="aline"><span>We make brands</span><span>impossible to</span><span>scroll past.</span></h2>
+      <p class="acap mono" id="acap">Leo Varga · Founder &amp; creative director</p>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="whead"><h2>Selected<br>work</h2><p>Flick the top card away to see the next project. Or use the arrows.</p></div>
+    <div class="wgrid">
+      <div class="deck" id="deck" aria-label="Projects"></div>
+      <div class="winfo" id="winfo" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="manifesto" id="manifesto">
+    <p class="mono lab">Studio</p>
+    <p class="mtext" id="mtext">We are three people in a converted print shop. A designer, a developer and a strategist who argue until the idea is simple enough to shout. We build identities that survive a billboard and a favicon, campaigns people screenshot, and websites that feel like the brand is in the room.</p>
+    <div class="caps" id="caps"></div>
+  </section>
+
+  <section class="team">
+    <div class="tim"><img src="img/team.webp" alt="The three members of Torva laughing around a table of colour swatches" loading="lazy" width="1500" height="1482"></div>
+    <div class="nums" id="nums"></div>
+  </section>
+
+  <section class="quotes" id="quotes"></section>
+
+  <section class="brief" id="brief">
+    <p class="mono lab">Start a project</p>
+    <h2 class="bsent" id="bsent"></h2>
+    <div class="bpick" id="bpick"></div>
+    <form class="bf" id="bf" novalidate>
+      <input name="n" placeholder="Your name" autocomplete="name" aria-label="Your name">
+      <input name="e" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+      <button class="btn" type="submit">Send the brief</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot"><p class="fw" aria-hidden="true">TORVA</p><div class="fr"><span>© 2026 Torva Studio</span><a href="mailto:hello@torva.example">hello@torva.example</a><span>Rotterdam</span></div></footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

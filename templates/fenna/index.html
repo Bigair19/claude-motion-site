@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenna · Daily immune support, one capsule</title>
+<meta name="description" content="Fenna is one daily capsule with Vitamin C, Zinc, D3 and elderberry. Clear doses, no fillers, made for the whole family.">
+<link rel="preload" href="img/hill.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Fenna</a>
+  <nav class="links"><a href="#capsule">Inside</a><a href="#ritual">Ritual</a><a href="#family">Family</a><a href="#faq">FAQ</a></nav>
+  <a class="bag" href="#shop">Shop <span id="bagn">0</span></a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hl">
+      <p class="eyebrow">Daily immune support</p>
+      <h1>One capsule.<br>Four nutrients.<br>No guesswork.</h1>
+      <p class="sub">Vitamin C, Zinc, D3 and elderberry in doses you can read, for adults and kids from six.</p>
+      <div class="hbtn"><a class="btn" href="#shop">Start with 60 days · $24</a><a class="lnk" href="#capsule">What's inside</a></div>
+    </div>
+    <figure class="hfig">
+      <img src="img/hill.webp" alt="A Fenna Vitamin C and Zinc bottle in grass on a sunny hilltop" width="1500" height="1486">
+      <figcaption class="tag"><b>Batch 26-114</b><span>Tested for purity · Released Nov 2026</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="ruler" aria-label="Dose per capsule">
+    <div class="rh"><p class="eyebrow">Per capsule</p><p class="rnote">Hover a nutrient to see where it sits against the daily value.</p></div>
+    <div class="rtrack" id="rtrack"><div class="ticks" aria-hidden="true"></div></div>
+  </section>
+
+  <section class="capsule" id="capsule">
+    <div class="cstick">
+      <div class="ccopy">
+        <p class="eyebrow">Inside one capsule</p>
+        <h2 id="ch">Built layer by layer.</h2>
+        <p class="cp" id="cp">Scroll to fill the capsule. Each layer is one ingredient, with its source and why it is there.</p>
+        <ol class="clist" id="clist"></ol>
+      </div>
+      <div class="cart" aria-hidden="true">
+        <svg viewBox="0 0 220 520" id="cap">
+          <defs><clipPath id="cc"><rect x="20" y="20" width="180" height="480" rx="90"/></clipPath></defs>
+          <g clip-path="url(#cc)" id="fill"></g>
+          <rect x="20" y="20" width="180" height="480" rx="90" fill="none" stroke="#1D1D1B" stroke-width="2"/>
+          <line x1="20" y1="260" x2="200" y2="260" stroke="#1D1D1B" stroke-width="2"/>
+          <rect x="44" y="60" width="14" height="140" rx="7" fill="#fff" opacity=".55"/>
+        </svg>
+        <p class="cpct"><b id="cpct">0</b>% filled</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual" id="ritual">
+    <div class="rcol">
+      <p class="eyebrow">The ritual</p>
+      <h2>Thirty mornings in a row.</h2>
+      <p class="rp">Consistency matters more than any single dose. Tap the days you took Fenna this month and watch the habit form.</p>
+      <div class="streak"><div><b id="sk">0</b><span>day streak</span></div><div><b id="tot">0</b><span>of 30 mornings</span></div></div>
+      <p class="rmsg" id="rmsg">Tap today to start.</p>
+    </div>
+    <div class="cal" id="cal" role="group" aria-label="This month"></div>
+  </section>
+
+  <section class="ed">
+    <figure class="e1"><img src="img/family.webp" alt="A family laughing at a sunny breakfast table with orange juice" loading="lazy" width="1500" height="1485"><figcaption>Breakfast is the easiest habit to attach it to.</figcaption></figure>
+    <figure class="e2"><img src="img/citrus.webp" alt="Halved oranges, lemons and grapefruit with leaves" loading="lazy" width="1500" height="1485"><figcaption>Vitamin C from acerola, not synthetic filler.</figcaption></figure>
+    <figure class="e3"><img src="img/jog.webp" alt="A woman jogging on a coastal path at sunrise" loading="lazy" width="1500" height="1484"><figcaption>For training weeks and travel weeks.</figcaption></figure>
+  </section>
+
+  <section class="family" id="family">
+    <div class="fh"><p class="eyebrow">Family plan</p><h2>One bottle per person? <span>Not quite.</span></h2><p>Kids take half a capsule, so a bottle stretches further than you think.</p></div>
+    <div class="ftab">
+      <div class="frows" id="frows"></div>
+      <div class="fsum">
+        <div class="fl"><span>Capsules per day</span><b id="fc">3</b></div>
+        <div class="fl"><span>Bottles every 30 days</span><b id="fb">2</b></div>
+        <label class="sub2"><input type="checkbox" id="subsc" checked> Subscribe and save 15%</label>
+        <div class="fl total"><span>Per month</span><b id="fp">$40.80</b></div>
+        <button class="btn wide" type="button" id="fadd">Add plan to bag</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <figure class="sfig"><img src="img/trio.webp" alt="Three Fenna bottles on a cream plinth" loading="lazy" width="1500" height="1484"></figure>
+    <div class="sinfo">
+      <p class="eyebrow">Fenna Daily · 60 capsules</p>
+      <h2>Choose your supply</h2>
+      <div class="packs" id="packs" role="radiogroup" aria-label="Pack size"></div>
+      <div class="freq" role="radiogroup" aria-label="Purchase type"><button type="button" role="radio" aria-checked="true" data-f="sub">Subscribe · save 15%</button><button type="button" role="radio" aria-checked="false" data-f="once">One time</button></div>
+      <button class="btn wide" type="button" id="add">Add to bag · <span id="ap">$53.55</span></button>
+      <ul class="trust"><li>Free shipping over $40</li><li>Pause or cancel any time</li><li>30 day return, even opened</li></ul>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <p class="eyebrow">Questions</p>
+    <div id="faql"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="fw">Fenna</p>
+  <div class="fr"><span>© 2026 Fenna Health</span><a href="mailto:care@fenna.example">care@fenna.example</a></div>
+  <p class="disc">Food supplement. Do not exceed the stated dose. Not a substitute for a varied diet. Ask your doctor before use if pregnant, nursing or taking medication. These statements have not been evaluated by any food or drug authority.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

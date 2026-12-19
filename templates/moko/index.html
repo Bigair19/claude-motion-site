@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moko · The home companion you talk to like a person</title>
+<meta name="description" content="Moko is a small AI home companion with a face. Timers, music, weather and answers, with a real switch that cuts the microphone.">
+<link rel="preload" href="img/white.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="lm" aria-hidden="true"><i></i><i></i></span>moko</a>
+  <nav class="links"><a href="#story">Meet Moko</a><a href="#chat">Talk</a><a href="#shells">Colours</a><a href="#privacy">Privacy</a></nav>
+  <a class="btn sm" href="#buy">Pre-order · $149</a>
+</header>
+
+<main id="top">
+  <section class="story" id="story">
+    <div class="sstage" id="sstage">
+      <div class="room" aria-hidden="true"><i class="sun"></i><i class="stars"></i></div>
+      <div class="chap" id="chap" aria-live="polite">
+        <p class="cnum" id="cnum">01 / 06</p>
+        <h1 id="ctitle">Hi. I'm <em>Moko.</em></h1>
+        <p class="ctext" id="ctext">A small companion with a face, for the kitchen, the desk and the bedside.</p>
+      </div>
+      <div class="devwrap" id="devwrap">
+        <div class="dev" id="dev">
+          <img src="img/white.webp" alt="Moko, a small white home assistant with cat-like ears and a black screen face" width="1500" height="1484">
+          <div class="face" id="face" aria-hidden="true">
+            <div class="eyes"><i class="eye"></i><i class="eye"></i></div>
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scr" id="scr"></div>
+            <div class="zz"><span>z</span><span>z</span><span>z</span></div>
+          </div>
+        </div>
+        <div class="bubble" id="sbub"></div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="scrollcue" id="cue">Scroll to spend a day with Moko</p>
+    </div>
+  </section>
+
+  <section class="chat" id="chat">
+    <div class="chead"><p class="eyebrow">Try it</p><h2>Ask Moko <em>anything.</em></h2><p class="lead">Pick a question. Moko answers in its own voice, and its face shows what it is doing.</p></div>
+    <div class="cgrid">
+      <div class="mini" aria-hidden="true">
+        <div class="dev sm"><img src="img/white.webp" alt="" width="1500" height="1484" loading="lazy"><div class="face" id="face2"><div class="eyes"><i class="eye"></i><i class="eye"></i></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="scr"></div><div class="zz"><span>z</span><span>z</span><span>z</span></div></div></div>
+      </div>
+      <div class="convo">
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="asks" id="asks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shells" id="shells">
+    <div class="chead"><p class="eyebrow">Colours</p><h2>Three shells. <em>Pick a personality.</em></h2></div>
+    <div class="carousel" id="carousel" aria-label="Shell colours"></div>
+    <div class="spick" role="radiogroup" aria-label="Shell colour" id="spick"></div>
+  </section>
+
+  <section class="life" id="life">
+    <div class="lrow" data-s="-0.12"><figure><img src="img/kitchen.webp" alt="White Moko on a kitchen counter beside fruit and coffee" loading="lazy" width="1500" height="1485"><figcaption><b>7:10</b> Weather, calendar and the kettle timer.</figcaption></figure></div>
+    <div class="lrow r" data-s="0.1"><figure><img src="img/hand.webp" alt="A hand holding a coral Moko by a window" loading="lazy" width="1500" height="1485"><figcaption><b>13:30</b> Lift it off the stand, take it to the desk.</figcaption></figure></div>
+    <div class="lrow" data-s="-0.08"><figure><img src="img/bedside.webp" alt="Sage Moko on a bedside table beside a lamp at night" loading="lazy" width="1500" height="1485"><figcaption><b>22:45</b> Warm screen, quiet voice, gentle alarm.</figcaption></figure></div>
+    <p class="lbig" aria-hidden="true">all day</p>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="ptxt">
+      <p class="eyebrow">Privacy</p>
+      <h2>A real switch. <em>Not a promise.</em></h2>
+      <p>Flip the switch on the back and the microphone circuit is physically cut. Moko closes its eyes so everyone in the room knows. Simple commands are handled on the device, and nothing is stored unless you ask.</p>
+      <label class="mic"><input type="checkbox" id="mic" checked><span class="tr"><i></i></span><b id="micl">Microphone on</b></label>
+    </div>
+    <div class="circuit" aria-hidden="true">
+      <svg viewBox="0 0 420 300" id="circ"><path class="w" d="M40 150 H150"/><path class="w sw" id="swp" d="M150 150 L210 150"/><path class="w" d="M230 150 H380"/><circle cx="150" cy="150" r="6"/><circle cx="230" cy="150" r="6"/><rect x="10" y="120" width="40" height="60" rx="10"/><text x="30" y="205">MIC</text><rect x="370" y="110" width="40" height="80" rx="10"/><text x="390" y="215">CHIP</text><circle class="pulse" r="5" cx="40" cy="150"/></svg>
+      <p class="cstate mono" id="cstate">Circuit closed · listening for “Moko”</p>
+    </div>
+  </section>
+
+  <section class="specs">
+    <div class="chead"><p class="eyebrow">Specs</p><h2>The <em>small print.</em></h2></div>
+    <div class="sgrid" id="specs"></div>
+  </section>
+
+  <section class="buy" id="buy">
+    <div class="bdev"><img id="bimg" src="img/white.webp" alt="Moko in the chosen colour" width="1500" height="1484" loading="lazy"></div>
+    <div class="binfo">
+      <p class="eyebrow">Pre-order · ships in <b id="days">—</b> days</p>
+      <h2>Moko, <em>$149.</em></h2>
+      <p>Includes the charging stand, two years of updates and the Moko app. No subscription needed for the basics.</p>
+      <div class="bshell" id="bshell" role="radiogroup" aria-label="Shell colour"></div>
+      <form class="bform" id="bform" novalidate><input name="e" type="email" placeholder="you@home.example" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Reserve mine</button></form>
+      <p class="msg" id="bmsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="faq"><div class="chead"><p class="eyebrow">FAQ</p><h2>Good <em>questions.</em></h2></div><div id="faq"></div></section>
+</main>
+
+<footer class="foot"><p class="fw">moko</p><div class="fr"><span>© 2026 Moko Devices</span><a href="mailto:hi@moko.example">hi@moko.example</a><span>Designed in Oslo</span></div></footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

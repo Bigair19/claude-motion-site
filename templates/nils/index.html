@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nils Arden · AI art direction for fashion, product and music</title>
+<meta name="description" content="Nils Arden is an AI art director. He makes campaign images for fashion, product and music brands, from brief to retouched final.">
+<link rel="preload" href="img/ribbon.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><i></i>Nils Arden</a>
+  <nav class="links"><a href="#work">Work</a><a href="#process">Process</a><a href="#quote">Pricing</a><a href="#about">About</a></nav>
+  <a class="btn sm" href="#quote">Commission an image</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="ring3d" id="ring" aria-label="Selected images. Drag to spin, click to open."><div class="spin" id="spin"></div></div>
+    <div class="htxt">
+      <p class="tag"><span class="live"></span>Booking March 2027</p>
+      <h1>Campaign images, <span class="or">directed</span> by a human, rendered with AI.</h1>
+      <p class="sub">I'm Nils, an art director in Copenhagen. Brands send me a brief, I send back finished, retouched images cleared for commercial use.</p>
+      <div class="hbtn"><a class="btn" href="#quote">Get a quote</a><a class="lnk" href="#work">See case studies</a></div>
+    </div>
+    <p class="hint mono" id="hint">Drag the ring</p>
+  </section>
+
+  <section class="clients mono" aria-label="Clients"><span>Worked with</span><b>Halvard</b><b>Noct Records</b><b>Strata Time</b><b>Mira Skin</b><b>Dune & Co</b><b>Orsa</b></section>
+
+  <section class="work" id="work">
+    <div class="wpin" id="wpin">
+      <div class="whead"><p class="tag">Case studies</p><h2>Five briefs. <span class="dim">Five finished campaigns.</span></h2><p class="wprog mono"><b id="wi">01</b> / 05</p></div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="pstick">
+      <div class="ptxt">
+        <p class="tag">From brief to final</p>
+        <h2>The prompt is <span class="dim">the smallest part.</span></h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <div class="pimg" aria-hidden="true">
+        <div class="stage s0" id="stage"><img src="img/ring.webp" alt="" width="1500" height="1485"><svg class="grid" viewBox="0 0 300 300" preserveAspectRatio="none"><path d="M100 0V300M200 0V300M0 100H300M0 200H300"/><circle cx="150" cy="168" r="62"/></svg><span class="stamp mono" id="stamp">Step 1 · Brief</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div class="qhead"><p class="tag">Pricing</p><h2>Build your commission. <span class="dim">See the price live.</span></h2></div>
+    <div class="qgrid">
+      <div class="qopts" id="qopts"></div>
+      <aside class="qsum">
+        <p class="mono">Your estimate</p>
+        <p class="qp" id="qp">$0</p>
+        <ul id="ql"></ul>
+        <div class="qt"><div><span class="mono">Delivery</span><b id="qd">0 days</b></div><div><span class="mono">Revisions</span><b id="qr">2 rounds</b></div></div>
+        <a class="btn wide" href="#contact" id="qgo">Send this brief</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <img src="img/nils.webp" alt="Portrait of Nils Arden in a dark knit sweater" loading="lazy" width="1500" height="1486">
+    <div>
+      <p class="tag">About</p>
+      <h2>Ten years of photography. <span class="dim">Four years of models.</span></h2>
+      <p>I started as a still-life photographer, so I direct generated images the way I lit real ones: material, light and the one detail that makes a picture believable. Every image is retouched by hand and delivered with a usage licence.</p>
+      <div class="nums" id="nums"></div>
+    </div>
+  </section>
+
+  <section class="faq"><p class="tag">Questions</p><div id="faq"></div></section>
+
+  <section class="contact" id="contact">
+    <h2>Have a brief? <span class="or">Tell me in one sentence.</span></h2>
+    <form class="cf" id="cf" novalidate>
+      <input name="n" placeholder="Name" autocomplete="name" aria-label="Name">
+      <input name="e" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+      <textarea name="m" rows="3" placeholder="A perfume bottle floating in a desert at dusk, for a spring launch" aria-label="Brief" id="brief"></textarea>
+      <button class="btn" type="submit">Send brief</button>
+      <p class="msg mono" id="msg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study" hidden>
+  <button class="cx" id="cx" type="button" aria-label="Close">×</button>
+  <div class="cin" id="cin"></div>
+</div>
+
+<footer class="foot">
+  <p class="fw" aria-hidden="true">ARDEN</p>
+  <div class="fr mono"><span>© 2026 Nils Arden</span><a href="mailto:studio@arden.example">studio@arden.example</a><span>Images made with AI, directed and retouched by hand</span></div>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
