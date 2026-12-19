@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verso Atelier · Architecture and interiors</title>
+<meta name="description" content="Verso Atelier designs houses, libraries and hotels that age well. Architecture and interiors from Lisbon and Copenhagen.">
+<link rel="preload" href="img/house.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="lm" aria-hidden="true"></span>Verso</a>
+  <nav class="links"><a href="#studio">Studio</a><a href="#materials">Materials</a><a href="#work">Work</a><a href="#process">Process</a></nav>
+  <a class="btn" href="#contact">Start a project</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hbg"><img src="img/house.webp" alt="Modern glass and dark timber house at blue hour with warm lights" width="1500" height="1505"></div>
+    <div class="hin">
+      <p class="mono">Lisbon · Copenhagen · Since 2014</p>
+      <h1>Buildings that <i>age well.</i></h1>
+      <p class="sub">Architecture, interiors and the quiet details that make a house feel inevitable.</p>
+      <div class="slots" aria-label="Commissions for 2027: 3 of 8 left"><span class="mono">Commissions for 2027</span><div id="slots"></div><span class="mono"><b>3</b> left</span></div>
+    </div>
+    <p class="word" aria-hidden="true">VERSO</p>
+  </section>
+
+  <section class="studio" id="studio">
+    <p class="mono label">01 · The studio</p>
+    <p class="lede">We take the role, not just the project. A small senior team that designs, details and stays on site until the keys are handed over.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="materials" id="materials">
+    <div class="mhead">
+      <p class="mono label">02 · Material library</p>
+      <h2>Try the room in <i>four finishes.</i></h2>
+      <p>The same living room, the same light. Pick a palette and watch the floor and walls change. Drag the line to compare any two.</p>
+    </div>
+    <div class="cfg">
+      <div class="viewer" id="viewer">
+        <img class="base" id="vA" src="img/room-oak.webp" alt="Living room with white oak floor and lime plaster walls" width="1500" height="803">
+        <div class="cmp" id="cmp"><img id="vB" src="img/room-travertine.webp" alt="" width="1500" height="803"></div>
+        <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Compare finishes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+        <span class="tag mono a" id="tagA">Oak</span><span class="tag mono b" id="tagB">Travertine</span>
+      </div>
+      <aside class="panel">
+        <p class="mono">Pick a palette</p>
+        <div class="sw" id="sw" role="radiogroup" aria-label="Finish"></div>
+        <dl class="spec" id="spec"></dl>
+        <label class="mono cmpl"><input type="checkbox" id="cmpOn"> Compare with</label>
+        <div class="sw small" id="sw2" role="radiogroup" aria-label="Compare with"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="whead"><p class="mono label">03 · Selected work</p><h2>Houses, libraries <i>and hotels.</i></h2></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <ul class="rows" id="rows"></ul>
+    <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <section class="process" id="process">
+    <p class="mono label">04 · Process</p>
+    <h2>From first sketch <i>to the keys.</i></h2>
+    <div class="gantt" id="gantt"></div>
+    <div class="months mono"><span>Month 1</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20</span></div>
+  </section>
+
+  <section class="team">
+    <img src="img/team.webp" alt="The Verso team around a physical model of a building" loading="lazy" width="1500" height="1504">
+    <div><p class="mono label">05 · The team</p><blockquote>“We design every building as if we will live next to it for thirty years. Usually, we do.”</blockquote><p class="mono">Inês Duarte &amp; Jonas Holm · Founders</p></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div><p class="mono label">06 · Start a project</p><h2>Tell us about <i>the site.</i></h2><p class="cnote">We read every message ourselves and reply within three working days.</p></div>
+    <form class="form" id="form" novalidate>
+      <fieldset><legend class="mono">Project type</legend><div class="chips" id="chips"></div></fieldset>
+      <label class="mono budget">Budget <b id="bv">€1.2M</b><input type="range" id="budget" min="300" max="6000" step="100" value="1200"></label>
+      <label><span class="mono">Name</span><input name="n" autocomplete="name"></label>
+      <label><span class="mono">Email</span><input name="e" type="email" autocomplete="email"></label>
+      <label class="wide"><span class="mono">About the site</span><textarea name="m" rows="3"></textarea></label>
+      <button class="btn dark" type="submit">Send to the studio</button>
+      <p class="mono msg" id="msg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="fc"><span>Rua da Boavista 82, Lisbon</span><span>Vesterbrogade 14, Copenhagen</span><a href="mailto:studio@verso.example">studio@verso.example</a></div>
+  <p class="fword" aria-hidden="true">VERSO</p>
+  <p class="mono legal">© 2026 Verso Atelier</p>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

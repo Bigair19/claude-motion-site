@@ -3,6 +3,185 @@
 window.MEDIA_BASE = '';
 window.ENTRIES = [
   {
+    "id": "lattix-template",
+    "title": "Lattix · AI agent control plane",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "SaaS",
+      "AI",
+      "Interactive",
+      "Dark"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/lattix-template.mp4?v=1",
+    "poster": "media/lattix-template.jpg?v=1",
+    "card": "media/cards/lattix-template-hd.mp4?v=1",
+    "card_poster": "media/cards/lattix-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A dark developer-tool site for an AI agent platform in Geist, Geist Mono and Geist Pixel. The hero is a pixel logo whose cells assemble on load, scatter from your cursor and glitch row by row. Checker bands dissolve in as you scroll, a live trace console plays each agent run step by step and lets you break a tool to watch the fallback recover, and a budget guard chart caps spend with a slider.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Pixel logo that assembles, scatters from the cursor and glitches",
+        "Live trace console with a Break the tool button",
+        "Scroll-driven checker dissolve bands",
+        "Budget guard chart with a cap slider",
+        "Monthly and yearly pricing toggle",
+        "Changelog and pixel-icon steps",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/lattix/index.html"
+  },
+  {
+    "id": "ondine-template",
+    "title": "Ondine · Aesthetic and wellness clinic",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Health",
+      "Beauty",
+      "Interactive",
+      "Light"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/ondine-template.mp4?v=1",
+    "poster": "media/ondine-template.jpg?v=1",
+    "card": "media/cards/ondine-template-hd.mp4?v=1",
+    "card_poster": "media/cards/ondine-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A calm lilac clinic site in Inter and Instrument Serif. Contour lines drift across the whole page and bend around your cursor. An arch portrait opens the hero, the founder quote lights up word by word, and a three-question care finder builds a plan with a price. Flip-card treatments, a journey line, jigsaw pieces that join as you scroll, a quotes marquee, prices, journal, FAQ and booking follow.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Contour-line field that bends around the cursor",
+        "Three-question care finder with a priced plan",
+        "Word-by-word founder quote",
+        "Flip-card treatment carousel",
+        "Jigsaw pieces that join on scroll",
+        "Prices, journal, FAQ and booking form",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/ondine/index.html"
+  },
+  {
+    "id": "verso-template",
+    "title": "Verso Atelier · Architecture studio with a material configurator",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Architecture",
+      "Interactive",
+      "Light",
+      "Minimal"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/verso-template.mp4?v=1",
+    "poster": "media/verso-template.jpg?v=1",
+    "card": "media/cards/verso-template-hd.mp4?v=1",
+    "card_poster": "media/cards/verso-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A warm-stone architecture studio site in Geist. The hero house sits behind a giant wordmark with commission slots for next year. A material library shows one living room in four finishes, switching with a circular wipe and a full spec list, and a drag slider compares any two. A filterable project list with a cursor-following preview, a Gantt-style process, team quote and a project form with a budget slider follow.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Material configurator: one room in four finishes",
+        "Before and after compare slider",
+        "Spec list with lead time and cost",
+        "Project list with cursor-following previews and filters",
+        "Gantt-style process timeline",
+        "Project form with type chips and budget slider",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/verso/index.html"
+  },
+  {
+    "id": "zeph-template",
+    "title": "Zeph Moreau · Designer portfolio with a live design canvas",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Portfolio",
+      "Interactive",
+      "Playful"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/zeph-template.mp4?v=1",
+    "poster": "media/zeph-template.jpg?v=1",
+    "card": "media/cards/zeph-template-hd.mp4?v=1",
+    "card_poster": "media/cards/zeph-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A designer portfolio in Anton and Bricolage Grotesque whose hero is a working design canvas. Drag any layer, double-click to edit the text, and watch two collaborator cursors move around, select layers and leave comments. A sticky stacked project deck, services shown as component variants, a version-history scrubber that builds a screen from wireframe to final, comment-thread testimonials and an invite form that adds your own cursor to the footer follow.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "Editable hero canvas: drag layers, edit text, layers panel",
+        "Live collaborator cursors with comments",
+        "Sticky stacked project deck",
+        "Services as component variants",
+        "Version-history scrubber from wireframe to final",
+        "Comment-thread testimonials with resolve",
+        "Invite form that adds your cursor to the footer"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/zeph/index.html"
+  },
+  {
+    "id": "lumet-template",
+    "title": "Lumet · Daily supplements on a 24-hour dial",
+    "kind": "template",
+    "price": "[YOUR PRICE]",
+    "categories": [
+      "Website",
+      "Health",
+      "E-commerce",
+      "Interactive",
+      "Light"
+    ],
+    "format": "HTML · CSS · JS",
+    "video": "media/lumet-template.mp4?v=1",
+    "poster": "media/lumet-template.jpg?v=1",
+    "card": "media/cards/lumet-template-hd.mp4?v=1",
+    "card_poster": "media/cards/lumet-template-hd.jpg?v=1",
+    "creator": "Claude Motion",
+    "added": "2026-12-19",
+    "summary": "A soft supplement brand site in Switzer and Newsreader built around a 24-hour dial. Scroll or drag the sun around the clock and the sky moves from dawn to midnight while the product and copy switch between morning, midday and night rituals. Ritual cards list every ingredient, a weekly organiser lets you drag sachets into days and prices the box, and ingredient hotspots, a story, travel packs and FAQ follow.",
+    "preview_label": "Live site",
+    "skill": {
+      "features": [
+        "24-hour dial hero: scroll or drag the sun through the day",
+        "Sky, product and copy change with the hour",
+        "Ritual cards with full ingredient lists",
+        "Drag-and-drop weekly organiser that prices the box",
+        "Ingredient hotspots",
+        "FAQ and footer",
+        "Smooth scroll, mobile optimised"
+      ],
+      "steps": [],
+      "status": "Coming soon"
+    },
+    "live": "templates/lumet/index.html"
+  },
+  {
     "id": "pluvia-template",
     "title": "Pluvia · Hydration serum with a fogged-glass hero",
     "kind": "template",

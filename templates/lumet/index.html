@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumet · Daily supplements for morning, midday and night</title>
+<meta name="description" content="Lumet is a daily routine in three small sachets: Morning Greens, Daily Energy and Night Restore. Build your week in a few taps.">
+<link rel="preload" href="img/greens.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Lumet</a>
+  <nav class="links"><a href="#rituals">Rituals</a><a href="#week">Build your week</a><a href="#inside">Ingredients</a><a href="#faq">FAQ</a></nav>
+  <a class="btn sm" href="#week">Start my routine</a>
+</header>
+
+<main id="top">
+  <section class="day" id="day" aria-label="A day with Lumet">
+    <div class="stick" id="stick">
+      <div class="sky" id="sky" aria-hidden="true"><i class="stars"></i></div>
+      <div class="dtxt">
+        <p class="clock" id="clock" aria-live="off">05:00</p>
+        <h1 id="dh">A whole day, in <em>three small rituals.</em></h1>
+        <p class="dsub" id="ds">Scroll or drag the sun to move through the day. Each part of it has its own sachet.</p>
+        <div class="dtags" id="dtags"></div>
+      </div>
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="182" class="track"/>
+          <circle cx="200" cy="200" r="182" class="prog" id="prog" pathLength="100" stroke-dasharray="0 100"/>
+          <g id="ticks"></g>
+        </svg>
+        <div class="win" id="win">
+          <img src="img/greens.webp" alt="Lumet Morning Greens pouch on a stone ledge at sunrise" data-k="0" class="on" width="1500" height="1484">
+          <img src="img/energy.webp" alt="Lumet Daily Energy jar beside a glass of water on a sunny table" data-k="1" loading="lazy" width="1500" height="1484">
+          <img src="img/night.webp" alt="Lumet Night Restore jar beside a candle on a bedside table" data-k="2" loading="lazy" width="1500" height="1485">
+        </div>
+        <button class="sun" id="sun" type="button" aria-label="Drag to change the time of day"><span></span></button>
+      </div>
+      <p class="scrollhint" id="sh">Scroll</p>
+    </div>
+  </section>
+
+  <section class="rituals" id="rituals">
+    <div class="shead"><p class="eyebrow">The rituals</p><h2>Three sachets that know <em>what time it is.</em></h2></div>
+    <div class="rcards" id="rcards"></div>
+  </section>
+
+  <section class="week" id="week">
+    <div class="shead"><p class="eyebrow">Build your week</p><h2>Drag a sachet <em>into your days.</em></h2><p class="note">Or tap a sachet, then tap a slot. We pack exactly what you place.</p></div>
+    <div class="org">
+      <div class="tray" id="tray" aria-label="Sachets"></div>
+      <div class="grid" id="grid" role="grid" aria-label="Weekly organiser"></div>
+      <aside class="box" id="box">
+        <p class="eyebrow">Your box</p>
+        <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="t"/><circle cx="60" cy="60" r="52" class="p" id="bp" pathLength="100" stroke-dasharray="0 100"/></svg><b id="bn">0</b><span>of 21</span></div>
+        <ul id="bl"></ul>
+        <p class="tot"><b id="bt">$0</b> / week</p>
+        <div class="bbtn"><button class="btn ghost" id="fill" type="button">Fill a full week</button><button class="btn ghost" id="clear" type="button">Clear</button></div>
+        <button class="btn" id="order" type="button">Pack my box</button>
+        <p class="msg" id="bm" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <div class="iimg"><img src="img/ingredients.webp" alt="Bowls of spirulina, ginger, turmeric, berries and oats on cream stone" loading="lazy" width="1500" height="1503"><span class="pin" style="--x:31%;--y:24%" data-t="Spirulina">+</span><span class="pin" style="--x:74%;--y:20%" data-t="Ginger root">+</span><span class="pin" style="--x:53%;--y:47%" data-t="Turmeric">+</span><span class="pin" style="--x:34%;--y:79%" data-t="Wild blueberry">+</span><span class="pin" style="--x:76%;--y:73%" data-t="Oat beta-glucan">+</span></div>
+    <div class="itxt">
+      <p class="eyebrow">What's inside</p>
+      <h2>Nothing hidden, <em>nothing extra.</em></h2>
+      <p>Every sachet lists every gram. No proprietary blends, no fillers, no sweeteners you cannot pronounce.</p>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </section>
+
+  <section class="story">
+    <img src="img/man.webp" alt="A man holding a mug on the porch of a wooden cabin among palm trees" loading="lazy" width="1500" height="1502">
+    <blockquote><p>“I used to keep six bottles on the counter. Now it is three sachets, and I never wonder what I already took.”</p><cite>Mateo L. · on Lumet for 14 months</cite></blockquote>
+  </section>
+
+  <section class="travel">
+    <div><p class="eyebrow">Travel ready</p><h2>Fits in a <em>shirt pocket.</em></h2><p>Each sachet is one serving, sealed against light and moisture. Airport friendly, gym bag friendly, desk drawer friendly.</p></div>
+    <img src="img/sachets.webp" alt="Lumet sachets in sage, sand and pink fanned out on linen" loading="lazy" width="1500" height="1502">
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="shead"><p class="eyebrow">FAQ</p><h2>Before you <em>start.</em></h2></div>
+    <div id="faql"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="fw">Lumet</p>
+  <div class="fr"><span>Good days, on repeat.</span><a href="mailto:hello@lumet.example">hello@lumet.example</a><span>© 2026 Lumet</span></div>
+  <p class="disc">Food supplement. Not intended to diagnose, treat, cure or prevent any disease. Speak to your doctor before use if pregnant, nursing or taking medication.</p>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

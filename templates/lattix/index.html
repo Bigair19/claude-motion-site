@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattix · One console for every AI agent</title>
+<meta name="description" content="Lattix runs, routes and traces every AI agent you ship from one quiet console.">
+<link rel="preload" href="assets/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo px" href="#top">Lattix</a>
+  <nav class="links"><a href="#trace"><i>01</i>Product</a><a href="#how"><i>02</i>How it works</a><a href="#budget"><i>03</i>Budgets</a><a href="#pricing"><i>04</i>Pricing</a><a href="#log"><i>05</i>Changelog</a></nav>
+  <a class="btn dark" href="#pricing">Start free</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span><span class="mark br"></span>
+    <canvas id="logo" aria-label="Lattix" role="img"></canvas>
+    <div class="boot mono"><span><b class="dot" id="dot"></b><span id="state">BOOTING</span></span><span id="pct">000</span></div>
+  </section>
+
+  <section class="intro">
+    <p class="mono eyebrow">The control plane for AI agents</p>
+    <h1>Ship agents you can <em>actually see.</em></h1>
+    <p class="lead">Deploy, route and trace every agent in production from one quiet console. No glue code, no scattered scripts, no guessing what happened at 3 AM.</p>
+    <div class="cta"><a class="btn dark" href="#pricing">Start free trial</a><a class="btn line" href="#log">Read the changelog</a></div>
+  </section>
+
+  <div class="checker" data-flip></div>
+
+  <section class="trace" id="trace">
+    <div class="tcopy">
+      <p class="mono eyebrow">01 · Live trace</p>
+      <h2>Every step of every run, <em>in one line.</em></h2>
+      <p>Each request becomes a trace you can read at a glance: which model routed it, what it retrieved, which tools it called and how long each step took. Break something on purpose and watch Lattix catch it.</p>
+      <div class="tbtns"><button type="button" class="btn dark" id="replay">Replay run</button><button type="button" class="btn line" id="break" aria-pressed="false">Break the tool</button></div>
+    </div>
+    <div class="console" id="console">
+      <div class="chead mono"><span><b class="dot live"></b>run_<span id="rid">8f21c</span></span><span>RUNS <b id="runs">12,408,222</b></span></div>
+      <div class="spans" id="spans"></div>
+      <div class="axis mono"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span></div>
+      <pre class="logs mono" id="logs" aria-live="polite"></pre>
+      <p class="cfoot mono" id="cfoot">Waiting for a run…</p>
+    </div>
+  </section>
+
+  <section class="problem">
+    <p class="mono eyebrow">02 · The problem</p>
+    <h2>Agents don't fail loudly.</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="checker" data-flip></div>
+
+  <section class="how" id="how">
+    <p class="mono eyebrow">03 · How it works</p>
+    <h2>From prototype to production <em>in an afternoon.</em></h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section class="budget" id="budget">
+    <div>
+      <p class="mono eyebrow">04 · Budget guard</p>
+      <h2>Token spend with <em>a ceiling.</em></h2>
+      <p>Set a monthly cap per agent. Lattix slows, reroutes to a cheaper model, then pauses before you get a surprise invoice.</p>
+      <label class="mono slab" for="cap">Monthly cap <b id="capv">$1,200</b></label>
+      <input type="range" id="cap" min="200" max="3000" step="50" value="1200">
+      <div class="bstats mono"><span>Projected <b id="proj">$0</b></span><span>Saved <b id="saved">$0</b></span><span id="pause">No pause needed</span></div>
+    </div>
+    <div class="chart"><svg id="chart" viewBox="0 0 600 320" preserveAspectRatio="none" aria-label="Projected token spend for the month"></svg></div>
+  </section>
+
+  <div class="checker" data-flip></div>
+
+  <section class="pricing" id="pricing">
+    <p class="mono eyebrow">05 · Pricing</p>
+    <h2>Start free. Pay when <em>agents pay off.</em></h2>
+    <div class="toggle" role="group" aria-label="Billing period"><button type="button" class="on" data-p="m">Monthly</button><button type="button" data-p="y">Yearly <i>-20%</i></button></div>
+    <div class="plans" id="plans"></div>
+  </section>
+
+  <section class="log" id="log">
+    <p class="mono eyebrow">06 · Changelog</p>
+    <h2>Shipped this month.</h2>
+    <ul class="entries" id="entries"></ul>
+  </section>
+
+  <section class="final">
+    <canvas id="logo2" aria-hidden="true"></canvas>
+    <h2>Run your first traced agent today.</h2>
+    <a class="btn red" href="#top">Start free trial</a>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span class="px">Lattix</span>
+  <span>Product · Docs · Status · Careers</span>
+  <span>© 2026 Lattix Labs</span>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondine · Aesthetic and wellness care</title>
+<meta name="description" content="Ondine is a calm aesthetic and wellness clinic. Subtle treatments, honest advice and long-term skin health.">
+<link rel="preload" href="assets/fonts/iserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<canvas id="topo" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="#top">Ondine</a>
+  <nav class="links"><a href="#finder">Find your care</a><a href="#services">Treatments</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="pill dark" href="#book">Book a consultation</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="arch"><img src="img/hero.webp" alt="Woman with calm glowing skin, eyes closed" width="1500" height="1489"></div>
+    <p class="kick">Aesthetic &amp; wellness care · Amsterdam</p>
+    <h1>Quiet care.<br><em>Visible confidence.</em></h1>
+    <p class="sub">Subtle, honest treatments for skin that looks rested, never done.</p>
+    <a class="pill dark big" href="#finder">Find your care plan</a>
+  </section>
+
+  <section class="founder">
+    <figure><img src="img/doctor.webp" alt="Dr. Mara Velde, founder of Ondine" loading="lazy" width="1500" height="1487"></figure>
+    <blockquote><p id="fq">“We take time to listen before we recommend anything. No pressure, no extremes, just care that helps you feel like yourself on a good day.”</p><cite>Dr. Mara Velde · Founder</cite></blockquote>
+  </section>
+
+  <section class="finder" id="finder">
+    <p class="kick">Care finder</p>
+    <h2>Three questions. <em>One honest plan.</em></h2>
+    <div class="fwrap">
+      <div class="qs" id="qs"></div>
+      <aside class="plan" id="plan" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <p class="kick">Our treatments</p>
+    <h2>Thoughtful care, <em>chosen for you.</em></h2>
+    <div class="cards" id="cards" data-lenis-prevent></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="journey" id="journey">
+    <p class="kick">Your care journey</p>
+    <h2>Calm from <em>the first hello.</em></h2>
+    <div class="track"><span class="fill" id="jfill"></span></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section class="approach" id="approach">
+    <div class="atext">
+      <p class="kick">Our approach</p>
+      <h2>Four pieces, <em>one way of caring.</em></h2>
+      <p>Scroll and the pieces come together. Each one is a promise we keep in every visit.</p>
+      <ul class="alist" id="alist"></ul>
+    </div>
+    <div class="puzzle"><svg id="puzzle" viewBox="0 0 400 400" aria-hidden="true"></svg></div>
+  </section>
+
+  <section class="words">
+    <p class="kick">What clients say</p>
+    <div class="score"><b>4.9</b><span>out of 5 · 245 reviews</span></div>
+    <div class="marq"><div class="mt" id="mt"></div></div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <p class="kick">Pricing</p>
+    <h2>Thoughtful care, <em>transparent pricing.</em></h2>
+    <div class="prices" id="prices"></div>
+    <p class="note">Final pricing depends on your consultation and plan.</p>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="journal">
+    <p class="kick">Journal</p>
+    <h2>Notes for <em>long-term skin.</em></h2>
+    <div class="posts">
+      <a class="post" href="#"><img src="img/serum.webp" alt="Practitioner applying serum on a cheek" loading="lazy" width="1500" height="1488"><span class="kick">Aesthetic care</span><h3>Why a proper assessment changes everything</h3></a>
+      <a class="post" href="#"><img src="img/products.webp" alt="Skincare bottles on pale stone with eucalyptus" loading="lazy" width="1500" height="1486"><span class="kick">Wellness</span><h3>Hydration beyond moisturiser</h3></a>
+      <a class="post" href="#"><img src="img/relax.webp" alt="Woman relaxing in a white towel with eyes closed" loading="lazy" width="1500" height="1487"><span class="kick">Recovery</span><h3>The quiet benefits of a slower routine</h3></a>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div><p class="kick">Questions</p><h2>Your questions, <em>answered.</em></h2><p class="mail">Still curious? <a href="mailto:hello@ondinecare.example">hello@ondinecare.example</a></p></div>
+    <div class="qa" id="qa"></div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="room"><img src="img/room.webp" alt="Calm treatment room with linen curtains" loading="lazy" width="1500" height="1488"></div>
+    <div class="bcard">
+      <p class="kick">Ready to begin?</p>
+      <h2>Every visit starts <em>with a conversation.</em></h2>
+      <form id="bform" novalidate>
+        <label><span>Name</span><input name="n" autocomplete="name"></label>
+        <label><span>Email</span><input name="e" type="email" autocomplete="email"></label>
+        <label><span>Preferred day</span><select name="d"><option>Any weekday</option><option>Monday</option><option>Wednesday</option><option>Friday</option><option>Saturday</option></select></label>
+        <button class="pill dark" type="submit">Request a consultation</button>
+        <p class="msg" id="bmsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="flogo">Ondine</p>
+  <div class="fcols"><div><b>Visit</b><span>Keizersgracht 210</span><span>Amsterdam</span></div><div><b>Hours</b><span>Tue to Sat</span><span>9:00 to 18:00</span></div><div><b>Contact</b><a href="mailto:hello@ondinecare.example">hello@ondinecare.example</a><span>+31 20 000 0000</span></div></div>
+  <p class="legal">© 2026 Ondine Clinic</p>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

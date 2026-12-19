@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeph Moreau · Brand and product designer</title>
+<meta name="description" content="Zeph Moreau designs brands, products and campaigns with founders and small teams. Lisbon based, working worldwide.">
+<link rel="preload" href="img/zeph.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="bar" id="nav" role="toolbar" aria-label="Site navigation and canvas tools">
+  <a class="tool mark" href="#top" aria-label="Zeph Moreau, back to top">Z</a>
+  <span class="sep"></span>
+  <button class="tool on" data-tool="move" title="Move (V)" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></button>
+  <button class="tool" id="editBtn" title="Edit text (T)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg></button>
+  <span class="sep"></span>
+  <nav class="navl" id="navl"><a class="tool txt mono" href="#work">Work</a><a class="tool txt mono" href="#services">Services</a><a class="tool txt mono" href="#history">Process</a><a class="tool txt mono" href="#notes">Notes</a></nav>
+  <span class="sep hide-m"></span>
+  <button class="tool txt mono" id="reset" title="Reset layout">Reset</button>
+  <span class="zoom mono" id="zoom">100%</span>
+  <span class="live mono" aria-hidden="true"><i class="a"></i><i class="b"></i><span id="liveN">3</span></span>
+  <button class="tool txt mono menu" id="menu" type="button" aria-expanded="false" aria-controls="navl">Menu</button>
+  <a class="tool txt mono inv" href="#invite">Invite me</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="Intro canvas">
+    <aside class="layers" aria-label="Layers">
+      <p class="mono">Layers</p>
+      <ul id="layerList"></ul>
+    </aside>
+
+    <div class="board" id="board">
+      <span class="flabel mono">Frame · Hero / 1440</span>
+      <div class="ly" data-id="first" data-name="Text · Zeph"><h1 class="big">Zeph</h1></div>
+      <div class="ly" data-id="last" data-name="Text · Moreau"><p class="big it">Moreau</p></div>
+      <div class="ly" data-id="photo" data-name="Image · Portrait"><img src="img/zeph.webp" alt="Portrait of Zeph Moreau smiling in round glasses on a violet backdrop" width="1500" height="1485" draggable="false"></div>
+      <div class="ly" data-id="sticker" data-name="Sticker · Availability"><div class="sticker"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#ring">OPEN FOR Q1 2027 · OPEN FOR Q1 2027 · </textPath></text></svg><b>2</b><span class="mono">slots</span></div></div>
+      <div class="ly" data-id="intro" data-name="Text · Intro"><p class="intro">Brand and product designer in Lisbon. I help founders turn rough ideas into identities, interfaces and launches people remember.</p></div>
+      <div class="ly" data-id="shape" data-name="Shape · Arrow"><a class="shape" href="#work" aria-label="See selected work"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      <div class="sel" id="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="dims mono" id="dims"></span></div>
+      <div id="peers" aria-hidden="true"></div>
+    </div>
+    <p class="hint mono" id="hint">Drag any layer. Double-click text to edit it.</p>
+  </section>
+
+  <section class="ticker" aria-label="Clients">
+    <div class="track mono"><span>Pulse Analytics</span><span>Night Shift Festival</span><span>Hotel Cassis</span><span>Verde Studio</span><span>Atlas Interiors</span><span>Fieldnote</span><span>Orbit Pay</span><span>Pulse Analytics</span><span>Night Shift Festival</span><span>Hotel Cassis</span><span>Verde Studio</span><span>Atlas Interiors</span><span>Fieldnote</span><span>Orbit Pay</span></div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="shead"><p class="mono tag">01 / Selected work</p><h2>Five files I <em>still</em> open for fun.</h2></div>
+    <div class="deck" id="deck"></div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="shead"><p class="mono tag">02 / Services</p><h2>Pick a component, <em>see the variants.</em></h2></div>
+    <div class="comp">
+      <div class="ctabs" id="ctabs" role="tablist" aria-label="Services"></div>
+      <div class="cpanel" id="cpanel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="history" id="history">
+    <div class="shead"><p class="mono tag">03 / Process</p><h2>Scrub the <em>version history.</em></h2></div>
+    <div class="vh">
+      <div class="vframe" id="vframe" aria-hidden="true">
+        <span class="flabel mono">Frame · Pulse / Dashboard</span>
+        <div class="vb v-nav"></div><div class="vb v-h1"></div><div class="vb v-p"></div><div class="vb v-img"></div><div class="vb v-btn"></div><div class="vb v-c1"></div><div class="vb v-c2"></div><div class="vb v-c3"></div>
+      </div>
+      <div class="vlist">
+        <ol id="vlist"></ol>
+        <label class="scrub mono">Version <b id="vnum">v1.0</b><input type="range" id="vr" min="0" max="4" step="1" value="4" aria-label="Version"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="notes" id="notes">
+    <div class="shead"><p class="mono tag">04 / Notes from clients</p><h2>Left in the <em>comments.</em></h2></div>
+    <div class="threads" id="threads"></div>
+  </section>
+
+  <section class="invite" id="invite">
+    <p class="mono tag">05 / Start something</p>
+    <h2>Invite me <em>to your file.</em></h2>
+    <form class="iform" id="iform" novalidate>
+      <label><span class="mono">Your name</span><input name="n" autocomplete="name" placeholder="Sam"></label>
+      <label><span class="mono">Email</span><input name="e" type="email" autocomplete="email" placeholder="sam@studio.example"></label>
+      <label><span class="mono">Role</span><select name="r"><option>Founder</option><option>Marketing lead</option><option>Product manager</option><option>Agency</option></select></label>
+      <button class="btn dark" type="submit">Send invite</button>
+      <p class="mono msg" id="imsg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <p class="fword" aria-hidden="true">zeph</p>
+  <div id="fpeers" aria-hidden="true"></div>
+  <div class="frow mono"><span>Lisbon, working worldwide</span><a href="mailto:hello@zeph.example">hello@zeph.example</a><span>© 2026 Zeph Moreau</span></div>
+</footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
